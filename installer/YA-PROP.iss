@@ -14,13 +14,13 @@
 #endif
 
 [Setup]
-AppId={{9C41D2A7-6B3E-4F18-8E52-1D7A3C9B0F64}
+AppId={{347CCF89-0F4F-4245-880E-509B85BF7894}
 AppName=YA-PROP
 AppVersion={#AppVersion}
 AppVerName=YA-PROP {#AppVersion}
 AppPublisher=Costantino Cerrotta IC8TEM
 AppPublisherURL=https://github.com/ic8tem/ya-prop
-AppComments=Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli
+AppComments=Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli
 DefaultDirName={sd}\YA-PROP
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest

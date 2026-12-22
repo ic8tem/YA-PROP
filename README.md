@@ -1,181 +1,42 @@
-<p align="center"><img src="assets/ya-prop-256.png" width="128" alt="YA-PROP"></p>
-
 # YA-PROP
 
-![YA-PROP](assets/screenshot-linux.jpg)
+**[English below](#english)** · Programma in sviluppo: non c'è ancora una versione pubblicata.
 
-**Italiano** · [English](#english)
-
-YA-PROP mostra su una mappa del mondo chi riceve il tuo nominativo e chi ricevi tu, con un **fumetto ben visibile con il valore SNR** per ogni stazione, insieme ai tuoi QSO di LoTW, di QLog e degli altri log di stazione, alle tue decodifiche UDP, alla greyline, alla propagazione KC2G e all'aurora del NOAA. **Ogni funzione è un livello della mappa** e si accende o si spegne a scelta.
-
-Interfaccia in **37 lingue** (le stesse di tutti i programmi IC8TEM): al primo avvio quella del sistema, poi si sceglie in *Impostazioni > Lingua*.
+YA-PROP mostra su una mappa a livelli la propagazione HF dalla tua stazione, calcolata con VOACAP. Nasce da [YA-GT](https://github.com/ic8tem/ya-gt), senza la visualizzazione degli spot di PSKReporter (chi mi sente, chi sento io): qui gli spot servono solo a confrontare e correggere la previsione.
 
 A cura di **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.com/db/ic8tem) · [ko-fi.com/ic8tem](https://ko-fi.com/ic8tem)
 
-## Avvio
+## Che cosa c'è adesso nei sorgenti
 
-Alla prima apertura si inseriscono **nominativo** e **locatore a 6 caratteri** (es. `JN70cn`). Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.
+- **Copertura VOACAP sulla mappa**: SNR previsto dalla stazione a tutto il mondo per la banda scelta e l'ora attuale, con modo, potenza, antenna e rumore impostati.
+- **Previsione verso una destinazione**: si clicca un punto della mappa o si scrive un locatore o un nominativo; tabella di 24 ore UTC per le bande da 160 a 10 m con affidabilità, SNR, MUF e banda migliore, via corta e via lunga.
+- **La mia antenna**: antenne pronte, una per banda, file d'antenna VOACAP, le 71 antenne di VOACAP; sul suolo piatto o sul terreno reale (calcolo alla HFTA di YA-NEC su Copernicus GLO-30).
+- **Indici del giorno e confronto con gli spot**: eSSN di KC2G, Kp del NOAA, correzione con gli spot dell'ultima ora.
+- **Altri livelli**: MUF e foF2 di KC2G, greyline, aurora NOAA, griglia Maidenhead, quadrati LoTW e dei log, le proprie decodifiche UDP.
 
-## La mappa
+## In preparazione
 
-- **Mercatore** oppure **azimutale equidistante** centrata sul tuo locatore (menu *Proiezione*).
-- Rotella = zoom sul punto, trascinamento = spostamento, doppio clic = vista intera. Passando sopra un fumetto si leggono i dettagli (SNR, banda, modo, fonte, ora, distanza, azimut).
-- **Aggiornamento dei dati** con il menu a tendina: 1, 3, 5, 10, 15 o 30 minuti, più il pulsante *Aggiorna ora*.
-- Filtri: banda e durata degli spot (3 min - 6 h).
-
-## Livelli
-
-| Livello | Che cosa mostra |
-|---|---|
-| Chi mi sente | Stazioni che ricevono il tuo segnale: fumetto rettangolare con l'SNR (bordo blu) |
-| Chi sento io | Stazioni che ricevi tu (PSKReporter, tuo skimmer): fumetto rettangolare (bordo viola) |
-| Le mie decodifiche (UDP) | Decodifiche di WSJT-X, JTDX o MSHV ricevute via UDP: **nuvoletta ovale con le bollicine** (forma diversa) |
-| Percorsi | Cerchio massimo dalla tua stazione a ogni stazione |
-| Griglia Maidenhead | Campi e, ingrandendo, quadrati |
-| Quadrati nuovi | Con i quadrati colorati accesi, i fumetti (chi mi sente, chi sento, le mie decodifiche) di stazioni in un quadrato non ancora lavorato nella banda scelta **lampeggiano**, finché restano nuovi e comunque almeno 2 minuti. **Doppio clic su un fumetto**: YA-PROP chiede via UDP al programma digitale di chiamare quella stazione ("Reply" come il doppio clic in WSJT-X se c'è una sua decodifica, altrimenti DX Call e DX Grid con i messaggi pronti). Nel programma digitale va acceso "Accept UDP requests". |
-| Greyline | Notte e crepuscoli, terminatore (arancio) e punto subsolare, più due linee verdi tratteggiate: dove il sole tramonta fra un'ora e dove è sorto da un'ora. Passando il mouse sulle linee esce il fumetto con l'ora (ricalcolato ogni minuto) |
-| Propagazione KC2G | Curve della MUF(3000) o della foF2 di [prop.kc2g.com](https://prop.kc2g.com) e valori delle ionosonde, con opacità regolabile |
-| Aurora NOAA | Probabilità di aurora del modello OVATION del NOAA SWPC, ridisegnata nelle due proiezioni, con opacità regolabile |
-| Copertura VOACAP | SNR previsto dal motore VOACAP dalla tua stazione a tutto il mondo (o verso di te, se nella linguetta Propagazione ricevi tu) per la banda scelta in alto (20 m se sono tutte) e l'ora attuale, con modo, potenza, antenna e rumore della linguetta Propagazione e la correzione con gli spot: stessi colori dei fumetti, niente colore dove non si arriva all'SNR richiesto. Griglia di 4 gradi, ricalcolata ogni ora e a ogni cambio; opacità regolabile |
-| Quadrati LoTW | Quadrati lavorati e confermati (vedi sotto) |
-| QSO dei log (QLog e altri) | Stazioni dei tuoi log (QLog, Log4OM, N1MM, ADIF…): verde = LoTW, blu = QSL, arancio = lavorato |
-
-La scala dei colori dell'SNR va dal rosso (forte) al blu (debole); per l'RBN in CW e RTTY l'SNR è in dB sopra il rumore. Un fumetto tratteggiato vuol dire che la posizione è solo quella del paese (cty.dat).
-
-## Fonti degli spot
-
-- **PSKReporter**: flusso MQTT `mqtt.pskreporter.info` filtrato sul tuo nominativo, più lo storico dell'ultima ora via HTTP (al massimo una richiesta ogni 5 minuti).
-- **Reverse Beacon Network**: `telnet.reversebeacon.net` porte 7000 (CW/RTTY) e 7001 (FT8/FT4).
-- **DM4X**: cluster telnet `dm4x.ddns.net:8500` (indirizzo fisso).
-- **DXMAPS**: secondo cluster telnet `dxmaps.com:7300` (indirizzo fisso) con la **rete skimmer attivabile** (`set/skimmer`).
-- **UDP**: protocollo WSJT-X (porta predefinita 2237, indirizzo configurabile anche multicast) con **rimbalzo UDP nei due sensi** verso uno o più indirizzi `host:porta` (es. QLog, GridTracker, JTAlert): i pacchetti passano identici, QSO registrati compresi, così QLog scrive il QSO da solo, e le risposte (doppio clic, evidenziazioni) tornano al programma digitale. La **porta di ricezione** e la **porta di ritrasmissione** si scelgono a parte nelle Impostazioni (predefinite 2237 e 2238), più altre destinazioni facoltative; in QLog la porta WSJT-X va messa uguale a quella di ritrasmissione. I QSO appena registrati colorano subito i quadrati.
-
-## Posizione delle stazioni: CALL3.TXT
-
-La base è il **CALL3.TXT da circa 18 MB** incluso, che fonde quello di LIVETROPOVHF con i database locatori di MSHV-IC8TEM (oltre un milione di nominativi). Le regole sono le stesse di LIVETROPOVHF e MSHV-IC8TEM:
-
-- un **unico CALL3.TXT** universale (leggibile da WSJT-X, JTDX, MSHV), nessun file a parte e nulla scritto nel codice;
-- le **correzioni dal web** entrano dentro CALL3.TXT: locatori a 6 caratteri imparati da PSKReporter, locatori dichiarati dalle stazioni negli spot DM4X/RBN, risposte di G7VRD;
-- le **ricerche automatiche** dei nominativi senza locatore (G7VRD) partono **ogni 6 ore**; ogni 6 ore si controlla anche se riscrivere CALL3.TXT dalle fonti (WSJT-X Improved, W7GJ, JTDX: al massimo una volta alla settimana, il vecchio resta come CALL3.bak);
-- se un nominativo non c'è, la posizione è quella del paese da **cty.dat** (AD1C).
-
-## LoTW (da LoTW Grid Map v2)
-
-*Scarica da LoTW…* scarica il report ADIF con le conferme (la **password non viene mai salvata**); *Apri ADIF…* unisce il file del tuo log. Colori confermati:
-
-- **arancione** = lavorato non confermato, **verde** = confermato via LoTW, **blu** = confermato solo con QSL;
-- **grigio** = confermato su **ognuna** delle bande 80, 40, 30, 20, 17, 15, 12 e 10 m (**esclusi i 60 m**); il grigio compare in *Tutte le bande*, in *HF 80-10 m* e nelle singole bande da 80 a 10 m.
-
-Gruppi: Tutte le bande, **HF 80-10 m** (senza 160 m e 6 m), VHF 6 m-1,25 m, UHF e oltre, e ogni singola banda presente. Opzioni *Solo confermati* e *Solo EME*.
-
-## QLog
-
-YA-PROP legge il database di [QLog](https://github.com/foldynl/QLog) (`qlog.db`, tabella `contacts`): su Windows è in `%LOCALAPPDATA%\hamradio\QLog\qlog.db`, oppure si sceglie in *Impostazioni*. Il file di QLog non viene mai modificato: si copia (con i file `-wal` e `-shm`) nella cartella `Dati` e si legge la copia.
-
-## Verifica UDP
-
-In *Impostazioni → Verifica UDP…* YA-PROP legge le impostazioni UDP degli altri programmi e le confronta con le sue (porta di ricezione e porta di ritrasmissione); con *Correggi* le sistema da solo. Lo fa anche all'avvio (si può spegnere) e apre la finestra solo se c'è qualcosa da correggere.
-
-| Programma | Dove stanno le impostazioni | Che cosa si controlla e si corregge |
-|---|---|---|
-| WSJT-X / WSJT-X Improved | `WSJT-X.ini` (`%LOCALAPPDATA%\WSJT-X`, `~/.config`), anche le configurazioni multiple | `UDPServer`, `UDPServerPort`, `AcceptUDPRequests` |
-| JTDX | `JTDX.ini` (`%LOCALAPPDATA%\JTDX`, `~/.config`) | come WSJT-X |
-| MSHV | `settings/ms_stinfonet` nella cartella del programma (anche MSHV-IC8TEM) | server e porta UDP, invio delle decodifiche e dei QSO |
-| MadModem | `settings.mad` accanto al programma o nella cartella utente | invio UDP dei QSO, server e porta |
-| Aurora | `%APPDATA%\Aurora\settings-motore.json` | `UDPServer`, `UDPServerPort`, `AcceptUDPRequests` |
-| N1MM Logger+ | `Documenti\N1MM Logger+\N1MM Logger.ini`, sezione `[ExternalBroadcast]` | invio dei QSO (XML): avvisi se va alla porta di YA-PROP o di QLog o se nessuno ascolta; spegnimento o pulizia delle destinazioni sbagliate a scelta |
-| CQRLOG (Linux) | `~/.config/cqrlog/cqrlog.cfg` (o `local.cfg`), sezione `[wsjt]` | porta d'ascolto WSJT-X uguale alla porta di ritrasmissione di YA-PROP |
-| QLog | tabella `log_param` del suo `qlog.db` | porta d'ascolto WSJT-X uguale alla porta di ritrasmissione di YA-PROP |
-
-**UDP secondaria (ADIF).** Molti programmi hanno anche un secondo invio UDP con il solo ADIF del QSO, pensato per un altro log: il 2° server UDP di JTDX, MSHV e Aurora, l'invio "N1MM Logger+" di WSJT-X. Di base YA-PROP **non la tocca**, perché può alimentare altri programmi (Log4OM, N1MM, HRD, GridTracker…), ma segnala con un avviso le scelte fuorvianti: ADIF mandato alla porta di YA-PROP o alla porta WSJT-X di QLog (protocollo sbagliato), ADIF mandato al ricevitore ADIF di QLog mentre QLog riceve già il QSO dal rimbalzo (QSO doppi), nessun programma in ascolto. In *Impostazioni* si può scegliere invece di farla impostare verso un indirizzo e una porta, oppure di farla spegnere.
-
-Le impostazioni si correggono solo a programma chiuso (alla chiusura i programmi riscrivono le loro), e prima se ne fa una copia in `Dati\copie-impostazioni`. Si controlla anche che qualcuno ascolti davvero sulla porta di ritrasmissione.
-
-## Altri log di stazione
-
-Oltre a QLog, in *Impostazioni → Altri log di stazione* si possono aggiungere, uno per riga, tutti i log che si vogliono (i QSO si sommano; lo stesso QSO in due log conta una volta, con le conferme di entrambi). Il pulsante *Trova i log sul computer* cerca quelli nelle cartelle abituali.
-
-| Tipo | Programmi | Come si scrive |
-|---|---|---|
-| ADIF / ADX | WSJT-X, JTDX, MSHV (`wsjtx_log.adi`), Logger32, UcxLog, qualsiasi esportazione | percorso del file `.adi` / `.adx` |
-| Cabrillo | log dei contest | percorso del file `.log` / `.cbr` |
-| SQLite | Log4OM 2 (conferme LoTW/QSL da `qsoconfirmations`), Log4OM 1, N1MM Logger+ (`.s3db`), KLog, MacLoggerDX | percorso del file |
-| Access (solo Windows) | DXLab DXKeeper, N3FJP ACLog, Swisslog, HRD Logbook | percorso del file `.mdb` / `.accdb` (serve il driver Microsoft Access) |
-| MySQL / MariaDB | CQRLOG, HRD Logbook, Log4OM su MySQL | `mysql: server=…;database=…;user=…;password=…` |
-| Wavelog / Cloudlog | log web | `wavelog: https://indirizzo CHIAVE_API ID_STAZIONE` |
-| QRZ Logbook | logbook di QRZ.com (abbonamento) | `qrz: CHIAVE_API` |
-
-I file si rileggono quando cambiano, i log in rete al più ogni 30 minuti. I file degli altri programmi non vengono mai modificati: i database si copiano nella cartella `Dati` e si legge la copia. Nei database la tabella e le colonne del log si riconoscono dai nomi, così la lettura regge alle varie versioni dei programmi. Password e chiavi restano solo in `YA-PROP.ini`.
-
-## Propagazione (sperimentale)
-
-Linguetta accanto alla mappa. Si clicca un fumetto (o si scrive un locatore in alto) e YA-PROP calcola la previsione verso quella stazione con il **motore VOACAP**, portato in C# da DVOACAP di Alex Shovkoplyas VE3NEA (licenza MIT) e verificato sul suo caso di prova Tangeri-Belgrado: 240 previsioni su 240 uguali a quelle di DVOACAP (SNR e affidabilità alla cifra stampata), che a sua volta riproduce l'uscita di VOACAP.
-
-- **Tabella 24 ore UTC × bande** da 160 a 10 m: il colore è l'affidabilità (sotto il 10% la cella resta vuota), il numero l'SNR mediano in 2500 Hz come in WSJT-X; colonna della MUF del circuito e della **banda migliore** ora per ora; l'ora attuale è riquadrata. Al passaggio del mouse: affidabilità, SNR con i decili, MUFday, modo (es. 2F2), angolo di partenza.
-- **Via corta o lunga** (SP/LP), **io trasmetto o io ricevo**, modo con l'SNR richiesto (FT8 -21, FT4 -17, CW -15, SSB +3 dB, modificabile), potenza, rumore del luogo (industriale, residenziale, rurale, isolato).
-- **Indice solare del giorno**: eSSN di prop.kc2g.com (se non risponde, SSN previsto del NOAA; oppure valore manuale) e Kp del NOAA: con Kp ≥ 5 su percorsi ad alte latitudini magnetiche compare un avviso.
-- **Previsto contro ascoltato**: gli spot dell'ultima ora (chi mi sente, chi sento io) si confrontano con la previsione per lo stesso percorso; la differenza media per banda corregge le ore vicine all'adesso (punto blu/rosso nelle celle) e si contano gli spot arrivati su percorsi che il modello dava chiusi. Riga **Previsti aperti**: quanti di quegli spot il modello dava aperti (affidabilità almeno 50%), con lo scarto medio in valore assoluto nel fumetto; ogni ora i conti per banda vanno in `Dati/verifica-previsione.csv`, per tarare la correzione.
-- **La mia antenna**: antenne pronte (dipolo, V invertita, verticale λ/4 e 5/8 λ, Yagi da 2 a 6 elementi, Moxon, quad, delta loop) all'altezza data, calcolate sul suolo scelto (mare, buono, medio, scarso) con l'immagine e i coefficienti di Fresnel; le Yagi hanno le correnti del metodo delle impedenze mutue (progetti ottimizzati, 6,6-12,0 dBi in spazio libero), Moxon, quad e delta sono modelli semplificati. Oppure **le antenne di VOACAP già dentro YA-PROP**: le 71 antenne delle cartelle `default` e `samples` di `itshfbc/antennas` di voacapl (cortine CCIR HR e TR, rombiche, log-periodiche, verticali, dipoli, Yagi, V inclinate, L rovesciate e le altre ITSA-1 e ITS-78), calcolate con le routine d'antenna di voacapl stesso per ogni MHz da 2 a 30, ogni 10 gradi di azimut e ogni grado di elevazione (le due di tipo 90 e 99, modelli esterni Harris, mancano). Oppure un file d'antenna nel formato VOACAP (tipo 11 guadagno per elevazione, 13 per azimut ed elevazione, 14 per frequenza ed elevazione), gli stessi di VOACAP, voacapl e HamCAP, o l'isotropa. Antenna rotativa o direzione fissa. **Per banda…**: un'antenna diversa per ogni banda (es. verticale sui 160-80 m, dipolo sui 40 m, Yagi sui 20-10 m). In testa alla tabella il primo lobo per banda verso la stazione.
-- **Terreno reale** (casella): gli angoli di partenza si calcolano dalla posizione vera dell'antenna con il metodo di YA-NEC alla HFTA (raggio diretto con diffrazione sui crinali, riflessioni su ogni tratto del profilo, mare e terra) sul profilo di 5 km verso la stazione preso dal modello **Copernicus GLO-30**; vale per le antenne orizzontali scelte (il loro diagramma vero nel piano verso la stazione); le verticali restano sul suolo piatto; locatore preciso dell'antenna (8-10 caratteri). Le mattonelle si scaricano al primo uso in `Dati/dem/copernicus`; dove non esistono (mare aperto) il profilo è mare. In testa alla tabella: quota della base, orizzonte e primo lobo per banda; nel fumetto delle celle il guadagno all'angolo di VOACAP. GLO-30 è un modello di superficie: comprende edifici e alberi.
-- **Esporta per voacapl**: scrive `voacapx.dat` (schede di VOACAP, da mettere in `itshfbc/run` e lanciare con `voacapl ~/itshfbc`) e lo stesso circuito in formato `.voa` di VOACAP per Windows, per confrontare le previsioni.
-- **Limiti**: è la mediana mensile del modello; non prevede Es, scatter, aurora, TEP, il miglioramento in greyline né le tempeste del momento.
-
-## Base comune dei programmi IC8TEM
-
-- **Impostazioni**: `YA-PROP.ini` conserva le voci che YA-PROP non conosce; al salvataggio si rilegge il file e si scrivono solo le chiavi cambiate, così due copie aperte insieme non si cancellano a vicenda; la scrittura passa da un file temporaneo.
-- **Aggiornamenti**: se GitHub non risponde il controllo automatico tace e riprova dopo un'ora; le versioni si confrontano anche con rc, beta e numero di collaudo; le compilazioni fatte a mano non controllano da sole; l'avviso del controllo automatico non prende la tastiera e Invio vale «Più tardi»; *Controlla adesso* lo porta davanti. Nel titolo e nell'About la versione esatta (le compilazioni di prova hanno `-collaudo.N`).
-- **Collegamenti**: nella barra in basso PSKReporter, RBN e cluster con ● o ○ e, se non arrivano dati, l'ora dell'ultimo dato e l'errore; pulsante **Riconnetti**; da soli si riprovano ogni 5 secondi; mai finestre per gli errori di rete.
-- **Schermi piccoli**: finestre e impostazioni che stanno in 1366×768 e scorrono; nella versione per Windows 7 la rotella cambia tendine e cursori solo col mouse sopra, scorrendo un pannello non si cambia niente per sbaglio.
-
-## Aspetto
-
-Stile di YA-NEC: carattere **Inter** (incluso nel programma, anche nella versione per Windows 7) a 8 punti; il cursore **Grandezza** in alto porta interfaccia e scritte della mappa dall'80 al 150 % e si salva in `YA-PROP.ini`.
-
-## Aggiornamento automatico
-
-Come YA-NEC, YA-PROP controlla ogni 3 minuti se su GitHub c'è una versione nuova; se c'è, scarica il pacchetto della tua piattaforma e ne controlla l'impronta SHA-256 e la firma digitale. Su Windows è il setup: YA-PROP chiede se installarlo, si chiude, il setup gira in silenzio nella stessa cartella e riapre YA-PROP (dalla 1.2.1; il programma non sostituisce più da sé il proprio eseguibile, cosa che alcuni antivirus come Avira bloccavano). Su Linux è il pacchetto portatile, che si installa da sé e parte al prossimo avvio. Non vengono mai toccati `YA-PROP.ini`, `CALL3.TXT` e la cartella `Dati`; la versione precedente resta in `Dati/aggiornamenti`. Si spegne in *Impostazioni*.
-
-## Installazione
-
-- **Windows 10 e 11**: `YA-PROP-…-windows-x64-setup.exe` (installa in `C:\YA-PROP`) oppure lo zip portatile.
-- **Linux** x86_64 e aarch64: archivio `tar.gz` con .NET incluso; si estrae e si avvia `YA-PROP/YA-PROP`. Il database di QLog si cerca in `~/.local/share/hamradio/QLog/qlog.db`.
-- **Linux con Flatpak** (Mint, Fedora, Steam Deck…, x86_64): `YA-PROP-…-linux-x86_64.flatpak`, si installa con `flatpak install --user ./YA-PROP-…-linux-x86_64.flatpak` e si aggiorna installando il pacchetto nuovo (YA-PROP avvisa quando esce). Impostazioni e dati in `~/.var/app/io.github.ic8tem.YA_PROP/data/YA-PROP`.
-- **Mac** (macOS 14 Sonoma o più recente; Apple Silicon M1-M4 o Intel): `YA-PROP-…-mac-apple-silicon.dmg` o `-mac-intel.dmg`, si apre e si fa doppio clic su *Installa YA-PROP.command* (installa in `~/YA-PROP` e toglie il blocco di "scaricato da Internet"); oppure con Homebrew `brew tap ic8tem/tap`, `brew trust --cask ic8tem/tap/ya-prop`, `brew install --cask ic8tem/tap/ya-prop` (installa in `/Applications/YA-PROP`; il programma non è notarizzato da Apple: al primo avvio *Impostazioni di Sistema › Privacy e sicurezza › Apri comunque*). `YA-PROP.ini` e la cartella `Dati` stanno accanto a `YA-PROP.app`; quando esce una versione nuova YA-PROP avvisa e la si installa nello stesso modo.
-- **winget, Scoop, Chocolatey** (Windows 10/11): a ogni versione la Release contiene le descrizioni pronte (`…-gestori-winget-scoop-chocolatey.zip`); finché non sono accettate nei registri si usa il setup.
-- **Windows 7 SP1 e 8.1**: pacchetti `-windows7-x64-` o `-windows7-x86-` (setup o zip), per Microsoft .NET Framework 4.8; la mappa e le funzioni sono le stesse, la finestra è in WinForms.
-
-Tutti i dati restano accanto al programma (`YA-PROP.ini`, `CALL3.TXT`, cartella `Dati`): **niente in AppData**.
+Elenco dei cluster DX fra cui scegliere, attività FT8 per banda (anche da DM4X) per vedere come si sviluppa la propagazione, previsioni VOACAP sulla mappa per ogni ora, dati HFTA da YA-NEC per una previsione su misura della propria stazione.
 
 ## Licenza
 
-GNU GPL versione 3 (come LIVETROPOVHF e YA-NEC, da cui riprende codice). Copyright © 2026 Costantino Cerrotta IC8TEM.
+GNU GPL versione 3 (come YA-GT, LIVETROPOVHF e YA-NEC, da cui riprende codice). Copyright © 2026 Costantino Cerrotta IC8TEM.
 
 ## Riconoscimenti
 
-PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X · DXMAPS (EA6VQ) · prop.kc2g.com (Andrew Rodland KC2G) · NOAA SWPC (OVATION Prime, SSN, Kp) · DVOACAP (Alex Shovkoplyas VE3NEA, MIT, licenza in `licenses/DVOACAP-MIT.txt`) · VOACAP (NTIA/ITS) e voacapl (Jim Watson M0DNS) · ARRL LoTW · QLog (Ladislav Foldyna OK1MLG) · Log4OM (Daniele Pistollato IW3HMH) · protocollo UDP di WSJT-X (K1JT e WSJT Development Group), JTDX, MSHV (LZ2HV) · CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ, JTDX, MSHV-IC8TEM, LIVETROPOVHF · G7VRD · cty.dat (AD1C) · Natural Earth · carattere Inter (SIL OFL 1.1) · Avalonia UI, MQTTnet, Microsoft.Data.Sqlite. Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM). Idee della base comune dei programmi IC8TEM (impostazioni, aggiornamenti, errori di rete, riconnessione, schermi piccoli) da [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) e [MSHV per macOS](https://github.com/vu2cpl/mshv-macos-port) di Manoj Kumar R **VU2CPL** (GPLv3): sono idee, il codice è scritto da capo.
+PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X · DXMAPS (EA6VQ) · prop.kc2g.com (Andrew Rodland KC2G) · NOAA SWPC (OVATION Prime, SSN, Kp) · DVOACAP (Alex Shovkoplyas VE3NEA, MIT, licenza in `licenses/DVOACAP-MIT.txt`) · terreno reale alla HFTA (R. D. Straw N6BV) da [YA-NEC](https://github.com/ic8tem/YA-NEC) · Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, forniti nell'ambito di COPERNICUS dall'Unione Europea e dall'ESA) · VOACAP (NTIA/ITS) e voacapl (Jim Watson M0DNS) · ARRL LoTW · QLog (Ladislav Foldyna OK1MLG) · Log4OM (Daniele Pistollato IW3HMH) · protocollo UDP di WSJT-X (K1JT e WSJT Development Group), JTDX, MSHV (LZ2HV) · CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ, JTDX, MSHV-IC8TEM, LIVETROPOVHF · G7VRD · cty.dat (AD1C) · Natural Earth · carattere Inter (SIL OFL 1.1) · Avalonia UI, MQTTnet, Microsoft.Data.Sqlite. Codice ripreso da [YA-GT](https://github.com/ic8tem/ya-gt), LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM). Idee della base comune dei programmi IC8TEM (impostazioni, aggiornamenti, errori di rete, riconnessione, schermi piccoli) da [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) e [MSHV per macOS](https://github.com/vu2cpl/mshv-macos-port) di Manoj Kumar R **VU2CPL** (GPLv3): sono idee, il codice è scritto da capo.
 
 ---
 
 <a id="english"></a>
 ## English
 
-YA-PROP shows on a world map who hears your callsign and who you hear, with a **clearly visible SNR bubble** for every station, together with your LoTW, QLog and other station-log QSOs, your UDP decodes, the greyline, KC2G propagation and NOAA aurora. **Every feature is a map layer** that can be switched on or off.
+Work in progress: there is no published release yet.
 
-Interface in **37 languages** (the same as all IC8TEM programs): the system language on first start, then choose it in *Settings > Language*.
+YA-PROP shows the HF propagation from your station on a layered map, computed with VOACAP. It comes from [YA-GT](https://github.com/ic8tem/ya-gt), without the PSKReporter spot display (who hears me, who I hear): here spots are only used to check and correct the forecast.
 
-By **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.com/db/ic8tem) · [ko-fi.com/ic8tem](https://ko-fi.com/ic8tem)
+**In the sources today:** VOACAP coverage map for the chosen band at the current hour · forecast to a destination (click the map, or type a locator or a callsign): 24 UTC hours, 160-10 m, reliability, SNR, MUF, best band, short and long path · your antenna (ready-made, one per band, VOACAP files, the 71 VOACAP antennas) over flat ground or real terrain (YA-NEC's HFTA-style calculation on Copernicus GLO-30) · daily eSSN and Kp, correction with the last-hour spots · KC2G MUF/foF2, greyline, NOAA aurora, Maidenhead grid, LoTW and log squares, your UDP decodes.
 
-- **Start window**: callsign and 6-character locator (centre of the azimuthal map, distance and bearing of every spot).
-- **Map**: Mercator or azimuthal equidistant centred on your locator; wheel zoom, drag to pan, double click for the whole view; hover a bubble for details. **Data refresh** drop-down: 1, 3, 5, 10, 15 or 30 minutes.
-- **Layers**: heard me (rectangular SNR bubbles, blue border) · I heard (purple border) · my UDP decodes (oval thought bubble, a different shape) · great-circle paths · Maidenhead grid · greyline · KC2G MUF/foF2 · NOAA aurora (OVATION) · LoTW squares · QSOs from QLog and other logs.
-- **Sources**: PSKReporter MQTT (plus last-hour HTTP history), Reverse Beacon Network (ports 7000/7001), DM4X telnet cluster `dm4x.ddns.net:8500`, second telnet cluster DXMAPS `dxmaps.com:7300` with switchable skimmer network, WSJT-X UDP protocol with **two-way UDP relay** to one or more `host:port` targets: packets pass unchanged (logged QSOs included, so QLog logs the QSO itself) and replies go back to the digital-mode program.
-- **Station positions**: the bundled ~18 MB **CALL3.TXT** (LIVETROPOVHF merged with the MSHV-IC8TEM locator databases), one universal file; web corrections are written into it; automatic look-ups (G7VRD) every 6 hours; cty.dat country position as a last resort.
-- **LoTW** (from LoTW Grid Map v2): orange = worked, green = LoTW confirmed, blue = QSL only, grey = confirmed on **each** of 80, 40, 30, 20, 17, 15, 12 and 10 m (60 m excluded); groups All, HF 80-10 m, VHF, UHF and single bands. The password is never stored.
-- **QLog**: reads a copy of `qlog.db` (table `contacts`), never modifies QLog's file.
-- **UDP check**: reads and, on request, fixes the UDP settings of WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG and QLog (only when they are closed, after a backup copy); also at start-up.
-- **Other station logs**: ADIF/ADX (WSJT-X, JTDX, MSHV, Logger32…), Cabrillo, SQLite (Log4OM 2/1, N1MM Logger+, KLog, MacLoggerDX), Access on Windows (DXKeeper, ACLog, Swisslog, HRD), MySQL/MariaDB (CQRLOG, HRD), Wavelog/Cloudlog and QRZ Logbook APIs. Other programs' files are never modified: databases are read from a copy.
-- **Propagation (experimental) tab**: click a bubble (or type a locator) for a **VOACAP** forecast to that station, using a C# port of VE3NEA's DVOACAP (MIT), checked against its test cases. 24 UTC hours × 160-10 m bands (colour = reliability, number = median SNR in 2500 Hz), circuit MUF, best band per hour; short or long path, I transmit or I receive, mode with required SNR, power, local noise; daily eSSN from KC2G (NOAA predicted SSN or manual as fallback) and NOAA Kp; **forecast vs heard**: last-hour spots correct the hours around now; your antenna from ready-made models (dipole, inverted V, λ/4 and 5/8 λ verticals, 2-6 element Yagis with mutual-impedance currents, Moxon, quad, delta loop) over the chosen ground, VOACAP antenna files (types 11, 13, 14), one antenna per band, or **on the real terrain** (YA-NEC's HFTA-style calculation on a Copernicus GLO-30 profile toward the station); **export for voacapl** (`voacapx.dat`) and VOACAP for Windows (`.voa`), with your antenna as a type 14 file (`ya-prop.ant`). Monthly median model: no Es, scatter, aurora, TEP, greyline enhancement or current storms.
-- **Automatic updates** from GitHub every 3 minutes (signed packages; YA-PROP.ini, CALL3.TXT and Dati are never touched).
-- **Install**: Windows 10/11 setup or portable zip; Linux x86_64/aarch64 tar.gz or Flatpak bundle (`flatpak install --user ./YA-PROP-…-linux-x86_64.flatpak`); Mac (macOS 14+, Apple Silicon or Intel) dmg/zip or Homebrew `brew install --cask ic8tem/tap/ya-prop`; Windows 7 SP1/8.1 packages for .NET Framework 4.8. All data stays next to the program, nothing in AppData.
+**Being prepared:** a list of DX clusters to choose from, FT8 activity per band (DM4X included), VOACAP maps for every hour, HFTA data from YA-NEC.
 
-Credits as listed above.
+By **Costantino Cerrotta • IC8TEM**. GNU GPL version 3. Credits as listed above.

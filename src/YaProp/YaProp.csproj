@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- YA-PROP per Windows 10 e 11 (e Linux/Mac in futuro): .NET 10 + Avalonia. Il motore e il disegno della mappa stanno in
+  <!-- YA-PROP per Windows 10 e 11, Linux e Mac: .NET 10 + Avalonia. Il motore e il disegno della mappa stanno in
        ..\YaProp.Core e sono gli stessi file della versione per Windows 7 (cartella YaProp7, .NET Framework 4.8 + WinForms). -->
 
   <PropertyGroup>
@@ -11,10 +11,10 @@
     <Nullable>disable</Nullable>
     <AssemblyName>YA-PROP</AssemblyName>
     <RootNamespace>YaProp</RootNamespace>
-    <Version>1.0.2</Version>
+    <Version>1.0.0</Version>
     <Product>YA-PROP</Product>
     <Authors>Costantino Cerrotta IC8TEM</Authors>
-    <Description>YA-PROP - mappa a livelli degli spot di un nominativo (PSKReporter, RBN, DM4X), LoTW, QLog, decodifiche UDP, greyline, KC2G, aurora NOAA</Description>
+    <Description>YA-PROP - propagazione HF: previsione VOACAP, MUF KC2G, greyline e aurora NOAA su una mappa a livelli</Description>
     <ApplicationIcon>..\..\assets\ya-prop.ico</ApplicationIcon>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <SatelliteResourceLanguages>it;en</SatelliteResourceLanguages>

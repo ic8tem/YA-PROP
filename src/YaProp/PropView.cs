@@ -47,7 +47,7 @@ public sealed class PropView : DockPanel
     readonly AppState _st;
     readonly PropControl _table;
     readonly TextBox _req, _ssn, _power, _loc, _bearing;
-    readonly TextBlock _ant;
+    readonly TextBlock _ant, _destErr;
     readonly DispatcherTimer _timer;
     public bool Active;
 
@@ -71,10 +71,21 @@ public sealed class PropView : DockPanel
 
         var bar = new WrapPanel { Orientation = Orientation.Horizontal };
         bar.Children.Add(Lb("Verso"));
-        _loc = Box(st.PropLoc, 90, v => { st.PropLoc = (v ?? "").Trim(); st.RequestProp(true); _table.InvalidateVisual(); });
-        _loc.Watermark = "locatore";
-        ToolTip.SetTip(_loc, "Locatore della stazione; vuoto = la stazione cliccata sulla mappa");
+        _destErr = Ui.Label("", 12, true, 0xFFB22222);
+        _destErr.IsVisible = false;
+        _loc = Box(st.DestName, 150, v =>
+        {
+            v = (v ?? "").Trim();
+            if (!string.Equals(v, st.DestName, StringComparison.OrdinalIgnoreCase)) { st.SetDestText(v, out var err); _destErr.Text = err; }
+            else _destErr.Text = "";
+            _destErr.IsVisible = _destErr.Text != "";
+            _table.InvalidateVisual();
+        });
+        _loc.Watermark = "locatore o nominativo";
+        ToolTip.SetTip(_loc, "Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa");
         bar.Children.Add(_loc);
+        bar.Children.Add(_destErr);
+        st.DestChanged += () => Dispatcher.UIThread.Post(() => { _loc.Text = st.DestName; _destErr.Text = ""; _destErr.IsVisible = false; });
         bar.Children.Add(Ui.Combo(new[] { "Via corta (SP)", "Via lunga (LP)" }, p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; Changed(); }, 135));
         bar.Children.Add(Ui.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 120));
         bar.Children.Add(Lb("Modo"));
@@ -112,7 +123,7 @@ public sealed class PropView : DockPanel
         bar2.Children.Add(Ui.Combo(YaProp.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 120));
         bar2.Children.Add(Ui.Button("Per banda…", () => BandDialog()));
         bar2.Children.Add(Ui.Button("File VOACAP…", async () => await PickAntenna()));
-        // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro YA-PROP
+        // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro il programma
         var lib = YaProp.Core.Prop.VoaLibrary.All;
         if (lib.Count > 0)
         {
@@ -204,10 +215,10 @@ public sealed class PropView : DockPanel
         return string.Join(" · ", parts);
     }
 
-    /// <summary>Finestra delle antenne per banda: per ogni banda il modello e l'altezza, oppure "come la mia antenna".</summary>
-    /// <summary>Apre la finestra senza bloccare (per la prova automatica su GitHub) e la restituisce.</summary>
+    /// <summary>Apre la finestra delle antenne per banda senza bloccare (per la prova automatica) e la restituisce.</summary>
     public Window TourBandDialog() => BandDialog(false);
 
+    /// <summary>Finestra delle antenne per banda: per ogni banda il modello e l'altezza, oppure "come la mia antenna".</summary>
     Window BandDialog(bool modal = true)
     {
         var p = _st.Prop;

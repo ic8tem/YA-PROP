@@ -16,6 +16,7 @@ public sealed class MainWindow : Window
     readonly TextBlock _status, _conn, _hover, _clock;
     readonly DispatcherTimer _tick;
     ComboBox _lotwTag;
+    CheckBox _udpBox;
     PropView _propView;
     TabControl _tabs;
     Window _tourWin;
@@ -55,7 +56,7 @@ public sealed class MainWindow : Window
             Child = new ScrollViewer { Content = BuildLayers(), Padding = new Thickness(10, 4, 14, 10) }
         };
         DockPanel.SetDock(left, Avalonia.Controls.Dock.Left); root.Children.Add(left);
-        // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
+        // al centro due linguette: la mappa e la previsione verso la destinazione (sperimentale)
         var prop = _propView = new PropView(st, YaProp.Core.Theme.Get(st.ThemeKey));
         var tabs = _tabs = new TabControl { Padding = new Thickness(0), Margin = new Thickness(0) };
         tabs.Items.Add(new TabItem { Header = L.T("Mappa"), FontSize = 13, Content = new Border { Child = _map, BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0) } });
@@ -127,7 +128,7 @@ public sealed class MainWindow : Window
 
     static Control Docked(Control c, Avalonia.Controls.Dock d) { DockPanel.SetDock(c, d); return c; }
 
-    /// <summary>Riconnetti (base comune IC8TEM, V4): riapre subito PSKReporter, RBN e i cluster.</summary>
+    /// <summary>Riconnetti (base comune IC8TEM, V4): riapre subito PSKReporter, RBN e i cluster (gli spot per la correzione).</summary>
     static Control ReconnectButton(AppState st)
     {
         var b = Ui.Button("Riconnetti", () => st.ReconnectAll());
@@ -144,6 +145,7 @@ public sealed class MainWindow : Window
         if (now.Second == 0) _map.InvalidateVisual();     // greyline: un ridisegno al minuto
         if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
         _st.RequestCoverage();
+        _st.RequestProp();   // anche a mappa aperta: il riquadro in alto a destra mostra la banda migliore di adesso
     }
 
     // ------------------------------------------------------------------ barra in alto
@@ -170,9 +172,7 @@ public sealed class MainWindow : Window
         bar.Children.Add(L("Banda"));
         var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
         bar.Children.Add(Ui.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); }, 90));
-        bar.Children.Add(L("Spot degli ultimi"));
-        bar.Children.Add(Ui.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; _st.SaveSettings(); _st.Rebuild(); }, 85));
-        bar.Children.Add(Ui.Button("Aggiorna ora", () => _st.RefreshNow(), true));
+        bar.Children.Add(Ui.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Children.Add(Ui.Button("Vista intera", () => _map.ResetView()));
         bar.Children.Add(Ui.Button("Impostazioni", () => new SettingsWindow(_st, () => _map.InvalidateVisual()).ShowDialog(this)));
         bar.Children.Add(Ui.Button("About", () => new AboutWindow().ShowDialog(this)));
@@ -204,17 +204,11 @@ public sealed class MainWindow : Window
         void Redraw() { _st.SaveSettings(); _map.InvalidateVisual(); }
         void Rebuild() { _st.SaveSettings(); _st.Rebuild(); }
 
+        // prima la propagazione, poi (sotto) le decodifiche e i log: qui non ci sono i livelli "Chi mi sente" e "Chi sento io" di YA-GT
         p.Children.Add(Ui.Section("Livelli della mappa"));
-        p.Children.Add(Ui.Check("Statistiche (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Chi mi sente (spot)", _st.LayerHeardMe, v => { _st.LayerHeardMe = v; Redraw(); }, "Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu"));
-        p.Children.Add(Ui.Check("Chi sento io (spot)", _st.LayerIHeard, v => { _st.LayerIHeard = v; Redraw(); }, "Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola"));
-        p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
-        p.Children.Add(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
-
+        p.Children.Add(Ui.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.InvalidateVisual(); },
+            "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori della legenda; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
+        p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); }) } }));
         p.Children.Add(Ui.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde"));
         p.Children.Add(Indent(new StackPanel
         {
@@ -225,12 +219,26 @@ public sealed class MainWindow : Window
                 Slider(_st.Kc2gAlpha, v => { _st.Kc2gAlpha = v; Redraw(); }),
             }
         }));
+        p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
         p.Children.Add(Ui.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale"));
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); }) } }));
+        p.Children.Add(Ui.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Clic sulla mappa: destinazione, traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Indici e destinazione (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
 
-        p.Children.Add(Ui.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.InvalidateVisual(); },
-            "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
-        p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); }) } }));
+        p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v =>
+        {
+            _st.LayerDecodes = v;
+            if (v && !_st.UdpEnabled && _udpBox != null) _udpBox.IsChecked = true;   // di serie l'ascolto UDP è spento: il livello lo accende
+            Rebuild();
+        }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
+        _udpBox = Ui.Check("Ascolto UDP (WSJT-X, JTDX, MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.ApplySources(); Rebuild(); }, "Porta e inoltro UDP in Impostazioni");
+        p.Children.Add(Indent(_udpBox));
+        var age = Ui.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; Rebuild(); }, 85);
+        ToolTip.SetTip(age, "Per quanto tempo le decodifiche restano sulla mappa");
+        p.Children.Add(Indent(age));
+        p.Children.Add(Indent(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); })));
+        p.Children.Add(Indent(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); })));
 
         p.Children.Add(Ui.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
         _lotwTag = new ComboBox { FontSize = 12, Width = 190, Margin = new Thickness(2) };
@@ -251,13 +259,16 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("QSO dei log (QLog e altri)", _st.LayerQLog, v => { _st.LayerQLog = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato"));
         p.Children.Add(Indent(Ui.Label((string.IsNullOrEmpty(_st.QLogPath) ? "qlog.db: posizione standard di QLog" : _st.QLogPath) + (StationLogs.Lines(_st.LogSources).Any() ? $" · altri log: {StationLogs.Lines(_st.LogSources).Count()}" : ""), 10, false, Ui.Th.Muted)));
 
-        p.Children.Add(Ui.Section("Fonti degli spot"));
+        // gli spot sono solo un dato per la correzione: di serie basta PSKReporter
+        const string oneCall = "Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.";
+        var sec = Ui.Section("Spot per correggere la previsione");
+        ToolTip.SetTip(sec, "Gli spot non si vedono sulla mappa: servono solo a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora.");
+        p.Children.Add(sec);
         p.Children.Add(Ui.Check("PSKReporter (MQTT)", _st.SrcPsk, v => { _st.SrcPsk = v; _st.SaveSettings(); _st.ApplySources(); }, "mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP"));
         p.Children.Add(Ui.Check("Reverse Beacon Network", _st.SrcRbn, v => { _st.SrcRbn = v; _st.SaveSettings(); _st.ApplySources(); }, "telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)"));
-        p.Children.Add(Ui.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }, "dm4x.ddns.net:8500, spot PSKReporter in forma di cluster"));
-        p.Children.Add(Ui.Check("DXMAPS (2° cluster)", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }, "dxmaps.com:7300 (EA6VQ)"));
+        p.Children.Add(Ui.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }, oneCall));
+        p.Children.Add(Ui.Check("DXMAPS (2° cluster)", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }, oneCall));
         p.Children.Add(Indent(Ui.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v), "Invia set/skimmer (o set/noskimmer) al secondo cluster")));
-        p.Children.Add(Ui.Check("Decodifiche UDP (WSJT-X/MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.SaveSettings(); _st.ApplySources(); }, "Porta e inoltro UDP in Impostazioni"));
 
         p.Children.Add(Ui.Section("Tema"));
         p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaProp.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); Redraw(); }, 170));
@@ -315,15 +326,15 @@ public sealed class MainWindow : Window
             step++;
             switch (step)
             {
-                case 1: _st.LayerKc2g = true; _st.LayerAurora = true; _st.RefreshNow(); break;
+                case 1: _st.LayerAurora = true; _st.RefreshNow(); break;
                 case 2: _st.Proj = ProjKind.Azimuthal; break;
-                case 3: _st.LayerPaths = true; break;
-                case 4: _st.Proj = ProjKind.Mercator; _st.LayerLotw = true; _st.Rebuild(); break;
+                // le decodifiche e i quadrati di esempio
+                case 3: _st.Proj = ProjKind.Mercator; _st.LayerAurora = false; _st.LayerCoverage = false; _st.UdpEnabled = true; _st.LayerDecodes = true; _st.LayerLotw = true; _st.Rebuild(); break;
                 // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
-                case 5: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.PropLoc = "FN31"; _tabs.SelectedIndex = 1; _st.RequestProp(true); break;
-                case 6: _tourWin = _propView.TourBandDialog(); break;
-                // mappa con la copertura VOACAP dei 20 m
-                case 7: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
+                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
+                case 5: _tourWin = _propView.TourBandDialog(); break;
+                // mappa con la copertura VOACAP dei 20 m e la destinazione
+                case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
                 default: t.Stop(); break;
             }
             _map.InvalidateVisual();

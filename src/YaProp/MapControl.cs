@@ -5,7 +5,7 @@ using Avalonia.Media;
 
 namespace YaProp.Core.Gui;
 
-/// <summary>La mappa: rotella = zoom sul punto, trascinamento = spostamento, doppio clic = vista intera.</summary>
+/// <summary>La mappa: rotella = zoom sul punto, trascinamento = spostamento, clic = destinazione della previsione, doppio clic = vista intera.</summary>
 public sealed class MapControl : Control
 {
     public readonly MapRenderer Renderer = new MapRenderer();
@@ -18,7 +18,7 @@ public sealed class MapControl : Control
     bool _drag;
     string _hover = "";
 
-    /// <summary>Esito della richiesta di chiamata (doppio clic su un fumetto), da mostrare nella barra in basso.</summary>
+    /// <summary>Esito della richiesta di chiamata (doppio clic su una mia decodifica), da mostrare nella barra in basso.</summary>
     public event Action<string> CallRequested;
     readonly Avalonia.Threading.DispatcherTimer _blink;
 
@@ -26,7 +26,8 @@ public sealed class MapControl : Control
     {
         ClipToBounds = true;
         Focusable = true;
-        // i fumetti dei quadrati nuovi lampeggiano: si ridisegna ogni mezzo secondo solo se ce n'è qualcuno
+        Cursor = new Cursor(StandardCursorType.Cross);   // si sceglie un punto
+        // le nuvolette dei quadrati nuovi lampeggiano: si ridisegna ogni mezzo secondo solo se ce n'è qualcuno
         _blink = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _blink.Tick += (_, _) => { if (Renderer.Blinking) InvalidateVisual(); };
         _blink.Start();
@@ -83,7 +84,9 @@ public sealed class MapControl : Control
         {
             var pt = e.GetPosition(this);
             var h = State != null ? CallHit(pt.X, pt.Y) : null;
-            if (h != null) CallRequested?.Invoke(State.RequestCall(h.Call, h.Grid)); else ResetView();
+            if (h != null) CallRequested?.Invoke(State.RequestCall(h.Call, h.Grid));
+            else { if (_clicked) State?.UndoDest(); ResetView(); }   // vista intera, con la destinazione di prima del doppio clic
+            _clicked = false;
             return;
         }
         _last = e.GetPosition(this);
@@ -94,14 +97,14 @@ public sealed class MapControl : Control
 
     Point _down;
 
-    /// <summary>Clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie.</summary>
+    /// <summary>L'ultimo clic ha cambiato la destinazione (serve al doppio clic, che la rimette com'era).</summary>
+    bool _clicked;
+
+    /// <summary>Clic senza trascinare: sceglie (o toglie) la destinazione della previsione.</summary>
     void Select(double x, double y)
     {
         if (State == null) return;
-        HitArea h = null;
-        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
-            if (Renderer.Hits[i].Pos.HasValue && Renderer.Hits[i].Contains(x, y)) { h = Renderer.Hits[i]; break; }
-        State.SelCall = h?.Call ?? ""; State.SelPos = h?.Pos;
+        _clicked = Renderer.Click(State, x, y);
         InvalidateVisual();
     }
 
@@ -128,17 +131,7 @@ public sealed class MapControl : Control
         string text = "";
         for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
             if (Renderer.Hits[i].Contains(pt.X, pt.Y)) { text = Renderer.Hits[i].Text; break; }
-        if (text == "" && State != null)
-        {
-            var p = Renderer.Proj;
-            p.ToWorld(pt.X, pt.Y, out var wx, out var wy);
-            if (p.Kind == ProjKind.Mercator) wx = ((wx + 1) % 2 + 2) % 2 - 1;
-            if (p.Inverse(wx, wy, out var lat, out var lon))
-            {
-                var ll = new LatLon(lat, lon);
-                text = $"{Locator.FromLatLon(lat, lon)}  {lat:0.00}°, {lon:0.00}°  ·  {Geo.DistKm(State.Home, ll):N0} km, az {Geo.Azimuth(State.Home, ll):0}°";
-            }
-        }
+        if (text == "" && State != null) text = Renderer.PointText(State, pt.X, pt.Y);
         if (text != _hover)
         {
             _hover = text;

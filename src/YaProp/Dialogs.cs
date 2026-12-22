@@ -214,7 +214,7 @@ public sealed class AboutWindow : Window
                     Children =
                     {
                         Ui.Label("YA-PROP " + AppState.FullVersion, 22, true),
-                        Ui.Label("Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli", 12, false, Ui.Th.Muted),
+                        Ui.Label("Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli", 12, false, Ui.Th.Muted),
                         Ui.Label("Costantino Cerrotta • IC8TEM", 13, true, Ui.Th.Accent),
                     }
                 }

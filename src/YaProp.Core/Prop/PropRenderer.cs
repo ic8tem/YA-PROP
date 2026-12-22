@@ -41,7 +41,7 @@ public sealed class PropRenderer
         g.FillRect(0, 0, w, h, th.Page);
         if (t == null)
         {
-            string msg = busy ? L.T("Calcolo della previsione…") : L.T("Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.");
+            string msg = busy ? L.T("Calcolo della previsione…") : L.T("Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.");
             g.DrawText(msg, 16, 20, 13, th.Muted);
             return;
         }

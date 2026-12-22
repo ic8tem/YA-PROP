@@ -7,26 +7,30 @@ public sealed class HitArea
 {
     public double X, Y, W, H;
     public string Text = "";
-    /// <summary>Stazione del fumetto (per il doppio clic che chiede al programma digitale di chiamarla).</summary>
+    /// <summary>Stazione della nuvoletta (per il doppio clic che chiede al programma digitale di chiamarla).</summary>
     public string Call = "", Grid = "";
+    /// <summary>Stazione che con un clic diventa la destinazione della previsione (nome e posizione).</summary>
+    public string Dest = "";
     public LatLon? Pos;
+    public bool Approx;
     public bool Contains(double x, double y) => x >= X && x <= X + W && y >= Y && y <= Y + H;
 }
 
 /// <summary>
 /// Disegno della mappa a livelli, uguale per le due versioni (Avalonia e Windows 7). Ogni livello si accende e si spegne
-/// dalle caselle: base (terre, coste, confini), griglia Maidenhead, greyline, KC2G, aurora NOAA, quadrati LoTW, QSO di QLog,
-/// percorsi, chi mi sente, chi sento io, le mie decodifiche UDP.
+/// dalle caselle: base (terre, coste, confini), griglia Maidenhead, copertura VOACAP, greyline, KC2G, aurora NOAA, quadrati LoTW,
+/// QSO dei log, destinazione con le traiettorie SP e LP, le mie decodifiche UDP. Gli spot di PSKReporter, RBN e cluster non si
+/// disegnano: è la differenza con YA-GT.
 /// </summary>
 public sealed class MapRenderer
 {
     public readonly Projection Proj = new Projection();
     public readonly List<HitArea> Hits = new List<HitArea>();
-    /// <summary>Nell'ultimo disegno c'era almeno un fumetto lampeggiante (quadrato nuovo): la finestra ridisegna ogni mezzo secondo.</summary>
+    /// <summary>Nell'ultimo disegno c'era almeno una nuvoletta lampeggiante (quadrato nuovo): la finestra ridisegna ogni mezzo secondo.</summary>
     public bool Blinking;
     public const uint ColNewSquare = 0xFFFF2D95;
 
-    /// <summary>Quadrato del fumetto: quello dichiarato o, se la posizione non è solo quella del paese, quello della posizione.</summary>
+    /// <summary>Quadrato della stazione: quello dichiarato o, se la posizione non è solo quella del paese, quello della posizione.</summary>
     static string Grid4(string grid, LatLon pos, bool approx)
     {
         if (grid != null && grid.Length >= 4 && Locator.IsValid(grid.Substring(0, 4))) return grid.Substring(0, 4).ToUpperInvariant();
@@ -52,8 +56,6 @@ public sealed class MapRenderer
     }
 
     static bool BlinkOn => DateTime.UtcNow.Millisecond < 500;
-    public static readonly uint ColHeardMe = 0xFF1F6FD1;   // bordo dei fumetti "mi sentono" (blu YA-NEC)
-    public static readonly uint ColIHeard = 0xFF8E24AA;    // bordo dei fumetti "sento io" (viola)
     public static readonly uint ColDecode = 0xFF0F766E;    // bordo delle nuvolette delle mie decodifiche (verde petrolio)
 
     // --- cache delle geometrie in coordinate mondo (cambiano solo con proiezione e stazione)
@@ -92,6 +94,67 @@ public sealed class MapRenderer
     {
         var a = Proj.ToScreen(x0 + off, y0); var b = Proj.ToScreen(x1 + off, y1);
         return !(b.X < 0 || a.X > Proj.Width || b.Y < 0 || a.Y > Proj.Height);
+    }
+
+    /// <summary>
+    /// Clic sulla mappa senza trascinare: la stazione disegnata sotto il mouse (mia decodifica, QSO del log) o il punto cliccato
+    /// diventa la destinazione della previsione; un clic sulla propria stazione, o di nuovo sulla destinazione, la toglie.
+    /// Restituisce vero se la destinazione è cambiata. In YA-GT si cliccavano i fumetti degli spot, che qui non ci sono
+    /// (Claude, 22/12/2026).
+    /// </summary>
+    public bool Click(AppState st, double x, double y)
+    {
+        if (!st.ClickPaths) return false;
+        for (int i = Hits.Count - 1; i >= 0; i--)
+        {
+            var h = Hits[i];
+            if (h.Dest == "" || !h.Pos.HasValue || !h.Contains(x, y)) continue;
+            st.SetDest(h.Dest, h.Pos, h.Approx);
+            return true;
+        }
+        bool Near(LatLon p)
+        {
+            Proj.Forward(p.Lat, p.Lon, out var px, out var py);
+            foreach (var off in Proj.WorldCopies()) { var s = Proj.ToScreen(px + off, py); if (Math.Abs(s.X - x) <= 9 && Math.Abs(s.Y - y) <= 9) return true; }
+            return false;
+        }
+        if (Near(st.Home) || st.DestPos.HasValue && Near(st.DestPos.Value))
+        {
+            if (!st.DestPos.HasValue) return false;
+            st.SetDest("", null);
+            return true;
+        }
+        if (!PointAt(x, y, out var ll)) return false;
+        st.SetDest(Locator.FromLatLon(ll.Lat, ll.Lon), ll);
+        return true;
+    }
+
+    /// <summary>Punto geografico sotto il mouse (falso fuori dalla mappa).</summary>
+    public bool PointAt(double x, double y, out LatLon p)
+    {
+        Proj.ToWorld(x, y, out var wx, out var wy);
+        if (Proj.Kind == ProjKind.Mercator) wx = ((wx + 1) % 2 + 2) % 2 - 1;
+        bool ok = Proj.Inverse(wx, wy, out var lat, out var lon);
+        p = new LatLon(lat, lon);
+        return ok;
+    }
+
+    /// <summary>
+    /// Riga del mouse: locatore, coordinate, distanza e azimut del punto; con la copertura accesa anche l'SNR previsto e
+    /// l'affidabilità in quel punto (aggiunta di Claude, 22/12/2026).
+    /// </summary>
+    public string PointText(AppState st, double x, double y)
+    {
+        if (!PointAt(x, y, out var p)) return "";
+        var t = $"{Locator.FromLatLon(p.Lat, p.Lon)}  {p.Lat:0.00}°, {p.Lon:0.00}°  ·  {Geo.DistKm(st.Home, p):N0} km, az {Geo.Azimuth(st.Home, p):0}°";
+        var cov = st.LayerCoverage ? st.Coverage : null;
+        if (cov != null)
+        {
+            var (snr, rel) = cov.At(p.Lat, p.Lon);
+            if (!double.IsNaN(snr) && !double.IsNaN(rel))
+                t += $"  ·  VOACAP {cov.Band}: " + (rel < 0.01 ? "—" : (snr >= 0 ? "+" : "") + snr.ToString("0", CultureInfo.InvariantCulture) + " dB, " + (rel * 100).ToString("0", CultureInfo.InvariantCulture) + "%");
+        }
+        return t;
     }
 
     static double Lum(uint c) => ((c >> 16) & 255) * 0.299 + ((c >> 8) & 255) * 0.587 + (c & 255) * 0.114;
@@ -149,14 +212,9 @@ public sealed class MapRenderer
         // --- 6. terminatore
         if (st.LayerGreyline) DrawTerminator(g, th, f.Utc, offs);
 
-        // --- 7. percorsi (e traiettoria SP/LP della stazione cliccata)
-        if (st.ClickPaths && st.SelPos.HasValue) DrawSpLp(g, st, st.Home, st.SelPos.Value, st.SelCall, offs);
-        if (st.LayerPaths)
-        {
-            if (st.LayerHeardMe) foreach (var s in f.HeardMe) DrawPath(g, st.Home, s.Pos, Theme.WithAlpha(ColHeardMe, 160), offs);
-            if (st.LayerIHeard) foreach (var s in f.IHeard) DrawPath(g, st.Home, s.Pos, Theme.WithAlpha(ColIHeard, 160), offs);
-            if (st.LayerDecodes) foreach (var d in f.Decodes) DrawPath(g, st.Home, d.Pos, Theme.WithAlpha(ColDecode, 160), offs);
-        }
+        // --- 7. percorsi delle decodifiche e traiettoria SP/LP della destinazione
+        if (st.LayerPaths && st.LayerDecodes) foreach (var d in f.Decodes) DrawPath(g, st.Home, d.Pos, Theme.WithAlpha(ColDecode, 160), offs);
+        if (st.ClickPaths && st.DestPos.HasValue) DrawSpLp(g, st, st.Home, st.DestPos.Value, st.DestName, offs);
 
         // --- 8. QLog
         if (st.LayerQLog) DrawQLog(g, f, offs);
@@ -168,15 +226,11 @@ public sealed class MapRenderer
             DrawAzimuthRing(g, th, c0, rad);
         }
 
-        // --- 9. fumetti: prima le decodifiche (nuvolette), poi gli spot; i più forti hanno la precedenza sul posto
+        // --- 9. nuvolette delle mie decodifiche: le più forti hanno la precedenza sul posto
         var placed = new List<(double x, double y, double w, double h)>();
         var home = Proj.Screen(st.Home);
         placed.Add((home.X - 8, home.Y - 8, 16, 16));
         if (st.LayerDecodes) DrawDecodes(g, st, f, offs, placed);
-        var spots = new List<SpotItem>();
-        if (st.LayerHeardMe) spots.AddRange(f.HeardMe);
-        if (st.LayerIHeard) spots.AddRange(f.IHeard);
-        DrawSpots(g, st, f, spots.OrderByDescending(s => s.Snr ?? -99).ToList(), offs, placed);
 
         // --- 10. stazione
         foreach (var off in offs)
@@ -197,28 +251,58 @@ public sealed class MapRenderer
         if (st.LayerStats) DrawStats(g, st, f, width);
     }
 
-    // ------------------------------------------------------------------ riquadro delle statistiche (in alto a destra)
+    // ------------------------------------------------------------------ riquadro in alto a destra
 
+    /// <summary>Indici del giorno, destinazione con la banda migliore di adesso, mie decodifiche e quadrati (se i livelli sono accesi).</summary>
     void DrawStats(ICanvas g, AppState st, Frame f, double width)
     {
         var s = f.Stats;
         var lines = new List<(string text, uint col, bool bold, double size)>();
         void Ln(string t, uint c = 0xFF111827, bool b = false, double sz = 10.5) => lines.Add((t, c, b, sz));
-        string Snr(int? v) => v.HasValue ? (v.Value > 0 ? "+" : "") + v.Value + " dB" : "—";
-        void Block(string title, uint col, DirStats d, bool show)
+        string Snr(double v) => (Math.Round(v) >= 0 ? "+" : "") + (Math.Round(v) == 0 ? 0 : Math.Round(v)).ToString("0", CultureInfo.InvariantCulture) + " dB";
+        // indici: SSN usato dalla previsione e Kp (rosso con la tempesta, da 5 in su)
+        var wx = st.SpaceWx;
+        bool waiting = st.Prop.SsnMode != "manual" && !wx.Ssn.HasValue && wx.Loaded == DateTime.MinValue;
+        double ssn = st.CurrentSsn(st.Prop, out var ssnSrc);
+        Ln((waiting ? "SSN …" : "SSN " + ssn.ToString("0", CultureInfo.InvariantCulture) + " (" + ssnSrc + ")") +
+           (wx.Kp.HasValue ? "  ·  Kp " + wx.Kp.Value.ToString("0.0", CultureInfo.InvariantCulture) : ""), wx.Kp >= 5 ? 0xFFC0392B : 0xFF1E293B, true, 11.5);
+        // destinazione
+        if (!st.DestPos.HasValue) Ln(L.T("Clicca un punto della mappa per scegliere la destinazione"), 0xFF6D6D6D);
+        else
         {
-            if (!show) return;
-            Ln(L.T(title), col, true, 11);
-            if (d.Stations == 0) { Ln("  " + L.T("nessuna stazione"), 0xFF6D6D6D); return; }
-            Ln("  " + L.F("{0} stazioni · {1} quadrati · {2} paesi", d.Stations, d.Squares, d.Countries));
-            Ln("  " + L.F("più lontana: {0} {1:N0} km", d.MaxCall, d.MaxKm));
-            Ln("  " + L.F("migliore: {0} {1}", d.BestCall, Snr(d.BestSnr)));
+            double km = Geo.DistKm(st.Home, st.DestPos.Value), az = Geo.Azimuth(st.Home, st.DestPos.Value);
+            if (st.Prop.LongPath) Ln(L.F("LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km", st.DestName, (az + 180) % 360, 2 * Math.PI * Geo.EarthKm - km), ColLP, true, 11);
+            else Ln(L.F("SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km", st.DestName, az, km), ColSP, true, 11);
+            if (st.DestApprox) Ln("  " + L.T("posizione del paese (cty.dat)"), 0xFF6D6D6D);
+            var t = st.PropResult;
+            if (t == null) Ln("  " + L.T("Calcolo della previsione…"), 0xFF6D6D6D);
+            else if (t.Error != "") Ln("  " + L.T("Errore nella previsione: ") + t.Error, 0xFFC0392B);
+            else
+            {
+                int hour = DateTime.UtcNow.Hour, best = t.Best(hour);
+                string Cell(int b)
+                {
+                    var c = t.Cells[hour, b];
+                    return PropTable.BandNames[b] + "  " + (c != null && c.Valid ? Snr(c.Snr) + "  " + (c.Rel * 100).ToString("0", CultureInfo.InvariantCulture) + "%" : "—");
+                }
+                string how = "  (" + PropSettings.Modes[t.Set.Mode] + ", " + t.Set.PowerW.ToString("0.#", CultureInfo.InvariantCulture) + " W)";
+                Ln("  " + L.T("Migliore") + ": " + (best >= 0 ? Cell(best) + how : "—"), best >= 0 ? 0xFF1B7F3A : 0xFF6D6D6D, best >= 0);
+                int sel = Array.IndexOf(PropTable.BandNames, st.BandFilter);
+                if (sel >= 0 && sel != best) Ln("  " + Cell(sel));
+            }
         }
-        Ln(L.F("Statistiche · {0} · ultimi {1}", s.Band, st.AgeMin < 60 ? st.AgeMin + " min" : st.AgeMin / 60 + " h"), 0xFF1E293B, true, 11.5);
-        Block("Mi sentono", ColHeardMe, s.HeardMe, st.LayerHeardMe);
-        Block("Sento io", ColIHeard, s.IHeard, st.LayerIHeard);
-        Block("Mie decodifiche (UDP)", ColDecode, s.Decodes, st.LayerDecodes);
-        if (s.BySource.Count > 0) Ln(L.T("Fonti:") + " " + string.Join(", ", s.BySource.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + " " + kv.Value)), 0xFF374151);
+        if (st.LayerDecodes && st.UdpEnabled)
+        {
+            var d = s.Decodes;
+            Ln(L.T("Mie decodifiche (UDP)") + " · " + s.Band + " · " + (st.AgeMin < 60 ? st.AgeMin + " min" : st.AgeMin / 60 + " h"), ColDecode, true, 11);
+            if (d.Stations == 0) Ln("  " + L.T("nessuna stazione"), 0xFF6D6D6D);
+            else
+            {
+                Ln("  " + L.F("{0} stazioni · {1} quadrati · {2} paesi", d.Stations, d.Squares, d.Countries));
+                Ln("  " + L.F("più lontana: {0} {1:N0} km", d.MaxCall, d.MaxKm));
+                Ln("  " + L.F("migliore: {0} {1}", d.BestCall, d.BestSnr.HasValue ? Snr(d.BestSnr.Value) : "—"));
+            }
+        }
         if (st.LayerLotw)
         {
             Ln(L.F("Quadrati · {0}", f.SquaresTitle), 0xFF1E293B, true, 11);
@@ -271,7 +355,7 @@ public sealed class MapRenderer
                     double a = 0; uint col = night; double r = 0, gg = 0, b = 0;
                     if (cov != null)
                     {
-                        // copertura VOACAP: colore dell'SNR previsto (come i fumetti) dove si arriva al SNR richiesto
+                        // copertura VOACAP: colore dell'SNR previsto (scala della legenda) dove si arriva al SNR richiesto
                         var (snr, rel) = cov.At(lat, lon);
                         if (!double.IsNaN(snr) && !double.IsNaN(rel) && rel >= 0.1 && snr >= cov.ReqSnr - 3)
                         {
@@ -515,8 +599,8 @@ public sealed class MapRenderer
 
     public const uint ColSP = 0xFF7B2CBF, ColLP = 0xFFE36414;
 
-    /// <summary>Traiettoria breve (SP, linea piena) e lunga (LP, tratteggiata) dalla stazione di casa a quella cliccata,
-    /// con azimut e distanza; passando il mouse sulle linee esce il fumetto.</summary>
+    /// <summary>Traiettoria breve (SP, linea piena) e lunga (LP, tratteggiata) dalla stazione di casa alla destinazione, con un
+    /// segno sul punto, il nome, azimut e distanza; passando il mouse sulle linee esce il fumetto.</summary>
     void DrawSpLp(ICanvas g, AppState st, LatLon home, LatLon dx, string call, List<double> offs)
     {
         double km = Geo.DistKm(home, dx), az = Geo.Azimuth(home, dx);
@@ -539,20 +623,26 @@ public sealed class MapRenderer
         }
         Trace(lpAz, lpKm, ColLP, true, tipLp);
         Trace(az, km, ColSP, false, tipSp);
-        // etichetta vicino alla stazione
+        // segno sul punto ed etichetta
         foreach (var off in offs)
         {
             Proj.Forward(dx.Lat, dx.Lon, out var x, out var y);
             var p = Proj.ToScreen(x + off, y);
             if (p.X < 0 || p.X > Proj.Width || p.Y < 0 || p.Y > Proj.Height) continue;
+            g.FillEllipse(p.X, p.Y, 7, 7, 0xFFFFFFFF);
+            g.StrokeEllipse(p.X, p.Y, 7, 7, ColSP, 2);
+            g.FillEllipse(p.X, p.Y, 3, 3, ColSP);
+            var t0 = call;
             var t1 = L.F("SP {0:0}° · {1:N0} km", az, km);
             var t2 = L.F("LP {0:0}° · {1:N0} km", lpAz, lpKm);
-            var s1 = g.MeasureText(t1, 10, true); var s2 = g.MeasureText(t2, 10, true);
-            double w = Math.Max(s1.X, s2.X) + 10, h = s1.Y + s2.Y + 6, bx = Math.Min(p.X + 10, Proj.Width - w - 2), by = Math.Max(2, p.Y + 10);
+            var s0 = g.MeasureText(t0, 11, true); var s1 = g.MeasureText(t1, 10, true); var s2 = g.MeasureText(t2, 10, true);
+            double w = Math.Max(s0.X, Math.Max(s1.X, s2.X)) + 10, h = s0.Y + s1.Y + s2.Y + 7;
+            double bx = Math.Max(2, Math.Min(p.X + 11, Proj.Width - w - 2)), by = p.Y + 11 + h > Proj.Height - 2 ? p.Y - 11 - h : p.Y + 11;
             g.FillRoundRect(bx, by, w, h, 4, 0xEEFFFFFF);
             g.StrokeRoundRect(bx, by, w, h, 4, 0xFF9CA3AF, 1);
-            g.DrawText(t1, bx + 5, by + 2, 10, ColSP, true);
-            g.DrawText(t2, bx + 5, by + 3 + s1.Y, 10, ColLP, true);
+            g.DrawText(t0, bx + 5, by + 2, 11, 0xFF111827, true);
+            g.DrawText(t1, bx + 5, by + 3 + s0.Y, 10, ColSP, true);
+            g.DrawText(t2, bx + 5, by + 4 + s0.Y + s1.Y, 10, ColLP, true);
         }
     }
 
@@ -568,7 +658,7 @@ public sealed class MapRenderer
                 if (p.X < -5 || p.X > Proj.Width + 5 || p.Y < -5 || p.Y > Proj.Height + 5) continue;
                 g.FillRect(p.X - 3, p.Y - 3, 6, 6, Theme.WithAlpha(col, 210));
                 g.StrokePolygon(new[] { new P2(p.X - 3, p.Y - 3), new P2(p.X + 3, p.Y - 3), new P2(p.X + 3, p.Y + 3), new P2(p.X - 3, p.Y + 3) }, 0xFF1F2937, 0.8);
-                Hits.Add(new HitArea { X = p.X - 4, Y = p.Y - 4, W = 8, H = 8, Text = $"QLog {q.Call}: {q.Qsos} QSO ({q.Bands}){(q.Lotw ? ", LoTW" : q.Qsl ? ", QSL" : "")}{(q.Approx ? " — " + L.T("posizione del paese (cty.dat)") : "")}" });
+                Hits.Add(new HitArea { X = p.X - 4, Y = p.Y - 4, W = 8, H = 8, Dest = q.Call, Pos = q.Pos, Approx = q.Approx, Text = $"QLog {q.Call}: {q.Qsos} QSO ({q.Bands}){(q.Lotw ? ", LoTW" : q.Qsl ? ", QSL" : "")}{(q.Approx ? " — " + L.T("posizione del paese (cty.dat)") : "")}" });
             }
         }
     }
@@ -596,7 +686,7 @@ public sealed class MapRenderer
         }
     }
 
-    // ------------------------------------------------------------------ fumetti
+    // ------------------------------------------------------------------ nuvolette delle mie decodifiche
 
     static bool Overlaps(List<(double x, double y, double w, double h)> placed, double x, double y, double w, double h)
     {
@@ -628,70 +718,7 @@ public sealed class MapRenderer
         return new P2(cx, cy);
     }
 
-    void DrawSpots(ICanvas g, AppState st, Frame f, List<SpotItem> spots, List<double> offs, List<(double x, double y, double w, double h)> placed)
-    {
-        // prima tutti i punti, poi i fumetti sopra
-        var todo = new List<(SpotItem s, P2 p)>();
-        foreach (var s in spots)
-            foreach (var off in offs)
-            {
-                Proj.Forward(s.Pos.Lat, s.Pos.Lon, out var x, out var y);
-                var p = Proj.ToScreen(x + off, y);
-                if (Proj.Kind == ProjKind.Azimuthal && Math.Sqrt(x * x + y * y) > 1.0001) continue;
-                if (p.X < -5 || p.X > Proj.Width + 5 || p.Y < -5 || p.Y > Proj.Height + 5) continue;
-                var border = s.Dir == SpotDir.HeardMe ? ColHeardMe : ColIHeard;
-                g.FillEllipse(p.X, p.Y, 3.5, 3.5, SnrScale.Color(s.Snr, s.Source, s.Mode));
-                g.StrokeEllipse(p.X, p.Y, 3.5, 3.5, border, 1.4);
-                todo.Add((s, p));
-            }
-        foreach (var t in todo)
-        {
-            var s = t.s; var p = t.p;
-            var border = s.Dir == SpotDir.HeardMe ? ColHeardMe : ColIHeard;
-            var fill = SnrScale.Color(s.Snr, s.Source, s.Mode);
-            var fg = Lum(fill) > 150 ? 0xFF111827 : 0xFFFFFFFF;
-            var snr = SnrScale.Text(s.Snr) + (s.Snr.HasValue ? " dB" : "");
-            var call = s.Other;
-            var sz1 = g.MeasureText(snr, 12, true);
-            var sz2 = st.BubbleCalls ? g.MeasureText(call, 9, false) : new P2(0, 0);
-            double w = Math.Max(sz1.X, sz2.X) + 10, h = sz1.Y + (st.BubbleCalls ? sz2.Y : 0) + 5;
-            var tip = $"{L.T(s.Dir == SpotDir.HeardMe ? "Mi sente" : "Sento")} {call} — {SnrScale.Text(s.Snr)} dB · {s.Band} {s.Mode} {s.FreqKHz:0.0} kHz · {s.Source} · {s.Time:HH:mm} UTC · {s.Km:N0} km, az {s.Az:0}°" +
-                      (s.PosApprox ? " · " + L.T("posizione del paese (cty.dat)") : s.PosSource == "call3" ? " · " + L.T("posizione da CALL3.TXT") : "") + (s.OtherGrid != "" ? " · " + s.OtherGrid : "");
-            var g4 = Grid4(s.OtherGrid, s.Pos, s.PosApprox);
-            bool isNew = NewSquare(st, f, call, g4, out var blink);
-            if (isNew) tip += " · ★ " + L.F("quadrato nuovo {0}", g4);
-            tip += " · " + L.T("doppio clic: chiama la stazione");
-            if (!FindSpot(placed, p, w, h, out var bx, out var by))
-            {
-                Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
-                continue;
-            }
-            placed.Add((bx, by, w, h));
-            if (blink && BlinkOn)
-            {
-                g.FillRoundRect(bx - 4, by - 4, w + 8, h + 8, 7, Theme.WithAlpha(ColNewSquare, 90));
-                g.StrokeRoundRect(bx - 4, by - 4, w + 8, h + 8, 7, ColNewSquare, 3);
-            }
-            // coda del fumetto: triangolo dal bordo più vicino al punto
-            var n = Nearest(bx, by, w, h, p);
-            double dx = p.X - n.X, dy = p.Y - n.Y, len = Math.Sqrt(dx * dx + dy * dy);
-            if (len > 1)
-            {
-                double ux = -dy / len * 4, uy = dx / len * 4;
-                double ix = n.X - dx / len * 3, iy = n.Y - dy / len * 3;
-                var tri = new[] { new P2(ix + ux, iy + uy), new P2(p.X, p.Y), new P2(ix - ux, iy - uy) };
-                g.FillPolygon(tri, border);
-            }
-            g.FillRoundRect(bx, by, w, h, 4, fill);
-            g.StrokeRoundRect(bx, by, w, h, 4, border, 1.8, s.PosApprox);
-            g.DrawText(snr, bx + (w - sz1.X) / 2, by + 2, 12, fg, true);
-            if (st.BubbleCalls) g.DrawText(call, bx + (w - sz2.X) / 2, by + 2 + sz1.Y - 1, 9, fg, false);
-            Hits.Add(new HitArea { X = bx, Y = by, W = w, H = h, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
-            Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
-        }
-    }
-
-    /// <summary>Le mie decodifiche: nuvoletta ovale con le bollicine (forma diversa dai fumetti degli spot).</summary>
+    /// <summary>Le mie decodifiche: nuvoletta ovale con le bollicine, come in YA-GT.</summary>
     void DrawDecodes(ICanvas g, AppState st, Frame f, List<double> offs, List<(double x, double y, double w, double h)> placed)
     {
         foreach (var d in f.Decodes.OrderByDescending(x => x.Snr))
@@ -701,7 +728,7 @@ public sealed class MapRenderer
                 var p = Proj.ToScreen(x + off, y);
                 if (Proj.Kind == ProjKind.Azimuthal && Math.Sqrt(x * x + y * y) > 1.0001) continue;
                 if (p.X < -5 || p.X > Proj.Width + 5 || p.Y < -5 || p.Y > Proj.Height + 5) continue;
-                var fill = SnrScale.Color(d.Snr, "UDP", d.Mode);
+                var fill = SnrColor(d.Snr);
                 var fg = Lum(fill) > 150 ? 0xFF111827 : 0xFFFFFFFF;
                 // rombo sul punto
                 g.FillPolygon(new[] { new P2(p.X, p.Y - 5), new P2(p.X + 5, p.Y), new P2(p.X, p.Y + 5), new P2(p.X - 5, p.Y) }, fill);
@@ -717,7 +744,7 @@ public sealed class MapRenderer
                 tip += " · " + L.T("doppio clic: chiama la stazione");
                 if (!FindSpot(placed, p, w, h + 8, out var bx, out var by))
                 {
-                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
+                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox });
                     continue;
                 }
                 placed.Add((bx, by, w, h + 8));
@@ -742,73 +769,71 @@ public sealed class MapRenderer
                 g.StrokeEllipse(bx + w / 2, ey + h / 2, w / 2, h / 2, ColDecode, 1.8);
                 g.DrawText(snr, bx + (w - sz1.X) / 2, ey + 4, 12, fg, true);
                 if (st.BubbleCalls) g.DrawText(d.Call, bx + (w - sz2.X) / 2, ey + 3 + sz1.Y, 9, fg, false);
-                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
-                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
+                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox });
+                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox });
             }
     }
 
     // ------------------------------------------------------------------ legenda
 
-    /// <summary>Colore dell'SNR come nei fumetti e nella legenda.</summary>
+    /// <summary>Colore dell'SNR: lo stesso della legenda, delle nuvolette e della copertura.</summary>
     public static uint SnrColor(double snr) =>
         snr >= 0 ? 0xFFD62839 : snr >= -6 ? 0xFFF08A3C : snr >= -12 ? 0xFFE8D24A : snr >= -17 ? 0xFF5BC07A : snr >= -21 ? 0xFF27A08A : 0xFF3B82C4;
 
     void DrawLegend(ICanvas g, AppState st, Theme th, double width, double height)
     {
+        bool colors = st.LayerCoverage || st.LayerDecodes;   // la scala dell'SNR serve solo con la copertura o le decodifiche
+        if (!colors && !st.LayerLotw) return;
         var items = new List<(uint col, string txt)>
         {
             (0xFFD62839, "≥ 0"), (0xFFF08A3C, "-1…-6"), (0xFFE8D24A, "-7…-12"), (0xFF5BC07A, "-13…-17"), (0xFF27A08A, "-18…-21"), (0xFF3B82C4, "< -21"),
         };
-        double x = 10, y = height - 10;
         var cv = st.LayerCoverage ? st.Coverage : null;
-        double boxH = 16 + 16 + 18 + (st.LayerLotw ? 16 : 0) + (st.LayerCoverage ? 16 : 0);
-        double boxW = 8;
-        foreach (var it in items) boxW += 14 + g.MeasureText(it.txt, 10, false).X + 8;
-        boxW = Math.Max(boxW, 330);
-        string covText = "";
+        string covText = "", covCorr = "";
         if (st.LayerCoverage)
         {
             covText = cv == null ? L.T("Copertura VOACAP: calcolo in corso…")
                 : L.F("Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB", cv.Band, cv.Hour, cv.Mode, cv.PowerW, cv.Ssn,
                       (cv.ReqSnr >= 0 ? "+" : "") + cv.ReqSnr.ToString("0", CultureInfo.InvariantCulture))
                   + (st.CoverageBusy ? " · " + L.T("aggiornamento…") : "");
-            boxW = Math.Max(boxW, g.MeasureText(covText, 10, false).X + 14);
+            if (cv != null && Math.Abs(cv.Corr) >= 0.5) covCorr = L.F(" · corretto di {0} dB con gli spot dell'ultima ora", (cv.Corr >= 0 ? "+" : "") + cv.Corr.ToString("0", CultureInfo.InvariantCulture)).Trim(' ', '·');
         }
-        y -= boxH;
+        // righe: titolo e scala dell'SNR, nuvolette, quadrati, copertura (con la correzione)
+        double boxH = 6 + (colors ? 32 : 0) + (st.LayerDecodes ? 16 : 0) + (st.LayerLotw ? 16 : 0) + (covText != "" ? 16 : 0) + (covCorr != "" ? 14 : 0);
+        double boxW = 8;
+        if (colors) foreach (var it in items) boxW += 14 + g.MeasureText(it.txt, 10, false).X + 8;
+        boxW = Math.Max(boxW, 330);
+        if (covText != "") boxW = Math.Max(boxW, Math.Max(g.MeasureText(covText, 10, false).X, g.MeasureText(covCorr, 10, false).X) + 14);
+        double x = 10, y = height - 10 - boxH, ly = y + 3;
         g.FillRoundRect(x, y, boxW, boxH, 5, 0xE6FFFFFF);
         g.StrokeRoundRect(x, y, boxW, boxH, 5, 0xFFC3CBD5, 1);
-        g.DrawText(L.T("SNR dB (RBN CW: dB sul rumore)"), x + 6, y + 2, 10, 0xFF374151, true);
         double cx = x + 6;
-        foreach (var it in items)
+        if (colors)
         {
-            g.FillRoundRect(cx, y + 19, 11, 11, 2, it.col);
-            g.DrawText(it.txt, cx + 14, y + 18, 10, 0xFF111827, false);
-            cx += 14 + g.MeasureText(it.txt, 10, false).X + 8;
+            g.DrawText("SNR (dB, 2500 Hz)", cx, ly - 1, 10, 0xFF374151, true);
+            ly += 16;
+            foreach (var it in items)
+            {
+                g.FillRoundRect(cx, ly + 1, 11, 11, 2, it.col);
+                g.DrawText(it.txt, cx + 14, ly, 10, 0xFF111827, false);
+                cx += 14 + g.MeasureText(it.txt, 10, false).X + 8;
+            }
+            ly += 16; cx = x + 6;
         }
-        cx = x + 6;
-        double ly = y + 34;
-        void Item(uint border, string t, bool cloud)
+        if (st.LayerDecodes)
         {
-            if (cloud) { g.FillEllipse(cx + 7, ly + 6, 7, 5, 0xFFFFFFFF); g.StrokeEllipse(cx + 7, ly + 6, 7, 5, border, 1.6); }
-            else { g.FillRoundRect(cx, ly + 1, 14, 10, 2, 0xFFFFFFFF); g.StrokeRoundRect(cx, ly + 1, 14, 10, 2, border, 1.6); }
-            t = L.T(t);
-            g.DrawText(t, cx + 18, ly - 1, 10, 0xFF111827, false);
-            cx += 18 + g.MeasureText(t, 10, false).X + 12;
+            g.FillEllipse(cx + 7, ly + 6, 7, 5, 0xFFFFFFFF); g.StrokeEllipse(cx + 7, ly + 6, 7, 5, ColDecode, 1.6);
+            g.DrawText(L.T("mie decodifiche (UDP)"), cx + 18, ly - 1, 10, 0xFF111827, false);
+            ly += 16;
         }
-        if (st.LayerHeardMe) Item(ColHeardMe, "mi sentono", false);
-        if (st.LayerIHeard) Item(ColIHeard, "sento io", false);
-        if (st.LayerDecodes) Item(ColDecode, "mie decodifiche (UDP)", true);
         if (st.LayerLotw)
         {
-            ly += 16; cx = x + 6;
             void Sq(uint col, string t) { t = L.T(t); g.FillRect(cx, ly + 1, 12, 10, col | 0x60000000); g.DrawText(t, cx + 16, ly - 1, 10, 0xFF111827, false); cx += 16 + g.MeasureText(t, 10, false).X + 10; }
             Sq(LotwLog.ColWorked, "lavorato"); Sq(LotwLog.ColLotw, "LoTW"); Sq(LotwLog.ColQsl, "QSL");
             if (st.Current.SquaresGrey) Sq(LotwLog.ColAllHf, "tutte 80-10 m");
+            ly += 16; cx = x + 6;
         }
-        if (st.LayerCoverage)
-        {
-            ly += 16;
-            g.DrawText(covText, x + 6, ly - 1, 10, 0xFF111827, false);
-        }
+        if (covText != "") { g.DrawText(covText, cx, ly - 1, 10, 0xFF111827, false); ly += 14; }
+        if (covCorr != "") g.DrawText(covCorr, cx, ly - 1, 10, 0xFF1F6FD1, false);
     }
 }

@@ -17,7 +17,7 @@ public sealed class MapPanel : Control
     bool _drag;
     string _hover = "";
 
-    /// <summary>Esito della richiesta di chiamata (doppio clic su un fumetto), da mostrare nella barra in basso.</summary>
+    /// <summary>Esito della richiesta di chiamata (doppio clic su una mia decodifica), da mostrare nella barra in basso.</summary>
     public event Action<string> CallRequested;
     readonly Timer _blink = new Timer { Interval = 500 };
 
@@ -25,7 +25,8 @@ public sealed class MapPanel : Control
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
         TabStop = true;
-        // i fumetti dei quadrati nuovi lampeggiano: si ridisegna ogni mezzo secondo solo se ce n'è qualcuno
+        Cursor = Cursors.Cross;   // si sceglie un punto
+        // le nuvolette dei quadrati nuovi lampeggiano: si ridisegna ogni mezzo secondo solo se ce n'è qualcuno
         _blink.Tick += (_, _) => { if (Renderer.Blinking) Invalidate(); };
         _blink.Start();
     }
@@ -72,28 +73,30 @@ public sealed class MapPanel : Control
     {
         base.OnMouseDoubleClick(e);
         var h = State != null ? CallHit(e.X, e.Y) : null;
-        if (h != null) CallRequested?.Invoke(State.RequestCall(h.Call, h.Grid)); else ResetView();
+        if (h != null) CallRequested?.Invoke(State.RequestCall(h.Call, h.Grid));
+        else { if (_clicked) State?.UndoDest(); ResetView(); }   // vista intera, con la destinazione di prima del doppio clic
+        _clicked = false;
     }
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
         Focus();
+        if (e.Clicks > 1) return;   // secondo clic di un doppio clic: non deve scegliere un'altra destinazione
         if (e.Button == MouseButtons.Left) { _drag = true; _last = e.Location; _down = e.Location; Capture = true; }
     }
 
     Point _down;
+    /// <summary>L'ultimo clic ha cambiato la destinazione (serve al doppio clic, che la rimette com'era).</summary>
+    bool _clicked;
 
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
         if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null)
         {
-            // clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie
-            HitArea h = null;
-            for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
-                if (Renderer.Hits[i].Pos.HasValue && Renderer.Hits[i].Contains(e.X, e.Y)) { h = Renderer.Hits[i]; break; }
-            State.SelCall = h?.Call ?? ""; State.SelPos = h?.Pos;
+            // clic senza trascinare: sceglie (o toglie) la destinazione della previsione
+            _clicked = Renderer.Click(State, e.X, e.Y);
             Invalidate();
         }
         _drag = false; Capture = false;
@@ -112,17 +115,7 @@ public sealed class MapPanel : Control
         string text = ""; bool hit = false;
         for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
             if (Renderer.Hits[i].Contains(e.X, e.Y)) { text = Renderer.Hits[i].Text; hit = true; break; }
-        if (!hit && State != null)
-        {
-            var p = Renderer.Proj;
-            p.ToWorld(e.X, e.Y, out var wx, out var wy);
-            if (p.Kind == ProjKind.Mercator) wx = ((wx + 1) % 2 + 2) % 2 - 1;
-            if (p.Inverse(wx, wy, out var lat, out var lon))
-            {
-                var ll = new LatLon(lat, lon);
-                text = $"{Locator.FromLatLon(lat, lon)}  {lat:0.00}°, {lon:0.00}°  ·  {Geo.DistKm(State.Home, ll):N0} km, az {Geo.Azimuth(State.Home, ll):0}°";
-            }
-        }
+        if (!hit && State != null) text = Renderer.PointText(State, e.X, e.Y);
         if (text != _hover)
         {
             _hover = text;
@@ -154,7 +147,7 @@ public sealed class StartForm : Form
         var head = new Panel { Dock = DockStyle.Top, Height = 64, BackColor = W.C(W.Th.Band) };
         head.Controls.Add(new PictureBox { Image = W.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(12, 10, 44, 44) });
         head.Controls.Add(new Label { Text = "YA-PROP", Font = W.MakeFont(15, FontStyle.Bold), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Location = new Point(64, 8) });
-        head.Controls.Add(new Label { Text = "Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM", ForeColor = W.C(W.Th.BandFg), AutoSize = true, Location = new Point(66, 38) });
+        head.Controls.Add(new Label { Text = "Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli", ForeColor = W.C(W.Th.BandFg), Location = new Point(66, 34), Size = new Size(388, 28) });
         Controls.Add(head);
 
         Controls.Add(new Label { Text = "Nominativo", AutoSize = true, Location = new Point(18, 88) });
@@ -163,7 +156,7 @@ public sealed class StartForm : Form
         Controls.Add(new Label { Text = "Locatore (6 caratteri)", AutoSize = true, Location = new Point(18, 128) });
         _loc = new TextBox { Text = Locator.IsValid6(st.MyLoc) ? st.MyLoc : "JN70cn", Font = W.MakeFont(12), Location = new Point(190, 124), Width = 120, MaxLength = 6 };
         Controls.Add(_loc);
-        Controls.Add(new Label { Text = "Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.", ForeColor = W.C(W.Th.Muted), Location = new Point(18, 162), Size = new Size(420, 34) });
+        Controls.Add(new Label { Text = "Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.", ForeColor = W.C(W.Th.Muted), Location = new Point(18, 162), Size = new Size(420, 34) });
         _err = new Label { ForeColor = Color.Firebrick, Location = new Point(18, 198), Size = new Size(420, 20) };
         Controls.Add(_err);
         var ok = new Button { Text = "Avvia", Location = new Point(352, 240), Size = new Size(90, 30), BackColor = W.C(W.Th.Accent), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
@@ -198,6 +191,7 @@ public sealed class MainForm : Form
     readonly Timer _tick;
     readonly ToolTip _tips = new ToolTip();
     ComboBox _lotwTag;
+    CheckBox _udpBox;
     PropPage _prop;
     FlowLayoutPanel _left;
     List<string> _lotwTags = new List<string>();
@@ -236,7 +230,7 @@ public sealed class MainForm : Form
         var left = _left = new FlowLayoutPanel { Dock = DockStyle.Left, Width = (int)(262 * W.Factor * 9 / 8), FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
         BuildLayers(left);
 
-        // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
+        // al centro due linguette: la mappa e la previsione verso la destinazione (sperimentale)
         _map.Dock = DockStyle.Fill;
         _prop = new PropPage(st, Theme.Get(st.ThemeKey)) { Dock = DockStyle.Fill };
         var tabs = _tabs = new TabControl { Dock = DockStyle.Fill, Font = W.Ui };
@@ -288,6 +282,7 @@ public sealed class MainForm : Form
         if (now.Second == 0) _map.Invalidate();
         if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
         _st.RequestCoverage();
+        _st.RequestProp();   // anche a mappa aperta: il riquadro in alto a destra mostra la banda migliore di adesso
     }
 
     /// <summary>Cambia la grandezza di tutte le scritte della finestra (si leggono prima tutte, poi si cambiano: niente doppio ingrandimento).</summary>
@@ -321,9 +316,7 @@ public sealed class MainForm : Form
         bar.Controls.Add(L("Banda"));
         var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
         bar.Controls.Add(W.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); }, 70));
-        bar.Controls.Add(L("Spot degli ultimi"));
-        bar.Controls.Add(W.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; _st.SaveSettings(); _st.Rebuild(); }, 70));
-        bar.Controls.Add(W.Button("Aggiorna ora", () => _st.RefreshNow(), true));
+        bar.Controls.Add(W.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Controls.Add(W.Button("Vista intera", () => _map.ResetView()));
         bar.Controls.Add(W.Button("Impostazioni", () => { using (var f = new SettingsForm(_st)) f.ShowDialog(this); _map.Invalidate(); }));
         bar.Controls.Add(W.Button("About", () => { using (var f = new AboutForm()) f.ShowDialog(this); }));
@@ -355,24 +348,33 @@ public sealed class MainForm : Form
         Label Sec(string t) => new Label { Text = t, Font = W.UiBold, ForeColor = W.C(W.Th.Accent), AutoSize = true, Margin = new Padding(3, 10, 3, 2) };
         Control Ind(Control c) { c.Margin = new Padding(22, c.Margin.Top, 3, c.Margin.Bottom); return c; }
 
+        // prima la propagazione, poi (sotto) le decodifiche e i log: qui non ci sono i livelli "Chi mi sente" e "Chi sento io" di YA-GT
         p.Controls.Add(Sec("Livelli della mappa"));
-        p.Controls.Add(W.Check("Statistiche (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
-        p.Controls.Add(W.Check("Chi mi sente (spot)", _st.LayerHeardMe, v => { _st.LayerHeardMe = v; Redraw(); }, _tips, "Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu"));
-        p.Controls.Add(W.Check("Chi sento io (spot)", _st.LayerIHeard, v => { _st.LayerIHeard = v; Redraw(); }, _tips, "Stazioni che tu ricevi: bordo viola"));
-        p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, _tips, "Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale"));
-        p.Controls.Add(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
-        p.Controls.Add(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
-        p.Controls.Add(W.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
-        p.Controls.Add(W.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
-        p.Controls.Add(W.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
+        p.Controls.Add(W.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.Invalidate(); }, _tips,
+            "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori della legenda; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
+        p.Controls.Add(Ind(Track(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); })));
         p.Controls.Add(W.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "prop.kc2g.com: curve della MUF(3000) o della foF2"));
         p.Controls.Add(Ind(W.Combo(new[] { "MUF(3000)", "foF2" }, _st.Kc2gMetric == "fof2" ? 1 : 0, i => { _st.Kc2gMetric = i == 1 ? "fof2" : "mufd"; _st.SaveSettings(); if (_st.LayerKc2g) _st.RefreshNow(); }, 110)));
         p.Controls.Add(Ind(Track(_st.Kc2gAlpha, v => { _st.Kc2gAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
         p.Controls.Add(W.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }));
         p.Controls.Add(Ind(Track(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); })));
-        p.Controls.Add(W.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.Invalidate(); }, _tips,
-            "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
-        p.Controls.Add(Ind(Track(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
+        p.Controls.Add(W.Check("Clic sulla mappa: destinazione, traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
+        p.Controls.Add(W.Check("Indici e destinazione (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
+        p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v =>
+        {
+            _st.LayerDecodes = v;
+            if (v && !_st.UdpEnabled && _udpBox != null) _udpBox.Checked = true;   // di serie l'ascolto UDP è spento: il livello lo accende
+            Rebuild();
+        }, _tips, "Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale"));
+        _udpBox = W.Check("Ascolto UDP (WSJT-X, JTDX, MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.ApplySources(); Rebuild(); }, _tips, "Porta e inoltro UDP in Impostazioni");
+        p.Controls.Add(Ind(_udpBox));
+        var age = W.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; Rebuild(); }, 70);
+        _tips.SetToolTip(age, L.T("Per quanto tempo le decodifiche restano sulla mappa"));
+        p.Controls.Add(Ind(age));
+        p.Controls.Add(Ind(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); })));
+        p.Controls.Add(Ind(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); })));
         p.Controls.Add(W.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, _tips, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
         _lotwTag = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
         FillLotwTags();
@@ -386,13 +388,16 @@ public sealed class MainForm : Form
         p.Controls.Add(Ind(lb));
         p.Controls.Add(W.Check("QSO dei log (QLog e altri)", _st.LayerQLog, v => { _st.LayerQLog = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)"));
 
-        p.Controls.Add(Sec("Fonti degli spot"));
+        // gli spot sono solo un dato per la correzione: di serie basta PSKReporter
+        const string oneCall = "Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.";
+        var sec = Sec("Spot per correggere la previsione");
+        _tips.SetToolTip(sec, L.T("Gli spot non si vedono sulla mappa: servono solo a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora."));
+        p.Controls.Add(sec);
         p.Controls.Add(W.Check("PSKReporter (MQTT)", _st.SrcPsk, v => { _st.SrcPsk = v; _st.SaveSettings(); _st.ApplySources(); }));
         p.Controls.Add(W.Check("Reverse Beacon Network", _st.SrcRbn, v => { _st.SrcRbn = v; _st.SaveSettings(); _st.ApplySources(); }));
-        p.Controls.Add(W.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }));
-        p.Controls.Add(W.Check("DXMAPS (2° cluster)", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }));
+        p.Controls.Add(W.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }, _tips, oneCall));
+        p.Controls.Add(W.Check("DXMAPS (2° cluster)", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }, _tips, oneCall));
         p.Controls.Add(Ind(W.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v))));
-        p.Controls.Add(W.Check("Decodifiche UDP (WSJT-X/MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.SaveSettings(); _st.ApplySources(); }));
         p.Controls.Add(Sec("Tema"));
         p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); _prop?.SetTheme(_map.Theme); Redraw(); }, 170));
     }
@@ -440,15 +445,15 @@ public sealed class MainForm : Form
             step++;
             switch (step)
             {
-                case 1: _st.LayerKc2g = true; _st.LayerAurora = true; _st.RefreshNow(); break;
+                case 1: _st.LayerAurora = true; _st.RefreshNow(); break;
                 case 2: _st.Proj = ProjKind.Azimuthal; break;
-                case 3: _st.LayerPaths = true; break;
-                case 4: _st.Proj = ProjKind.Mercator; _st.LayerLotw = true; _st.Rebuild(); break;
+                // le decodifiche e i quadrati di esempio
+                case 3: _st.Proj = ProjKind.Mercator; _st.LayerAurora = false; _st.LayerCoverage = false; _st.UdpEnabled = true; _st.LayerDecodes = true; _st.LayerLotw = true; _st.Rebuild(); break;
                 // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
-                case 5: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.PropLoc = "FN31"; _tabs.SelectedIndex = 1; _st.RequestProp(true); break;
-                case 6: _tourWin = _prop.TourBandDialog(); break;
-                // mappa con la copertura VOACAP dei 20 m
-                case 7: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
+                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
+                case 5: _tourWin = _prop.TourBandDialog(); break;
+                // mappa con la copertura VOACAP dei 20 m e la destinazione
+                case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
                 default: t.Stop(); break;
             }
             _map.Invalidate();
@@ -685,7 +690,7 @@ public sealed class AboutForm : Form
         var head = new Panel { Size = new Size(570, 80) };
         head.Controls.Add(new PictureBox { Image = W.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(0, 4, 72, 72) });
         head.Controls.Add(new Label { Text = "YA-PROP " + AppState.FullVersion + " (Windows 7)", Font = W.MakeFont(15, FontStyle.Bold), AutoSize = true, Location = new Point(84, 4) });
-        head.Controls.Add(new Label { Text = "Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli", ForeColor = W.C(W.Th.Muted), AutoSize = true, Location = new Point(86, 36) });
+        head.Controls.Add(new Label { Text = "Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli", ForeColor = W.C(W.Th.Muted), AutoSize = true, Location = new Point(86, 36) });
         head.Controls.Add(new Label { Text = "Costantino Cerrotta • IC8TEM", Font = W.UiBold, ForeColor = W.C(W.Th.Accent), AutoSize = true, Location = new Point(86, 56) });
         p.Controls.Add(head);
         Label Sec(string t) => new Label { Text = t, Font = W.UiBold, ForeColor = W.C(W.Th.Accent), AutoSize = true, Margin = new Padding(3, 10, 3, 3) };
@@ -847,7 +852,23 @@ public sealed class PropPage : Panel
 
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, BackColor = W.C(W.Th.Bar), Padding = new Padding(4, 2, 4, 2) };
         bar.Controls.Add(W.Label("Verso"));
-        bar.Controls.Add(Box(st.PropLoc, 80, v => { st.PropLoc = (v ?? "").Trim(); st.RequestProp(true); _table.Invalidate(); }, "Locatore della stazione; vuoto = la stazione cliccata sulla mappa"));
+        var destErr = W.Label("", true, 0xFFB22222);
+        destErr.Visible = false;
+        var dest = Box(st.DestName, 120, v =>
+        {
+            v = (v ?? "").Trim();
+            string err = "";
+            if (!string.Equals(v, st.DestName, StringComparison.OrdinalIgnoreCase)) st.SetDestText(v, out err);
+            destErr.Text = err; destErr.Visible = err != "";
+            _table.Invalidate();
+        }, "Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa");
+        bar.Controls.Add(dest);
+        bar.Controls.Add(destErr);
+        st.DestChanged += () =>
+        {
+            Action a = () => { dest.Text = st.DestName; destErr.Text = ""; destErr.Visible = false; };
+            try { if (IsHandleCreated) BeginInvoke(a); else a(); } catch { }
+        };
         bar.Controls.Add(W.Combo(new[] { "Via corta (SP)", "Via lunga (LP)" }, p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; Changed(); }, 120));
         bar.Controls.Add(W.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 105));
         bar.Controls.Add(W.Label("Modo"));
@@ -880,7 +901,7 @@ public sealed class PropPage : Panel
         bar.Controls.Add(W.Combo(YaProp.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 105));
         bar.Controls.Add(W.Button("Per banda…", BandDialog));
         bar.Controls.Add(W.Button("File VOACAP…", PickAntenna));
-        // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro YA-PROP
+        // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro il programma
         var lib = YaProp.Core.Prop.VoaLibrary.All;
         if (lib.Count > 0)
         {

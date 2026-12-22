@@ -1,4 +1,4 @@
-// Previsione di propagazione HF per la stazione cliccata (linguetta sperimentale), sul motore VOACAP portato
+// Previsione di propagazione HF verso la destinazione scelta (linguetta sperimentale), sul motore VOACAP portato
 // da DVOACAP: tabella 24 ore × bande per via corta e via lunga, con l'indice solare del giorno (eSSN di KC2G) e
 // una correzione presa dagli spot dell'ultima ora ("previsto contro ascoltato").
 using System.Globalization;
@@ -80,18 +80,8 @@ public sealed class PropSettings
         Terrain = s.GetBool("prop_terrain", false);
         TerrainLoc = s.Get("prop_terrain_loc", "");
         VoaLibName = s.Get("prop_voa_ant", "");
-        if (s.Get("prop_ant_model", "") == "")
-        {
-            // impostazioni della 1.2.x: il terreno aveva il suo menu (dipolo, Yagi 2-6 el.), altrimenti file VOACAP o isotropa
-            int ta = s.GetInt("prop_terrain_ant", 2);
-            AntModel = Terrain ? (ta <= 0 ? AntModels.Dipole : AntModels.Yagi2 + Math.Min(4, ta - 1)) : (string.IsNullOrWhiteSpace(AntFile) ? AntModels.Iso : AntModels.File);
-            AntHeight = s.GetDouble("prop_terrain_h", 10);
-        }
-        else
-        {
-            AntModel = Math.Max(0, Math.Min(AntModels.Names.Length - 1, s.GetInt("prop_ant_model", 0)));
-            AntHeight = s.GetDouble("prop_ant_h", 10);
-        }
+        AntModel = Math.Max(0, Math.Min(AntModels.Names.Length - 1, s.GetInt("prop_ant_model", 0)));
+        AntHeight = s.GetDouble("prop_ant_h", 10);
         AntHeight = Math.Max(0, Math.Min(300, AntHeight));
         Ground = Math.Max(0, Math.Min(AntModels.GroundNames.Length - 1, s.GetInt("prop_ground", 2)));
         var ba = s.Get("prop_band_ant", "").Split('|');
@@ -368,7 +358,7 @@ public static class PropVerifyLog
 
     public static void Write(Dictionary<string, BandCheck> checks, DateTime nowUtc, string myCall)
     {
-        if (checks == null) return;
+        if (checks == null || !checks.Values.Any(c => c.Spots > 0)) return;   // un'ora ancora senza spot non si segna: si scrive quando arrivano
         string hour = nowUtc.ToString("yyyy-MM-dd HH", CultureInfo.InvariantCulture);
         lock (Lock)
         {

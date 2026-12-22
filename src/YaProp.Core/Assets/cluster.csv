@@ -1,0 +1,60 @@
+# Cluster DX telnet con spot skimmer (RBN/CW Skimmer). Fonti: reversebeacon.net/pages/Telnet+servers+30, dxcluster.info (directory + stato telnet giornaliero 2026-12-20 09:30 UTC), dxlabsuite.com/dxlabwiki/CollectingSpotsRBN, ng3k.com/misc/cluster.html. Data: 2026-12-20
+nome;indirizzo;software;skimmer;zona;note
+RBN CW/RTTY (ufficiale);telnet.reversebeacon.net:7000;RBN relay;cw+rtty;WW;Server ufficiale Reverse Beacon Network - solo skimmer, nessun filtro, flusso altissimo in contest - raggiungibile 2026-12-20 (dxcluster.info, nodo WB5VZL-1)
+RBN FT8/FT4 (ufficiale);telnet.reversebeacon.net:7001;RBN relay;ft8;WW;Server ufficiale RBN per FT8 (anche FT4 secondo fonti terze) - non presente nel controllo di stato dxcluster.info, non verificato
+DJ5CW-2 CW Club RBN;rbn.telegraphy.de:7000;RBN filtrato (rbn.telegraphy.de);cw;EU/DL;Solo spot RBN CW, filtrabili per club CW (CWops, FOC, HSC...) - raggiungibile 2026-12-20
+DL8LAS Skimmer;dr5x.dyndns.org:7300;Skimmer Server;cw;EU/DL;Skimmer locale (Kiel JO54) - ng3k riporta dl8las.dyndns.org:7300 - tipo dedotto da ng3k (Skimmer Server)
+IQ8DO-6 ARI Caserta;iq8do.aricaserta.it:7300;DX Spider;cw+rtty;I;Skimmer CW/RTTY/FT8/FT4 dichiarato dal sysop (set/skimmer) - il piu vicino a IC8
+IZ8BRI-6 Cetraro;iz8bri.dyndns.org:9000;DX Spider;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+I3ITX-6 Vigonza;ik3stg.ddns.net:8000;DX Spider;cw+rtty;I;Sysop dichiara anche skimmer modi digitali - CW/RTTY dedotto
+IK2WAD-6 Azzano S. Paolo;ik2wad.com:7300;DX Spider;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+IK2XDE-6 Cermenate;ik2xde.ddns.net:8000;CC Cluster;cw+rtty;I;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+IK4ICZ-5 Ravenna;ik4icz.dyndns.org:7300;CC Cluster;cw+rtty;I;ng3k: Skimmer capable - CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+IK4PKL-6 Rimini;ik4pkl.ddns.net:7300;DX Spider;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+IK5PWJ-6 Montecarlo (LU);ik5pwj-6.dyndns.org:8000;DX Spider;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer - altri nodi stesso sysop: ik5pwj-7.dyndns.org:7300, ik5pwj-8.dyndns.org:9000
+IU3WJQ-7 Ponso;cluster.iu3wjq.com:8000;DX Spider;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+IW1QLH-7 HRDLog;cluster.hrdlog.net:7373;AR-Cluster;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer (AR-Cluster: SET DX FILTER SKIMMER...)
+IZ3LSV-6 San Dona di Piave;81.174.3.170:8000;DX Spider;cw+rtty;I;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+S50CLX Cerkno;s50clx.si:41112;DX Spider;cw+rtty;EU/S5;Sysop: CW, RTTY, FT8, FT4, PSK skimmer - HELP RBN, HELP SET/SKIMMER
+S50DXS Murska Sobota;s50dxs.s53m.com:8000;DX Spider;cw+rtty;EU/S5;DXLab: CW+RTTY, FT4, FT8
+S50ARX Nova Gorica;s50arx.hamradio.si:7300;AR-Cluster;cw+rtty;EU/S5;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+OE9XFP Feldkirch;cluster.oe9.oevsv.at:7373;CC Cluster;cw+rtty;EU/OE;DXLab (cluster.oe9.at): CW+RTTY, FT4, FT8
+DA0BCC-7 Bavarian Contest Club;dx.da0bcc.de:7300;DX Spider;cw+rtty;EU/DL;Nodo del BCC (contest) - dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+DH8WR-1 Frankfurt;ccc.dh8wr.com:8000;CC Cluster;cw+rtty;EU/DL;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+DL2ND-8 St. Egidien;194.36.145.88:7373;AR-Cluster;cw+rtty;EU/DL;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+HB9ON-8 Lugano;spider.hb9on.net:8000;DX Spider;cw+rtty;EU/HB;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+F4BPO-1 Veigy;cluster.f4bpo.com:7300;CC Cluster;cw+rtty;EU/F;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali - DXSpider sullo stesso host porta 7373
+EA2CW-1 Bilbao;cluster.gautxori.com:7300;CC Cluster;cw+rtty;EU/EA;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali - DXSpider sulla porta 7373
+EA4URE-2 URE Madrid;ea4ure.com:7300;DX Spider;cw+rtty;EU/EA;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+G6NHU-2 Essex;dxspider.co.uk:7300;DX Spider;cw+rtty;EU/G;ng3k: nodo con feed RBN
+G1FEF-2 High Wycombe;dxc.hamserve.uk:7300;DX Spider;cw+rtty;EU/G;ng3k: feed RBN completo
+GB7DJK Midhurst;gb7djk.dxcluster.net:7300;DX Spider;cw+rtty;EU/G;Nodo di riferimento DXSpider (G1TLH) - dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+G3FCA-8 London;arc6.ddns.net:7373;AR-Cluster;cw+rtty;EU/G;Sysop: RBN CW/RTTY/FTx - DXSpider G3FCA-4 su dxs.ddns.net:7300
+GB7DXG St Andrews;gb7dxg.lebs.org.uk:7373;CC Cluster;cw+rtty;EU/GM;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+SM7IUN-2 Bjarred;dxc.sm7iun.se:23;CC Cluster;cw+rtty;EU/SM;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali - stesso host: DXSpider 7300, AR-Cluster 7373, pyCluster 8000
+OZ5BBS-7 Odense;oz5bbs.dk:8000;DX Spider;cw+rtty;EU/OZ;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+PI4CC Rotterdam;dxc.pi4cc.nl:8000;DX Spider;cw+rtty;EU/PA;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+ON0DXK-5 Izegem;on0dxk.dyndns.org:8000;CC Cluster;cw+rtty;EU/ON;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+LZ7A Sofia;lz7aa.com:7300;CC Cluster;cw+rtty;EU/LZ;ng3k: Skimmer capable - CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+HA2NA-1 Esztergom;dxcluster.hadxc.hu:7373;AR-Cluster;cw+rtty;EU/HA;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+YO3FCA-5 Bucarest;dxnode.ddns.net:8888;CC Cluster;cw+rtty;EU/YO;Sysop: set/skimmer set/ft8 set/ft4
+E74C Sarajevo;e74c.hopto.org:7373;AR-Cluster;cw+rtty;EU/E7;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+SV2RIM-3 Salonicco;dx.sv2r.im:7300;DX Spider;cw+rtty;EU/SV;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+LA7Q-6 Trondheim;la7q.ddns.net:9000;CC Cluster;cw+rtty;EU/LA;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+VE7CC-1;ve7cc.net:23;CC Cluster;cw+rtty;NA/VE;Nodo dell'autore di CC Cluster - alias dxc.ve7cc.net - DXLab: CW+RTTY, FT4, FT8
+W3LPL-1 Glenwood;dxc.w3lpl.net:7373;AR-Cluster?;cw+rtty;NA/W;Nodo contest - software discordante (ng3k/DXLab: AR-Cluster v6 CW Skimmer, dxcluster.info: DX Spider) - RTTY dedotto
+K1TTT YCCC;k1ttt.net:7373;AR-Cluster;cw+rtty;NA/W;Nodo Yankee Clipper Contest Club - dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+K3LR;dx.k3lr.com:23;AR-Cluster;cw+rtty;NA/W;Nodo contest K3LR - dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+N2WQ-1;cluster.n2wq.com:7373;CC Cluster;cw+rtty;NA/W;Sysop: CW, FT8/4 e RTTY, tutte le bande
+W4MYA CVCC;dxc.w4mya.us:7373;CC Cluster;cw+rtty;NA/W;ng3k: set/skimmer, set/ft8, set/ft4 - dxcluster.info lo indica AR-Cluster
+AE5E;dxspots.com:7300;CC Cluster;cw+rtty;NA/W;DXLab: CW+RTTY, FT4, FT8 (DXLab indica porta 23)
+K2CAN;k2can.us:7373;CC Cluster;cw+rtty;NA/W;DXLab: CW+RTTY, FT4, FT8
+KM8V;dxc.km8v.com:7373;DX Spider;cw+rtty;NA/W;DXLab: CW+RTTY, FT4, FT8
+NC7J CW/RTTY Skimmer;dxc.nc7j.com:7373;AR-Cluster;cw+rtty;NA/W;ng3k: accesso telnet allo skimmer CW RTTY di NC7J
+WD4IXD;dxc.wd4ixd.net:23;CC Cluster;cw+rtty;NA/W;DXLab: CW+RTTY, FT4, FT8 (DXLab indica porta 7373)
+W1NR YCCC;dxc.w1nr.net:23;DX Spider;cw+rtty;NA/W;Rete spot YCCC - dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+JG1VGX-7;5925.jp:7373;CC Cluster;cw+rtty;AS/JA;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali - stesso host: AR-Cluster 7000, DXSpider 7300
+9V1GH-2 SARTS;dxc.sarts.dcs1.biz:7300;DX Spider;cw+rtty;AS/9V;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+ZS2EZ-3;cluster.zs2ez.co.za:7373;CC Cluster;cw+rtty;AF/ZS;CC Cluster: SET/SKIMMER = CW+RTTY(+PSK), SET/FT8 e SET/FT4 per digitali
+VK4SE-1;vk4se.radio:7300;DX Spider;cw+rtty;OC/VK;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer
+PY1TSP-1 Rio DX Group;cluster.riodxgroup.com:7000;DX Spider;cw+rtty;SA/PY;dedotto: nodo con RBN (dxcluster.info Skimmer=Also), tipo feed non dichiarato - set/skimmer

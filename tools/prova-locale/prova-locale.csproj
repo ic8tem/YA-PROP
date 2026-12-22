@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Solo per controllare in locale dove NuGet non si raggiunge (es. una sessione cloud): stessi sorgenti di YA-PROP, librerie prese dal
+       pacchetto Linux x64 pubblicato di YA-GT, estratto nella cartella R (vedi CLAUDE.md). Non fa parte dei pacchetti. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>YA-PROP</AssemblyName>
+    <RootNamespace>YaProp</RootNamespace>
+    <Version>1.0.0</Version>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0618;CS1998;CS8632;CA1416</NoWarn>
+    <S>$(MSBuildThisFileDirectory)../..</S>
+    <R Condition="'$(R)' == ''">$(MSBuildThisFileDirectory)YA-GT</R>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(R)/Avalonia*.dll" />
+    <Reference Include="$(R)/MicroCom.Runtime.dll;$(R)/HarfBuzzSharp.dll;$(R)/SkiaSharp.dll;$(R)/Tmds.DBus.Protocol.dll;$(R)/MQTTnet.dll;$(R)/Microsoft.Data.Sqlite.dll;$(R)/SQLitePCLRaw.*.dll;$(R)/MySqlConnector.dll;$(R)/System.Data.OleDb.dll;$(R)/System.Configuration.ConfigurationManager.dll;$(R)/System.Security.Cryptography.ProtectedData.dll;$(R)/System.Diagnostics.PerformanceCounter.dll;$(R)/System.Diagnostics.EventLog.dll;$(R)/Microsoft.Extensions.Logging.Abstractions.dll;$(R)/Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+    <Compile Include="$(S)/src/YaProp/*.cs;$(S)/src/YaProp.Core/*.cs;$(S)/src/YaProp.Core/Prop/*.cs" />
+    <EmbeddedResource Include="$(S)/src/YaProp.Core/Lang/*.txt" LogicalName="YaProp.Lang.%(Filename).txt" />
+    <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/*.txt" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/voacap-dati.gz" LogicalName="YaProp.Assets.voacap.bin.gz" WithCulture="false" />
+    <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/voacap-antenne.gz" LogicalName="YaProp.Assets.voacap-antenne.gz" WithCulture="false" />
+    <EmbeddedResource Include="$(S)/assets/ya-prop-256.png;$(S)/assets/ya-prop.ico" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
+    <None Include="$(R)/libHarfBuzzSharp.so;$(R)/libSkiaSharp.so;$(R)/libe_sqlite3.so" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+    <None Include="$(S)/CALL3.TXT;$(S)/cty.dat" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

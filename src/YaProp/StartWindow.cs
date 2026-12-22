@@ -5,7 +5,7 @@ using Avalonia.Media;
 
 namespace YaProp.Core.Gui;
 
-/// <summary>Finestra di avvio: nominativo e locatore a 6 caratteri (centro della mappa azimutale, distanze e azimut degli spot).</summary>
+/// <summary>Finestra di avvio: nominativo e locatore a 6 caratteri (punto di partenza delle previsioni, centro della mappa azimutale).</summary>
 public sealed class StartWindow : Window
 {
     public bool Accepted { get; private set; }
@@ -41,7 +41,8 @@ public sealed class StartWindow : Window
                         Children =
                         {
                             Ui.Label("YA-PROP", 20, true, Ui.Th.BandFg),
-                            Ui.Label("Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM", 11, false, Ui.Th.BandFg),
+                            Ui.Label("Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli", 11, false, Ui.Th.BandFg),
+                            Ui.Label("Costantino Cerrotta • IC8TEM", 11, false, Ui.Th.BandFg),
                         }
                     }
                 }
@@ -51,7 +52,7 @@ public sealed class StartWindow : Window
         void Row(int r, string t, Control c) { var l = Ui.Label(t, 13); Grid.SetRow(l, r); form.Children.Add(l); Grid.SetRow(c, r); Grid.SetColumn(c, 1); c.Margin = new Thickness(0, 4); form.Children.Add(c); }
         Row(0, "Nominativo", _call);
         Row(1, "Locatore (6 caratteri)", _loc);
-        var note = Ui.Label("Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.", 11, false, Ui.Th.Muted);
+        var note = Ui.Label("Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.", 11, false, Ui.Th.Muted);
         Grid.SetRow(note, 2); Grid.SetColumnSpan(note, 2); note.Margin = new Thickness(0, 6, 0, 0); form.Children.Add(note);
         Grid.SetRow(_err, 3); Grid.SetColumnSpan(_err, 2); form.Children.Add(_err);
 

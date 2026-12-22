@@ -140,23 +140,8 @@ public static class ClusterParser
     }
 }
 
-/// <summary>Scala dei colori dell'SNR (rosso = forte, blu = debole). RBN in CW/RTTY dà dB sopra il rumore, gli altri dB in 2500 Hz.</summary>
+/// <summary>SNR scritto come nelle decodifiche: +2, -13, "?" se manca.</summary>
 public static class SnrScale
 {
-    public static readonly uint Unknown = 0xFF9AA3AE;
-
-    static readonly uint[] Cols = { 0xFF3B82C4, 0xFF27A08A, 0xFF5BC07A, 0xFFE8D24A, 0xFFF08A3C, 0xFFD62839 };
-
-    public static uint Color(int? snr, string source, string mode)
-    {
-        if (!snr.HasValue) return Unknown;
-        int v = snr.Value;
-        bool aboveNoise = source == "RBN" && (mode == "CW" || mode == "RTTY" || mode == "");
-        int i;
-        if (aboveNoise) i = v >= 30 ? 5 : v >= 22 ? 4 : v >= 15 ? 3 : v >= 9 ? 2 : v >= 4 ? 1 : 0;
-        else i = v >= 0 ? 5 : v >= -6 ? 4 : v >= -12 ? 3 : v >= -17 ? 2 : v >= -21 ? 1 : 0;
-        return Cols[i];
-    }
-
     public static string Text(int? snr) => snr.HasValue ? (snr.Value > 0 ? "+" + snr.Value : snr.Value.ToString(CultureInfo.InvariantCulture)) : "?";
 }

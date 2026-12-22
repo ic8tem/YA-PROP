@@ -1,11 +1,12 @@
 # YA-PROP - compilazione, prova di avvio e pacchetti per Windows 10/11, Linux (anche Flatpak) e Mac (.NET 10 + Avalonia) e Windows 7 SP1/8.1 (.NET Framework 4.8 + WinForms).
-# A ogni push su main: compilazione e prova di avvio con fotografie dello schermo (rami ci-shot-*); gli errori di compilazione
-# finiscono nel ramo ci-log. Con un tag vX.Y.Z, un push sul ramo release o l'avvio a mano: installatori, zip portatili e Release.
+# Un push su main NON compila niente: si compila solo quando lo decide l'autore, con l'avvio a mano (compilazione e prova di avvio con
+# fotografie dello schermo nei rami ci-shot-*, errori nel ramo ci-log), oppure con un tag vX.Y.Z o un push sul ramo release, che fanno
+# installatori, zip portatili e Release.
 name: build
 
 on:
   push:
-    branches: [ main, release ]
+    branches: [ release ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
