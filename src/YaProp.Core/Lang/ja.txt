@@ -1,0 +1,450 @@
+# YA-PROP — ja — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — 更新
+Apri file ADIF del log	ログの ADIF ファイルを開く
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP バージョン {0} をインストールしました。\n次回プログラム起動時に有効になります。
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   次の更新まで {1}
+Database di QLog (qlog.db)	QLog データベース (qlog.db)
+Porta UDP non valida.	UDP ポートが無効です。
+Indirizzo d'ascolto non valido.	待ち受けアドレスが無効です。
+Porta di ritrasmissione non valida.	転送ポートが無効です。
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	転送ポートは受信ポートと異なる必要があります。
+Inserisci nome utente e password di LoTW.	LoTW のユーザー名とパスワードを入力してください。
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	GitHub から自動更新（{0} 分ごと）
+Stato: {0}	状態: {0}
+Ritrasmissione: {0}	転送: {0}
+Errore di collegamento: {0}	接続エラー: {0}
+Nominativo non valido.	コールサインが無効です。
+Il locatore deve avere 6 caratteri, es. JN70cn.	ロケーターは 6 文字にしてください（例: JN70cn）。
+Opacità	不透明度
+Banda scelta in alto	上で選んだバンド
+Tutte le bande	すべてのバンド
+UHF e oltre	UHF 以上
+Tutti i file	すべてのファイル
+nessuna stazione	局なし
+Fonti:	ソース:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	QSO なし（LoTW からダウンロード、ADIF を開く、または QLog をオン）
+confermato su tutte le bande 80-10 m	80-10 m の全バンドで確認済み
+confermato LoTW	LoTW で確認済み
+confermato con QSL	QSL で確認済み
+lavorato, non confermato	交信済み、未確認
+posizione del paese (cty.dat)	国の位置 (cty.dat)
+Mi sente	私を受信
+Sento	受信中
+posizione da CALL3.TXT	CALL3.TXT からの位置
+Mia decodifica	私のデコード
+SNR dB (RBN CW: dB sul rumore)	SNR dB（RBN CW: ノイズ上の dB）
+{0} stazioni · {1} quadrati · {2} paesi	{0} 局 · {1} グリッド · {2} か国
+più lontana: {0} {1:N0} km	最遠: {0} {1:N0} km
+migliore: {0} {1}	最良: {0} {1}
+Statistiche · {0} · ultimi {1}	統計 · {0} · 直近 {1}
+Quadrati · {0}	グリッド · {0}
+lavorati {0} · confermati {1} ({2:0}%)	交信済み {0} · 確認済み {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · QSL のみ {1} · 未確認 {2}
+confermati su tutte le bande 80-10 m: {0}	80-10 m の全バンドで確認済み: {0}
+Aggiornato {0:HH:mm} UTC	{0:HH:mm} UTC に更新
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G イオノゾンデ {0}: {1} {2:0.0} MHz（信頼度 {3:0.00}）
+spento durante le prove automatiche	自動テスト中はオフ
+spento nelle Impostazioni	設定でオフ
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	オフ: プログラムのフォルダーに書き込めません（手動で更新してください）
+gestito da un'altra finestra di YA-PROP già aperta	すでに開いている別の YA-PROP ウィンドウが管理しています
+pacchetto troppo grande, non si scarica	パッケージが大きすぎるためダウンロードしません
+pacchetto tar.gz non gestito su questa piattaforma	このプラットフォームでは tar.gz パッケージに対応していません
+nessuna versione pubblicata su {0}	{0} に公開されたバージョンはありません
+versione pubblicata non leggibile: {0}	公開バージョンを読み取れません: {0}
+hai già l'ultima versione ({0})	すでに最新バージョンです ({0})
+aggiornato: l'ultima versione è la {0} ({1})	最新: 最新バージョンは {0} です ({1})
+versione {0} disponibile su {1}	バージョン {0} は {1} で入手できます
+versione {0} pubblicata, ma senza il pacchetto {1}	バージョン {0} は公開されましたが、パッケージ {1} がありません
+versione {0}: mancano impronta o firma del pacchetto, non si installa	バージョン {0}: パッケージのフィンガープリントまたは署名がないためインストールしません
+scarico la versione {0} ({1})	バージョン {0} をダウンロード中 ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	バージョン {0}: SHA-256 フィンガープリントが異なるためパッケージを破棄しました
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	バージョン {0}: 署名が無効のためパッケージを破棄しました
+controllo non riuscito: {0} (riprovo fra {1} minuti)	確認に失敗しました: {0}（{1} 分後に再試行）
+aggiornato da {0} a {1} il {2}	{0} から {1} に更新（{2}）
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	バージョン {0} をインストールしました: 次回 YA-PROP 起動時に有効になります
+installazione della {0} non riuscita, rimessa la {1}: {2}	{0} のインストールに失敗し、{1} に戻しました: {2}
+LoTW (copia salvata)	LoTW（保存済みコピー）
+Collegamento a LoTW in corso…	LoTW に接続中…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW がアクセスを拒否しました: ユーザー名とパスワードを確認してください。
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	LoTW から予期しない応答がありました（ADIF ファイルではありません）。後でもう一度お試しください。
+Il file ricevuto da LoTW sembra incompleto. Riprova.	LoTW から受信したファイルが不完全なようです。もう一度お試しください。
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO を読み込み、合計 {2}
+Ricezione dati da LoTW: {0:N0} kB…	LoTW からデータを受信中: {0:N0} kB…
+tutte le bande	すべてのバンド
+{0} mi sentono · {1} sento · {2} decodifiche	私を受信 {0} · 受信中 {1} · デコード {2}
+G7VRD in coda {0}	G7VRD 待ち {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} 転送 {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: 等値線 {1} 本、イオノゾンデ {2} 局
+Aurora NOAA: previsione {0}	NOAA オーロラ: 予報 {0}
+Proiezione	図法
+Mercatore	メルカトル
+Azimutale	正距方位
+Aggiornamento	更新間隔
+Banda	バンド
+Tutte	すべて
+Spot degli ultimi	スポットの期間
+Aggiorna ora	今すぐ更新
+Vista intera	全体表示
+Impostazioni	設定
+Livelli della mappa	地図レイヤー
+Statistiche (in alto a destra)	統計（右上）
+Chi mi sente (spot)	私を受信した局（スポット）
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	あなたの信号を受信した局: SNR 付き吹き出し、青枠
+Chi sento io (spot)	私が受信した局（スポット）
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	あなたが受信した局（PSKReporter、あなたの RBN スキマー）: 紫枠
+Le mie decodifiche (UDP)	私のデコード (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP で受信した WSJT-X/JTDX/MSHV のデコード: 楕円の雲
+Nominativo nei fumetti	吹き出しにコールサイン
+Percorsi (cerchio massimo)	経路（大円）
+Griglia Maidenhead	メイデンヘッドグリッド
+Greyline (giorno/notte)	グレイライン（昼/夜）
+Propagazione KC2G	KC2G 伝搬
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) または foF2 の等値線とイオノゾンデの値
+Aurora NOAA (OVATION)	NOAA オーロラ (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC のオーロラ確率、メルカトル図法と正距方位図法で再描画
+Quadrati (LoTW + QLog)	グリッド (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	オレンジ = 交信済み、緑 = LoTW、青 = QSL、灰 = 80-10 m の全バンドで確認済み（60 m を除く）
+Solo confermati	確認済みのみ
+Solo EME (PROP__MODE)	EME のみ (PROP__MODE)
+Scarica da LoTW…	LoTW からダウンロード…
+Apri ADIF…	ADIF を開く…
+QSO del log QLog	QLog ログの QSO
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db を読み込み（読み取り専用コピー）: 緑の四角 = LoTW、青 = QSL、オレンジ = 交信済み
+qlog.db: posizione standard di QLog	qlog.db: QLog の標準の場所
+Fonti degli spot	スポットのソース
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info、さらに HTTP で直近 1 時間の履歴
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net ポート 7000 (CW/RTTY) と 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X（telnet クラスター）
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500、クラスター形式の PSKReporter スポット
+DXMAPS (2° cluster)	DXMAPS（第 2 クラスター）
+Rete skimmer	スキマーネットワーク
+Invia set/skimmer (o set/noskimmer) al secondo cluster	2 つ目のクラスターに set/skimmer（または set/noskimmer）を送信
+Decodifiche UDP (WSJT-X/MSHV)	UDP デコード (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP ポートと転送は設定で
+Tema	テーマ
+Chiaro (YA-NEC)	ライト (YA-NEC)
+Notte	ナイト
+YA-PROP — impostazioni	YA-PROP — 設定
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP 中継: パケットを転送し、応答を戻す
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	任意: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP デコード（WSJT-X プロトコル: WSJT-X、JTDX、MSHV）
+Ricezione: ascolta su	受信: 待ち受け先
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	マルチキャストアドレス（例 224.0.0.1）では YA-PROP がグループに参加します。127.0.0.1 の場合、ポートは待ち受け中の他のプログラムと同じにできません。
+Ritrasmissione: verso	転送: 宛先
+Altre destinazioni	その他の宛先
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	主な宛先は通常 QLog です。ほかの宛先にはカンマ区切りで host:port を追加できます（GridTracker、JTAlert）。パケットは記録済み QSO も含めてそのまま通るので、QLog が自分で QSO を記録します。応答（ダブルクリック、ハイライト）はデジタルモードのプログラムに戻ります。QLog の WSJT-X ポートには同じ転送ポートを設定してください。
+Log di QLog	QLog ログ
+Sfoglia…	参照…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	空欄 = QLog の標準の場所 (%LOCALAPPDATA%\hamradio\QLog\qlog.db)。QLog のファイルは決して変更しません: コピーを読み込みます。
+Aggiornamento automatico	自動更新
+Controlla adesso	今すぐ確認
+Lingua	言語
+La nuova lingua vale dal prossimo avvio del programma.	新しい言語は次回プログラム起動時から有効です。
+Salva	保存
+Annulla	キャンセル
+Scarica da LoTW	LoTW からダウンロード
+Ricorda il nome utente (la password non viene mai salvata)	ユーザー名を記憶（パスワードは保存しません）
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	LoTW にアップロードされたすべての QSO を、確認の詳細（相手局のロケーター）とともにダウンロードします。大きなログでは LoTW に数分かかることがあります。
+Nome utente LoTW	LoTW ユーザー名
+Password LoTW	LoTW パスワード
+Solo nominativo (facoltativo)	コールサインのみ（任意）
+Scarica	ダウンロード
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	コールサインのスポット、LoTW、QLog、UDP デコードをレイヤー地図に表示
+Contatti	連絡先
+Sostieni il progetto: ko-fi.com/ic8tem	プロジェクトを支援: ko-fi.com/ic8tem
+Riconoscimenti (credits)	謝辞 (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	データはプログラムの隣に置かれます（YA-PROP.ini、CALL3.TXT、Dati フォルダー）: AppData には何も保存しません。LoTW のパスワードは保存しません。
+Chiudi	閉じる
+YA-PROP — avvio	YA-PROP — 起動
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	地図上のスポット、LoTW、QLog、デコード — Costantino IC8TEM
+Nominativo	コールサイン
+Locatore (6 caratteri)	ロケーター（6 文字）
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	ロケーターは正距方位地図の中心で、各スポットの距離と方位の計算に使います。
+Avvia	開始
+Esci	終了
+Stazioni che tu ricevi: bordo viola	あなたが受信した局: 紫枠
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	UDP による WSJT-X/JTDX/MSHV のデコード: 楕円の雲
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: MUF(3000) または foF2 の等値線
+Solo EME (PROP_MODE)	EME のみ (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	qlog.db を読み込み（読み取り専用コピー）
+Ricezione su	受信先
+Ritrasmetti a	転送先
+Altre (facolt.)	その他（任意）
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	主な宛先は通常 QLog です。ほかはカンマ区切りの host:port（GridTracker、JTAlert）。記録済み QSO も通るので、QLog が自分で QSO を記録します。応答はデジタルモードのプログラムに戻ります。QLog の WSJT-X ポートには転送ポートを設定してください。
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	空欄 = QLog の標準の場所 (%LOCALAPPDATA%\hamradio\QLog\qlog.db)。コピーを読み込みます: QLog のファイルは決して変更しません。
+Nome utente LoTW:	LoTW ユーザー名:
+Password LoTW:	LoTW パスワード:
+Solo nominativo (facoltativo):	コールサインのみ（任意）:
+Mi sentono	私を受信
+Sento io	受信中
+Mie decodifiche (UDP)	私のデコード (UDP)
+mi sentono	私を受信
+sento io	受信中
+mie decodifiche (UDP)	私のデコード (UDP)
+lavorato	交信済み
+tutte 80-10 m	全 80-10 m
+non ancora controllato	未チェック
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT フィード (mqtt.pskreporter.info) と HTTP インターフェース
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X クラスター (dm4x.ddns.net:8500): クラスター形式の PSKReporter スポット
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: スキマーネットワーク付きの第 2 クラスター (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 伝搬マップ (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: オーロラオーバルの OVATION Prime モデル
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): 確認の ADIF レポート
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: qlog.db データベースの構造
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X の UDP プロトコル（K1JT と WSJT Development Group）; JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB)、W7GJ の EME CALL3、JTDX の grid_data.bin、MSHV-IC8TEM と LIVETROPOVHF のデータベース
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: コールサインからロケーターを検索 (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC プリフィックスと国
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: 海岸線と国境（パブリックドメイン）
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF と LoTW Grid Map v2 から流用したコード (IC8TEM)
+: file non trovato	: ファイルが見つかりません
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	この Windows 用の Microsoft Access ドライバー (Access Database Engine) がありません
+i database Access si leggono solo su Windows	Access データベースは Windows でのみ読めます
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64 ビット版 Microsoft Access ドライバー (Microsoft Access Database Engine) がありません
+: tabella del log non trovata	: ログのテーブルが見つかりません
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: アドレス、API キー、局番号を入力してください
+QRZ: manca la chiave API del logbook	QRZ: ログブックの API キーがありません
+risposta non valida	無効な応答
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO 送信はオンですが宛先がありません (DestinationIPs が空)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	XML をポート {0} に送っています。そこでは YA-PROP が WSJT-X プロトコルで受信しています
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	XML を QLog の WSJT-X ポート ({0}) に送っています: QLog は N1MM の XML を読めません
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	XML を QLog の ADIF 受信 ({0}) に送っています: QLog はそこで N1MM の XML ではなく ADIF を待っています
+nessun programma ascolta sulla porta {0}	ポート {0} で受信しているプログラムはありません
+in YA-PROP hai scelto di spegnere gli invii secondari	YA-PROP でサブ送信をオフにすることを選びました
+manda i QSO a 	QSO の送り先: 
+invio dei QSO spento	QSO 送信オフ
+ (YA-PROP non lo tocca)	 (YA-PROP は変更しません)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: 開いています。閉じてから再試行してください (閉じるときに .ini ファイルを書き直します)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO 送信をオフにしました (コピー: {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: 誤った宛先を削除しました
+ e spento l'invio	 、送信をオフにしました
+ (copia in {0})	 (コピー: {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — 修正するには設定でサブ UDP に「オフにする」か「送り先」を選んでください
+non leggibile: 	読み取れません: 
+ — 2° server UDP (ADIF)	 — 第 2 UDP サーバー (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO 送信オフ (YA-PROP は変更しません)
+Verifica	チェック
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	プログラムが見つかりません (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF 送信「N1MM」
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ADIF をポート {0} に送っています。そこでは YA-PROP が WSJT-X プロトコルで受信しています: 別のポートを使ってください
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ADIF を QLog の WSJT-X ポート ({0}) に送っています: QLog はそこで ADIF ではなく WSJT-X プロトコルを待っています
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ADIF を QLog ({0}) に送っていますが、QLog は YA-PROP の中継ですでに QSO を受け取っています: QSO が重複するおそれ
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	ポート {0} で受信しているプログラムはありません (ログが閉じているかポートが違います)
+in YA-PROP hai scelto di mandarla a {0}:{1}	YA-PROP で {0}:{1} に送ることを選びました
+in YA-PROP hai scelto di spegnerla	YA-PROP でオフにすることを選びました
+ADIF a {0}:{1}	ADIF → {0}:{1}
+spenta	オフ
+ (YA-PROP non la tocca)	 (YA-PROP は変更しません)
+: è aperto, chiudilo e riprova	: 開いています。閉じてから再試行してください
+: ADIF verso {0}:{1}	: ADIF → {0}:{1}
+: UDP secondaria spenta	: サブ UDP をオフにしました
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — 修正するには設定でサブ UDP の宛先を選んでください (現在: 警告のみ)
+manda a {0} invece di {1}	{1} ではなく {0} に送っています
+porta {0} invece di {1}	{1} ではなくポート {0}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	「UDP 要求を受け付ける」がオフ (QLog などからの返信は無視されます)
+{0} altre configurazioni con un'altra porta	別のポートを使う設定がほかに {0} 件
+manda a {0}, richieste UDP accettate	{0} に送信、UDP 要求を受け付けます
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: 開いています。閉じてから再試行してください (閉じるときに設定を書き直します)
+{0}: corretto (copia in {1})	{0}: 修正しました (コピー: {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	「Enable Decoded Text」がオフ (YA-PROP はデコードを見られません)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	「Enable Logged QSO」がオフ (QSO が QLog に届きません)
+manda a {0} decodifiche e QSO	デコードと QSO を {0} に送っています
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: 開いています。閉じてから再試行してください (閉じるときに設定を書き直します)
+invio UDP dei QSO spento	QSO の UDP 送信オフ
+manda i QSO a {0}	QSO を {0} に送っています
+server UDP primario spento	メイン UDP サーバーがオフ
+"Accetta richieste UDP" spento	「UDP 要求を受け付ける」がオフ
+Aurora: è aperta, chiudila e riprova	Aurora: 開いています。閉じてから再試行してください
+Aurora: corretta (copia in {0})	Aurora: 修正しました (コピー: {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP の UDP 中継がオフです: 設定でオンにしてください。そうしないと QLog に何も届きません
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	{0} で受信しています。YA-PROP と同じポートです: 2 つのプログラムがパケットを奪い合います
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	{0} で受信していますが、YA-PROP は {1} に中継しています
+ascolta sulla {0}, dove YA-PROP ritrasmette	{0} で受信しています。YA-PROP の中継先です
+QLog: è aperto, chiudilo e riprova	QLog: 開いています。閉じてから再試行してください
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: 現在 {0} で受信しています (コピー: {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — YA-PROP の UDP 中継もオンにしてください
+Porta	ポート
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	中継ポートで受信しているプログラムがあります (通常は QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	中継ポートで受信しているプログラムはありません: QLog を開くかそのポートを確認してください
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP ポート {0} はすでに使われています (QLog か GridTracker かもしれません): そのプログラムを別のポート (例 2238) に移し、転送先に追加してください
+l'inoltro non può puntare alla porta d'ascolto 	転送先を受信ポートにすることはできません 
+Controlla all'avvio le impostazioni UDP degli altri programmi	起動時にほかのプログラムの UDP 設定をチェックする
+Verifica UDP…	UDP チェック…
+non toccarla, solo avvisi	変更しない、警告のみ
+mandala a	送り先
+spegnila	オフにする
+UDP secondaria (ADIF)	サブ UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	QSO の ADIF だけを別のログ (Log4OM, N1MM, HRD…) へ運びます。初期設定では YA-PROP は変更せず、誤解を招く設定だけを知らせます。
+Altri log di stazione	ほかの局のログ
+Aggiungi file…	ファイルを追加…
+Log di stazione	局のログ
+Trova i log sul computer	コンピューターでログを探す
+Nessun log trovato nelle cartelle abituali.	いつものフォルダーにログが見つかりません。
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	1 行に 1 つ (# = オフ): ADIF、Cabrillo、SQLite、Access のファイル、または mysql:, wavelog:, qrz:。ファイルは変わると読み直し、オンラインのログは 30 分ごとです。ほかのプログラムのファイルは決して変更しません。
+Porta della UDP secondaria non valida.	サブ UDP のポートが無効です。
+YA-PROP — verifica UDP	YA-PROP — UDP チェック
+YA-PROP ascolta su {0}:{1}	YA-PROP は {0}:{1} で受信
+ e ritrasmette a {0}:{1}	 、{0}:{1} へ中継
+ (rimbalzo UDP spento)	 (UDP 中継オフ)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	「修正」は、設定を Dati\copie-impostazioni フォルダーにコピーしたあと、閉じているプログラムにこれらの値を書き込みます。開いているプログラムは先に閉じてください: 閉じるときに設定を書き直します。
+Controllo in corso…	チェック中…
+aperto	開いている
+QSO dei log (QLog e altri)	ログの QSO (QLog など)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db と設定で選んだほかのログを読みます (読み取り専用コピー): 緑 = LoTW、青 = QSL、オレンジ = 交信済み
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	qlog.db と設定で選んだほかのログを読みます (読み取り専用コピー)
+Quadrati (LoTW + log)	グリッド (LoTW + ログ)
+Correggi	修正
+Ricontrolla	再チェック
+Log (ADIF, Cabrillo, SQLite, Access)	ログ (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: 開いています。閉じてから再試行してください
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: 現在 {0} で受信しています (コピー: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 時間後にここで日が沈みます ({0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	ここでは 1 時間前に日が昇りました ({0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	明暗境界線: ここでは今、日が昇るか沈んでいます
+quadrato nuovo {0}	新しいグリッド {0}
+doppio clic: chiama la stazione	ダブルクリック: この局を呼ぶ
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP で接続しているデジタルモードのプログラムがありません (WSJT-X、JTDX、MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} を呼ぶ要求を送りました
+invio UDP non riuscito	UDP 送信に失敗しました
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 受信がオフです: 設定でオンにしてください
+Clic sul fumetto: traiettoria SP e LP	吹き出しをクリック: SP と LP の経路
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (ショートパス) {0} へ: 方位 {1:0}°、{2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (ロングパス) {0} へ: 方位 {1:0}°、{2:N0} km
+manuale	手動
+manuale, indici in rete non raggiungibili	手動（オンライン指数に接続できません）
+Calcolo della previsione…	予報を計算中…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	地図の吹き出しをクリック（または上にロケーターを入力）すると、その局への予報が出ます。
+Errore nella previsione: 	予報エラー： 
+lui trasmette, io ricevo	相手が送信、自分が受信
+io trasmetto, lui riceve	自分が送信、相手が受信
+via lunga (LP)	ロングパス (LP)
+via corta (SP)	ショートパス (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km、方位 {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	更新中…
+isotropa	等方性
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	{0}月   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}、必要 SNR {6} dB (2500 Hz)   ·   雑音 {7}   ·   アンテナ：{8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} で、パスが高い磁気緯度（最大 {1:0}°）を通ります：モデルは磁気嵐を考慮しないため、予報は楽観的です。
+Migliore	最適
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC、{1}：信頼度 {2:0}%、SNR {3} dB（2500 Hz）（10%-90%：{4}…{5}）、MUFday {6:0.00}、モード {7}、仰角 {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · 直近1時間のスポットで {0} dB 補正
+Spot 60 min	スポット 60分
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}：直近1時間のスポット {1} 件（WSJT の SNR 付き {2} 件）、うち {3} 件はモデルが閉じているとしたパス上（信頼度 10% 未満）。受信値－予報：{4} dB、現在時刻への補正：{5} dB。
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP エンジン（DVOACAP の C# 移植、VE3NEA）：今月の月間中央値、表示の SSN を使用。色＝信頼度、数字＝SNR 中央値。
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es、散乱、オーロラ、TEP、グレイラインでの向上は予報しません。現在の磁気嵐やフレアも考慮しません。枠＝その時間の最適バンド。
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	直近1時間のスポット（自分を受信した局、自分が受信した局）で現在前後の時間を補正：青/赤の点＝上/下に補正。"!"＝閉じているとされたパス上のスポット。
+file d'antenna troppo corto	アンテナファイルが短すぎます
+tabella d'antenna incompleta	アンテナ表が不完全です
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	アンテナタイプ {0} は未対応（11、13、14 のみ）
+Mappa	地図
+Propagazione (sperimentale)	伝搬（試験版）
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	相手局のロケーター。空欄＝地図でクリックした局
+Via corta (SP)	ショートパス (SP)
+Via lunga (LP)	ロングパス (LP)
+SNR richiesto (dB)	必要 SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz での SNR（WSJT-X と同じ）：FT8 -21、FT4 -17、CW -15、SSB +3
+Automatico (eSSN KC2G)	自動（eSSN KC2G）
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	手動の SSN（オンライン指数に接続できない場合にも使用）
+Correggi con gli spot	スポットで補正
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	予報を直近1時間のスポットと比較し、現在前後の時間を補正します
+Mia antenna	自分のアンテナ
+File VOACAP…	VOACAP ファイル…
+Rotativa (punta la stazione)	回転式（相手局に向ける）
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	タイプ 13 のファイル（方位別利得）のみ：オフにすると横の固定方向を使用
+direzione fissa (°)	固定方向 (°)
+isotropa (0 dBi)	等方性 (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP アンテナファイル（タイプ 11、13、14）
+Industriale	工業地域
+Residenziale	住宅地
+Rurale	田園
+Isolato	僻地
+Verso	宛先
+locatore	ロケーター
+Io trasmetto	自分が送信
+Io ricevo	自分が受信
+Modo	モード
+Potenza (W)	出力 (W)
+Rumore	雑音
+Manuale	手動
+Isotropa	等方性
+Ricalcola	再計算
+⚠ terreno non disponibile ({0})	⚠ 地形を利用できません（{0}）
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}、実地形から {1:0} m（HFTA、Copernicus GLO-30）
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	相手局方向の地形：基点の標高 {0:0} m、水平線 {1:0.0}°   ·   第1ローブ：{2}
+ · mia antenna {0} dBi a quell'angolo	 · 自分のアンテナはその角度で {0} dBi
+mare (nessuna mattonella)	海（タイルなし）
+Terreno reale (HFTA, Copernicus GLO-30)	実地形（HFTA、Copernicus GLO-30）
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	実際の位置からの打ち上げ角：YA-NEC の地形計算（HFTA 方式）を相手局方向の Copernicus GLO-30 断面で実施。VOACAP ファイルの代わりに使用
+altezza sul suolo (m)	地上高 (m)
+locatore preciso dell'antenna	アンテナの正確なロケーター
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 桁または 10 桁のロケーター（例 JN70CN83CL）：地形断面はここから始まります。空欄＝局のロケーター
+Esporta per voacapl…	voacapl 用にエクスポート…
+Prima scegli una stazione o scrivi un locatore.	先に局を選ぶか、ロケーターを入力してください。
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP 用の入力ファイルをエクスポート
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	{0} を保存しました（voacapl：itshfbc/run に置いて voacapl ~/itshfbc を実行）と {1}（Windows 版 VOACAP）。
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	アンテナファイルを itshfbc/antennas/user/{0} にコピーしてください。
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	実地形は VOACAP には渡りません：そちらではアンテナは等方性です。
+Dipolo	ダイポール
+Yagi 2 el.	八木 2 エレ
+Yagi 3 el.	八木 3 エレ
+Yagi 4 el.	八木 4 エレ
+Yagi 5 el.	八木 5 エレ
+Yagi 6 el.	八木 6 エレ
+Grandezza {0} %	サイズ {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	画面と地図の文字の大きさ（80～150 %）。YA-PROP.ini に保存されます。
+versione {0} scaricata e controllata (firma valida): pronta da installare	バージョン {0} をダウンロードして確認しました（署名は有効）：インストールできます
+il setup scaricato è cambiato: scartato	ダウンロードしたセットアップが変わっています：破棄しました
+installazione avviata: {0}	インストールを開始しました：{0}
+il setup non è partito: {0}	セットアップが起動しませんでした：{0}
+Installa adesso	今すぐインストール
+Più tardi	後で
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP バージョン {0} の準備ができました（セットアップをダウンロードし、署名で確認済み）。\nYA-PROP を閉じて今すぐインストールしますか？設定とデータはそのまま残ります。
+file VOACAP	VOACAP ファイル
+{0} a terra	{0}（地上設置）
+{0} a {1:0} m	{0}（高さ {1:0} m）
+sul terreno vero (HFTA, Copernicus GLO-30)	実地形上（HFTA、Copernicus GLO-30）
+le verticali	垂直アンテナ
+su {0}	{0}上
+Primo lobo della mia antenna verso la stazione: {0}	局方向の自分のアンテナの第1ローブ：{0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	地上高：中心（ダイポール、八木、Moxon、ループ）、頂点（逆V）、または基部（垂直、0 = ラジアル付きで地上）の高さ
+Per banda…	バンド別…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	指向性アンテナ用：オフのときは横に書いた固定方向を使います
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	実際の位置からの打ち上げ角：局方向の Copernicus GLO-30 断面で YA-NEC の地形計算（HFTA 方式）、水平アンテナ用
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0}（この局へ向けた自分のアンテナ、タイプ 14）を itshfbc/antennas/user にコピーしてください。
+nessun file scelto	ファイル未選択
+antenne per banda	バンド別アンテナ
+Antenne per banda	バンド別アンテナ
+come la mia antenna	自分のアンテナと同じ
+Tutte come la mia antenna	すべて自分のアンテナと同じ
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	各アンテナはそのバンドに同調しているものとします。VOACAP ファイルは「VOACAP ファイル…」で選んだものです。地面、方向、実地形はすべてに適用されます。
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	選んだ地面（または実地形）上で計算した既製アンテナ、VOACAP アンテナファイル、または等方性。八木は相互インピーダンスによる電流を使用し、Moxon、quad、delta は簡略モデルです。
+altezza (m)	高さ (m)
+V invertita	逆V
+Verticale λ/4	垂直 λ/4
+Verticale 5/8 λ	垂直 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad（1素子）
+Delta loop	Delta loop
+File VOACAP	VOACAP ファイル
+Mare	海
+Suolo buono	良い地面
+Suolo medio	平均的な地面
+Suolo scarso	悪い地面
+ultimo dato {0}	最終データ {0}
+Copertura VOACAP: calcolo in corso…	VOACAP カバレッジ：計算中…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP カバレッジ {0}、{1:00} UTC、{2} {3:0} W、SSN {4:0}：{5} dB に届く場所の予測 SNR
+antenna di VOACAP	VOACAP アンテナ
+antenna di VOACAP non scelta	VOACAP アンテナが未選択
+Previsti aperti	予測で開
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	モデルは {1} 件中 {0} 件のスポットを開と予測（{2:0}%）；平均絶対誤差 {3:0.0} dB。毎時、数値は Dati/verifica-previsione.csv に記録されます。
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	開発版：自動チェックはオフ（手動でチェック可能）
+controllo non riuscito: {0}	チェック失敗：{0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub が応答しません（{0}）：{1} に再試行
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter、RBN、クラスターへの接続をすぐに開き直します（5 秒ごとに自動でも再試行します）
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP カバレッジ（上のバンド、現在の時刻）
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP が予測する自局から全世界への（伝搬タブで自分が受信なら自分への）SNR。伝搬タブの設定（モード、電力、アンテナ、ノイズ）を使用。色は吹き出しと同じ；必要な SNR に届かない所は色なし。バンド：上で選んだもの（全バンドなら 20 m）。
+Antenne di VOACAP…	VOACAP のアンテナ…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP に付属するアンテナ（itshfbc/antennas の default と samples フォルダ）：CCIR カーテン、ロンビック、ログペリ、バーチカル、ダイポール、八木…voacapl のルーチンで 2〜30 MHz の各 MHz について計算
+scegli l'antenna di VOACAP	VOACAP アンテナを選んでください
+Antenna di VOACAP	VOACAP のアンテナ
+Riconnetti	再接続

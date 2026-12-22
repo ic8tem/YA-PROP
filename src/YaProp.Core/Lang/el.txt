@@ -1,0 +1,450 @@
+# YA-PROP — el — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — ενημέρωση
+Apri file ADIF del log	Άνοιγμα του αρχείου ADIF του ημερολογίου
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Εγκαταστάθηκε η έκδοση {0} του YA-PROP.\nΘα ισχύσει στην επόμενη εκκίνηση του προγράμματος.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   επόμενη ενημέρωση σε {1}
+Database di QLog (qlog.db)	Βάση δεδομένων QLog (qlog.db)
+Porta UDP non valida.	Μη έγκυρη θύρα UDP.
+Indirizzo d'ascolto non valido.	Μη έγκυρη διεύθυνση ακρόασης.
+Porta di ritrasmissione non valida.	Μη έγκυρη θύρα αναμετάδοσης.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Η θύρα αναμετάδοσης πρέπει να διαφέρει από τη θύρα λήψης.
+Inserisci nome utente e password di LoTW.	Εισαγάγετε όνομα χρήστη και κωδικό του LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Αυτόματη ενημέρωση από το GitHub (κάθε {0} λεπτά)
+Stato: {0}	Κατάσταση: {0}
+Ritrasmissione: {0}	Αναμετάδοση: {0}
+Errore di collegamento: {0}	Σφάλμα σύνδεσης: {0}
+Nominativo non valido.	Μη έγκυρο διακριτικό κλήσης.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Ο locator πρέπει να έχει 6 χαρακτήρες, π.χ. JN70cn.
+Opacità	Αδιαφάνεια
+Banda scelta in alto	Μπάντα επιλεγμένη επάνω
+Tutte le bande	Όλες οι μπάντες
+UHF e oltre	UHF και πάνω
+Tutti i file	Όλα τα αρχεία
+nessuna stazione	κανένας σταθμός
+Fonti:	Πηγές:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	κανένα QSO (λήψη από το LoTW, άνοιγμα ADIF ή ενεργοποίηση του QLog)
+confermato su tutte le bande 80-10 m	επιβεβαιωμένο σε όλες τις μπάντες 80-10 m
+confermato LoTW	επιβεβαιωμένο στο LoTW
+confermato con QSL	επιβεβαιωμένο με QSL
+lavorato, non confermato	έγινε, μη επιβεβαιωμένο
+posizione del paese (cty.dat)	θέση της χώρας (cty.dat)
+Mi sente	Με ακούει
+Sento	Ακούω
+posizione da CALL3.TXT	θέση από το CALL3.TXT
+Mia decodifica	Δική μου αποκωδικοποίηση
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB πάνω από τον θόρυβο)
+{0} stazioni · {1} quadrati · {2} paesi	{0} σταθμοί · {1} τετράγωνα · {2} χώρες
+più lontana: {0} {1:N0} km	μακρύτερος: {0} {1:N0} km
+migliore: {0} {1}	καλύτερος: {0} {1}
+Statistiche · {0} · ultimi {1}	Στατιστικά · {0} · τελευταία {1}
+Quadrati · {0}	Τετράγωνα · {0}
+lavorati {0} · confermati {1} ({2:0}%)	έγιναν {0} · επιβεβαιωμένα {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · μόνο QSL {1} · μη επιβεβαιωμένα {2}
+confermati su tutte le bande 80-10 m: {0}	επιβεβαιωμένα σε όλες τις μπάντες 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Ενημερώθηκε {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	Ιονοσόντα KC2G {0}: {1} {2:0.0} MHz (αξιοπιστία {3:0.00})
+spento durante le prove automatiche	ανενεργό κατά τις αυτόματες δοκιμές
+spento nelle Impostazioni	ανενεργό στις Ρυθμίσεις
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	ανενεργό: ο φάκελος του προγράμματος δεν είναι εγγράψιμος (ενημέρωση με το χέρι)
+gestito da un'altra finestra di YA-PROP già aperta	το διαχειρίζεται άλλο ήδη ανοιχτό παράθυρο του YA-PROP
+pacchetto troppo grande, non si scarica	το πακέτο είναι πολύ μεγάλο, δεν γίνεται λήψη
+pacchetto tar.gz non gestito su questa piattaforma	το πακέτο tar.gz δεν υποστηρίζεται σε αυτή την πλατφόρμα
+nessuna versione pubblicata su {0}	καμία έκδοση δημοσιευμένη στο {0}
+versione pubblicata non leggibile: {0}	η δημοσιευμένη έκδοση δεν διαβάζεται: {0}
+hai già l'ultima versione ({0})	έχετε ήδη την τελευταία έκδοση ({0})
+aggiornato: l'ultima versione è la {0} ({1})	ενημερωμένο: η τελευταία έκδοση είναι η {0} ({1})
+versione {0} disponibile su {1}	η έκδοση {0} είναι διαθέσιμη στο {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	η έκδοση {0} δημοσιεύτηκε, αλλά χωρίς το πακέτο {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	έκδοση {0}: λείπει το αποτύπωμα ή η υπογραφή του πακέτου, δεν εγκαθίσταται
+scarico la versione {0} ({1})	λήψη της έκδοσης {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	έκδοση {0}: διαφορετικό αποτύπωμα SHA-256, το πακέτο απορρίφθηκε
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	έκδοση {0}: ΜΗ ΕΓΚΥΡΗ ΥΠΟΓΡΑΦΗ, το πακέτο απορρίφθηκε
+controllo non riuscito: {0} (riprovo fra {1} minuti)	ο έλεγχος απέτυχε: {0} (νέα προσπάθεια σε {1} λεπτά)
+aggiornato da {0} a {1} il {2}	ενημερώθηκε από {0} σε {1} στις {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	η έκδοση {0} εγκαταστάθηκε: θα ισχύσει στην επόμενη εκκίνηση του YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	η εγκατάσταση της {0} απέτυχε, επανήλθε η {1}: {2}
+LoTW (copia salvata)	LoTW (αποθηκευμένο αντίγραφο)
+Collegamento a LoTW in corso…	Σύνδεση με το LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	Το LoTW αρνήθηκε την πρόσβαση: ελέγξτε όνομα χρήστη και κωδικό.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Απρόσμενη απάντηση από το LoTW (δεν είναι αρχείο ADIF). Δοκιμάστε αργότερα.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Το αρχείο που ελήφθη από το LoTW φαίνεται ελλιπές. Δοκιμάστε ξανά.
+{0}: {1} QSO letti, {2} in totale	{0}: διαβάστηκαν {1} QSO, συνολικά {2}
+Ricezione dati da LoTW: {0:N0} kB…	Λήψη δεδομένων από το LoTW: {0:N0} kB…
+tutte le bande	όλες οι μπάντες
+{0} mi sentono · {1} sento · {2} decodifiche	{0} με ακούν · {1} ακούω · {2} αποκωδικοποιήσεις
+G7VRD in coda {0}	G7VRD σε αναμονή {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} αναμετάδοση {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} καμπύλες, {2} ιονοσόντες
+Aurora NOAA: previsione {0}	Σέλας NOAA: πρόγνωση {0}
+Proiezione	Προβολή
+Mercatore	Mercator
+Azimutale	Αζιμουθιακή
+Aggiornamento	Ενημέρωση
+Banda	Μπάντα
+Tutte	Όλες
+Spot degli ultimi	Spot των τελευταίων
+Aggiorna ora	Ενημέρωση τώρα
+Vista intera	Πλήρης προβολή
+Impostazioni	Ρυθμίσεις
+Livelli della mappa	Επίπεδα χάρτη
+Statistiche (in alto a destra)	Στατιστικά (πάνω δεξιά)
+Chi mi sente (spot)	Ποιος με ακούει (spot)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Σταθμοί που λαμβάνουν το σήμα σας: συννεφάκι με το SNR, μπλε περίγραμμα
+Chi sento io (spot)	Ποιον ακούω (spot)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Σταθμοί που λαμβάνετε (PSKReporter, ο skimmer RBN σας): μωβ περίγραμμα
+Le mie decodifiche (UDP)	Οι αποκωδικοποιήσεις μου (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Αποκωδικοποιήσεις WSJT-X/JTDX/MSHV μέσω UDP: οβάλ σύννεφο
+Nominativo nei fumetti	Διακριτικό στα συννεφάκια
+Percorsi (cerchio massimo)	Διαδρομές (μέγιστος κύκλος)
+Griglia Maidenhead	Πλέγμα Maidenhead
+Greyline (giorno/notte)	Greyline (μέρα/νύχτα)
+Propagazione KC2G	Διάδοση KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: καμπύλες MUF(3000) ή foF2 και τιμές των ιονοσοντών
+Aurora NOAA (OVATION)	Σέλας NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Πιθανότητα σέλαος από το NOAA SWPC, ξανασχεδιασμένη σε Mercator και αζιμουθιακή
+Quadrati (LoTW + QLog)	Τετράγωνα (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Πορτοκαλί = έγινε, πράσινο = LoTW, μπλε = QSL, γκρι = επιβεβαιωμένο σε όλες τις μπάντες 80-10 m (εκτός 60 m)
+Solo confermati	Μόνο επιβεβαιωμένα
+Solo EME (PROP__MODE)	Μόνο EME (PROP__MODE)
+Scarica da LoTW…	Λήψη από το LoTW…
+Apri ADIF…	Άνοιγμα ADIF…
+QSO del log QLog	QSO του ημερολογίου QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Διαβάζει το qlog.db (αντίγραφο μόνο για ανάγνωση): πράσινα τετραγωνάκια = LoTW, μπλε = QSL, πορτοκαλί = έγινε
+qlog.db: posizione standard di QLog	qlog.db: τυπική θέση του QLog
+Fonti degli spot	Πηγές των spot
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, συν το ιστορικό της τελευταίας ώρας μέσω HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net θύρες 7000 (CW/RTTY) και 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (cluster telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spot του PSKReporter σε μορφή cluster
+DXMAPS (2° cluster)	DXMAPS (2ο cluster)
+Rete skimmer	Δίκτυο skimmer
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Στέλνει set/skimmer (ή set/noskimmer) στο δεύτερο cluster
+Decodifiche UDP (WSJT-X/MSHV)	Αποκωδικοποιήσεις UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	Θύρα UDP και αναμετάδοση στις Ρυθμίσεις
+Tema	Θέμα
+Chiaro (YA-NEC)	Ανοιχτό (YA-NEC)
+Notte	Νύχτα
+YA-PROP — impostazioni	YA-PROP — ρυθμίσεις
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	Αναπήδηση UDP: προωθεί τα πακέτα και επιστρέφει τις απαντήσεις
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	προαιρετικά: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Αποκωδικοποιήσεις UDP (πρωτόκολλο WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Λήψη: ακρόαση σε
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Για διεύθυνση multicast (π.χ. 224.0.0.1) το YA-PROP εντάσσεται στην ομάδα· με 127.0.0.1 η θύρα δεν μπορεί να είναι ίδια με άλλου προγράμματος σε ακρόαση.
+Ritrasmissione: verso	Αναμετάδοση: προς
+Altre destinazioni	Άλλοι προορισμοί
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Ο κύριος προορισμός είναι συνήθως το QLog· στους άλλους μπορείτε να προσθέσετε host:port χωρισμένα με κόμμα (GridTracker, JTAlert). Τα πακέτα περνούν αμετάβλητα, μαζί με τα καταγεγραμμένα QSO, οπότε το QLog καταγράφει μόνο του το QSO· οι απαντήσεις (διπλό κλικ, επισημάνσεις) επιστρέφουν στο ψηφιακό πρόγραμμα. Στο QLog ορίστε ως θύρα WSJT-X την ίδια θύρα αναμετάδοσης.
+Log di QLog	Ημερολόγιο QLog
+Sfoglia…	Αναζήτηση…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Κενό = τυπική θέση του QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Το αρχείο του QLog δεν αλλάζει ποτέ: διαβάζεται αντίγραφο.
+Aggiornamento automatico	Αυτόματη ενημέρωση
+Controlla adesso	Έλεγχος τώρα
+Lingua	Γλώσσα
+La nuova lingua vale dal prossimo avvio del programma.	Η νέα γλώσσα ισχύει από την επόμενη εκκίνηση του προγράμματος.
+Salva	Αποθήκευση
+Annulla	Άκυρο
+Scarica da LoTW	Λήψη από το LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Απομνημόνευση ονόματος χρήστη (ο κωδικός δεν αποθηκεύεται ποτέ)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Λαμβάνονται όλα τα QSO που έχουν ανέβει στο LoTW, με τις λεπτομέρειες των επιβεβαιώσεων (locator του ανταποκριτή). Με μεγάλα ημερολόγια το LoTW μπορεί να χρειαστεί μερικά λεπτά.
+Nome utente LoTW	Όνομα χρήστη LoTW
+Password LoTW	Κωδικός LoTW
+Solo nominativo (facoltativo)	Μόνο διακριτικό (προαιρετικό)
+Scarica	Λήψη
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spot ενός διακριτικού, LoTW, QLog και αποκωδικοποιήσεις UDP σε χάρτη με επίπεδα
+Contatti	Επικοινωνία
+Sostieni il progetto: ko-fi.com/ic8tem	Υποστηρίξτε το έργο: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Ευχαριστίες (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Τα δεδομένα μένουν δίπλα στο πρόγραμμα (YA-PROP.ini, CALL3.TXT, φάκελος Dati): τίποτα στο AppData. Ο κωδικός του LoTW δεν αποθηκεύεται ποτέ.
+Chiudi	Κλείσιμο
+YA-PROP — avvio	YA-PROP — εκκίνηση
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spot, LoTW, QLog και αποκωδικοποιήσεις στον χάρτη — Costantino IC8TEM
+Nominativo	Διακριτικό κλήσης
+Locatore (6 caratteri)	Locator (6 χαρακτήρες)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Ο locator είναι το κέντρο του αζιμουθιακού χάρτη και χρησιμεύει για τον υπολογισμό απόστασης και αζιμουθίου κάθε spot.
+Avvia	Εκκίνηση
+Esci	Έξοδος
+Stazioni che tu ricevi: bordo viola	Σταθμοί που λαμβάνετε: μωβ περίγραμμα
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Αποκωδικοποιήσεις WSJT-X/JTDX/MSHV μέσω UDP: οβάλ σύννεφο
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: καμπύλες MUF(3000) ή foF2
+Solo EME (PROP_MODE)	Μόνο EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Διαβάζει το qlog.db (αντίγραφο μόνο για ανάγνωση)
+Ricezione su	Λήψη σε
+Ritrasmetti a	Αναμετάδοση προς
+Altre (facolt.)	Άλλοι (προαιρ.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Ο κύριος προορισμός είναι συνήθως το QLog· στους άλλους host:port χωρισμένα με κόμμα (GridTracker, JTAlert). Περνούν και τα καταγεγραμμένα QSO, οπότε το QLog καταγράφει μόνο του το QSO· οι απαντήσεις επιστρέφουν στο ψηφιακό πρόγραμμα. Στο QLog ορίστε ως θύρα WSJT-X τη θύρα αναμετάδοσης.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Κενό = τυπική θέση του QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Διαβάζεται αντίγραφο: το αρχείο του QLog δεν αλλάζει ποτέ.
+Nome utente LoTW:	Όνομα χρήστη LoTW:
+Password LoTW:	Κωδικός LoTW:
+Solo nominativo (facoltativo):	Μόνο διακριτικό (προαιρετικό):
+Mi sentono	Με ακούν
+Sento io	Ακούω
+Mie decodifiche (UDP)	Οι αποκωδικοποιήσεις μου (UDP)
+mi sentono	με ακούν
+sento io	ακούω
+mie decodifiche (UDP)	οι αποκωδικοποιήσεις μου (UDP)
+lavorato	έγινε
+tutte 80-10 m	όλες 80-10 m
+non ancora controllato	δεν ελέγχθηκε ακόμα
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: ροή MQTT (mqtt.pskreporter.info) και διεπαφή HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): spot του PSKReporter σε μορφή cluster
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: δεύτερο cluster με δίκτυο skimmer (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: χάρτες διάδοσης MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: μοντέλο OVATION Prime του σελαϊκού οβάλ
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): αναφορά ADIF των επιβεβαιώσεων
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: δομή της βάσης qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	Πρωτόκολλο UDP του WSJT-X (K1JT και WSJT Development Group)· JTDX· MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), EME CALL3 του W7GJ, grid_data.bin του JTDX, βάσεις MSHV-IC8TEM και LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: αναζήτηση locator κατά διακριτικό (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): προθέματα και χώρες DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: ακτογραμμές και σύνορα (δημόσιος τομέας)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Κώδικας από το LIVETROPOVHF και το LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: το αρχείο δεν βρέθηκε
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	λείπει το πρόγραμμα οδήγησης Microsoft Access (Access Database Engine) για αυτή την έκδοση των Windows
+i database Access si leggono solo su Windows	οι βάσεις Access διαβάζονται μόνο στα Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	λείπει το πρόγραμμα οδήγησης Microsoft Access 64 bit (Microsoft Access Database Engine)
+: tabella del log non trovata	: ο πίνακας του ημερολογίου δεν βρέθηκε
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: γράψε διεύθυνση, κλειδί API και αριθμό σταθμού
+QRZ: manca la chiave API del logbook	QRZ: λείπει το κλειδί API του ημερολογίου
+risposta non valida	μη έγκυρη απάντηση
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	η αποστολή QSO είναι ενεργή αλλά χωρίς προορισμό (DestinationIPs κενό)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	στέλνει το XML στη θύρα {0}, όπου το YA-PROP ακούει με το πρωτόκολλο WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	στέλνει το XML στη θύρα WSJT-X του QLog ({0}): το QLog δεν διαβάζει το XML του N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	στέλνει το XML στον δέκτη ADIF του QLog ({0}): εκεί το QLog περιμένει ADIF, όχι το XML του N1MM
+nessun programma ascolta sulla porta {0}	κανένα πρόγραμμα δεν ακούει στη θύρα {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	στο YA-PROP επέλεξες να απενεργοποιήσεις τις δευτερεύουσες αποστολές
+manda i QSO a 	στέλνει τα QSO στο 
+invio dei QSO spento	αποστολή QSO ανενεργή
+ (YA-PROP non lo tocca)	 (το YA-PROP δεν την αγγίζει)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε (στο κλείσιμο θα ξανάγραφε το αρχείο .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: η αποστολή QSO απενεργοποιήθηκε (αντίγραφο στο {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: αφαιρέθηκαν οι λάθος προορισμοί
+ e spento l'invio	 και απενεργοποιήθηκε η αποστολή
+ (copia in {0})	 (αντίγραφο στο {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — για διόρθωση διάλεξε στις Ρυθμίσεις «απενεργοποίησέ το» ή «στείλ' το στο» για το δευτερεύον UDP
+non leggibile: 	μη αναγνώσιμο: 
+ — 2° server UDP (ADIF)	 — 2ος διακομιστής UDP (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	αποστολή QSO ανενεργή (το YA-PROP δεν την αγγίζει)
+Verifica	Έλεγχος
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	δεν βρέθηκε κανένα πρόγραμμα (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — αποστολή ADIF «N1MM»
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	στέλνει το ADIF στη θύρα {0}, όπου το YA-PROP ακούει με το πρωτόκολλο WSJT-X: χρησιμοποίησε άλλη θύρα
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	στέλνει το ADIF στη θύρα WSJT-X του QLog ({0}): εκεί το QLog περιμένει το πρωτόκολλο WSJT-X, όχι ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	στέλνει το ADIF στο QLog ({0}) ενώ το QLog ήδη λαμβάνει το QSO από την αναμετάδοση του YA-PROP: κίνδυνος διπλών QSO
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	κανένα πρόγραμμα δεν ακούει στη θύρα {0} (ημερολόγιο κλειστό ή λάθος θύρα)
+in YA-PROP hai scelto di mandarla a {0}:{1}	στο YA-PROP επέλεξες να το στέλνεις στο {0}:{1}
+in YA-PROP hai scelto di spegnerla	στο YA-PROP επέλεξες να το απενεργοποιήσεις
+ADIF a {0}:{1}	ADIF στο {0}:{1}
+spenta	ανενεργό
+ (YA-PROP non la tocca)	 (το YA-PROP δεν το αγγίζει)
+: è aperto, chiudilo e riprova	: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε
+: ADIF verso {0}:{1}	: ADIF προς {0}:{1}
+: UDP secondaria spenta	: το δευτερεύον UDP απενεργοποιήθηκε
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — για διόρθωση διάλεξε στις Ρυθμίσεις τον προορισμό του δευτερεύοντος UDP (τώρα: μόνο προειδοποιήσεις)
+manda a {0} invece di {1}	στέλνει στο {0} αντί για {1}
+porta {0} invece di {1}	θύρα {0} αντί για {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	«Αποδοχή αιτημάτων UDP» ανενεργό (οι απαντήσεις του QLog και των άλλων αγνοούνται)
+{0} altre configurazioni con un'altra porta	{0} άλλες ρυθμίσεις με άλλη θύρα
+manda a {0}, richieste UDP accettate	στέλνει στο {0}, αιτήματα UDP αποδεκτά
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε (στο κλείσιμο θα ξανάγραφε τις ρυθμίσεις του)
+{0}: corretto (copia in {1})	{0}: διορθώθηκε (αντίγραφο στο {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	«Enable Decoded Text» ανενεργό (το YA-PROP δεν βλέπει τις αποκωδικοποιήσεις)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	«Enable Logged QSO» ανενεργό (τα QSO δεν φτάνουν στο QLog)
+manda a {0} decodifiche e QSO	στέλνει αποκωδικοποιήσεις και QSO στο {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε (στο κλείσιμο θα ξανάγραφε τις ρυθμίσεις του)
+invio UDP dei QSO spento	αποστολή QSO μέσω UDP ανενεργή
+manda i QSO a {0}	στέλνει τα QSO στο {0}
+server UDP primario spento	κύριος διακομιστής UDP ανενεργός
+"Accetta richieste UDP" spento	«Αποδοχή αιτημάτων UDP» ανενεργό
+Aurora: è aperta, chiudila e riprova	Aurora: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε
+Aurora: corretta (copia in {0})	Aurora: διορθώθηκε (αντίγραφο στο {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	στο YA-PROP η αναμετάδοση UDP είναι ανενεργή: ενεργοποίησέ τη στις Ρυθμίσεις, αλλιώς στο QLog δεν φτάνει τίποτα
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	ακούει στη {0}, την ίδια θύρα με το YA-PROP: τα δύο προγράμματα κλέβουν το ένα τα πακέτα του άλλου
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	ακούει στη {0}, αλλά το YA-PROP αναμεταδίδει στη {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	ακούει στη {0}, όπου αναμεταδίδει το YA-PROP
+QLog: è aperto, chiudilo e riprova	QLog: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: τώρα ακούει στη {0} (αντίγραφο στο {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — ενεργοποίησε και την αναμετάδοση UDP στο YA-PROP
+Porta	Θύρα
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	κάποιος ακούει στη θύρα αναμετάδοσης (συνήθως το QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	κανένα πρόγραμμα δεν ακούει στη θύρα αναμετάδοσης: άνοιξε το QLog ή έλεγξε τη θύρα του
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	η θύρα UDP {0} είναι ήδη κατειλημμένη (ίσως από το QLog ή το GridTracker): βάλε εκείνο το πρόγραμμα σε άλλη θύρα, π.χ. 2238, και πρόσθεσέ τη στις προωθήσεις
+l'inoltro non può puntare alla porta d'ascolto 	η προώθηση δεν μπορεί να δείχνει στη θύρα ακρόασης 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Έλεγχος κατά την εκκίνηση των ρυθμίσεων UDP των άλλων προγραμμάτων
+Verifica UDP…	Έλεγχος UDP…
+non toccarla, solo avvisi	μην το αγγίζεις, μόνο προειδοποιήσεις
+mandala a	στείλ' το στο
+spegnila	απενεργοποίησέ το
+UDP secondaria (ADIF)	Δευτερεύον UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Μεταφέρει μόνο το ADIF των QSO σε άλλο ημερολόγιο (Log4OM, N1MM, HRD…). Από προεπιλογή το YA-PROP δεν το αγγίζει και επισημαίνει μόνο τις παραπλανητικές επιλογές.
+Altri log di stazione	Άλλα ημερολόγια σταθμού
+Aggiungi file…	Προσθήκη αρχείου…
+Log di stazione	Ημερολόγια σταθμού
+Trova i log sul computer	Εύρεση ημερολογίων στον υπολογιστή
+Nessun log trovato nelle cartelle abituali.	Δεν βρέθηκε ημερολόγιο στους συνηθισμένους φακέλους.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Ένα ανά γραμμή (# = ανενεργό): αρχεία ADIF, Cabrillo, SQLite ή Access, ή mysql:, wavelog:, qrz:. Τα αρχεία ξαναδιαβάζονται όταν αλλάζουν, τα διαδικτυακά ημερολόγια κάθε 30 λεπτά. Τα αρχεία άλλων προγραμμάτων δεν αλλάζουν ποτέ.
+Porta della UDP secondaria non valida.	Μη έγκυρη θύρα δευτερεύοντος UDP.
+YA-PROP — verifica UDP	YA-PROP — έλεγχος UDP
+YA-PROP ascolta su {0}:{1}	Το YA-PROP ακούει στο {0}:{1}
+ e ritrasmette a {0}:{1}	 και αναμεταδίδει στο {0}:{1}
+ (rimbalzo UDP spento)	 (αναμετάδοση UDP ανενεργή)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	Η «Διόρθωση» γράφει αυτές τις τιμές στα κλειστά προγράμματα, αφού αντιγράψει τις ρυθμίσεις τους στον φάκελο Dati\copie-impostazioni. Τα ανοιχτά προγράμματα πρέπει πρώτα να κλείσουν: στο κλείσιμο ξαναγράφουν τις ρυθμίσεις τους.
+Controllo in corso…	Έλεγχος σε εξέλιξη…
+aperto	ανοιχτό
+QSO dei log (QLog e altri)	QSO από τα ημερολόγια (QLog και άλλα)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Διαβάζει το qlog.db και τα άλλα ημερολόγια που επιλέχθηκαν στις Ρυθμίσεις (αντίγραφα μόνο για ανάγνωση): πράσινα τετράγωνα = LoTW, μπλε = QSL, πορτοκαλί = πραγματοποιήθηκε
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Διαβάζει το qlog.db και τα άλλα ημερολόγια που επιλέχθηκαν στις Ρυθμίσεις (αντίγραφα μόνο για ανάγνωση)
+Quadrati (LoTW + log)	Τετράγωνα (LoTW + ημερολόγια)
+Correggi	Διόρθωση
+Ricontrolla	Νέος έλεγχος
+Log (ADIF, Cabrillo, SQLite, Access)	Ημερολόγιο (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: τώρα ακούει στη {0} (αντίγραφο στο {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Σε 1 ώρα εδώ δύει ο ήλιος (στις {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Εδώ ο ήλιος ανέτειλε πριν από 1 ώρα (στις {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Τερματιστής: εδώ ο ήλιος ανατέλλει ή δύει τώρα
+quadrato nuovo {0}	νέο τετράγωνο {0}
+doppio clic: chiama la stazione	διπλό κλικ: κάλεσε τον σταθμό
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	κανένα ψηφιακό πρόγραμμα συνδεδεμένο μέσω UDP (WSJT-X, JTDX ή MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: στάλθηκε αίτημα κλήσης του {1}
+invio UDP non riuscito	η αποστολή UDP απέτυχε
+l'ascolto UDP è spento: accendilo nelle Impostazioni	η ακρόαση UDP είναι ανενεργή: ενεργοποίησέ τη στις Ρυθμίσεις
+Clic sul fumetto: traiettoria SP e LP	Κλικ σε συννεφάκι: διαδρομή SP και LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (σύντομη διαδρομή) προς {0}: αζιμούθιο {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (μακριά διαδρομή) προς {0}: αζιμούθιο {1:0}°, {2:N0} km
+manuale	χειροκίνητα
+manuale, indici in rete non raggiungibili	χειροκίνητα, οι δείκτες στο διαδίκτυο δεν είναι προσβάσιμοι
+Calcolo della previsione…	Υπολογισμός πρόγνωσης…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Κάνε κλικ σε ένα συννεφάκι στον χάρτη (ή γράψε έναν λοκάτορα επάνω) για την πρόγνωση προς αυτόν τον σταθμό.
+Errore nella previsione: 	Σφάλμα στην πρόγνωση: 
+lui trasmette, io ricevo	εκείνος εκπέμπει, εγώ λαμβάνω
+io trasmetto, lui riceve	εγώ εκπέμπω, εκείνος λαμβάνει
+via lunga (LP)	μακρύς δρόμος (LP)
+via corta (SP)	σύντομος δρόμος (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, αζιμούθιο {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	ενημέρωση…
+isotropa	ισοτροπική
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Μήνας {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, απαιτούμενο SNR {6} dB (2500 Hz)   ·   θόρυβος {7}   ·   κεραία: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} και διαδρομή σε μεγάλα μαγνητικά πλάτη (έως {1:0}°): το μοντέλο δεν βλέπει την καταιγίδα, η πρόγνωση είναι αισιόδοξη.
+Migliore	Καλύτερη
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: αξιοπιστία {2:0}%, SNR {3} dB σε 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, τρόπος {7}, γωνία ανύψωσης {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · διορθωμένο κατά {0} dB με τα spot της τελευταίας ώρας
+Spot 60 min	Spot 60 λεπτά
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot την τελευταία ώρα ({2} με SNR WSJT), {3} σε διαδρομές που το μοντέλο έδινε κλειστές (αξιοπιστία κάτω από 10%). Ακούστηκε μείον πρόγνωση: {4} dB· διόρθωση στην τρέχουσα ώρα: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Μηχανή VOACAP (μεταφορά του DVOACAP σε C#, VE3NEA): μηνιαία διάμεσος του τρέχοντος μήνα, με το SSN που φαίνεται. Χρώμα = αξιοπιστία, αριθμός = διάμεσο SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Δεν προβλέπει Es, σκέδαση, σέλας, TEP ούτε την ενίσχυση στη greyline· δεν βλέπει τις τρέχουσες καταιγίδες και εκλάμψεις. Πλαίσιο = καλύτερη μπάντα της ώρας.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Τα spot της τελευταίας ώρας (ποιος με ακούει, ποιον ακούω) διορθώνουν τις ώρες γύρω από το τώρα: μπλε/κόκκινη τελεία = διόρθωση προς τα πάνω/κάτω. "!" = spot σε διαδρομές που δίνονταν κλειστές.
+file d'antenna troppo corto	το αρχείο κεραίας είναι πολύ μικρό
+tabella d'antenna incompleta	ο πίνακας κεραίας είναι ελλιπής
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	ο τύπος κεραίας {0} δεν υποστηρίζεται (μόνο 11, 13 και 14)
+Mappa	Χάρτης
+Propagazione (sperimentale)	Διάδοση (πειραματικό)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Λοκάτορας του σταθμού· κενό = ο σταθμός που επιλέχθηκε στον χάρτη
+Via corta (SP)	Σύντομος δρόμος (SP)
+Via lunga (LP)	Μακρύς δρόμος (LP)
+SNR richiesto (dB)	Απαιτούμενο SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR σε 2500 Hz, όπως στο WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Αυτόματο (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Χειροκίνητο SSN (χρησιμοποιείται και όταν οι δείκτες στο διαδίκτυο δεν είναι προσβάσιμοι)
+Correggi con gli spot	Διόρθωση με τα spot
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Συγκρίνει την πρόγνωση με τα spot της τελευταίας ώρας και διορθώνει τις ώρες γύρω από το τώρα
+Mia antenna	Η κεραία μου
+File VOACAP…	Αρχείο VOACAP…
+Rotativa (punta la stazione)	Περιστρεφόμενη (στοχεύει τον σταθμό)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Μόνο για αρχεία τύπου 13 (κέρδος ανά αζιμούθιο): απενεργοποιημένο = ισχύει η σταθερή κατεύθυνση δίπλα
+direzione fissa (°)	σταθερή κατεύθυνση (°)
+isotropa (0 dBi)	ισοτροπική (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Αρχείο κεραίας VOACAP (τύπος 11, 13 ή 14)
+Industriale	Βιομηχανικό
+Residenziale	Οικιστικό
+Rurale	Αγροτικό
+Isolato	Απομονωμένο
+Verso	Προς
+locatore	λοκάτορας
+Io trasmetto	Εγώ εκπέμπω
+Io ricevo	Εγώ λαμβάνω
+Modo	Τρόπος
+Potenza (W)	Ισχύς (W)
+Rumore	Θόρυβος
+Manuale	Χειροκίνητα
+Isotropa	Ισοτροπική
+Ricalcola	Επανυπολογισμός
+⚠ terreno non disponibile ({0})	⚠ το ανάγλυφο δεν είναι διαθέσιμο ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} σε {1:0} m πάνω από το πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Ανάγλυφο προς τον σταθμό: βάση {0:0} m υψόμετρο, ορίζοντας {1:0.0}°   ·   πρώτος λοβός: {2}
+ · mia antenna {0} dBi a quell'angolo	 · η κεραία μου {0} dBi σε αυτή τη γωνία
+mare (nessuna mattonella)	θάλασσα (χωρίς πλακίδιο)
+Terreno reale (HFTA, Copernicus GLO-30)	Πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Γωνίες αναχώρησης από την πραγματική θέση: ο υπολογισμός εδάφους του YA-NEC (όπως το HFTA) στο προφίλ Copernicus GLO-30 προς τον σταθμό· αντικαθιστά το αρχείο VOACAP
+altezza sul suolo (m)	ύψος πάνω από το έδαφος (m)
+locatore preciso dell'antenna	ακριβής λοκάτορας της κεραίας
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Λοκάτορας 8 ή 10 χαρακτήρων (π.χ. JN70CN83CL): εδώ ξεκινά το προφίλ του εδάφους· κενό = ο λοκάτορας του σταθμού
+Esporta per voacapl…	Εξαγωγή για voacapl…
+Prima scegli una stazione o scrivi un locatore.	Πρώτα διάλεξε σταθμό ή γράψε λοκάτορα.
+Esporta il file d'ingresso per voacapl / VOACAP	Εξαγωγή αρχείου εισόδου για voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Αποθηκεύτηκαν {0} (voacapl: στο itshfbc/run, μετά voacapl ~/itshfbc) και {1} (VOACAP για Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Αντίγραψε το αρχείο κεραίας στο itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Το πραγματικό ανάγλυφο δεν περνά στο VOACAP: εκεί η κεραία είναι ισοτροπική.
+Dipolo	Δίπολο
+Yagi 2 el.	Yagi 2 στοιχ.
+Yagi 3 el.	Yagi 3 στοιχ.
+Yagi 4 el.	Yagi 4 στοιχ.
+Yagi 5 el.	Yagi 5 στοιχ.
+Yagi 6 el.	Yagi 6 στοιχ.
+Grandezza {0} %	Μέγεθος {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Μέγεθος της διεπαφής και των κειμένων του χάρτη, από 80 έως 150 %. Αποθηκεύεται στο YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	η έκδοση {0} κατέβηκε και ελέγχθηκε (έγκυρη υπογραφή): έτοιμη για εγκατάσταση
+il setup scaricato è cambiato: scartato	το πρόγραμμα εγκατάστασης που κατέβηκε άλλαξε: απορρίφθηκε
+installazione avviata: {0}	η εγκατάσταση ξεκίνησε: {0}
+il setup non è partito: {0}	το πρόγραμμα εγκατάστασης δεν ξεκίνησε: {0}
+Installa adesso	Εγκατάσταση τώρα
+Più tardi	Αργότερα
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	Η έκδοση {0} του YA-PROP είναι έτοιμη (πρόγραμμα εγκατάστασης κατέβηκε και ελέγχθηκε με την υπογραφή).\nΝα κλείσω το YA-PROP και να την εγκαταστήσω τώρα; Ρυθμίσεις και δεδομένα διατηρούνται.
+file VOACAP	αρχείο VOACAP
+{0} a terra	{0} στο έδαφος
+{0} a {1:0} m	{0} στα {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	πάνω στο πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
+le verticali	οι κατακόρυφες
+su {0}	σε {0}
+Primo lobo della mia antenna verso la stazione: {0}	Πρώτος λοβός της κεραίας μου προς τον σταθμό: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Ύψος από το έδαφος: του κέντρου (δίπολο, Yagi, Moxon, βρόχος), της κορυφής (ανεστραμμένο V) ή της βάσης (κατακόρυφες, 0 = στο έδαφος με ακτινικά)
+Per banda…	Ανά μπάντα…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Για κατευθυντικές κεραίες: όταν είναι κλειστό, ισχύει η σταθερή κατεύθυνση που γράφεται δίπλα
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Γωνίες εκπομπής από την πραγματική θέση: ο υπολογισμός ανάγλυφου του YA-NEC (όπως το HFTA) στο προφίλ Copernicus GLO-30 προς τον σταθμό, για οριζόντιες κεραίες
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Αντιγράψτε το {0} (η κεραία μου προς αυτόν τον σταθμό, τύπος 14) στο itshfbc/antennas/user.
+nessun file scelto	δεν επιλέχθηκε αρχείο
+antenne per banda	κεραίες ανά μπάντα
+Antenne per banda	Κεραίες ανά μπάντα
+come la mia antenna	όπως η κεραία μου
+Tutte come la mia antenna	Όλες όπως η κεραία μου
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Κάθε κεραία θεωρείται συντονισμένη στη μπάντα της. Το αρχείο VOACAP είναι αυτό που επιλέχθηκε με το «Αρχείο VOACAP…»· το έδαφος, η κατεύθυνση και το πραγματικό ανάγλυφο ισχύουν για όλες.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Έτοιμες κεραίες υπολογισμένες πάνω από το επιλεγμένο έδαφος (ή το πραγματικό ανάγλυφο), αρχείο κεραίας VOACAP ή ισοτροπική. Οι Yagi χρησιμοποιούν ρεύματα από αμοιβαίες σύνθετες αντιστάσεις· οι Moxon, quad και delta είναι απλοποιημένα μοντέλα.
+altezza (m)	ύψος (m)
+V invertita	Ανεστραμμένο V
+Verticale λ/4	Κατακόρυφη λ/4
+Verticale 5/8 λ	Κατακόρυφη 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 στ.)
+Delta loop	Delta loop
+File VOACAP	Αρχείο VOACAP
+Mare	Θάλασσα
+Suolo buono	Καλό έδαφος
+Suolo medio	Μέτριο έδαφος
+Suolo scarso	Φτωχό έδαφος
+ultimo dato {0}	τελευταία δεδομένα {0}
+Copertura VOACAP: calcolo in corso…	Κάλυψη VOACAP: υπολογίζεται…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Κάλυψη VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: προβλεπόμενο SNR όπου φτάνει τα {5} dB
+antenna di VOACAP	κεραία VOACAP
+antenna di VOACAP non scelta	δεν επιλέχθηκε κεραία VOACAP
+Previsti aperti	Προβλεπόμενα ανοιχτά
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Το μοντέλο έδινε ανοιχτά {0} από {1} spot ({2:0}%)· μέσο απόλυτο σφάλμα {3:0.0} dB. Κάθε ώρα τα στοιχεία πάνε στο Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	έκδοση ανάπτυξης: ο αυτόματος έλεγχος είναι κλειστός (μπορεί να γίνει με το χέρι)
+controllo non riuscito: {0}	ο έλεγχος απέτυχε: {0}
+GitHub non risponde ({0}): riprovo alle {1}	Το GitHub δεν απαντά ({0}): νέα προσπάθεια στις {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Ανοίγει ξανά αμέσως τις συνδέσεις με PSKReporter, RBN και τα cluster (ξαναδοκιμάζουν και μόνες τους κάθε 5 δευτερόλεπτα)
+Copertura VOACAP (banda in alto, ora attuale)	Κάλυψη VOACAP (μπάντα επάνω, τρέχουσα ώρα)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR που προβλέπει το VOACAP από τον σταθμό μου προς όλο τον κόσμο (ή προς εμένα, αν στην καρτέλα Διάδοση λαμβάνω εγώ), με τις ρυθμίσεις της καρτέλας Διάδοση: τρόπος, ισχύς, κεραία, θόρυβος. Χρώματα όπως οι φούσκες· χωρίς χρώμα όπου δεν φτάνει το απαιτούμενο SNR. Μπάντα: αυτή που επιλέχθηκε επάνω (20 m αν όλες).
+Antenne di VOACAP…	Κεραίες VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Οι κεραίες που έρχονται με το VOACAP (φάκελοι default και samples του itshfbc/antennas): κουρτίνες CCIR, ρόμβοι, log-periodic, κατακόρυφες, δίπολα, Yagi… υπολογισμένες με τις ρουτίνες του voacapl για κάθε MHz από 2 έως 30
+scegli l'antenna di VOACAP	επιλέξτε την κεραία VOACAP
+Antenna di VOACAP	Κεραία VOACAP
+Riconnetti	Επανασύνδεση

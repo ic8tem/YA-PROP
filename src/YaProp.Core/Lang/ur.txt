@@ -1,0 +1,450 @@
+# YA-PROP — ur — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — اپ ڈیٹ
+Apri file ADIF del log	لاگ کی ADIF فائل کھولیں
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP کا ورژن {0} انسٹال ہو گیا ہے۔\nیہ پروگرام کے اگلی بار شروع ہونے پر نافذ ہو گا۔
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   اگلا اپ ڈیٹ {1} میں
+Database di QLog (qlog.db)	QLog ڈیٹا بیس (qlog.db)
+Porta UDP non valida.	غلط UDP پورٹ۔
+Indirizzo d'ascolto non valido.	غلط سننے کا پتا۔
+Porta di ritrasmissione non valida.	غلط آگے بھیجنے کا پورٹ۔
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	آگے بھیجنے کا پورٹ وصولی کے پورٹ سے مختلف ہونا چاہیے۔
+Inserisci nome utente e password di LoTW.	LoTW کا صارف نام اور پاس ورڈ درج کریں۔
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	GitHub سے خودکار اپ ڈیٹ (ہر {0} منٹ)
+Stato: {0}	حالت: {0}
+Ritrasmissione: {0}	آگے بھیجنا: {0}
+Errore di collegamento: {0}	کنکشن کی خرابی: {0}
+Nominativo non valido.	غلط کال سائن۔
+Il locatore deve avere 6 caratteri, es. JN70cn.	لوکیٹر 6 حروف کا ہونا چاہیے، مثلاً JN70cn۔
+Opacità	غیر شفافیت
+Banda scelta in alto	اوپر منتخب بینڈ
+Tutte le bande	تمام بینڈ
+UHF e oltre	UHF اور اوپر
+Tutti i file	تمام فائلیں
+nessuna stazione	کوئی اسٹیشن نہیں
+Fonti:	ذرائع:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	کوئی QSO نہیں (LoTW سے ڈاؤن لوڈ کریں، ADIF کھولیں یا QLog آن کریں)
+confermato su tutte le bande 80-10 m	تمام بینڈ 80-10 m پر تصدیق شدہ
+confermato LoTW	LoTW پر تصدیق شدہ
+confermato con QSL	QSL سے تصدیق شدہ
+lavorato, non confermato	رابطہ ہوا، تصدیق نہیں
+posizione del paese (cty.dat)	ملک کا مقام (cty.dat)
+Mi sente	مجھے سنتا ہے
+Sento	میں سنتا ہوں
+posizione da CALL3.TXT	CALL3.TXT سے مقام
+Mia decodifica	میری ڈی کوڈ
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: شور سے اوپر dB)
+{0} stazioni · {1} quadrati · {2} paesi	{0} اسٹیشن · {1} مربع · {2} ممالک
+più lontana: {0} {1:N0} km	سب سے دور: {0} {1:N0} km
+migliore: {0} {1}	بہترین: {0} {1}
+Statistiche · {0} · ultimi {1}	اعداد و شمار · {0} · آخری {1}
+Quadrati · {0}	مربع · {0}
+lavorati {0} · confermati {1} ({2:0}%)	رابطے {0} · تصدیق شدہ {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · صرف QSL {1} · غیر تصدیق شدہ {2}
+confermati su tutte le bande 80-10 m: {0}	تمام بینڈ 80-10 m پر تصدیق شدہ: {0}
+Aggiornato {0:HH:mm} UTC	{0:HH:mm} UTC پر اپ ڈیٹ
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G آئنوسونڈ {0}: {1} {2:0.0} MHz (اعتبار {3:0.00})
+spento durante le prove automatiche	خودکار جانچ کے دوران بند
+spento nelle Impostazioni	ترتیبات میں بند
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	بند: پروگرام کے فولڈر میں لکھا نہیں جا سکتا (ہاتھ سے اپ ڈیٹ کریں)
+gestito da un'altra finestra di YA-PROP già aperta	پہلے سے کھلی دوسری YA-PROP ونڈو سنبھال رہی ہے
+pacchetto troppo grande, non si scarica	پیکیج بہت بڑا ہے، ڈاؤن لوڈ نہیں ہو گا
+pacchetto tar.gz non gestito su questa piattaforma	اس پلیٹ فارم پر tar.gz پیکیج معاون نہیں
+nessuna versione pubblicata su {0}	{0} پر کوئی ورژن شائع نہیں ہوا
+versione pubblicata non leggibile: {0}	شائع شدہ ورژن پڑھا نہیں جا سکتا: {0}
+hai già l'ultima versione ({0})	آپ کے پاس پہلے سے تازہ ترین ورژن ہے ({0})
+aggiornato: l'ultima versione è la {0} ({1})	تازہ: تازہ ترین ورژن {0} ہے ({1})
+versione {0} disponibile su {1}	ورژن {0} {1} پر دستیاب
+versione {0} pubblicata, ma senza il pacchetto {1}	ورژن {0} شائع ہوا، مگر پیکیج {1} کے بغیر
+versione {0}: mancano impronta o firma del pacchetto, non si installa	ورژن {0}: پیکیج کا فنگر پرنٹ یا دستخط موجود نہیں، انسٹال نہیں ہو گا
+scarico la versione {0} ({1})	ورژن {0} ڈاؤن لوڈ ہو رہا ہے ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	ورژن {0}: SHA-256 فنگر پرنٹ مختلف، پیکیج مسترد
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	ورژن {0}: دستخط غلط، پیکیج مسترد
+controllo non riuscito: {0} (riprovo fra {1} minuti)	جانچ ناکام: {0} ({1} منٹ بعد دوبارہ کوشش)
+aggiornato da {0} a {1} il {2}	{0} سے {1} میں اپ ڈیٹ، {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	ورژن {0} انسٹال: YA-PROP کے اگلی بار شروع ہونے پر نافذ ہو گا
+installazione della {0} non riuscita, rimessa la {1}: {2}	{0} کی تنصیب ناکام، {1} بحال: {2}
+LoTW (copia salvata)	LoTW (محفوظ نقل)
+Collegamento a LoTW in corso…	LoTW سے جڑ رہا ہے…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW نے رسائی مسترد کر دی: صارف نام اور پاس ورڈ جانچیں۔
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	LoTW سے غیر متوقع جواب (ADIF فائل نہیں)۔ بعد میں دوبارہ کوشش کریں۔
+Il file ricevuto da LoTW sembra incompleto. Riprova.	LoTW سے موصول فائل نامکمل لگتی ہے۔ دوبارہ کوشش کریں۔
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO پڑھے گئے، کل {2}
+Ricezione dati da LoTW: {0:N0} kB…	LoTW سے ڈیٹا موصول ہو رہا ہے: {0:N0} kB…
+tutte le bande	تمام بینڈ
+{0} mi sentono · {1} sento · {2} decodifiche	{0} مجھے سنتے ہیں · {1} میں سنتا ہوں · {2} ڈی کوڈ
+G7VRD in coda {0}	G7VRD قطار میں {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} آگے بھیجنا {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} خطوط، {2} آئنوسونڈ
+Aurora NOAA: previsione {0}	NOAA قطبی روشنی: پیش گوئی {0}
+Proiezione	تصویر کشی
+Mercatore	مرکیٹر
+Azimutale	سمتی
+Aggiornamento	اپ ڈیٹ
+Banda	بینڈ
+Tutte	تمام
+Spot degli ultimi	آخری اسپاٹ
+Aggiorna ora	ابھی اپ ڈیٹ کریں
+Vista intera	مکمل منظر
+Impostazioni	ترتیبات
+Livelli della mappa	نقشے کی تہیں
+Statistiche (in alto a destra)	اعداد و شمار (اوپر دائیں)
+Chi mi sente (spot)	مجھے کون سنتا ہے (اسپاٹ)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	آپ کا سگنل وصول کرنے والے اسٹیشن: SNR والا غبارہ، نیلا کنارہ
+Chi sento io (spot)	میں کسے سنتا ہوں (اسپاٹ)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	جو اسٹیشن آپ وصول کرتے ہیں (PSKReporter، آپ کا RBN اسکمر): بنفشی کنارہ
+Le mie decodifiche (UDP)	میری ڈی کوڈ (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP سے موصول WSJT-X/JTDX/MSHV ڈی کوڈ: بیضوی بادل
+Nominativo nei fumetti	غباروں میں کال سائن
+Percorsi (cerchio massimo)	راستے (عظیم دائرہ)
+Griglia Maidenhead	Maidenhead گرڈ
+Greyline (giorno/notte)	گرے لائن (دن/رات)
+Propagazione KC2G	KC2G پھیلاؤ
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) یا foF2 کے خطوط اور آئنوسونڈ کی قدریں
+Aurora NOAA (OVATION)	NOAA قطبی روشنی (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC کی قطبی روشنی کا امکان، مرکیٹر اور سمتی میں دوبارہ بنایا گیا
+Quadrati (LoTW + QLog)	مربع (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	نارنجی = رابطہ، سبز = LoTW، نیلا = QSL، سرمئی = تمام بینڈ 80-10 m پر تصدیق شدہ (60 m کے سوا)
+Solo confermati	صرف تصدیق شدہ
+Solo EME (PROP__MODE)	صرف EME (PROP__MODE)
+Scarica da LoTW…	LoTW سے ڈاؤن لوڈ…
+Apri ADIF…	ADIF کھولیں…
+QSO del log QLog	QLog لاگ کے QSO
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db پڑھتا ہے (صرف پڑھنے کی نقل): سبز مربع = LoTW، نیلے = QSL، نارنجی = رابطہ
+qlog.db: posizione standard di QLog	qlog.db: QLog کا معیاری مقام
+Fonti degli spot	اسپاٹ کے ذرائع
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info، ساتھ HTTP سے آخری گھنٹے کی تاریخ
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net پورٹ 7000 (CW/RTTY) اور 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnet کلسٹر)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500، کلسٹر شکل میں PSKReporter اسپاٹ
+DXMAPS (2° cluster)	DXMAPS (دوسرا کلسٹر)
+Rete skimmer	اسکمر نیٹ ورک
+Invia set/skimmer (o set/noskimmer) al secondo cluster	دوسرے کلسٹر کو set/skimmer (یا set/noskimmer) بھیجتا ہے
+Decodifiche UDP (WSJT-X/MSHV)	UDP ڈی کوڈ (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP پورٹ اور آگے بھیجنا ترتیبات میں
+Tema	تھیم
+Chiaro (YA-NEC)	ہلکا (YA-NEC)
+Notte	رات
+YA-PROP — impostazioni	YA-PROP — ترتیبات
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP ریلے: پیکٹ آگے بھیجتا ہے اور جواب واپس لاتا ہے
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	اختیاری: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP ڈی کوڈ (WSJT-X پروٹوکول: WSJT-X، JTDX، MSHV)
+Ricezione: ascolta su	وصولی: یہاں سنیں
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	ملٹی کاسٹ پتے (مثلاً 224.0.0.1) کے لیے YA-PROP گروپ میں شامل ہوتا ہے؛ 127.0.0.1 کے ساتھ پورٹ کسی دوسرے سننے والے پروگرام جیسا نہیں ہو سکتا۔
+Ritrasmissione: verso	آگے بھیجنا: اس طرف
+Altre destinazioni	دیگر منزلیں
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	اصل منزل عموماً QLog ہے؛ دوسری منزلوں میں آپ کوما سے الگ host:port شامل کر سکتے ہیں (GridTracker، JTAlert)۔ پیکٹ بغیر تبدیلی گزرتے ہیں، درج QSO سمیت، اس لیے QLog خود QSO درج کرتا ہے؛ جواب (ڈبل کلک، نمایاں) ڈیجیٹل پروگرام میں لوٹتے ہیں۔ QLog میں WSJT-X پورٹ وہی آگے بھیجنے کا پورٹ رکھیں۔
+Log di QLog	QLog لاگ
+Sfoglia…	براؤز…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	خالی = QLog کا معیاری مقام (%LOCALAPPDATA%\hamradio\QLog\qlog.db)۔ QLog فائل کبھی تبدیل نہیں ہوتی: ایک نقل پڑھی جاتی ہے۔
+Aggiornamento automatico	خودکار اپ ڈیٹ
+Controlla adesso	ابھی جانچیں
+Lingua	زبان
+La nuova lingua vale dal prossimo avvio del programma.	نئی زبان پروگرام کے اگلی بار شروع ہونے سے نافذ ہو گی۔
+Salva	محفوظ کریں
+Annulla	منسوخ
+Scarica da LoTW	LoTW سے ڈاؤن لوڈ
+Ricorda il nome utente (la password non viene mai salvata)	صارف نام یاد رکھیں (پاس ورڈ کبھی محفوظ نہیں ہوتا)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	LoTW پر اپ لوڈ تمام QSO تصدیق کی تفصیلات (دوسرے اسٹیشن کا لوکیٹر) کے ساتھ ڈاؤن لوڈ ہوتے ہیں۔ بڑے لاگ میں LoTW کو چند منٹ لگ سکتے ہیں۔
+Nome utente LoTW	LoTW صارف نام
+Password LoTW	LoTW پاس ورڈ
+Solo nominativo (facoltativo)	صرف کال سائن (اختیاری)
+Scarica	ڈاؤن لوڈ
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	کال سائن کے اسپاٹ، LoTW، QLog اور UDP ڈی کوڈ تہوں والے نقشے پر
+Contatti	رابطہ
+Sostieni il progetto: ko-fi.com/ic8tem	منصوبے کی مدد کریں: ko-fi.com/ic8tem
+Riconoscimenti (credits)	اظہار تشکر (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	ڈیٹا پروگرام کے ساتھ رہتا ہے (YA-PROP.ini، CALL3.TXT، Dati فولڈر): AppData میں کچھ نہیں۔ LoTW پاس ورڈ کبھی محفوظ نہیں ہوتا۔
+Chiudi	بند کریں
+YA-PROP — avvio	YA-PROP — آغاز
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	نقشے پر اسپاٹ، LoTW، QLog اور ڈی کوڈ — Costantino IC8TEM
+Nominativo	کال سائن
+Locatore (6 caratteri)	لوکیٹر (6 حروف)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	لوکیٹر سمتی نقشے کا مرکز ہے اور ہر اسپاٹ کا فاصلہ اور سمت معلوم کرنے میں استعمال ہوتا ہے۔
+Avvia	شروع کریں
+Esci	باہر نکلیں
+Stazioni che tu ricevi: bordo viola	جو اسٹیشن آپ وصول کرتے ہیں: بنفشی کنارہ
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	UDP سے WSJT-X/JTDX/MSHV ڈی کوڈ: بیضوی بادل
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: MUF(3000) یا foF2 کے خطوط
+Solo EME (PROP_MODE)	صرف EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	qlog.db پڑھتا ہے (صرف پڑھنے کی نقل)
+Ricezione su	وصولی
+Ritrasmetti a	آگے بھیجیں
+Altre (facolt.)	دیگر (اختیاری)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	اصل منزل عموماً QLog ہے؛ دوسروں میں کوما سے الگ host:port (GridTracker، JTAlert)۔ درج QSO بھی گزرتے ہیں، اس لیے QLog خود QSO درج کرتا ہے؛ جواب ڈیجیٹل پروگرام میں لوٹتے ہیں۔ QLog میں WSJT-X پورٹ آگے بھیجنے کا پورٹ رکھیں۔
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	خالی = QLog کا معیاری مقام (%LOCALAPPDATA%\hamradio\QLog\qlog.db)۔ ایک نقل پڑھی جاتی ہے: QLog فائل کبھی تبدیل نہیں ہوتی۔
+Nome utente LoTW:	LoTW صارف نام:
+Password LoTW:	LoTW پاس ورڈ:
+Solo nominativo (facoltativo):	صرف کال سائن (اختیاری):
+Mi sentono	مجھے سنتے ہیں
+Sento io	میں سنتا ہوں
+Mie decodifiche (UDP)	میری ڈی کوڈ (UDP)
+mi sentono	مجھے سنتے ہیں
+sento io	میں سنتا ہوں
+mie decodifiche (UDP)	میری ڈی کوڈ (UDP)
+lavorato	رابطہ ہوا
+tutte 80-10 m	تمام 80-10 m
+non ancora controllato	ابھی جانچا نہیں
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT بہاؤ (mqtt.pskreporter.info) اور HTTP انٹرفیس
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X کلسٹر (dm4x.ddns.net:8500): کلسٹر شکل میں PSKReporter اسپاٹ
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: اسکمر نیٹ ورک والا دوسرا کلسٹر (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 پھیلاؤ کے نقشے (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: قطبی روشنی کے بیضوی دائرے کا OVATION Prime ماڈل
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): تصدیقات کی ADIF رپورٹ
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: qlog.db ڈیٹا بیس کی ساخت
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X کا UDP پروٹوکول (K1JT اور WSJT Development Group)؛ JTDX؛ MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB)، W7GJ کا EME CALL3، JTDX کا grid_data.bin، MSHV-IC8TEM اور LIVETROPOVHF ڈیٹا بیس
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: کال سائن سے لوکیٹر تلاش (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC سابقے اور ممالک
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: ساحلی خطوط اور سرحدیں (عوامی ملکیت)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF اور LoTW Grid Map v2 سے لیا گیا کوڈ (IC8TEM)
+: file non trovato	: فائل نہیں ملی
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	ونڈوز کے اس ورژن کے لیے Microsoft Access ڈرائیور (Access Database Engine) موجود نہیں
+i database Access si leggono solo su Windows	Access ڈیٹا بیس صرف ونڈوز میں پڑھے جا سکتے ہیں
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64 بٹ Microsoft Access ڈرائیور (Microsoft Access Database Engine) موجود نہیں
+: tabella del log non trovata	: لاگ کا ٹیبل نہیں ملا
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: پتہ، API کلید اور اسٹیشن نمبر لکھیں
+QRZ: manca la chiave API del logbook	QRZ: لاگ بک کی API کلید موجود نہیں
+risposta non valida	غلط جواب
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO بھیجنا آن ہے مگر منزل نہیں (DestinationIPs خالی)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	XML کو پورٹ {0} پر بھیجتا ہے جہاں YA-PROP پروٹوکول WSJT-X سے سنتا ہے
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	XML کو QLog کے WSJT-X پورٹ ({0}) پر بھیجتا ہے: QLog، N1MM کا XML نہیں پڑھتا
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	XML کو QLog کے ADIF ریسیور ({0}) پر بھیجتا ہے: وہاں QLog کو ADIF چاہیے، N1MM کا XML نہیں
+nessun programma ascolta sulla porta {0}	پورٹ {0} پر کوئی پروگرام نہیں سن رہا
+in YA-PROP hai scelto di spegnere gli invii secondari	YA-PROP میں آپ نے ثانوی بھیجنا بند کرنے کا انتخاب کیا
+manda i QSO a 	QSO یہاں بھیجتا ہے: 
+invio dei QSO spento	QSO بھیجنا بند
+ (YA-PROP non lo tocca)	 (YA-PROP اسے نہیں چھیڑتا)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں (بند ہوتے وقت یہ .ini فائل دوبارہ لکھ دے گا)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO بھیجنا بند کر دیا گیا (کاپی: {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: غلط منزلیں ہٹا دی گئیں
+ e spento l'invio	 اور بھیجنا بند کر دیا گیا
+ (copia in {0})	 (کاپی: {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — درست کرانے کے لیے ترتیبات میں ثانوی UDP کے لیے "بند کریں" یا "یہاں بھیجیں" چنیں
+non leggibile: 	پڑھا نہیں جا سکا: 
+ — 2° server UDP (ADIF)	 — دوسرا UDP سرور (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO بھیجنا بند (YA-PROP اسے نہیں چھیڑتا)
+Verifica	جانچ
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	کوئی پروگرام نہیں ملا (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF بھیجنا "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ADIF کو پورٹ {0} پر بھیجتا ہے جہاں YA-PROP پروٹوکول WSJT-X سے سنتا ہے: دوسرا پورٹ استعمال کریں
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ADIF کو QLog کے WSJT-X پورٹ ({0}) پر بھیجتا ہے: وہاں QLog کو WSJT-X پروٹوکول چاہیے، ADIF نہیں
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ADIF کو QLog ({0}) پر بھیجتا ہے جبکہ QLog پہلے ہی YA-PROP کی ری لے سے QSO لے رہا ہے: دوہرے QSO کا خطرہ
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	پورٹ {0} پر کوئی پروگرام نہیں سن رہا (لاگ بند یا غلط پورٹ)
+in YA-PROP hai scelto di mandarla a {0}:{1}	YA-PROP میں آپ نے اسے {0}:{1} پر بھیجنے کا انتخاب کیا
+in YA-PROP hai scelto di spegnerla	YA-PROP میں آپ نے اسے بند کرنے کا انتخاب کیا
+ADIF a {0}:{1}	ADIF بطرف {0}:{1}
+spenta	بند
+ (YA-PROP non la tocca)	 (YA-PROP اسے نہیں چھیڑتا)
+: è aperto, chiudilo e riprova	: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں
+: ADIF verso {0}:{1}	: ADIF بطرف {0}:{1}
+: UDP secondaria spenta	: ثانوی UDP بند
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — درست کرانے کے لیے ترتیبات میں ثانوی UDP کی منزل چنیں (ابھی: صرف انتباہات)
+manda a {0} invece di {1}	{1} کی بجائے {0} پر بھیجتا ہے
+porta {0} invece di {1}	{1} کی بجائے پورٹ {0}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	"UDP درخواستیں قبول کریں" بند (QLog اور دوسروں کے جواب نظرانداز ہوتے ہیں)
+{0} altre configurazioni con un'altra porta	دوسرے پورٹ والی {0} اور ترتیبات
+manda a {0}, richieste UDP accettate	{0} پر بھیجتا ہے، UDP درخواستیں قبول
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں (بند ہوتے وقت یہ اپنی ترتیبات دوبارہ لکھ دے گا)
+{0}: corretto (copia in {1})	{0}: درست کر دیا گیا (کاپی: {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	"Enable Decoded Text" بند (YA-PROP ڈی کوڈنگ نہیں دیکھتا)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	"Enable Logged QSO" بند (QSO، QLog تک نہیں پہنچتے)
+manda a {0} decodifiche e QSO	ڈی کوڈنگ اور QSO کو {0} پر بھیجتا ہے
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں (بند ہوتے وقت یہ اپنی ترتیبات دوبارہ لکھ دے گا)
+invio UDP dei QSO spento	QSO کا UDP سے بھیجنا بند
+manda i QSO a {0}	QSO کو {0} پر بھیجتا ہے
+server UDP primario spento	بنیادی UDP سرور بند
+"Accetta richieste UDP" spento	"UDP درخواستیں قبول کریں" بند
+Aurora: è aperta, chiudila e riprova	Aurora: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں
+Aurora: corretta (copia in {0})	Aurora: درست کر دیا گیا (کاپی: {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP میں UDP ری لے بند ہے: اسے ترتیبات میں آن کریں، ورنہ QLog تک کچھ نہیں پہنچے گا
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	{0} پر سنتا ہے، وہی پورٹ جو YA-PROP کا ہے: دونوں پروگرام ایک دوسرے کے پیکٹ چرا لیتے ہیں
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	{0} پر سنتا ہے، مگر YA-PROP {1} پر آگے بھیجتا ہے
+ascolta sulla {0}, dove YA-PROP ritrasmette	{0} پر سنتا ہے، جہاں YA-PROP آگے بھیجتا ہے
+QLog: è aperto, chiudilo e riprova	QLog: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: اب {0} پر سنتا ہے (کاپی: {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — YA-PROP میں UDP ری لے بھی آن کریں
+Porta	پورٹ
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	کوئی آگے بھیجنے والے پورٹ پر سن رہا ہے (عموماً QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	آگے بھیجنے والے پورٹ پر کوئی پروگرام نہیں سن رہا: QLog کھولیں یا اس کا پورٹ چیک کریں
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP پورٹ {0} پہلے سے مصروف ہے (شاید QLog یا GridTracker): اس پروگرام کو دوسرے پورٹ پر لے جائیں، مثلاً 2238، اور اسے آگے بھیجنے کی فہرست میں شامل کریں
+l'inoltro non può puntare alla porta d'ascolto 	آگے بھیجنا سننے والے پورٹ کی طرف نہیں ہو سکتا 
+Controlla all'avvio le impostazioni UDP degli altri programmi	شروع ہوتے وقت دوسرے پروگراموں کی UDP ترتیبات جانچیں
+Verifica UDP…	UDP جانچ…
+non toccarla, solo avvisi	نہ چھیڑیں، صرف انتباہات
+mandala a	یہاں بھیجیں
+spegnila	بند کریں
+UDP secondaria (ADIF)	ثانوی UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	صرف QSO کا ADIF کسی دوسرے لاگ تک لے جاتا ہے (Log4OM, N1MM, HRD…). طے شدہ طور پر YA-PROP اسے نہیں چھیڑتا اور صرف گمراہ کن انتخاب کی نشاندہی کرتا ہے۔
+Altri log di stazione	اسٹیشن کے دوسرے لاگ
+Aggiungi file…	فائل شامل کریں…
+Log di stazione	اسٹیشن لاگ
+Trova i log sul computer	کمپیوٹر پر لاگ تلاش کریں
+Nessun log trovato nelle cartelle abituali.	عام فولڈرز میں کوئی لاگ نہیں ملا۔
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	ہر سطر میں ایک (# = بند): ADIF، Cabrillo، SQLite یا Access فائلیں، یا mysql:, wavelog:, qrz:. فائلیں بدلنے پر دوبارہ پڑھی جاتی ہیں، آن لائن لاگ ہر 30 منٹ بعد۔ دوسرے پروگراموں کی فائلیں کبھی نہیں بدلی جاتیں۔
+Porta della UDP secondaria non valida.	ثانوی UDP کا پورٹ غلط ہے۔
+YA-PROP — verifica UDP	YA-PROP — UDP جانچ
+YA-PROP ascolta su {0}:{1}	YA-PROP یہاں سنتا ہے: {0}:{1}
+ e ritrasmette a {0}:{1}	 اور آگے بھیجتا ہے: {0}:{1}
+ (rimbalzo UDP spento)	 (UDP ری لے بند)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"درست کریں" یہ قدریں بند پروگراموں میں لکھتا ہے، ان کی ترتیبات کو فولڈر Dati\copie-impostazioni میں کاپی کرنے کے بعد۔ کھلے پروگرام پہلے بند کرنے ہوں گے: بند ہوتے وقت وہ اپنی ترتیبات دوبارہ لکھتے ہیں۔
+Controllo in corso…	جانچ جاری ہے…
+aperto	کھلا
+QSO dei log (QLog e altri)	لاگز کے QSO (QLog اور دوسرے)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db اور ترتیبات میں چنے گئے دوسرے لاگ پڑھتا ہے (صرف پڑھنے کی کاپیاں): سبز خانے = LoTW، نیلے = QSL، نارنجی = کیا گیا
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	qlog.db اور ترتیبات میں چنے گئے دوسرے لاگ پڑھتا ہے (صرف پڑھنے کی کاپیاں)
+Quadrati (LoTW + log)	خانے (LoTW + لاگ)
+Correggi	درست کریں
+Ricontrolla	دوبارہ جانچیں
+Log (ADIF, Cabrillo, SQLite, Access)	لاگ (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: کھلا ہے، اسے بند کر کے دوبارہ کوشش کریں
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: اب {0} پر سنتا ہے (کاپی: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 گھنٹے بعد یہاں سورج غروب ہوگا ({0} UTC پر)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	یہاں سورج 1 گھنٹہ پہلے طلوع ہوا ({0} UTC پر)
+Terminatore: qui il sole sorge o tramonta adesso	حدِ روشنی: یہاں سورج ابھی طلوع یا غروب ہو رہا ہے
+quadrato nuovo {0}	نیا خانہ {0}
+doppio clic: chiama la stazione	ڈبل کلک: اسٹیشن کو کال کریں
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP سے کوئی ڈیجیٹل پروگرام منسلک نہیں (WSJT-X، JTDX یا MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} کو کال کرنے کی درخواست بھیج دی گئی
+invio UDP non riuscito	UDP بھیجنا ناکام
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP سننا بند ہے: اسے ترتیبات میں آن کریں
+Clic sul fumetto: traiettoria SP e LP	بلبلے پر کلک: SP اور LP راستہ
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (چھوٹا راستہ) بطرف {0}: سمت {1:0}°، {2:N0} کلومیٹر
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (لمبا راستہ) بطرف {0}: سمت {1:0}°، {2:N0} کلومیٹر
+manuale	دستی
+manuale, indici in rete non raggiungibili	دستی، آن لائن اشاریے دستیاب نہیں
+Calcolo della previsione…	پیش گوئی کا حساب جاری…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	اس اسٹیشن کی طرف پیش گوئی کے لیے نقشے پر کسی بلبلے پر کلک کریں (یا اوپر لوکیٹر لکھیں)۔
+Errore nella previsione: 	پیش گوئی میں خرابی: 
+lui trasmette, io ricevo	وہ بھیجتا ہے، میں وصول کرتا ہوں
+io trasmetto, lui riceve	میں بھیجتا ہوں، وہ وصول کرتا ہے
+via lunga (LP)	لمبا راستہ (LP)
+via corta (SP)	چھوٹا راستہ (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} کلومیٹر، سمت {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	تازہ کاری…
+isotropa	ہمہ سمتی
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	مہینہ {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}، مطلوبہ SNR {6} dB (2500 Hz)   ·   شور {7}   ·   اینٹینا: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} اور بلند مقناطیسی عرض البلد پر راستہ ({1:0}° تک): ماڈل طوفان نہیں دیکھتا، پیش گوئی پرامید ہے۔
+Migliore	بہترین
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC، {1}: اعتبار {2:0}%، SNR {3} dB بہ 2500 Hz (10%-90%: {4}…{5})، MUFday {6:0.00}، موڈ {7}، بلندی زاویہ {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · آخری گھنٹے کے اسپاٹس سے {0} dB درست کیا گیا
+Spot 60 min	اسپاٹس 60 منٹ
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: آخری گھنٹے میں {1} اسپاٹس ({2} WSJT SNR کے ساتھ)، {3} ان راستوں پر جنہیں ماڈل بند سمجھتا تھا (اعتبار 10% سے کم)۔ سنا گیا منفی پیش گوئی: {4} dB؛ موجودہ گھنٹے پر لاگو درستگی: {5} dB۔
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP انجن (DVOACAP کا C# ورژن، VE3NEA): موجودہ مہینے کا ماہانہ وسطانیہ، دکھائے گئے SSN کے ساتھ۔ رنگ = اعتبار، عدد = وسطانی SNR۔
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	یہ Es، بکھراؤ، اورورا، TEP یا گرے لائن بہتری کی پیش گوئی نہیں کرتا؛ موجودہ طوفان اور شعلے نہیں دیکھتا۔ فریم = گھنٹے کا بہترین بینڈ۔
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	آخری گھنٹے کے اسپاٹس (کون مجھے سنتا ہے، میں کسے سنتا ہوں) ابھی کے قریب گھنٹوں کو درست کرتے ہیں: نیلا/سرخ نقطہ = اوپر/نیچے درستگی۔ "!" = بند سمجھے گئے راستوں پر اسپاٹس۔
+file d'antenna troppo corto	اینٹینا فائل بہت چھوٹی ہے
+tabella d'antenna incompleta	اینٹینا جدول نامکمل ہے
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	اینٹینا قسم {0} معاون نہیں (صرف 11، 13 اور 14)
+Mappa	نقشہ
+Propagazione (sperimentale)	پھیلاؤ (تجرباتی)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	اسٹیشن کا لوکیٹر؛ خالی = نقشے پر کلک کیا گیا اسٹیشن
+Via corta (SP)	چھوٹا راستہ (SP)
+Via lunga (LP)	لمبا راستہ (LP)
+SNR richiesto (dB)	مطلوبہ SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz میں SNR، جیسے WSJT-X میں: FT8 -21، FT4 -17، CW -15، SSB +3
+Automatico (eSSN KC2G)	خودکار (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	دستی SSN (اس وقت بھی استعمال ہوتا ہے جب آن لائن اشاریے دستیاب نہ ہوں)
+Correggi con gli spot	اسپاٹس سے درست کریں
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	پیش گوئی کا آخری گھنٹے کے اسپاٹس سے موازنہ کرتا ہے اور ابھی کے قریب گھنٹوں کو درست کرتا ہے
+Mia antenna	میرا اینٹینا
+File VOACAP…	VOACAP فائل…
+Rotativa (punta la stazione)	گھومنے والا (اسٹیشن کی طرف)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	صرف قسم 13 فائلوں کے لیے (سمت کے لحاظ سے گین): بند ہو تو ساتھ لکھی مقررہ سمت لاگو ہوتی ہے
+direzione fissa (°)	مقررہ سمت (°)
+isotropa (0 dBi)	ہمہ سمتی (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP اینٹینا فائل (قسم 11، 13 یا 14)
+Industriale	صنعتی
+Residenziale	رہائشی
+Rurale	دیہی
+Isolato	دور افتادہ
+Verso	کی طرف
+locatore	لوکیٹر
+Io trasmetto	میں بھیجتا ہوں
+Io ricevo	میں وصول کرتا ہوں
+Modo	موڈ
+Potenza (W)	طاقت (W)
+Rumore	شور
+Manuale	دستی
+Isotropa	ہمہ سمتی
+Ricalcola	دوبارہ حساب
+⚠ terreno non disponibile ({0})	⚠ زمینی خدوخال دستیاب نہیں ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} حقیقی زمین سے {1:0} میٹر اوپر (HFTA، Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	اسٹیشن کی طرف زمین: بنیاد {0:0} میٹر سطح سمندر سے، افق {1:0.0}°   ·   پہلا لوب: {2}
+ · mia antenna {0} dBi a quell'angolo	 · میرا اینٹینا اس زاویے پر {0} dBi
+mare (nessuna mattonella)	سمندر (کوئی ٹائل نہیں)
+Terreno reale (HFTA, Copernicus GLO-30)	حقیقی زمین (HFTA، Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	حقیقی مقام سے روانگی کے زاویے: YA-NEC کا زمینی حساب (HFTA کی طرح) اسٹیشن کی طرف Copernicus GLO-30 پروفائل پر؛ VOACAP فائل کی جگہ لیتا ہے
+altezza sul suolo (m)	زمین سے اونچائی (میٹر)
+locatore preciso dell'antenna	اینٹینا کا درست لوکیٹر
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 یا 10 حروف کا لوکیٹر (مثلاً JN70CN83CL): زمینی پروفائل یہاں سے شروع ہوتا ہے؛ خالی = اسٹیشن کا لوکیٹر
+Esporta per voacapl…	voacapl کے لیے برآمد…
+Prima scegli una stazione o scrivi un locatore.	پہلے کوئی اسٹیشن چنیں یا لوکیٹر لکھیں۔
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP کے لیے ان پٹ فائل برآمد کریں
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	محفوظ کیے گئے {0} (voacapl: itshfbc/run میں، پھر voacapl ~/itshfbc) اور {1} (Windows کے لیے VOACAP)۔
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	اینٹینا فائل کو itshfbc/antennas/user/{0} میں کاپی کریں۔
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	حقیقی زمین VOACAP میں نہیں جاتی: وہاں اینٹینا ہمہ سمتی ہے۔
+Dipolo	ڈائی پول
+Yagi 2 el.	یاگی 2 عنصر
+Yagi 3 el.	یاگی 3 عنصر
+Yagi 4 el.	یاگی 4 عنصر
+Yagi 5 el.	یاگی 5 عنصر
+Yagi 6 el.	یاگی 6 عنصر
+Grandezza {0} %	سائز {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	انٹرفیس اور نقشے کی تحریروں کا سائز، 80 سے 150 % تک۔ YA-PROP.ini میں محفوظ ہوتا ہے۔
+versione {0} scaricata e controllata (firma valida): pronta da installare	ورژن {0} ڈاؤن لوڈ اور جانچا گیا (درست دستخط): انسٹال کے لیے تیار
+il setup scaricato è cambiato: scartato	ڈاؤن لوڈ شدہ سیٹ اپ بدل گیا: مسترد
+installazione avviata: {0}	تنصیب شروع: {0}
+il setup non è partito: {0}	سیٹ اپ شروع نہیں ہوا: {0}
+Installa adesso	ابھی انسٹال کریں
+Più tardi	بعد میں
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP کا ورژن {0} تیار ہے (سیٹ اپ ڈاؤن لوڈ ہوا اور دستخط سے جانچا گیا)۔\nYA-PROP بند کر کے ابھی انسٹال کروں؟ ترتیبات اور ڈیٹا محفوظ رہتے ہیں۔
+file VOACAP	VOACAP فائل
+{0} a terra	{0} زمین پر
+{0} a {1:0} m	{0}، {1:0} میٹر پر
+sul terreno vero (HFTA, Copernicus GLO-30)	حقیقی زمینی سطح پر (HFTA، Copernicus GLO-30)
+le verticali	عمودی اینٹینے
+su {0}	{0} پر
+Primo lobo della mia antenna verso la stazione: {0}	اسٹیشن کی طرف میرے اینٹینا کا پہلا لوب: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	زمین سے اونچائی: مرکز کی (ڈائی پول، Yagi، Moxon، لوپ)، چوٹی کی (الٹا V) یا بنیاد کی (عمودی، 0 = ریڈیلز کے ساتھ زمین پر)
+Per banda…	ہر بینڈ کے لیے…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	سمتی اینٹینوں کے لیے: بند ہونے پر ساتھ لکھی مقررہ سمت لاگو ہوتی ہے
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	حقیقی مقام سے اڑان کے زاویے: اسٹیشن کی طرف Copernicus GLO-30 پروفائل پر YA-NEC کا زمینی حساب (HFTA کی طرح)، افقی اینٹینوں کے لیے
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} (اس اسٹیشن کی طرف میرا اینٹینا، قسم 14) کو itshfbc/antennas/user میں کاپی کریں۔
+nessun file scelto	کوئی فائل منتخب نہیں
+antenne per banda	ہر بینڈ کے اینٹینے
+Antenne per banda	ہر بینڈ کے اینٹینے
+come la mia antenna	میرے اینٹینا جیسا
+Tutte come la mia antenna	سب میرے اینٹینا جیسے
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	ہر اینٹینا اپنے بینڈ پر ٹیون مانا جاتا ہے۔ VOACAP فائل وہی ہے جو "VOACAP فائل…" سے چنی گئی؛ زمین، سمت اور حقیقی سطح سب پر لاگو ہیں۔
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	منتخب زمین (یا حقیقی سطح) پر حساب کیے گئے تیار اینٹینے، VOACAP اینٹینا فائل یا آئسوٹروپک۔ Yagi باہمی امپیڈنس کے کرنٹ استعمال کرتے ہیں؛ Moxon، quad اور delta سادہ ماڈل ہیں۔
+altezza (m)	اونچائی (میٹر)
+V invertita	الٹا V
+Verticale λ/4	عمودی λ/4
+Verticale 5/8 λ	عمودی 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 عنصر)
+Delta loop	Delta loop
+File VOACAP	VOACAP فائل
+Mare	سمندر
+Suolo buono	اچھی زمین
+Suolo medio	درمیانی زمین
+Suolo scarso	کمزور زمین
+ultimo dato {0}	آخری ڈیٹا {0}
+Copertura VOACAP: calcolo in corso…	VOACAP کوریج: حساب ہو رہا ہے…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP کوریج {0}، {1:00} UTC، {2} {3:0} W، SSN {4:0}: متوقع SNR جہاں {5} dB تک پہنچا جائے
+antenna di VOACAP	VOACAP اینٹینا
+antenna di VOACAP non scelta	VOACAP اینٹینا منتخب نہیں
+Previsti aperti	متوقع کھلے
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	ماڈل نے {1} میں سے {0} اسپاٹ کھلے بتائے ({2:0}%)؛ اوسط مطلق فرق {3:0.0} dB۔ ہر گھنٹے اعداد Dati/verifica-previsione.csv میں جاتے ہیں۔
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	ترقیاتی ورژن: خودکار جانچ بند ہے (ہاتھ سے جانچ سکتے ہیں)
+controllo non riuscito: {0}	جانچ ناکام: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub جواب نہیں دے رہا ({0}): دوبارہ کوشش {1} پر
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter، RBN اور کلسٹرز سے رابطے فوراً دوبارہ کھولتا ہے (یہ خود بھی ہر 5 سیکنڈ بعد کوشش کرتے ہیں)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP کوریج (اوپر والا بینڈ، موجودہ گھنٹہ)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP کا میرے اسٹیشن سے پوری دنیا (یا میری طرف، اگر پروپیگیشن ٹیب میں میں وصول کر رہا ہوں) کے لیے متوقع SNR، پروپیگیشن ٹیب کی ترتیبات کے ساتھ: موڈ، طاقت، اینٹینا، شور۔ رنگ بلبلوں جیسے؛ جہاں مطلوبہ SNR نہ پہنچے وہاں رنگ نہیں۔ بینڈ: اوپر منتخب (سب ہوں تو 20 m)۔
+Antenne di VOACAP…	VOACAP اینٹینے…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP کے ساتھ آنے والے اینٹینے (itshfbc/antennas کے default اور samples فولڈر): CCIR پردے، رومبک، لاگ پیریاڈک، عمودی، ڈائی پول، Yagi… voacapl کے طریقوں سے 2 سے 30 تک ہر MHz کے لیے حساب شدہ
+scegli l'antenna di VOACAP	VOACAP اینٹینا منتخب کریں
+Antenna di VOACAP	VOACAP اینٹینا
+Riconnetti	دوبارہ جوڑیں

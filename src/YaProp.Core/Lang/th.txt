@@ -1,0 +1,450 @@
+# YA-PROP — th — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — อัปเดต
+Apri file ADIF del log	เปิดไฟล์ ADIF ของล็อก
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	ติดตั้ง YA-PROP เวอร์ชัน {0} แล้ว\nจะมีผลเมื่อเปิดโปรแกรมครั้งถัดไป
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   อัปเดตครั้งถัดไปในอีก {1}
+Database di QLog (qlog.db)	ฐานข้อมูล QLog (qlog.db)
+Porta UDP non valida.	พอร์ต UDP ไม่ถูกต้อง
+Indirizzo d'ascolto non valido.	ที่อยู่สำหรับรับฟังไม่ถูกต้อง
+Porta di ritrasmissione non valida.	พอร์ตส่งต่อไม่ถูกต้อง
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	พอร์ตส่งต่อต้องต่างจากพอร์ตรับ
+Inserisci nome utente e password di LoTW.	ป้อนชื่อผู้ใช้และรหัสผ่าน LoTW
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	อัปเดตอัตโนมัติจาก GitHub (ทุก {0} นาที)
+Stato: {0}	สถานะ: {0}
+Ritrasmissione: {0}	ส่งต่อ: {0}
+Errore di collegamento: {0}	ข้อผิดพลาดในการเชื่อมต่อ: {0}
+Nominativo non valido.	นามเรียกขานไม่ถูกต้อง
+Il locatore deve avere 6 caratteri, es. JN70cn.	โลเคเตอร์ต้องมี 6 ตัวอักษร เช่น JN70cn
+Opacità	ความทึบ
+Banda scelta in alto	แบนด์ที่เลือกด้านบน
+Tutte le bande	ทุกแบนด์
+UHF e oltre	UHF ขึ้นไป
+Tutti i file	ทุกไฟล์
+nessuna stazione	ไม่มีสถานี
+Fonti:	แหล่งข้อมูล:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	ไม่มี QSO (ดาวน์โหลดจาก LoTW เปิด ADIF หรือเปิด QLog)
+confermato su tutte le bande 80-10 m	ยืนยันแล้วในทุกแบนด์ 80-10 m
+confermato LoTW	ยืนยันแล้วทาง LoTW
+confermato con QSL	ยืนยันแล้วด้วย QSL
+lavorato, non confermato	ติดต่อแล้ว ยังไม่ยืนยัน
+posizione del paese (cty.dat)	ตำแหน่งของประเทศ (cty.dat)
+Mi sente	ได้ยินฉัน
+Sento	ฉันได้ยิน
+posizione da CALL3.TXT	ตำแหน่งจาก CALL3.TXT
+Mia decodifica	การถอดรหัสของฉัน
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB เหนือสัญญาณรบกวน)
+{0} stazioni · {1} quadrati · {2} paesi	{0} สถานี · {1} ช่อง · {2} ประเทศ
+più lontana: {0} {1:N0} km	ไกลที่สุด: {0} {1:N0} km
+migliore: {0} {1}	ดีที่สุด: {0} {1}
+Statistiche · {0} · ultimi {1}	สถิติ · {0} · ล่าสุด {1}
+Quadrati · {0}	ช่อง · {0}
+lavorati {0} · confermati {1} ({2:0}%)	ติดต่อแล้ว {0} · ยืนยันแล้ว {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · QSL เท่านั้น {1} · ยังไม่ยืนยัน {2}
+confermati su tutte le bande 80-10 m: {0}	ยืนยันแล้วในทุกแบนด์ 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	อัปเดตเมื่อ {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	ไอโอโนซอนด์ KC2G {0}: {1} {2:0.0} MHz (ความน่าเชื่อถือ {3:0.00})
+spento durante le prove automatiche	ปิดระหว่างการทดสอบอัตโนมัติ
+spento nelle Impostazioni	ปิดในการตั้งค่า
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	ปิด: เขียนลงโฟลเดอร์ของโปรแกรมไม่ได้ (อัปเดตด้วยตนเอง)
+gestito da un'altra finestra di YA-PROP già aperta	จัดการโดยหน้าต่าง YA-PROP อื่นที่เปิดอยู่แล้ว
+pacchetto troppo grande, non si scarica	แพ็กเกจใหญ่เกินไป ไม่ดาวน์โหลด
+pacchetto tar.gz non gestito su questa piattaforma	แพลตฟอร์มนี้ไม่รองรับแพ็กเกจ tar.gz
+nessuna versione pubblicata su {0}	ไม่มีเวอร์ชันที่เผยแพร่บน {0}
+versione pubblicata non leggibile: {0}	อ่านเวอร์ชันที่เผยแพร่ไม่ได้: {0}
+hai già l'ultima versione ({0})	คุณมีเวอร์ชันล่าสุดแล้ว ({0})
+aggiornato: l'ultima versione è la {0} ({1})	เป็นปัจจุบัน: เวอร์ชันล่าสุดคือ {0} ({1})
+versione {0} disponibile su {1}	เวอร์ชัน {0} มีให้ที่ {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	เผยแพร่เวอร์ชัน {0} แล้ว แต่ไม่มีแพ็กเกจ {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	เวอร์ชัน {0}: ไม่มีลายนิ้วมือหรือลายเซ็นของแพ็กเกจ จึงไม่ติดตั้ง
+scarico la versione {0} ({1})	กำลังดาวน์โหลดเวอร์ชัน {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	เวอร์ชัน {0}: ลายนิ้วมือ SHA-256 ไม่ตรงกัน ทิ้งแพ็กเกจแล้ว
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	เวอร์ชัน {0}: ลายเซ็นไม่ถูกต้อง ทิ้งแพ็กเกจแล้ว
+controllo non riuscito: {0} (riprovo fra {1} minuti)	ตรวจสอบไม่สำเร็จ: {0} (ลองใหม่ในอีก {1} นาที)
+aggiornato da {0} a {1} il {2}	อัปเดตจาก {0} เป็น {1} เมื่อ {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	ติดตั้งเวอร์ชัน {0} แล้ว: มีผลเมื่อเปิด YA-PROP ครั้งถัดไป
+installazione della {0} non riuscita, rimessa la {1}: {2}	ติดตั้ง {0} ไม่สำเร็จ คืนค่า {1} แล้ว: {2}
+LoTW (copia salvata)	LoTW (สำเนาที่บันทึกไว้)
+Collegamento a LoTW in corso…	กำลังเชื่อมต่อ LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW ปฏิเสธการเข้าถึง: ตรวจสอบชื่อผู้ใช้และรหัสผ่าน
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	คำตอบจาก LoTW ไม่เป็นไปตามคาด (ไม่ใช่ไฟล์ ADIF) ลองใหม่ภายหลัง
+Il file ricevuto da LoTW sembra incompleto. Riprova.	ไฟล์ที่ได้รับจาก LoTW ดูเหมือนไม่สมบูรณ์ ลองใหม่
+{0}: {1} QSO letti, {2} in totale	{0}: อ่าน {1} QSO รวม {2}
+Ricezione dati da LoTW: {0:N0} kB…	กำลังรับข้อมูลจาก LoTW: {0:N0} kB…
+tutte le bande	ทุกแบนด์
+{0} mi sentono · {1} sento · {2} decodifiche	{0} ได้ยินฉัน · {1} ฉันได้ยิน · {2} การถอดรหัส
+G7VRD in coda {0}	G7VRD ในคิว {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} ส่งต่อ {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} เส้นชั้น, {2} ไอโอโนซอนด์
+Aurora NOAA: previsione {0}	แสงออโรรา NOAA: พยากรณ์ {0}
+Proiezione	การฉายแผนที่
+Mercatore	เมอร์เคเตอร์
+Azimutale	แบบแอซิมัท
+Aggiornamento	อัปเดต
+Banda	แบนด์
+Tutte	ทั้งหมด
+Spot degli ultimi	สปอตของช่วงล่าสุด
+Aggiorna ora	อัปเดตเดี๋ยวนี้
+Vista intera	มุมมองทั้งหมด
+Impostazioni	การตั้งค่า
+Livelli della mappa	ชั้นของแผนที่
+Statistiche (in alto a destra)	สถิติ (มุมขวาบน)
+Chi mi sente (spot)	ใครได้ยินฉัน (สปอต)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	สถานีที่รับสัญญาณของคุณ: บอลลูนพร้อม SNR กรอบสีน้ำเงิน
+Chi sento io (spot)	ฉันได้ยินใคร (สปอต)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	สถานีที่คุณรับได้ (PSKReporter, RBN skimmer ของคุณ): กรอบสีม่วง
+Le mie decodifiche (UDP)	การถอดรหัสของฉัน (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	การถอดรหัส WSJT-X/JTDX/MSHV ที่ได้รับผ่าน UDP: เมฆรูปวงรี
+Nominativo nei fumetti	นามเรียกขานในบอลลูน
+Percorsi (cerchio massimo)	เส้นทาง (วงกลมใหญ่)
+Griglia Maidenhead	ตาราง Maidenhead
+Greyline (giorno/notte)	เกรย์ไลน์ (กลางวัน/กลางคืน)
+Propagazione KC2G	การแพร่กระจาย KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: เส้นชั้น MUF(3000) หรือ foF2 และค่าของไอโอโนซอนด์
+Aurora NOAA (OVATION)	แสงออโรรา NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	ความน่าจะเป็นของแสงออโรราจาก NOAA SWPC วาดใหม่แบบเมอร์เคเตอร์และแบบแอซิมัท
+Quadrati (LoTW + QLog)	ช่อง (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	ส้ม = ติดต่อแล้ว, เขียว = LoTW, น้ำเงิน = QSL, เทา = ยืนยันแล้วในทุกแบนด์ 80-10 m (ไม่รวม 60 m)
+Solo confermati	เฉพาะที่ยืนยันแล้ว
+Solo EME (PROP__MODE)	EME เท่านั้น (PROP__MODE)
+Scarica da LoTW…	ดาวน์โหลดจาก LoTW…
+Apri ADIF…	เปิด ADIF…
+QSO del log QLog	QSO ในล็อก QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	อ่าน qlog.db (สำเนาอ่านอย่างเดียว): สี่เหลี่ยมเขียว = LoTW, น้ำเงิน = QSL, ส้ม = ติดต่อแล้ว
+qlog.db: posizione standard di QLog	qlog.db: ตำแหน่งมาตรฐานของ QLog
+Fonti degli spot	แหล่งที่มาของสปอต
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info และประวัติชั่วโมงล่าสุดผ่าน HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net พอร์ต 7000 (CW/RTTY) และ 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (คลัสเตอร์ telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, สปอต PSKReporter ในรูปแบบคลัสเตอร์
+DXMAPS (2° cluster)	DXMAPS (คลัสเตอร์ที่ 2)
+Rete skimmer	เครือข่าย skimmer
+Invia set/skimmer (o set/noskimmer) al secondo cluster	ส่ง set/skimmer (หรือ set/noskimmer) ไปยังคลัสเตอร์ที่สอง
+Decodifiche UDP (WSJT-X/MSHV)	การถอดรหัส UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	พอร์ต UDP และการส่งต่ออยู่ในการตั้งค่า
+Tema	ธีม
+Chiaro (YA-NEC)	สว่าง (YA-NEC)
+Notte	กลางคืน
+YA-PROP — impostazioni	YA-PROP — การตั้งค่า
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	รีเลย์ UDP: ส่งต่อแพ็กเก็ตและส่งคำตอบกลับ
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	ไม่บังคับ: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	การถอดรหัส UDP (โพรโทคอล WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	รับ: ฟังที่
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	สำหรับที่อยู่มัลติแคสต์ (เช่น 224.0.0.1) YA-PROP จะเข้าร่วมกลุ่ม ส่วน 127.0.0.1 พอร์ตต้องไม่ซ้ำกับโปรแกรมอื่นที่กำลังฟัง
+Ritrasmissione: verso	ส่งต่อ: ไปยัง
+Altre destinazioni	ปลายทางอื่น
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	ปลายทางหลักมักเป็น QLog ส่วนปลายทางอื่นเพิ่ม host:port คั่นด้วยจุลภาคได้ (GridTracker, JTAlert) แพ็กเก็ตผ่านไปโดยไม่เปลี่ยนแปลง รวมทั้ง QSO ที่บันทึกแล้ว QLog จึงบันทึก QSO เอง ส่วนคำตอบ (ดับเบิลคลิก, การไฮไลต์) จะกลับไปยังโปรแกรมดิจิทัล ใน QLog ให้ตั้งพอร์ต WSJT-X เป็นพอร์ตส่งต่อเดียวกัน
+Log di QLog	ล็อก QLog
+Sfoglia…	เรียกดู…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	ว่าง = ตำแหน่งมาตรฐานของ QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db) ไฟล์ของ QLog จะไม่ถูกแก้ไขเลย: อ่านจากสำเนา
+Aggiornamento automatico	อัปเดตอัตโนมัติ
+Controlla adesso	ตรวจสอบเดี๋ยวนี้
+Lingua	ภาษา
+La nuova lingua vale dal prossimo avvio del programma.	ภาษาใหม่จะมีผลตั้งแต่การเปิดโปรแกรมครั้งถัดไป
+Salva	บันทึก
+Annulla	ยกเลิก
+Scarica da LoTW	ดาวน์โหลดจาก LoTW
+Ricorda il nome utente (la password non viene mai salvata)	จำชื่อผู้ใช้ (ไม่บันทึกรหัสผ่านเลย)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	จะดาวน์โหลด QSO ทั้งหมดที่อัปโหลดไปยัง LoTW พร้อมรายละเอียดการยืนยัน (โลเคเตอร์ของคู่สถานี) ล็อกขนาดใหญ่อาจใช้เวลาหลายนาที
+Nome utente LoTW	ชื่อผู้ใช้ LoTW
+Password LoTW	รหัสผ่าน LoTW
+Solo nominativo (facoltativo)	เฉพาะนามเรียกขาน (ไม่บังคับ)
+Scarica	ดาวน์โหลด
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	สปอตของนามเรียกขาน, LoTW, QLog และการถอดรหัส UDP บนแผนที่แบบชั้น
+Contatti	ติดต่อ
+Sostieni il progetto: ko-fi.com/ic8tem	สนับสนุนโครงการ: ko-fi.com/ic8tem
+Riconoscimenti (credits)	ขอบคุณ (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	ข้อมูลอยู่ข้างโปรแกรม (YA-PROP.ini, CALL3.TXT, โฟลเดอร์ Dati): ไม่มีสิ่งใดใน AppData ไม่บันทึกรหัสผ่าน LoTW เลย
+Chiudi	ปิด
+YA-PROP — avvio	YA-PROP — เริ่มต้น
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	สปอต, LoTW, QLog และการถอดรหัสบนแผนที่ — โดย Costantino IC8TEM
+Nominativo	นามเรียกขาน
+Locatore (6 caratteri)	โลเคเตอร์ (6 ตัวอักษร)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	โลเคเตอร์เป็นจุดศูนย์กลางของแผนที่แบบแอซิมัท และใช้คำนวณระยะทางและแอซิมัทของแต่ละสปอต
+Avvia	เริ่ม
+Esci	ออก
+Stazioni che tu ricevi: bordo viola	สถานีที่คุณรับได้: กรอบสีม่วง
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	การถอดรหัส WSJT-X/JTDX/MSHV ผ่าน UDP: เมฆรูปวงรี
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: เส้นชั้น MUF(3000) หรือ foF2
+Solo EME (PROP_MODE)	EME เท่านั้น (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	อ่าน qlog.db (สำเนาอ่านอย่างเดียว)
+Ricezione su	รับที่
+Ritrasmetti a	ส่งต่อไปยัง
+Altre (facolt.)	อื่น ๆ (ไม่บังคับ)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	ปลายทางหลักมักเป็น QLog ส่วนอื่นเป็น host:port คั่นด้วยจุลภาค (GridTracker, JTAlert) QSO ที่บันทึกแล้วก็ผ่านไปด้วย QLog จึงบันทึก QSO เอง คำตอบจะกลับไปยังโปรแกรมดิจิทัล ใน QLog ให้ตั้งพอร์ต WSJT-X เป็นพอร์ตส่งต่อ
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	ว่าง = ตำแหน่งมาตรฐานของ QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db) อ่านจากสำเนา: ไฟล์ของ QLog จะไม่ถูกแก้ไขเลย
+Nome utente LoTW:	ชื่อผู้ใช้ LoTW:
+Password LoTW:	รหัสผ่าน LoTW:
+Solo nominativo (facoltativo):	เฉพาะนามเรียกขาน (ไม่บังคับ):
+Mi sentono	ได้ยินฉัน
+Sento io	ฉันได้ยิน
+Mie decodifiche (UDP)	การถอดรหัสของฉัน (UDP)
+mi sentono	ได้ยินฉัน
+sento io	ฉันได้ยิน
+mie decodifiche (UDP)	การถอดรหัสของฉัน (UDP)
+lavorato	ติดต่อแล้ว
+tutte 80-10 m	ทั้งหมด 80-10 m
+non ancora controllato	ยังไม่ได้ตรวจสอบ
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: ฟีด MQTT (mqtt.pskreporter.info) และอินเทอร์เฟซ HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	คลัสเตอร์ DM4X (dm4x.ddns.net:8500): สปอต PSKReporter ในรูปแบบคลัสเตอร์
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: คลัสเตอร์ที่สองพร้อมเครือข่าย skimmer (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: แผนที่การแพร่กระจาย MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: แบบจำลอง OVATION Prime ของวงรีออโรรา
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): รายงาน ADIF ของการยืนยัน
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: โครงสร้างฐานข้อมูล qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	โพรโทคอล UDP ของ WSJT-X (K1JT และ WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), EME CALL3 ของ W7GJ, grid_data.bin ของ JTDX, ฐานข้อมูล MSHV-IC8TEM และ LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: ค้นหาโลเคเตอร์ตามนามเรียกขาน (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): คำนำหน้าและประเทศ DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: แนวชายฝั่งและพรมแดน (สาธารณสมบัติ)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	โค้ดที่นำมาจาก LIVETROPOVHF และ LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: ไม่พบไฟล์
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	ไม่มีไดรเวอร์ Microsoft Access (Access Database Engine) สำหรับ Windows รุ่นนี้
+i database Access si leggono solo su Windows	ฐานข้อมูล Access อ่านได้เฉพาะบน Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	ไม่มีไดรเวอร์ Microsoft Access แบบ 64 บิต (Microsoft Access Database Engine)
+: tabella del log non trovata	: ไม่พบตารางของล็อก
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: ใส่ที่อยู่ คีย์ API และหมายเลขสถานี
+QRZ: manca la chiave API del logbook	QRZ: ไม่มีคีย์ API ของสมุดล็อก
+risposta non valida	คำตอบไม่ถูกต้อง
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	เปิดการส่ง QSO แต่ไม่มีปลายทาง (DestinationIPs ว่าง)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	ส่ง XML ไปยังพอร์ต {0} ซึ่ง YA-PROP ฟังด้วยโปรโตคอล WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	ส่ง XML ไปยังพอร์ต WSJT-X ของ QLog ({0}): QLog อ่าน XML ของ N1MM ไม่ได้
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	ส่ง XML ไปยังตัวรับ ADIF ของ QLog ({0}): ที่นั่น QLog รอ ADIF ไม่ใช่ XML ของ N1MM
+nessun programma ascolta sulla porta {0}	ไม่มีโปรแกรมใดฟังที่พอร์ต {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	ใน YA-PROP คุณเลือกปิดการส่งสำรอง
+manda i QSO a 	ส่ง QSO ไปที่ 
+invio dei QSO spento	ปิดการส่ง QSO
+ (YA-PROP non lo tocca)	 (YA-PROP ไม่แตะต้อง)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: เปิดอยู่ ปิดแล้วลองใหม่ (ตอนปิดจะเขียนไฟล์ .ini ทับ)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: ปิดการส่ง QSO แล้ว (สำเนาใน {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: ลบปลายทางที่ผิดแล้ว
+ e spento l'invio	 และปิดการส่งแล้ว
+ (copia in {0})	 (สำเนาใน {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — หากต้องการให้แก้ ให้เลือก "ปิด" หรือ "ส่งไปที่" สำหรับ UDP สำรองในการตั้งค่า
+non leggibile: 	อ่านไม่ได้: 
+ — 2° server UDP (ADIF)	 — เซิร์ฟเวอร์ UDP ตัวที่ 2 (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	ปิดการส่ง QSO (YA-PROP ไม่แตะต้อง)
+Verifica	ตรวจสอบ
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	ไม่พบโปรแกรมใด (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — การส่ง ADIF "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ส่ง ADIF ไปยังพอร์ต {0} ซึ่ง YA-PROP ฟังด้วยโปรโตคอล WSJT-X: ใช้พอร์ตอื่น
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ส่ง ADIF ไปยังพอร์ต WSJT-X ของ QLog ({0}): ที่นั่น QLog รอโปรโตคอล WSJT-X ไม่ใช่ ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ส่ง ADIF ไปยัง QLog ({0}) ขณะที่ QLog ได้รับ QSO จากการส่งต่อของ YA-PROP อยู่แล้ว: เสี่ยง QSO ซ้ำ
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	ไม่มีโปรแกรมใดฟังที่พอร์ต {0} (ล็อกปิดอยู่หรือพอร์ตผิด)
+in YA-PROP hai scelto di mandarla a {0}:{1}	ใน YA-PROP คุณเลือกส่งไปที่ {0}:{1}
+in YA-PROP hai scelto di spegnerla	ใน YA-PROP คุณเลือกปิด
+ADIF a {0}:{1}	ADIF ไปที่ {0}:{1}
+spenta	ปิด
+ (YA-PROP non la tocca)	 (YA-PROP ไม่แตะต้อง)
+: è aperto, chiudilo e riprova	: เปิดอยู่ ปิดแล้วลองใหม่
+: ADIF verso {0}:{1}	: ADIF ไปที่ {0}:{1}
+: UDP secondaria spenta	: ปิด UDP สำรองแล้ว
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — หากต้องการให้แก้ ให้เลือกปลายทางของ UDP สำรองในการตั้งค่า (ตอนนี้: แจ้งเตือนเท่านั้น)
+manda a {0} invece di {1}	ส่งไปที่ {0} แทน {1}
+porta {0} invece di {1}	พอร์ต {0} แทน {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	ปิด "ยอมรับคำขอ UDP" (คำตอบจาก QLog และอื่น ๆ ถูกละเลย)
+{0} altre configurazioni con un'altra porta	มีการตั้งค่าอื่นอีก {0} ชุดที่ใช้พอร์ตอื่น
+manda a {0}, richieste UDP accettate	ส่งไปที่ {0} ยอมรับคำขอ UDP
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: เปิดอยู่ ปิดแล้วลองใหม่ (ตอนปิดจะเขียนการตั้งค่าของตัวเองทับ)
+{0}: corretto (copia in {1})	{0}: แก้แล้ว (สำเนาใน {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	ปิด "Enable Decoded Text" (YA-PROP ไม่เห็นการถอดรหัส)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	ปิด "Enable Logged QSO" (QSO ไปไม่ถึง QLog)
+manda a {0} decodifiche e QSO	ส่งการถอดรหัสและ QSO ไปที่ {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: เปิดอยู่ ปิดแล้วลองใหม่ (ตอนปิดจะเขียนการตั้งค่าของตัวเองทับ)
+invio UDP dei QSO spento	ปิดการส่ง QSO ทาง UDP
+manda i QSO a {0}	ส่ง QSO ไปที่ {0}
+server UDP primario spento	ปิดเซิร์ฟเวอร์ UDP หลัก
+"Accetta richieste UDP" spento	ปิด "ยอมรับคำขอ UDP"
+Aurora: è aperta, chiudila e riprova	Aurora: เปิดอยู่ ปิดแล้วลองใหม่
+Aurora: corretta (copia in {0})	Aurora: แก้แล้ว (สำเนาใน {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	ใน YA-PROP การส่งต่อ UDP ปิดอยู่: เปิดในการตั้งค่า ไม่อย่างนั้นจะไม่มีอะไรไปถึง QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	ฟังที่ {0} พอร์ตเดียวกับ YA-PROP: สองโปรแกรมแย่งแพ็กเก็ตกัน
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	ฟังที่ {0} แต่ YA-PROP ส่งต่อไปที่ {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	ฟังที่ {0} ซึ่ง YA-PROP ส่งต่อไป
+QLog: è aperto, chiudilo e riprova	QLog: เปิดอยู่ ปิดแล้วลองใหม่
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: ตอนนี้ฟังที่ {0} (สำเนาใน {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — เปิดการส่งต่อ UDP ใน YA-PROP ด้วย
+Porta	พอร์ต
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	มีโปรแกรมฟังที่พอร์ตส่งต่อ (ปกติคือ QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	ไม่มีโปรแกรมใดฟังที่พอร์ตส่งต่อ: เปิด QLog หรือตรวจพอร์ตของมัน
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	พอร์ต UDP {0} ถูกใช้อยู่แล้ว (อาจเป็น QLog หรือ GridTracker): ย้ายโปรแกรมนั้นไปพอร์ตอื่น เช่น 2238 แล้วเพิ่มลงในรายการส่งต่อ
+l'inoltro non può puntare alla porta d'ascolto 	การส่งต่อชี้ไปที่พอร์ตฟังไม่ได้ 
+Controlla all'avvio le impostazioni UDP degli altri programmi	ตรวจการตั้งค่า UDP ของโปรแกรมอื่นตอนเริ่มโปรแกรม
+Verifica UDP…	ตรวจสอบ UDP…
+non toccarla, solo avvisi	ไม่แตะต้อง แจ้งเตือนเท่านั้น
+mandala a	ส่งไปที่
+spegnila	ปิด
+UDP secondaria (ADIF)	UDP สำรอง (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	นำเฉพาะ ADIF ของ QSO ไปยังล็อกอื่น (Log4OM, N1MM, HRD…) ค่าเริ่มต้นคือ YA-PROP ไม่แตะต้องและแจ้งเฉพาะตัวเลือกที่ชวนเข้าใจผิด
+Altri log di stazione	ล็อกอื่นของสถานี
+Aggiungi file…	เพิ่มไฟล์…
+Log di stazione	ล็อกของสถานี
+Trova i log sul computer	ค้นหาล็อกในคอมพิวเตอร์
+Nessun log trovato nelle cartelle abituali.	ไม่พบล็อกในโฟลเดอร์ปกติ
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	บรรทัดละหนึ่งรายการ (# = ปิด): ไฟล์ ADIF, Cabrillo, SQLite หรือ Access หรือ mysql:, wavelog:, qrz: ไฟล์จะอ่านใหม่เมื่อเปลี่ยน ล็อกออนไลน์ทุก 30 นาที ไฟล์ของโปรแกรมอื่นไม่ถูกแก้ไขเลย
+Porta della UDP secondaria non valida.	พอร์ต UDP สำรองไม่ถูกต้อง
+YA-PROP — verifica UDP	YA-PROP — ตรวจสอบ UDP
+YA-PROP ascolta su {0}:{1}	YA-PROP ฟังที่ {0}:{1}
+ e ritrasmette a {0}:{1}	 และส่งต่อไปที่ {0}:{1}
+ (rimbalzo UDP spento)	 (ปิดการส่งต่อ UDP)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"แก้ไข" จะเขียนค่าเหล่านี้ลงในโปรแกรมที่ปิดอยู่ หลังจากคัดลอกการตั้งค่าไปไว้ในโฟลเดอร์ Dati\copie-impostazioni โปรแกรมที่เปิดอยู่ต้องปิดก่อน: ตอนปิดจะเขียนการตั้งค่าของตัวเองทับ
+Controllo in corso…	กำลังตรวจสอบ…
+aperto	เปิดอยู่
+QSO dei log (QLog e altri)	QSO จากล็อก (QLog และอื่น ๆ)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	อ่าน qlog.db และล็อกอื่นที่เลือกในการตั้งค่า (สำเนาอ่านอย่างเดียว): ช่องสีเขียว = LoTW สีน้ำเงิน = QSL สีส้ม = ติดต่อแล้ว
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	อ่าน qlog.db และล็อกอื่นที่เลือกในการตั้งค่า (สำเนาอ่านอย่างเดียว)
+Quadrati (LoTW + log)	ช่อง (LoTW + ล็อก)
+Correggi	แก้ไข
+Ricontrolla	ตรวจอีกครั้ง
+Log (ADIF, Cabrillo, SQLite, Access)	ล็อก (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: เปิดอยู่ ปิดแล้วลองใหม่
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: ตอนนี้ฟังที่ {0} (สำเนาใน {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	อีก 1 ชั่วโมงที่นี่พระอาทิตย์จะตก (เวลา {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	ที่นี่พระอาทิตย์ขึ้นเมื่อ 1 ชั่วโมงก่อน (เวลา {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	เส้นแบ่งกลางวันกลางคืน: ที่นี่พระอาทิตย์กำลังขึ้นหรือตกตอนนี้
+quadrato nuovo {0}	ช่องใหม่ {0}
+doppio clic: chiama la stazione	ดับเบิลคลิก: เรียกสถานีนี้
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ไม่มีโปรแกรมดิจิทัลเชื่อมต่อทาง UDP (WSJT-X, JTDX หรือ MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: ส่งคำขอให้เรียก {1} แล้ว
+invio UDP non riuscito	ส่ง UDP ไม่สำเร็จ
+l'ascolto UDP è spento: accendilo nelle Impostazioni	การฟัง UDP ปิดอยู่: เปิดในการตั้งค่า
+Clic sul fumetto: traiettoria SP e LP	คลิกที่บอลลูน: เส้นทาง SP และ LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (เส้นทางสั้น) ไปยัง {0}: มุมทิศ {1:0}°, {2:N0} กม.
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (เส้นทางยาว) ไปยัง {0}: มุมทิศ {1:0}°, {2:N0} กม.
+manuale	ด้วยตนเอง
+manuale, indici in rete non raggiungibili	ด้วยตนเอง, เข้าถึงดัชนีออนไลน์ไม่ได้
+Calcolo della previsione…	กำลังคำนวณการพยากรณ์…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	คลิกบอลลูนบนแผนที่ (หรือพิมพ์โลเคเตอร์ด้านบน) เพื่อดูการพยากรณ์ไปยังสถานีนั้น
+Errore nella previsione: 	ข้อผิดพลาดในการพยากรณ์: 
+lui trasmette, io ricevo	เขาส่ง ฉันรับ
+io trasmetto, lui riceve	ฉันส่ง เขารับ
+via lunga (LP)	เส้นทางยาว (LP)
+via corta (SP)	เส้นทางสั้น (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} กม., มุมทิศ {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	กำลังอัปเดต…
+isotropa	ไอโซทรอปิก
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	เดือน {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR ที่ต้องการ {6} dB (2500 Hz)   ·   สัญญาณรบกวน {7}   ·   สายอากาศ: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} และเส้นทางผ่านละติจูดแม่เหล็กสูง (ถึง {1:0}°): แบบจำลองมองไม่เห็นพายุ การพยากรณ์จึงดีเกินจริง
+Migliore	ดีที่สุด
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: ความน่าเชื่อถือ {2:0}%, SNR {3} dB ใน 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, โหมด {7}, มุมเงย {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · แก้ไข {0} dB ด้วยสปอตของชั่วโมงล่าสุด
+Spot 60 min	สปอต 60 นาที
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} สปอตในชั่วโมงล่าสุด ({2} มี SNR ของ WSJT), {3} อยู่บนเส้นทางที่แบบจำลองถือว่าปิด (ความน่าเชื่อถือต่ำกว่า 10%) ได้ยินลบพยากรณ์: {4} dB; การแก้ไขที่ใช้กับชั่วโมงปัจจุบัน: {5} dB
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	เครื่องยนต์ VOACAP (DVOACAP ที่พอร์ตเป็น C#, VE3NEA): ค่ามัธยฐานรายเดือนของเดือนปัจจุบัน ด้วย SSN ที่แสดง สี = ความน่าเชื่อถือ ตัวเลข = SNR มัธยฐาน
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	ไม่พยากรณ์ Es, การกระเจิง, ออโรรา, TEP หรือการเสริมใน greyline; มองไม่เห็นพายุและเปลวสุริยะในขณะนั้น กรอบ = แบนด์ที่ดีที่สุดของชั่วโมง
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	สปอตของชั่วโมงล่าสุด (ใครได้ยินฉัน ฉันได้ยินใคร) แก้ไขชั่วโมงรอบ ๆ ตอนนี้: จุดสีน้ำเงิน/แดง = แก้ไขขึ้น/ลง "!" = สปอตบนเส้นทางที่ถือว่าปิด
+file d'antenna troppo corto	ไฟล์สายอากาศสั้นเกินไป
+tabella d'antenna incompleta	ตารางสายอากาศไม่ครบ
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	ไม่รองรับสายอากาศชนิด {0} (เฉพาะ 11, 13 และ 14)
+Mappa	แผนที่
+Propagazione (sperimentale)	การแพร่กระจาย (ทดลอง)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	โลเคเตอร์ของสถานี; ว่าง = สถานีที่คลิกบนแผนที่
+Via corta (SP)	เส้นทางสั้น (SP)
+Via lunga (LP)	เส้นทางยาว (LP)
+SNR richiesto (dB)	SNR ที่ต้องการ (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR ใน 2500 Hz เหมือนใน WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	อัตโนมัติ (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ด้วยตนเอง (ใช้เมื่อเข้าถึงดัชนีออนไลน์ไม่ได้ด้วย)
+Correggi con gli spot	แก้ไขด้วยสปอต
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	เปรียบเทียบการพยากรณ์กับสปอตของชั่วโมงล่าสุดและแก้ไขชั่วโมงรอบ ๆ ตอนนี้
+Mia antenna	สายอากาศของฉัน
+File VOACAP…	ไฟล์ VOACAP…
+Rotativa (punta la stazione)	หมุนได้ (ชี้ไปที่สถานี)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	เฉพาะไฟล์ชนิด 13 (อัตราขยายตามมุมทิศ): เมื่อปิด จะใช้ทิศคงที่ที่อยู่ข้าง ๆ
+direzione fissa (°)	ทิศคงที่ (°)
+isotropa (0 dBi)	ไอโซทรอปิก (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	ไฟล์สายอากาศ VOACAP (ชนิด 11, 13 หรือ 14)
+Industriale	อุตสาหกรรม
+Residenziale	ที่อยู่อาศัย
+Rurale	ชนบท
+Isolato	ห่างไกล
+Verso	ไปยัง
+locatore	โลเคเตอร์
+Io trasmetto	ฉันส่ง
+Io ricevo	ฉันรับ
+Modo	โหมด
+Potenza (W)	กำลัง (W)
+Rumore	สัญญาณรบกวน
+Manuale	ด้วยตนเอง
+Isotropa	ไอโซทรอปิก
+Ricalcola	คำนวณใหม่
+⚠ terreno non disponibile ({0})	⚠ ไม่มีข้อมูลภูมิประเทศ ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} สูง {1:0} ม. เหนือภูมิประเทศจริง (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	ภูมิประเทศไปทางสถานี: ฐาน {0:0} ม. จากระดับทะเล, ขอบฟ้า {1:0.0}°   ·   กลีบแรก: {2}
+ · mia antenna {0} dBi a quell'angolo	 · สายอากาศของฉัน {0} dBi ที่มุมนั้น
+mare (nessuna mattonella)	ทะเล (ไม่มีแผ่นข้อมูล)
+Terreno reale (HFTA, Copernicus GLO-30)	ภูมิประเทศจริง (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	มุมออกจากตำแหน่งจริง: การคำนวณภูมิประเทศของ YA-NEC (แบบ HFTA) บนโปรไฟล์ Copernicus GLO-30 ไปทางสถานี; ใช้แทนไฟล์ VOACAP
+altezza sul suolo (m)	ความสูงจากพื้น (ม.)
+locatore preciso dell'antenna	โลเคเตอร์ที่แม่นยำของสายอากาศ
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	โลเคเตอร์ 8 หรือ 10 ตัวอักษร (เช่น JN70CN83CL): โปรไฟล์ภูมิประเทศเริ่มที่นี่; ว่าง = โลเคเตอร์ของสถานี
+Esporta per voacapl…	ส่งออกสำหรับ voacapl…
+Prima scegli una stazione o scrivi un locatore.	เลือกสถานีหรือพิมพ์โลเคเตอร์ก่อน
+Esporta il file d'ingresso per voacapl / VOACAP	ส่งออกไฟล์อินพุตสำหรับ voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	บันทึก {0} แล้ว (voacapl: ไว้ใน itshfbc/run แล้วรัน voacapl ~/itshfbc) และ {1} (VOACAP สำหรับ Windows)
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	คัดลอกไฟล์สายอากาศไปที่ itshfbc/antennas/user/{0}
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	ภูมิประเทศจริงไม่ถูกส่งไปยัง VOACAP: ที่นั่นสายอากาศเป็นไอโซทรอปิก
+Dipolo	ไดโพล
+Yagi 2 el.	ยากิ 2 อิลิเมนต์
+Yagi 3 el.	ยากิ 3 อิลิเมนต์
+Yagi 4 el.	ยากิ 4 อิลิเมนต์
+Yagi 5 el.	ยากิ 5 อิลิเมนต์
+Yagi 6 el.	ยากิ 6 อิลิเมนต์
+Grandezza {0} %	ขนาด {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	ขนาดของหน้าจอและข้อความบนแผนที่ ตั้งแต่ 80 ถึง 150 % บันทึกไว้ใน YA-PROP.ini
+versione {0} scaricata e controllata (firma valida): pronta da installare	ดาวน์โหลดและตรวจสอบเวอร์ชัน {0} แล้ว (ลายเซ็นถูกต้อง): พร้อมติดตั้ง
+il setup scaricato è cambiato: scartato	ไฟล์ติดตั้งที่ดาวน์โหลดเปลี่ยนไป: ทิ้งแล้ว
+installazione avviata: {0}	เริ่มการติดตั้ง: {0}
+il setup non è partito: {0}	ไฟล์ติดตั้งไม่เริ่มทำงาน: {0}
+Installa adesso	ติดตั้งเดี๋ยวนี้
+Più tardi	ภายหลัง
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP เวอร์ชัน {0} พร้อมแล้ว (ดาวน์โหลดไฟล์ติดตั้งและตรวจสอบด้วยลายเซ็นแล้ว)\nปิด YA-PROP และติดตั้งเดี๋ยวนี้หรือไม่? การตั้งค่าและข้อมูลยังคงอยู่
+file VOACAP	ไฟล์ VOACAP
+{0} a terra	{0} บนพื้น
+{0} a {1:0} m	{0} ที่ {1:0} ม.
+sul terreno vero (HFTA, Copernicus GLO-30)	บนภูมิประเทศจริง (HFTA, Copernicus GLO-30)
+le verticali	สายอากาศแนวตั้ง
+su {0}	บน{0}
+Primo lobo della mia antenna verso la stazione: {0}	โลบแรกของสายอากาศของฉันไปยังสถานี: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	ความสูงจากพื้น: ของจุดกลาง (ไดโพล, Yagi, Moxon, ลูป), ของยอด (V คว่ำ) หรือของฐาน (แนวตั้ง, 0 = บนพื้นพร้อมเรเดียล)
+Per banda…	ต่อย่าน…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	สำหรับสายอากาศทิศทาง: เมื่อปิด จะใช้ทิศคงที่ที่เขียนไว้ข้างๆ
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	มุมแผ่คลื่นจากตำแหน่งจริง: การคำนวณภูมิประเทศของ YA-NEC (แบบ HFTA) บนโปรไฟล์ Copernicus GLO-30 ไปยังสถานี สำหรับสายอากาศแนวนอน
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	คัดลอก {0} (สายอากาศของฉันไปยังสถานีนี้ ชนิด 14) ไปที่ itshfbc/antennas/user
+nessun file scelto	ยังไม่ได้เลือกไฟล์
+antenne per banda	สายอากาศต่อย่าน
+Antenne per banda	สายอากาศต่อย่าน
+come la mia antenna	เหมือนสายอากาศของฉัน
+Tutte come la mia antenna	ทั้งหมดเหมือนสายอากาศของฉัน
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	ถือว่าสายอากาศแต่ละต้นจูนในย่านของตน ไฟล์ VOACAP คือไฟล์ที่เลือกด้วย "ไฟล์ VOACAP…" ส่วนพื้นดิน ทิศทาง และภูมิประเทศจริงใช้กับทุกต้น
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	สายอากาศสำเร็จรูปที่คำนวณบนพื้นดินที่เลือก (หรือภูมิประเทศจริง) ไฟล์สายอากาศ VOACAP หรือไอโซทรอปิก Yagi ใช้กระแสจากอิมพีแดนซ์ร่วม ส่วน Moxon, quad และ delta เป็นแบบจำลองอย่างง่าย
+altezza (m)	ความสูง (ม.)
+V invertita	V คว่ำ
+Verticale λ/4	แนวตั้ง λ/4
+Verticale 5/8 λ	แนวตั้ง 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 อิล.)
+Delta loop	Delta loop
+File VOACAP	ไฟล์ VOACAP
+Mare	ทะเล
+Suolo buono	พื้นดินดี
+Suolo medio	พื้นดินปานกลาง
+Suolo scarso	พื้นดินแย่
+ultimo dato {0}	ข้อมูลล่าสุด {0}
+Copertura VOACAP: calcolo in corso…	ความครอบคลุม VOACAP: กำลังคำนวณ…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	ความครอบคลุม VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR ที่คาดการณ์ในที่ที่ถึง {5} dB
+antenna di VOACAP	สายอากาศ VOACAP
+antenna di VOACAP non scelta	ยังไม่ได้เลือกสายอากาศ VOACAP
+Previsti aperti	คาดว่าเปิด
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	แบบจำลองระบุว่าเปิด {0} จาก {1} สปอต ({2:0}%); ความคลาดเคลื่อนสัมบูรณ์เฉลี่ย {3:0.0} dB ทุกชั่วโมงตัวเลขจะเขียนลง Dati/verifica-previsione.csv
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	รุ่นพัฒนา: ปิดการตรวจอัตโนมัติ (ตรวจด้วยมือได้)
+controllo non riuscito: {0}	การตรวจล้มเหลว: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub ไม่ตอบ ({0}): ลองใหม่เวลา {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	เปิดการเชื่อมต่อกับ PSKReporter, RBN และคลัสเตอร์ใหม่ทันที (ซึ่งจะลองเองทุก 5 วินาทีด้วย)
+Copertura VOACAP (banda in alto, ora attuale)	ความครอบคลุม VOACAP (ย่านด้านบน, ชั่วโมงปัจจุบัน)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR ที่ VOACAP คาดการณ์จากสถานีของฉันไปทั่วโลก (หรือมาหาฉัน หากในแท็บการแพร่กระจายฉันเป็นผู้รับ) ด้วยการตั้งค่าของแท็บการแพร่กระจาย: โหมด กำลัง สายอากาศ สัญญาณรบกวน สีเหมือนฟอง; ไม่มีสีในที่ที่ไม่ถึง SNR ที่ต้องการ ย่าน: ที่เลือกด้านบน (20 m หากเลือกทั้งหมด)
+Antenne di VOACAP…	สายอากาศ VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	สายอากาศที่มากับ VOACAP (โฟลเดอร์ default และ samples ใน itshfbc/antennas): ม่าน CCIR, รอมบิก, ล็อกพีริออดิก, แนวตั้ง, ไดโพล, Yagi… คำนวณด้วยรูทีนของ voacapl สำหรับทุก MHz ตั้งแต่ 2 ถึง 30
+scegli l'antenna di VOACAP	เลือกสายอากาศ VOACAP
+Antenna di VOACAP	สายอากาศ VOACAP
+Riconnetti	เชื่อมต่อใหม่

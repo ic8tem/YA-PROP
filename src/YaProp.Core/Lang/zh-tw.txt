@@ -1,0 +1,450 @@
+# YA-PROP — zh-tw — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — 更新
+Apri file ADIF del log	開啟日誌的 ADIF 檔案
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	已安裝 YA-PROP {0} 版。\n將在程式下次啟動時生效。
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   下次更新還有 {1}
+Database di QLog (qlog.db)	QLog 資料庫 (qlog.db)
+Porta UDP non valida.	UDP 埠無效。
+Indirizzo d'ascolto non valido.	監聽地址無效。
+Porta di ritrasmissione non valida.	轉發埠無效。
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	轉發埠必須與接收埠不同。
+Inserisci nome utente e password di LoTW.	請輸入 LoTW 使用者名稱和密碼。
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	從 GitHub 自動更新（每 {0} 分鐘）
+Stato: {0}	狀態：{0}
+Ritrasmissione: {0}	轉發：{0}
+Errore di collegamento: {0}	連線錯誤：{0}
+Nominativo non valido.	呼號無效。
+Il locatore deve avere 6 caratteri, es. JN70cn.	網格定位必須為 6 個字元，例如 JN70cn。
+Opacità	不透明度
+Banda scelta in alto	頂部所選波段
+Tutte le bande	所有波段
+UHF e oltre	UHF 及以上
+Tutti i file	所有檔案
+nessuna stazione	沒有電臺
+Fonti:	來源：
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	沒有 QSO（從 LoTW 下載、開啟 ADIF 或啟用 QLog）
+confermato su tutte le bande 80-10 m	在 80-10 m 所有波段均已確認
+confermato LoTW	LoTW 已確認
+confermato con QSL	QSL 已確認
+lavorato, non confermato	已聯絡，未確認
+posizione del paese (cty.dat)	國家位置 (cty.dat)
+Mi sente	聽到我
+Sento	我聽到
+posizione da CALL3.TXT	來自 CALL3.TXT 的位置
+Mia decodifica	我的解碼
+SNR dB (RBN CW: dB sul rumore)	SNR dB（RBN CW：高於噪聲的 dB）
+{0} stazioni · {1} quadrati · {2} paesi	{0} 個電臺 · {1} 個網格 · {2} 個國家
+più lontana: {0} {1:N0} km	最遠：{0} {1:N0} km
+migliore: {0} {1}	最佳：{0} {1}
+Statistiche · {0} · ultimi {1}	統計 · {0} · 最近 {1}
+Quadrati · {0}	網格 · {0}
+lavorati {0} · confermati {1} ({2:0}%)	已聯絡 {0} · 已確認 {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · 僅 QSL {1} · 未確認 {2}
+confermati su tutte le bande 80-10 m: {0}	在 80-10 m 所有波段均已確認：{0}
+Aggiornato {0:HH:mm} UTC	更新於 {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G 電離層探測站 {0}：{1} {2:0.0} MHz（可信度 {3:0.00}）
+spento durante le prove automatiche	自動測試期間已關閉
+spento nelle Impostazioni	已在設定中關閉
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	已關閉：程式資料夾不可寫（請手動更新）
+gestito da un'altra finestra di YA-PROP già aperta	由另一個已開啟的 YA-PROP 視窗處理
+pacchetto troppo grande, non si scarica	軟體包過大，不下載
+pacchetto tar.gz non gestito su questa piattaforma	此平臺不支援 tar.gz 軟體包
+nessuna versione pubblicata su {0}	{0} 上沒有釋出的版本
+versione pubblicata non leggibile: {0}	無法讀取已釋出的版本：{0}
+hai già l'ultima versione ({0})	你已經是最新版本（{0}）
+aggiornato: l'ultima versione è la {0} ({1})	已是最新：最新版本為 {0}（{1}）
+versione {0} disponibile su {1}	{0} 版可在 {1} 獲取
+versione {0} pubblicata, ma senza il pacchetto {1}	{0} 版已釋出，但缺少軟體包 {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	{0} 版：缺少軟體包的指紋或簽名，不安裝
+scarico la versione {0} ({1})	正在下載 {0} 版（{1}）
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	{0} 版：SHA-256 指紋不一致，已丟棄軟體包
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	{0} 版：簽名無效，已丟棄軟體包
+controllo non riuscito: {0} (riprovo fra {1} minuti)	檢查失敗：{0}（{1} 分鐘後重試）
+aggiornato da {0} a {1} il {2}	已從 {0} 更新到 {1}，時間 {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	{0} 版已安裝：將在 YA-PROP 下次啟動時生效
+installazione della {0} non riuscita, rimessa la {1}: {2}	{0} 版安裝失敗，已恢復 {1}：{2}
+LoTW (copia salvata)	LoTW（已儲存的副本）
+Collegamento a LoTW in corso…	正在連線 LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW 拒絕訪問：請檢查使用者名稱和密碼。
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	LoTW 返回意外的應答（不是 ADIF 檔案）。請稍後再試。
+Il file ricevuto da LoTW sembra incompleto. Riprova.	從 LoTW 收到的檔案似乎不完整。請重試。
+{0}: {1} QSO letti, {2} in totale	{0}：已讀取 {1} 個 QSO，共 {2} 個
+Ricezione dati da LoTW: {0:N0} kB…	正在從 LoTW 接收資料：{0:N0} kB…
+tutte le bande	所有波段
+{0} mi sentono · {1} sento · {2} decodifiche	{0} 個聽到我 · {1} 個我聽到 · {2} 個解碼
+G7VRD in coda {0}	G7VRD 佇列 {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} 轉發 {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}：{1} 條等值線，{2} 個電離層探測站
+Aurora NOAA: previsione {0}	NOAA 極光：預報 {0}
+Proiezione	投影
+Mercatore	墨卡託
+Azimutale	方位
+Aggiornamento	更新
+Banda	波段
+Tutte	全部
+Spot degli ultimi	最近的報告
+Aggiorna ora	立即更新
+Vista intera	全圖
+Impostazioni	設定
+Livelli della mappa	地圖圖層
+Statistiche (in alto a destra)	統計（右上角）
+Chi mi sente (spot)	誰聽到我（報告）
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	接收到你訊號的電臺：帶 SNR 的氣泡，藍色邊框
+Chi sento io (spot)	我聽到誰（報告）
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	你接收到的電臺（PSKReporter、你的 RBN skimmer）：紫色邊框
+Le mie decodifiche (UDP)	我的解碼 (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	透過 UDP 收到的 WSJT-X/JTDX/MSHV 解碼：橢圓雲
+Nominativo nei fumetti	氣泡中顯示呼號
+Percorsi (cerchio massimo)	路徑（大圓）
+Griglia Maidenhead	Maidenhead 網格
+Greyline (giorno/notte)	晨昏線（晝/夜）
+Propagazione KC2G	KC2G 傳播
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com：MUF(3000) 或 foF2 等值線及電離層探測站數值
+Aurora NOAA (OVATION)	NOAA 極光 (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC 的極光機率，以墨卡託和方位投影重新繪製
+Quadrati (LoTW + QLog)	網格 (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	橙色 = 已聯絡，綠色 = LoTW，藍色 = QSL，灰色 = 在 80-10 m 所有波段均已確認（不含 60 m）
+Solo confermati	僅已確認
+Solo EME (PROP__MODE)	僅 EME (PROP__MODE)
+Scarica da LoTW…	從 LoTW 下載…
+Apri ADIF…	開啟 ADIF…
+QSO del log QLog	QLog 日誌的 QSO
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	讀取 qlog.db（只讀副本）：綠色方塊 = LoTW，藍色 = QSL，橙色 = 已聯絡
+qlog.db: posizione standard di QLog	qlog.db：QLog 的標準位置
+Fonti degli spot	報告來源
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info，以及透過 HTTP 獲取最近一小時的歷史
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 埠 7000 (CW/RTTY) 和 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X（telnet 叢集）
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500，叢集形式的 PSKReporter 報告
+DXMAPS (2° cluster)	DXMAPS（第二叢集）
+Rete skimmer	Skimmer 網路
+Invia set/skimmer (o set/noskimmer) al secondo cluster	向第二個叢集傳送 set/skimmer（或 set/noskimmer）
+Decodifiche UDP (WSJT-X/MSHV)	UDP 解碼 (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP 埠和轉發在設定中
+Tema	主題
+Chiaro (YA-NEC)	淺色 (YA-NEC)
+Notte	夜間
+YA-PROP — impostazioni	YA-PROP — 設定
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP 中繼：轉發資料包並送回應答
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	可選：127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP 解碼（WSJT-X 協議：WSJT-X、JTDX、MSHV）
+Ricezione: ascolta su	接收：監聽於
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	對於組播地址（如 224.0.0.1），YA-PROP 會加入該組；使用 127.0.0.1 時埠不能與其他正在監聽的程式相同。
+Ritrasmissione: verso	轉發：至
+Altre destinazioni	其他目標
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	主要目標通常是 QLog；其他目標可新增以逗號分隔的 host:port（GridTracker、JTAlert）。資料包原樣透過，包括已記錄的 QSO，因此 QLog 會自行記錄 QSO；應答（雙擊、高亮）返回數字模式程式。在 QLog 中把 WSJT-X 埠設為同一轉發埠。
+Log di QLog	QLog 日誌
+Sfoglia…	瀏覽…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	留空 = QLog 的標準位置 (%LOCALAPPDATA%\hamradio\QLog\qlog.db)。QLog 檔案從不修改：讀取的是副本。
+Aggiornamento automatico	自動更新
+Controlla adesso	立即檢查
+Lingua	語言
+La nuova lingua vale dal prossimo avvio del programma.	新語言將在程式下次啟動時生效。
+Salva	儲存
+Annulla	取消
+Scarica da LoTW	從 LoTW 下載
+Ricorda il nome utente (la password non viene mai salvata)	記住使用者名稱（密碼從不儲存）
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	下載所有上傳到 LoTW 的 QSO，包括確認詳情（對方電臺的網格定位）。日誌較大時 LoTW 可能需要幾分鐘。
+Nome utente LoTW	LoTW 使用者名稱
+Password LoTW	LoTW 密碼
+Solo nominativo (facoltativo)	僅呼號（可選）
+Scarica	下載
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	在分層地圖上顯示呼號的報告、LoTW、QLog 和 UDP 解碼
+Contatti	聯絡方式
+Sostieni il progetto: ko-fi.com/ic8tem	支援本專案：ko-fi.com/ic8tem
+Riconoscimenti (credits)	致謝 (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	資料儲存在程式旁邊（YA-PROP.ini、CALL3.TXT、Dati 資料夾）：AppData 中沒有任何內容。LoTW 密碼從不儲存。
+Chiudi	關閉
+YA-PROP — avvio	YA-PROP — 啟動
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	地圖上的報告、LoTW、QLog 和解碼 — Costantino IC8TEM
+Nominativo	呼號
+Locatore (6 caratteri)	網格定位（6 個字元）
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	網格定位是方位地圖的中心，用於計算每條報告的距離和方位角。
+Avvia	啟動
+Esci	退出
+Stazioni che tu ricevi: bordo viola	你接收到的電臺：紫色邊框
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	透過 UDP 的 WSJT-X/JTDX/MSHV 解碼：橢圓雲
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com：MUF(3000) 或 foF2 等值線
+Solo EME (PROP_MODE)	僅 EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	讀取 qlog.db（只讀副本）
+Ricezione su	接收於
+Ritrasmetti a	轉發至
+Altre (facolt.)	其他（可選）
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	主要目標通常是 QLog；其他為以逗號分隔的 host:port（GridTracker、JTAlert）。已記錄的 QSO 也會透過，因此 QLog 會自行記錄 QSO；應答返回數字模式程式。在 QLog 中把 WSJT-X 埠設為轉發埠。
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	留空 = QLog 的標準位置 (%LOCALAPPDATA%\hamradio\QLog\qlog.db)。讀取的是副本：QLog 檔案從不修改。
+Nome utente LoTW:	LoTW 使用者名稱：
+Password LoTW:	LoTW 密碼：
+Solo nominativo (facoltativo):	僅呼號（可選）：
+Mi sentono	聽到我
+Sento io	我聽到
+Mie decodifiche (UDP)	我的解碼 (UDP)
+mi sentono	聽到我
+sento io	我聽到
+mie decodifiche (UDP)	我的解碼 (UDP)
+lavorato	已聯絡
+tutte 80-10 m	全部 80-10 m
+non ancora controllato	尚未檢查
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ：MQTT 資料流 (mqtt.pskreporter.info) 和 HTTP 介面
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X 叢集 (dm4x.ddns.net:8500)：叢集形式的 PSKReporter 報告
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ：帶 skimmer 網路的第二叢集 (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G：MUF/foF2 傳播圖 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center：極光橢圓的 OVATION Prime 模型
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW)：確認的 ADIF 報告
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG：qlog.db 資料庫結構
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X 的 UDP 協議（K1JT 和 WSJT Development Group）；JTDX；MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT：WSJT-X Improved (DG2YCB)、W7GJ 的 EME CALL3、JTDX 的 grid_data.bin、MSHV-IC8TEM 和 LIVETROPOVHF 資料庫
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD：按呼號查詢網格定位 (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com)：DXCC 字首和國家
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth：海岸線和國界（公有領域）
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	取自 LIVETROPOVHF 和 LoTW Grid Map v2 的程式碼 (IC8TEM)
+: file non trovato	: 找不到檔案
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	缺少此 Windows 版本的 Microsoft Access 驅動程式 (Access Database Engine)
+i database Access si leggono solo su Windows	Access 資料庫只能在 Windows 上讀取
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	缺少 64 位元 Microsoft Access 驅動程式 (Microsoft Access Database Engine)
+: tabella del log non trovata	: 找不到日誌表
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog：請填寫位址、API 金鑰和電台編號
+QRZ: manca la chiave API del logbook	QRZ：缺少日誌簿的 API 金鑰
+risposta non valida	無效的回應
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO 傳送已開啟但沒有目的地 (DestinationIPs 為空)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	將 XML 傳送到連接埠 {0}，YA-PROP 在該連接埠以 WSJT-X 協定監聽
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	將 XML 傳送到 QLog 的 WSJT-X 連接埠 ({0})：QLog 不讀取 N1MM 的 XML
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	將 XML 傳送到 QLog 的 ADIF 接收器 ({0})：QLog 在那裡等待 ADIF，而不是 N1MM 的 XML
+nessun programma ascolta sulla porta {0}	沒有程式在連接埠 {0} 上監聽
+in YA-PROP hai scelto di spegnere gli invii secondari	在 YA-PROP 中你選擇了關閉副傳送
+manda i QSO a 	將 QSO 傳送到 
+invio dei QSO spento	QSO 傳送已關閉
+ (YA-PROP non lo tocca)	 (YA-PROP 不會更動)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+：程式已開啟，請關閉後重試（關閉時它會重寫 .ini 檔案）
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+：已關閉 QSO 傳送（副本在 {0}）
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+：已移除錯誤的目的地
+ e spento l'invio	 並關閉了傳送
+ (copia in {0})	 (副本在 {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — 如需修正，請在設定中為副 UDP 選擇「關閉」或「傳送到」
+non leggibile: 	無法讀取: 
+ — 2° server UDP (ADIF)	 — 第 2 個 UDP 伺服器 (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO 傳送已關閉 (YA-PROP 不會更動)
+Verifica	檢查
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	找不到任何程式 (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — 「N1MM」ADIF 傳送
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	將 ADIF 傳送到連接埠 {0}，YA-PROP 在該連接埠以 WSJT-X 協定監聽：請使用其他連接埠
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	將 ADIF 傳送到 QLog 的 WSJT-X 連接埠 ({0})：QLog 在那裡等待 WSJT-X 協定，而不是 ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	將 ADIF 傳送到 QLog ({0})，而 QLog 已透過 YA-PROP 轉送收到 QSO：可能產生重複 QSO
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	沒有程式在連接埠 {0} 上監聽（日誌已關閉或連接埠錯誤）
+in YA-PROP hai scelto di mandarla a {0}:{1}	在 YA-PROP 中你選擇了將其傳送到 {0}:{1}
+in YA-PROP hai scelto di spegnerla	在 YA-PROP 中你選擇了關閉它
+ADIF a {0}:{1}	ADIF 傳往 {0}:{1}
+spenta	已關閉
+ (YA-PROP non la tocca)	 (YA-PROP 不會更動)
+: è aperto, chiudilo e riprova	: 程式已開啟，請關閉後重試
+: ADIF verso {0}:{1}	: ADIF 傳往 {0}:{1}
+: UDP secondaria spenta	: 副 UDP 已關閉
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — 如需修正，請在設定中選擇副 UDP 的目的地（目前：僅提示）
+manda a {0} invece di {1}	傳送到 {0} 而不是 {1}
+porta {0} invece di {1}	連接埠 {0} 而不是 {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	「接受 UDP 請求」已關閉（QLog 及其他程式的回覆會被忽略）
+{0} altre configurazioni con un'altra porta	另有 {0} 個設定使用其他連接埠
+manda a {0}, richieste UDP accettate	傳送到 {0}，接受 UDP 請求
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}：程式已開啟，請關閉後重試（關閉時它會重寫自己的設定）
+{0}: corretto (copia in {1})	{0}：已修正（副本在 {1}）
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	「Enable Decoded Text」已關閉（YA-PROP 看不到解碼）
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	「Enable Logged QSO」已關閉（QSO 無法到達 QLog）
+manda a {0} decodifiche e QSO	將解碼和 QSO 傳送到 {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: 程式已開啟，請關閉後重試（關閉時它會重寫自己的設定）
+invio UDP dei QSO spento	QSO 的 UDP 傳送已關閉
+manda i QSO a {0}	將 QSO 傳送到 {0}
+server UDP primario spento	主 UDP 伺服器已關閉
+"Accetta richieste UDP" spento	「接受 UDP 請求」已關閉
+Aurora: è aperta, chiudila e riprova	Aurora：程式已開啟，請關閉後重試
+Aurora: corretta (copia in {0})	Aurora：已修正（副本在 {0}）
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP 的 UDP 轉送已關閉：請在設定中開啟，否則 QLog 收不到任何內容
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	在 {0} 上監聽，與 YA-PROP 同一連接埠：兩個程式會互相搶走封包
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	在 {0} 上監聽，但 YA-PROP 轉送到 {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	在 {0} 上監聽，正是 YA-PROP 轉送的連接埠
+QLog: è aperto, chiudilo e riprova	QLog：程式已開啟，請關閉後重試
+QLog: ora ascolta sulla {0} (copia in {1})	QLog：現在在 {0} 上監聽（副本在 {1}）
+ — accendi anche il rimbalzo UDP in YA-PROP	 — 同時請開啟 YA-PROP 的 UDP 轉送
+Porta	連接埠
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	有程式在轉送連接埠上監聽（通常是 QLog）
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	沒有程式在轉送連接埠上監聽：請開啟 QLog 或檢查其連接埠
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP 連接埠 {0} 已被佔用（可能是 QLog 或 GridTracker）：請將該程式改到其他連接埠，例如 2238，並把它加入轉送清單
+l'inoltro non può puntare alla porta d'ascolto 	轉送不能指向監聽連接埠 
+Controlla all'avvio le impostazioni UDP degli altri programmi	啟動時檢查其他程式的 UDP 設定
+Verifica UDP…	UDP 檢查…
+non toccarla, solo avvisi	不更動，僅提示
+mandala a	傳送到
+spegnila	關閉
+UDP secondaria (ADIF)	副 UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	只把 QSO 的 ADIF 送往另一個日誌 (Log4OM, N1MM, HRD…)。預設情況下 YA-PROP 不更動它，只提示誤導性的設定。
+Altri log di stazione	其他電台日誌
+Aggiungi file…	新增檔案…
+Log di stazione	電台日誌
+Trova i log sul computer	在電腦上尋找日誌
+Nessun log trovato nelle cartelle abituali.	在常用資料夾中找不到日誌。
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	每行一個（# = 關閉）：ADIF、Cabrillo、SQLite 或 Access 檔案，或 mysql:, wavelog:, qrz:。檔案變更時重新讀取，線上日誌每 30 分鐘一次。絕不修改其他程式的檔案。
+Porta della UDP secondaria non valida.	副 UDP 連接埠無效。
+YA-PROP — verifica UDP	YA-PROP — UDP 檢查
+YA-PROP ascolta su {0}:{1}	YA-PROP 在 {0}:{1} 上監聽
+ e ritrasmette a {0}:{1}	 並轉送到 {0}:{1}
+ (rimbalzo UDP spento)	 (UDP 轉送已關閉)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	「修正」會把這些值寫入已關閉的程式，寫入前先把它們的設定複製到 Dati\copie-impostazioni 資料夾。已開啟的程式需先關閉：關閉時它們會重寫自己的設定。
+Controllo in corso…	正在檢查…
+aperto	已開啟
+QSO dei log (QLog e altri)	日誌中的 QSO（QLog 及其他）
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	讀取 qlog.db 和設定中選定的其他日誌（唯讀副本）：綠色方格 = LoTW，藍色 = QSL，橙色 = 已通聯
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	讀取 qlog.db 和設定中選定的其他日誌（唯讀副本）
+Quadrati (LoTW + log)	方格 (LoTW + 日誌)
+Correggi	修正
+Ricontrolla	重新檢查
+Log (ADIF, Cabrillo, SQLite, Access)	日誌 (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG：程式已開啟，請關閉後重試
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG：現在在 {0} 上監聽（副本在 {1}）
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 小時後這裡日落（{0} UTC）
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	這裡 1 小時前日出（{0} UTC）
+Terminatore: qui il sole sorge o tramonta adesso	晨昏線：這裡現在正日出或日落
+quadrato nuovo {0}	新方格 {0}
+doppio clic: chiama la stazione	雙擊：呼叫該電台
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	沒有透過 UDP 連線的數位模式程式（WSJT-X、JTDX 或 MSHV）
+{0}: richiesta di chiamare {1} mandata	{0}：已傳送呼叫 {1} 的請求
+invio UDP non riuscito	UDP 傳送失敗
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 監聽已關閉：請在設定中開啟
+Clic sul fumetto: traiettoria SP e LP	點擊氣泡：短程 SP 與長程 LP 路徑
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP（短程）至 {0}：方位角 {1:0}°，{2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP（長程）至 {0}：方位角 {1:0}°，{2:N0} km
+manuale	手動
+manuale, indici in rete non raggiungibili	手動，線上指數無法取得
+Calcolo della previsione…	正在計算預報…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	點擊地圖上的氣泡（或在上方輸入網格定位）即可取得到該電台的預報。
+Errore nella previsione: 	預報錯誤： 
+lui trasmette, io ricevo	對方發射，我接收
+io trasmetto, lui riceve	我發射，對方接收
+via lunga (LP)	長路徑 (LP)
+via corta (SP)	短路徑 (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} 公里，方位角 {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	更新中…
+isotropa	等向性
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	月份 {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}，所需 SNR {6} dB (2500 Hz)   ·   雜訊 {7}   ·   天線：{8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0}，且路徑位於高磁緯度（最高 {1:0}°）：模型看不到磁暴，預報偏樂觀。
+Migliore	最佳
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC，{1}：可靠度 {2:0}%，SNR {3} dB（2500 Hz）（10%-90%：{4}…{5}），MUFday {6:0.00}，模式 {7}，仰角 {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · 已依最近一小時的回報修正 {0} dB
+Spot 60 min	回報 60 分鐘
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}：最近一小時 {1} 筆回報（{2} 筆含 WSJT SNR），{3} 筆位於模型判定為關閉的路徑上（可靠度低於 10%）。實收減預報：{4} dB；目前小時的修正：{5} dB。
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP 引擎（DVOACAP 的 C# 移植，VE3NEA）：當月的月中位數，使用所示的 SSN。顏色 = 可靠度，數字 = SNR 中位數。
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	不預報 Es、散射、極光、TEP 及灰線增強；看不到目前的磁暴與閃焰。邊框 = 該小時的最佳波段。
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	最近一小時的回報（誰聽到我、我聽到誰）修正目前前後的小時：藍/紅點 = 向上/向下修正。"!" = 位於被判定為關閉之路徑上的回報。
+file d'antenna troppo corto	天線檔案太短
+tabella d'antenna incompleta	天線表不完整
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	不支援天線類型 {0}（僅支援 11、13 和 14）
+Mappa	地圖
+Propagazione (sperimentale)	傳播（實驗）
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	電台的網格定位；留空 = 地圖上點擊的電台
+Via corta (SP)	短路徑 (SP)
+Via lunga (LP)	長路徑 (LP)
+SNR richiesto (dB)	所需 SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 頻寬的 SNR，與 WSJT-X 相同：FT8 -21、FT4 -17、CW -15、SSB +3
+Automatico (eSSN KC2G)	自動（eSSN KC2G）
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	手動 SSN（線上指數無法取得時也使用此值）
+Correggi con gli spot	用回報修正
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	將預報與最近一小時的回報比較，並修正目前前後的小時
+Mia antenna	我的天線
+File VOACAP…	VOACAP 檔案…
+Rotativa (punta la stazione)	可旋轉（指向該電台）
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	僅用於類型 13 檔案（依方位角的增益）：關閉時使用旁邊的固定方向
+direzione fissa (°)	固定方向 (°)
+isotropa (0 dBi)	等向性 (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP 天線檔案（類型 11、13 或 14）
+Industriale	工業區
+Residenziale	住宅區
+Rurale	鄉村
+Isolato	偏遠
+Verso	目標
+locatore	網格定位
+Io trasmetto	我發射
+Io ricevo	我接收
+Modo	模式
+Potenza (W)	功率 (W)
+Rumore	雜訊
+Manuale	手動
+Isotropa	等向性
+Ricalcola	重新計算
+⚠ terreno non disponibile ({0})	⚠ 地形無法使用（{0}）
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}，離真實地面 {1:0} 公尺（HFTA，Copernicus GLO-30）
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	朝向該電台的地形：基點海拔 {0:0} 公尺，地平線 {1:0.0}°   ·   第一波瓣：{2}
+ · mia antenna {0} dBi a quell'angolo	 · 我的天線在該角度 {0} dBi
+mare (nessuna mattonella)	海面（無圖塊）
+Terreno reale (HFTA, Copernicus GLO-30)	真實地形（HFTA，Copernicus GLO-30）
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	依真實位置計算出射角：YA-NEC 的地形計算（類似 HFTA），根據朝向該電台的 Copernicus GLO-30 剖面；取代 VOACAP 檔案
+altezza sul suolo (m)	離地高度 (公尺)
+locatore preciso dell'antenna	天線的精確網格定位
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 或 10 位網格定位（如 JN70CN83CL）：地形剖面從此處開始；留空 = 電台的網格定位
+Esporta per voacapl…	匯出給 voacapl…
+Prima scegli una stazione o scrivi un locatore.	請先選擇電台或輸入網格定位。
+Esporta il file d'ingresso per voacapl / VOACAP	匯出 voacapl / VOACAP 的輸入檔
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	已儲存 {0}（voacapl：放入 itshfbc/run，然後執行 voacapl ~/itshfbc）和 {1}（Windows 版 VOACAP）。
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	將天線檔案複製到 itshfbc/antennas/user/{0}。
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	真實地形不會傳給 VOACAP：在那裡天線為等向性。
+Dipolo	偶極天線
+Yagi 2 el.	八木 2 單元
+Yagi 3 el.	八木 3 單元
+Yagi 4 el.	八木 4 單元
+Yagi 5 el.	八木 5 單元
+Yagi 6 el.	八木 6 單元
+Grandezza {0} %	大小 {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	介面與地圖文字的大小，80% 至 150 %。儲存在 YA-PROP.ini 中。
+versione {0} scaricata e controllata (firma valida): pronta da installare	版本 {0} 已下載並驗證（簽章有效）：可以安裝
+il setup scaricato è cambiato: scartato	下載的安裝程式已變更：已捨棄
+installazione avviata: {0}	已開始安裝：{0}
+il setup non è partito: {0}	安裝程式未能啟動：{0}
+Installa adesso	立即安裝
+Più tardi	稍後
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP {0} 版已就緒（安裝程式已下載並經簽章驗證）。\n現在關閉 YA-PROP 並安裝嗎？設定和資料會保留。
+file VOACAP	VOACAP 檔案
+{0} a terra	{0}（貼地）
+{0} a {1:0} m	{0}，高 {1:0} 公尺
+sul terreno vero (HFTA, Copernicus GLO-30)	在真實地形上（HFTA，Copernicus GLO-30）
+le verticali	垂直天線
+su {0}	在{0}上
+Primo lobo della mia antenna verso la stazione: {0}	我的天線朝向電台的第一波瓣：{0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	離地高度：中心（偶極、Yagi、Moxon、環）、頂點（倒 V）或底座（垂直天線，0 = 貼地帶地網）的高度
+Per banda…	按波段…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	指向性天線：關閉時使用旁邊填寫的固定方向
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	從真實位置出發的仰角：YA-NEC 的地形計算（類似 HFTA），沿朝向電台的 Copernicus GLO-30 剖面，適用於水平天線
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	請將 {0}（朝向該電台的我的天線，類型 14）複製到 itshfbc/antennas/user。
+nessun file scelto	未選擇檔案
+antenne per banda	按波段的天線
+Antenne per banda	按波段的天線
+come la mia antenna	與我的天線相同
+Tutte come la mia antenna	全部與我的天線相同
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	每支天線都視為在其波段上已調諧。VOACAP 檔案是用「VOACAP 檔案…」選擇的那個；地面、方向和真實地形對所有天線有效。
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	在所選地面（或真實地形）上計算的現成天線、VOACAP 天線檔案或等向性天線。Yagi 使用互阻抗求得的電流；Moxon、quad 和 delta 為簡化模型。
+altezza (m)	高度（公尺）
+V invertita	倒 V
+Verticale λ/4	垂直 λ/4
+Verticale 5/8 λ	垂直 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad（1 單元）
+Delta loop	Delta loop
+File VOACAP	VOACAP 檔案
+Mare	海面
+Suolo buono	良好地面
+Suolo medio	一般地面
+Suolo scarso	較差地面
+ultimo dato {0}	最後資料 {0}
+Copertura VOACAP: calcolo in corso…	VOACAP 涵蓋：計算中…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP 涵蓋 {0}，{1:00} UTC，{2} {3:0} W，SSN {4:0}：在達到 {5} dB 處的預測 SNR
+antenna di VOACAP	VOACAP 天線
+antenna di VOACAP non scelta	未選擇 VOACAP 天線
+Previsti aperti	預測開通
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	模型認為 {1} 個點中 {0} 個開通（{2:0}%）；平均絕對誤差 {3:0.0} dB。每小時資料寫入 Dati/verifica-previsione.csv。
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	開發版：自動檢查已關閉（可手動檢查）
+controllo non riuscito: {0}	檢查失敗：{0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub 無回應（{0}）：將於 {1} 重試
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	立即重新開啟與 PSKReporter、RBN 和叢集的連線（它們也會每 5 秒自行重試）
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP 涵蓋（上方波段，目前小時）
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP 預測的從我的電台到全世界（若在傳播分頁中由我接收，則為到我）的 SNR，使用傳播分頁的設定：模式、功率、天線、雜訊。顏色同氣泡；達不到所需 SNR 處不著色。波段：上方所選（全部時為 20 m）。
+Antenne di VOACAP…	VOACAP 天線…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP 附帶的天線（itshfbc/antennas 中的 default 和 samples 資料夾）：CCIR 幕簾、菱形、對數週期、垂直、偶極、Yagi…用 voacapl 的程序按 2 至 30 每個 MHz 計算
+scegli l'antenna di VOACAP	選擇 VOACAP 天線
+Antenna di VOACAP	VOACAP 天線
+Riconnetti	重新連線

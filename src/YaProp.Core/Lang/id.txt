@@ -1,0 +1,450 @@
+# YA-PROP — id — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — pembaruan
+Apri file ADIF del log	Buka file ADIF log
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Versi {0} YA-PROP telah dipasang.\nBerlaku pada saat program dijalankan berikutnya.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   pembaruan berikutnya dalam {1}
+Database di QLog (qlog.db)	Basis data QLog (qlog.db)
+Porta UDP non valida.	Port UDP tidak valid.
+Indirizzo d'ascolto non valido.	Alamat dengar tidak valid.
+Porta di ritrasmissione non valida.	Port penerusan tidak valid.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Port penerusan harus berbeda dari port penerimaan.
+Inserisci nome utente e password di LoTW.	Masukkan nama pengguna dan kata sandi LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Pembaruan otomatis dari GitHub (setiap {0} menit)
+Stato: {0}	Status: {0}
+Ritrasmissione: {0}	Penerusan: {0}
+Errore di collegamento: {0}	Kesalahan koneksi: {0}
+Nominativo non valido.	Callsign tidak valid.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Lokator harus 6 karakter, mis. JN70cn.
+Opacità	Opasitas
+Banda scelta in alto	Band yang dipilih di atas
+Tutte le bande	Semua band
+UHF e oltre	UHF ke atas
+Tutti i file	Semua file
+nessuna stazione	tidak ada stasiun
+Fonti:	Sumber:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	tidak ada QSO (unduh dari LoTW, buka ADIF, atau aktifkan QLog)
+confermato su tutte le bande 80-10 m	dikonfirmasi di semua band 80-10 m
+confermato LoTW	dikonfirmasi LoTW
+confermato con QSL	dikonfirmasi dengan QSL
+lavorato, non confermato	dikerjakan, belum dikonfirmasi
+posizione del paese (cty.dat)	posisi negara (cty.dat)
+Mi sente	Mendengar saya
+Sento	Saya dengar
+posizione da CALL3.TXT	posisi dari CALL3.TXT
+Mia decodifica	Dekode saya
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB di atas derau)
+{0} stazioni · {1} quadrati · {2} paesi	{0} stasiun · {1} kotak · {2} negara
+più lontana: {0} {1:N0} km	terjauh: {0} {1:N0} km
+migliore: {0} {1}	terbaik: {0} {1}
+Statistiche · {0} · ultimi {1}	Statistik · {0} · terakhir {1}
+Quadrati · {0}	Kotak · {0}
+lavorati {0} · confermati {1} ({2:0}%)	dikerjakan {0} · dikonfirmasi {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · hanya QSL {1} · belum dikonfirmasi {2}
+confermati su tutte le bande 80-10 m: {0}	dikonfirmasi di semua band 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Diperbarui {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	Ionosonde KC2G {0}: {1} {2:0.0} MHz (keandalan {3:0.00})
+spento durante le prove automatiche	mati selama uji otomatis
+spento nelle Impostazioni	mati di Pengaturan
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	mati: folder program tidak dapat ditulisi (perbarui secara manual)
+gestito da un'altra finestra di YA-PROP già aperta	ditangani oleh jendela YA-PROP lain yang sudah terbuka
+pacchetto troppo grande, non si scarica	paket terlalu besar, tidak diunduh
+pacchetto tar.gz non gestito su questa piattaforma	paket tar.gz tidak didukung di platform ini
+nessuna versione pubblicata su {0}	tidak ada versi yang diterbitkan di {0}
+versione pubblicata non leggibile: {0}	versi yang diterbitkan tidak terbaca: {0}
+hai già l'ultima versione ({0})	Anda sudah memiliki versi terbaru ({0})
+aggiornato: l'ultima versione è la {0} ({1})	mutakhir: versi terbaru adalah {0} ({1})
+versione {0} disponibile su {1}	versi {0} tersedia di {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	versi {0} diterbitkan, tetapi tanpa paket {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	versi {0}: sidik jari atau tanda tangan paket tidak ada, tidak dipasang
+scarico la versione {0} ({1})	mengunduh versi {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	versi {0}: sidik jari SHA-256 berbeda, paket dibuang
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	versi {0}: TANDA TANGAN TIDAK VALID, paket dibuang
+controllo non riuscito: {0} (riprovo fra {1} minuti)	pemeriksaan gagal: {0} (coba lagi dalam {1} menit)
+aggiornato da {0} a {1} il {2}	diperbarui dari {0} ke {1} pada {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	versi {0} dipasang: berlaku saat YA-PROP dijalankan berikutnya
+installazione della {0} non riuscita, rimessa la {1}: {2}	pemasangan {0} gagal, {1} dipulihkan: {2}
+LoTW (copia salvata)	LoTW (salinan tersimpan)
+Collegamento a LoTW in corso…	Menghubungkan ke LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW menolak akses: periksa nama pengguna dan kata sandi.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Jawaban tak terduga dari LoTW (bukan file ADIF). Coba lagi nanti.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	File yang diterima dari LoTW tampaknya tidak lengkap. Coba lagi.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO terbaca, total {2}
+Ricezione dati da LoTW: {0:N0} kB…	Menerima data dari LoTW: {0:N0} kB…
+tutte le bande	semua band
+{0} mi sentono · {1} sento · {2} decodifiche	{0} mendengar saya · {1} saya dengar · {2} dekode
+G7VRD in coda {0}	G7VRD dalam antrean {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} penerusan {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} kurva, {2} ionosonde
+Aurora NOAA: previsione {0}	Aurora NOAA: prakiraan {0}
+Proiezione	Proyeksi
+Mercatore	Mercator
+Azimutale	Azimutal
+Aggiornamento	Pembaruan
+Banda	Band
+Tutte	Semua
+Spot degli ultimi	Spot dari terakhir
+Aggiorna ora	Perbarui sekarang
+Vista intera	Tampilan penuh
+Impostazioni	Pengaturan
+Livelli della mappa	Lapisan peta
+Statistiche (in alto a destra)	Statistik (kanan atas)
+Chi mi sente (spot)	Siapa mendengar saya (spot)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Stasiun yang menerima sinyal Anda: balon dengan SNR, tepi biru
+Chi sento io (spot)	Siapa yang saya dengar (spot)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Stasiun yang Anda terima (PSKReporter, skimmer RBN Anda): tepi ungu
+Le mie decodifiche (UDP)	Dekode saya (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekode WSJT-X/JTDX/MSHV yang diterima lewat UDP: awan oval
+Nominativo nei fumetti	Callsign di balon
+Percorsi (cerchio massimo)	Lintasan (lingkaran besar)
+Griglia Maidenhead	Kisi Maidenhead
+Greyline (giorno/notte)	Greyline (siang/malam)
+Propagazione KC2G	Propagasi KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: kurva MUF(3000) atau foF2 dan nilai ionosonde
+Aurora NOAA (OVATION)	Aurora NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Peluang aurora dari NOAA SWPC, digambar ulang dalam Mercator dan azimutal
+Quadrati (LoTW + QLog)	Kotak (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Oranye = dikerjakan, hijau = LoTW, biru = QSL, abu-abu = dikonfirmasi di semua band 80-10 m (tanpa 60 m)
+Solo confermati	Hanya yang dikonfirmasi
+Solo EME (PROP__MODE)	Hanya EME (PROP__MODE)
+Scarica da LoTW…	Unduh dari LoTW…
+Apri ADIF…	Buka ADIF…
+QSO del log QLog	QSO dari log QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Membaca qlog.db (salinan hanya-baca): kotak hijau = LoTW, biru = QSL, oranye = dikerjakan
+qlog.db: posizione standard di QLog	qlog.db: lokasi standar QLog
+Fonti degli spot	Sumber spot
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, ditambah riwayat satu jam terakhir lewat HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net port 7000 (CW/RTTY) dan 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (kluster telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spot PSKReporter dalam bentuk kluster
+DXMAPS (2° cluster)	DXMAPS (kluster ke-2)
+Rete skimmer	Jaringan skimmer
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Mengirim set/skimmer (atau set/noskimmer) ke kluster kedua
+Decodifiche UDP (WSJT-X/MSHV)	Dekode UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	Port UDP dan penerusan di Pengaturan
+Tema	Tema
+Chiaro (YA-NEC)	Terang (YA-NEC)
+Notte	Malam
+YA-PROP — impostazioni	YA-PROP — pengaturan
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	Pantulan UDP: meneruskan paket dan mengembalikan jawaban
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	opsional: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Dekode UDP (protokol WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Penerimaan: dengarkan di
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Untuk alamat multicast (mis. 224.0.0.1) YA-PROP bergabung dengan grup; dengan 127.0.0.1 port tidak boleh sama dengan program lain yang sedang mendengarkan.
+Ritrasmissione: verso	Penerusan: ke
+Altre destinazioni	Tujuan lain
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Tujuan utama biasanya QLog; di tujuan lain Anda dapat menambahkan host:port dipisahkan koma (GridTracker, JTAlert). Paket lewat tanpa diubah, termasuk QSO yang dicatat, sehingga QLog mencatat QSO sendiri; jawaban (klik ganda, sorotan) kembali ke program digital. Di QLog atur port WSJT-X sama dengan port penerusan.
+Log di QLog	Log QLog
+Sfoglia…	Telusuri…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Kosong = lokasi standar QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). File QLog tidak pernah diubah: yang dibaca adalah salinan.
+Aggiornamento automatico	Pembaruan otomatis
+Controlla adesso	Periksa sekarang
+Lingua	Bahasa
+La nuova lingua vale dal prossimo avvio del programma.	Bahasa baru berlaku mulai program dijalankan berikutnya.
+Salva	Simpan
+Annulla	Batal
+Scarica da LoTW	Unduh dari LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Ingat nama pengguna (kata sandi tidak pernah disimpan)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Semua QSO yang diunggah ke LoTW akan diunduh, dengan rincian konfirmasi (lokator stasiun lawan). Untuk log besar LoTW bisa memerlukan beberapa menit.
+Nome utente LoTW	Nama pengguna LoTW
+Password LoTW	Kata sandi LoTW
+Solo nominativo (facoltativo)	Hanya callsign (opsional)
+Scarica	Unduh
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spot sebuah callsign, LoTW, QLog, dan dekode UDP pada peta berlapis
+Contatti	Kontak
+Sostieni il progetto: ko-fi.com/ic8tem	Dukung proyek ini: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Ucapan terima kasih (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Data tetap berada di samping program (YA-PROP.ini, CALL3.TXT, folder Dati): tidak ada di AppData. Kata sandi LoTW tidak pernah disimpan.
+Chiudi	Tutup
+YA-PROP — avvio	YA-PROP — mulai
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spot, LoTW, QLog, dan dekode di peta — oleh Costantino IC8TEM
+Nominativo	Callsign
+Locatore (6 caratteri)	Lokator (6 karakter)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Lokator adalah pusat peta azimutal dan dipakai untuk menghitung jarak dan azimut setiap spot.
+Avvia	Mulai
+Esci	Keluar
+Stazioni che tu ricevi: bordo viola	Stasiun yang Anda terima: tepi ungu
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Dekode WSJT-X/JTDX/MSHV lewat UDP: awan oval
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: kurva MUF(3000) atau foF2
+Solo EME (PROP_MODE)	Hanya EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Membaca qlog.db (salinan hanya-baca)
+Ricezione su	Terima di
+Ritrasmetti a	Teruskan ke
+Altre (facolt.)	Lainnya (ops.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Tujuan utama biasanya QLog; di yang lain host:port dipisahkan koma (GridTracker, JTAlert). QSO yang dicatat juga lewat, sehingga QLog mencatat QSO sendiri; jawaban kembali ke program digital. Di QLog atur port WSJT-X sama dengan port penerusan.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Kosong = lokasi standar QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Yang dibaca adalah salinan: file QLog tidak pernah diubah.
+Nome utente LoTW:	Nama pengguna LoTW:
+Password LoTW:	Kata sandi LoTW:
+Solo nominativo (facoltativo):	Hanya callsign (opsional):
+Mi sentono	Mendengar saya
+Sento io	Saya dengar
+Mie decodifiche (UDP)	Dekode saya (UDP)
+mi sentono	mendengar saya
+sento io	saya dengar
+mie decodifiche (UDP)	dekode saya (UDP)
+lavorato	dikerjakan
+tutte 80-10 m	semua 80-10 m
+non ancora controllato	belum diperiksa
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: aliran MQTT (mqtt.pskreporter.info) dan antarmuka HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Kluster DM4X (dm4x.ddns.net:8500): spot PSKReporter dalam bentuk kluster
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: kluster kedua dengan jaringan skimmer (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: peta propagasi MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: model OVATION Prime oval aurora
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): laporan ADIF konfirmasi
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: struktur basis data qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	Protokol UDP WSJT-X (K1JT dan WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME dari W7GJ, grid_data.bin dari JTDX, basis data MSHV-IC8TEM dan LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: pencarian lokator berdasarkan callsign (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefiks dan negara DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: garis pantai dan perbatasan (domain publik)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kode diambil dari LIVETROPOVHF dan LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: file tidak ditemukan
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	driver Microsoft Access (Access Database Engine) untuk versi Windows ini tidak ada
+i database Access si leggono solo su Windows	basis data Access hanya bisa dibaca di Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	driver Microsoft Access 64-bit (Microsoft Access Database Engine) tidak ada
+: tabella del log non trovata	: tabel log tidak ditemukan
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: isi alamat, kunci API, dan nomor stasiun
+QRZ: manca la chiave API del logbook	QRZ: kunci API logbook tidak ada
+risposta non valida	jawaban tidak valid
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	pengiriman QSO aktif tetapi tanpa tujuan (DestinationIPs kosong)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	mengirim XML ke port {0}, tempat YA-PROP mendengarkan dengan protokol WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	mengirim XML ke port WSJT-X milik QLog ({0}): QLog tidak membaca XML dari N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	mengirim XML ke penerima ADIF milik QLog ({0}): di sana QLog menunggu ADIF, bukan XML dari N1MM
+nessun programma ascolta sulla porta {0}	tidak ada program yang mendengarkan di port {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	di YA-PROP Anda memilih mematikan pengiriman sekunder
+manda i QSO a 	mengirim QSO ke 
+invio dei QSO spento	pengiriman QSO mati
+ (YA-PROP non lo tocca)	 (YA-PROP tidak menyentuhnya)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: sedang terbuka, tutup lalu coba lagi (saat ditutup ia akan menulis ulang file .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: pengiriman QSO dimatikan (salinan di {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: tujuan yang salah dihapus
+ e spento l'invio	 dan pengiriman dimatikan
+ (copia in {0})	 (salinan di {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — agar diperbaiki, pilih "matikan" atau "kirim ke" untuk UDP sekunder di Pengaturan
+non leggibile: 	tidak terbaca: 
+ — 2° server UDP (ADIF)	 — server UDP ke-2 (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	pengiriman QSO mati (YA-PROP tidak menyentuhnya)
+Verifica	Pemeriksaan
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	tidak ada program ditemukan (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — pengiriman ADIF "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	mengirim ADIF ke port {0}, tempat YA-PROP mendengarkan dengan protokol WSJT-X: gunakan port lain
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	mengirim ADIF ke port WSJT-X milik QLog ({0}): di sana QLog menunggu protokol WSJT-X, bukan ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	mengirim ADIF ke QLog ({0}) padahal QLog sudah menerima QSO dari relai YA-PROP: risiko QSO ganda
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	tidak ada program yang mendengarkan di port {0} (log tertutup atau port salah)
+in YA-PROP hai scelto di mandarla a {0}:{1}	di YA-PROP Anda memilih mengirimnya ke {0}:{1}
+in YA-PROP hai scelto di spegnerla	di YA-PROP Anda memilih mematikannya
+ADIF a {0}:{1}	ADIF ke {0}:{1}
+spenta	mati
+ (YA-PROP non la tocca)	 (YA-PROP tidak menyentuhnya)
+: è aperto, chiudilo e riprova	: sedang terbuka, tutup lalu coba lagi
+: ADIF verso {0}:{1}	: ADIF ke {0}:{1}
+: UDP secondaria spenta	: UDP sekunder dimatikan
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — agar diperbaiki, pilih tujuan UDP sekunder di Pengaturan (sekarang: hanya peringatan)
+manda a {0} invece di {1}	mengirim ke {0} alih-alih {1}
+porta {0} invece di {1}	port {0} alih-alih {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	"Terima permintaan UDP" mati (balasan dari QLog dan lainnya diabaikan)
+{0} altre configurazioni con un'altra porta	{0} konfigurasi lain dengan port lain
+manda a {0}, richieste UDP accettate	mengirim ke {0}, permintaan UDP diterima
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: sedang terbuka, tutup lalu coba lagi (saat ditutup ia akan menulis ulang pengaturannya)
+{0}: corretto (copia in {1})	{0}: diperbaiki (salinan di {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	"Enable Decoded Text" mati (YA-PROP tidak melihat dekode)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	"Enable Logged QSO" mati (QSO tidak sampai ke QLog)
+manda a {0} decodifiche e QSO	mengirim dekode dan QSO ke {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: sedang terbuka, tutup lalu coba lagi (saat ditutup ia akan menulis ulang pengaturannya)
+invio UDP dei QSO spento	pengiriman QSO lewat UDP mati
+manda i QSO a {0}	mengirim QSO ke {0}
+server UDP primario spento	server UDP utama mati
+"Accetta richieste UDP" spento	"Terima permintaan UDP" mati
+Aurora: è aperta, chiudila e riprova	Aurora: sedang terbuka, tutup lalu coba lagi
+Aurora: corretta (copia in {0})	Aurora: diperbaiki (salinan di {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	di YA-PROP relai UDP mati: nyalakan di Pengaturan, kalau tidak tidak ada yang sampai ke QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	mendengarkan di {0}, port yang sama dengan YA-PROP: kedua program saling mencuri paket
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	mendengarkan di {0}, tetapi YA-PROP meneruskan ke {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	mendengarkan di {0}, tempat YA-PROP meneruskan
+QLog: è aperto, chiudilo e riprova	QLog: sedang terbuka, tutup lalu coba lagi
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: sekarang mendengarkan di {0} (salinan di {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — nyalakan juga relai UDP di YA-PROP
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	ada yang mendengarkan di port penerusan (biasanya QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	tidak ada program yang mendengarkan di port penerusan: buka QLog atau periksa port-nya
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	port UDP {0} sudah dipakai (mungkin oleh QLog atau GridTracker): pindahkan program itu ke port lain, mis. 2238, lalu tambahkan ke daftar penerusan
+l'inoltro non può puntare alla porta d'ascolto 	penerusan tidak boleh mengarah ke port dengar 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Saat mulai, periksa pengaturan UDP program lain
+Verifica UDP…	Pemeriksaan UDP…
+non toccarla, solo avvisi	jangan disentuh, hanya peringatan
+mandala a	kirim ke
+spegnila	matikan
+UDP secondaria (ADIF)	UDP sekunder (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Hanya membawa ADIF QSO ke log lain (Log4OM, N1MM, HRD…). Secara bawaan YA-PROP tidak menyentuhnya dan hanya menandai pilihan yang menyesatkan.
+Altri log di stazione	Log stasiun lainnya
+Aggiungi file…	Tambah file…
+Log di stazione	Log stasiun
+Trova i log sul computer	Cari log di komputer
+Nessun log trovato nelle cartelle abituali.	Tidak ada log di folder biasa.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Satu per baris (# = mati): file ADIF, Cabrillo, SQLite, atau Access, atau mysql:, wavelog:, qrz:. File dibaca ulang saat berubah, log daring tiap 30 menit. File program lain tidak pernah diubah.
+Porta della UDP secondaria non valida.	Port UDP sekunder tidak valid.
+YA-PROP — verifica UDP	YA-PROP — pemeriksaan UDP
+YA-PROP ascolta su {0}:{1}	YA-PROP mendengarkan di {0}:{1}
+ e ritrasmette a {0}:{1}	 dan meneruskan ke {0}:{1}
+ (rimbalzo UDP spento)	 (relai UDP mati)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"Perbaiki" menulis nilai-nilai ini ke program yang tertutup, setelah menyalin pengaturannya ke folder Dati\copie-impostazioni. Program yang terbuka harus ditutup dulu: saat ditutup mereka menulis ulang pengaturannya.
+Controllo in corso…	Sedang memeriksa…
+aperto	terbuka
+QSO dei log (QLog e altri)	QSO dari log (QLog dan lainnya)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Membaca qlog.db dan log lain yang dipilih di Pengaturan (salinan hanya-baca): kotak hijau = LoTW, biru = QSL, oranye = dikerjakan
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Membaca qlog.db dan log lain yang dipilih di Pengaturan (salinan hanya-baca)
+Quadrati (LoTW + log)	Kotak (LoTW + log)
+Correggi	Perbaiki
+Ricontrolla	Periksa lagi
+Log (ADIF, Cabrillo, SQLite, Access)	Log (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: sedang terbuka, tutup lalu coba lagi
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: sekarang mendengarkan di {0} (salinan di {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 jam lagi matahari terbenam di sini (pukul {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Di sini matahari terbit 1 jam lalu (pukul {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminator: di sini matahari sedang terbit atau terbenam
+quadrato nuovo {0}	kotak baru {0}
+doppio clic: chiama la stazione	klik ganda: panggil stasiun
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	tidak ada program digital yang terhubung lewat UDP (WSJT-X, JTDX, atau MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: permintaan memanggil {1} terkirim
+invio UDP non riuscito	pengiriman UDP gagal
+l'ascolto UDP è spento: accendilo nelle Impostazioni	mendengarkan UDP mati: nyalakan di Pengaturan
+Clic sul fumetto: traiettoria SP e LP	Klik gelembung: jalur SP dan LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (jalur pendek) ke {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (jalur panjang) ke {0}: azimut {1:0}°, {2:N0} km
+manuale	manual
+manuale, indici in rete non raggiungibili	manual, indeks daring tidak terjangkau
+Calcolo della previsione…	Menghitung prakiraan…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klik gelembung di peta (atau ketik lokator di atas) untuk prakiraan ke stasiun itu.
+Errore nella previsione: 	Kesalahan prakiraan: 
+lui trasmette, io ricevo	dia memancar, saya menerima
+io trasmetto, lui riceve	saya memancar, dia menerima
+via lunga (LP)	jalur panjang (LP)
+via corta (SP)	jalur pendek (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	memperbarui…
+isotropa	isotropik
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Bulan {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR yang diperlukan {6} dB (2500 Hz)   ·   derau {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} dan jalur di lintang magnetik tinggi (hingga {1:0}°): model tidak melihat badai, prakiraan terlalu optimis.
+Migliore	Terbaik
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: keandalan {2:0}%, SNR {3} dB dalam 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mode {7}, sudut elevasi {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · dikoreksi {0} dB dengan spot satu jam terakhir
+Spot 60 min	Spot 60 mnt
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot dalam satu jam terakhir ({2} dengan SNR WSJT), {3} pada jalur yang dianggap tertutup oleh model (keandalan di bawah 10%). Terdengar dikurangi prakiraan: {4} dB; koreksi untuk jam sekarang: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Mesin VOACAP (port C# dari DVOACAP, VE3NEA): median bulanan bulan ini, dengan SSN yang ditampilkan. Warna = keandalan, angka = median SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Tidak memprakirakan Es, hamburan, aurora, TEP atau peningkatan greyline; tidak melihat badai dan suar saat ini. Bingkai = pita terbaik pada jam itu.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spot satu jam terakhir (siapa yang mendengar saya, siapa yang saya dengar) mengoreksi jam-jam di sekitar sekarang: titik biru/merah = dikoreksi naik/turun. "!" = spot pada jalur yang dianggap tertutup.
+file d'antenna troppo corto	berkas antena terlalu pendek
+tabella d'antenna incompleta	tabel antena tidak lengkap
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	jenis antena {0} tidak didukung (hanya 11, 13 dan 14)
+Mappa	Peta
+Propagazione (sperimentale)	Propagasi (eksperimental)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Lokator stasiun; kosong = stasiun yang diklik di peta
+Via corta (SP)	Jalur pendek (SP)
+Via lunga (LP)	Jalur panjang (LP)
+SNR richiesto (dB)	SNR yang diperlukan (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR dalam 2500 Hz, seperti di WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Otomatis (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (juga dipakai jika indeks daring tidak terjangkau)
+Correggi con gli spot	Koreksi dengan spot
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Membandingkan prakiraan dengan spot satu jam terakhir dan mengoreksi jam-jam di sekitar sekarang
+Mia antenna	Antena saya
+File VOACAP…	Berkas VOACAP…
+Rotativa (punta la stazione)	Dapat diputar (mengarah ke stasiun)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Hanya untuk berkas jenis 13 (penguatan per azimut): jika mati, arah tetap di sebelahnya yang berlaku
+direzione fissa (°)	arah tetap (°)
+isotropa (0 dBi)	isotropik (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Berkas antena VOACAP (jenis 11, 13 atau 14)
+Industriale	Industri
+Residenziale	Permukiman
+Rurale	Pedesaan
+Isolato	Terpencil
+Verso	Ke
+locatore	lokator
+Io trasmetto	Saya memancar
+Io ricevo	Saya menerima
+Modo	Mode
+Potenza (W)	Daya (W)
+Rumore	Derau
+Manuale	Manual
+Isotropa	Isotropik
+Ricalcola	Hitung ulang
+⚠ terreno non disponibile ({0})	⚠ medan tidak tersedia ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} pada {1:0} m di atas medan sebenarnya (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Medan ke arah stasiun: dasar {0:0} m dpl, cakrawala {1:0.0}°   ·   lobus pertama: {2}
+ · mia antenna {0} dBi a quell'angolo	 · antena saya {0} dBi pada sudut itu
+mare (nessuna mattonella)	laut (tanpa ubin)
+Terreno reale (HFTA, Copernicus GLO-30)	Medan sebenarnya (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Sudut lepas landas dari lokasi sebenarnya: perhitungan medan YA-NEC (gaya HFTA) pada profil Copernicus GLO-30 ke arah stasiun; menggantikan berkas VOACAP
+altezza sul suolo (m)	tinggi di atas tanah (m)
+locatore preciso dell'antenna	lokator tepat antena
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Lokator 8 atau 10 karakter (mis. JN70CN83CL): profil medan dimulai dari sini; kosong = lokator stasiun
+Esporta per voacapl…	Ekspor untuk voacapl…
+Prima scegli una stazione o scrivi un locatore.	Pilih dulu stasiun atau ketik lokator.
+Esporta il file d'ingresso per voacapl / VOACAP	Ekspor berkas masukan untuk voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Disimpan {0} (voacapl: ke itshfbc/run, lalu voacapl ~/itshfbc) dan {1} (VOACAP untuk Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Salin berkas antena ke itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Medan sebenarnya tidak diteruskan ke VOACAP: di sana antena isotropik.
+Dipolo	Dipol
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Ukuran {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Ukuran antarmuka dan teks peta, dari 80 sampai 150 %. Disimpan di YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versi {0} diunduh dan diperiksa (tanda tangan sah): siap dipasang
+il setup scaricato è cambiato: scartato	berkas setup yang diunduh berubah: dibuang
+installazione avviata: {0}	pemasangan dimulai: {0}
+il setup non è partito: {0}	berkas setup tidak berjalan: {0}
+Installa adesso	Pasang sekarang
+Più tardi	Nanti
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP versi {0} siap (setup diunduh dan diperiksa dengan tanda tangan).\nTutup YA-PROP dan pasang sekarang? Pengaturan dan data tetap ada.
+file VOACAP	berkas VOACAP
+{0} a terra	{0} di tanah
+{0} a {1:0} m	{0} pada {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	di medan sebenarnya (HFTA, Copernicus GLO-30)
+le verticali	antena vertikal
+su {0}	di atas {0}
+Primo lobo della mia antenna verso la stazione: {0}	Lobus pertama antena saya ke arah stasiun: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Tinggi di atas tanah: titik tengah (dipol, Yagi, Moxon, loop), puncak (V terbalik) atau dasar (vertikal, 0 = di tanah dengan radial)
+Per banda…	Per band…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Untuk antena terarah: jika mati, berlaku arah tetap yang ditulis di sebelahnya
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Sudut pancar dari posisi sebenarnya: perhitungan medan YA-NEC (gaya HFTA) pada profil Copernicus GLO-30 ke arah stasiun, untuk antena horizontal
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Salin {0} (antena saya ke arah stasiun ini, tipe 14) ke itshfbc/antennas/user.
+nessun file scelto	tidak ada berkas dipilih
+antenne per banda	antena per band
+Antenne per banda	Antena per band
+come la mia antenna	seperti antena saya
+Tutte come la mia antenna	Semua seperti antena saya
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Setiap antena dianggap tertala pada band-nya. Berkas VOACAP adalah yang dipilih dengan "Berkas VOACAP…"; tanah, arah, dan medan sebenarnya berlaku untuk semua.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antena siap pakai yang dihitung di atas tanah pilihan (atau medan sebenarnya), berkas antena VOACAP atau isotropik. Yagi memakai arus dari impedansi bersama; Moxon, quad, dan delta adalah model sederhana.
+altezza (m)	tinggi (m)
+V invertita	V terbalik
+Verticale λ/4	Vertikal λ/4
+Verticale 5/8 λ	Vertikal 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Berkas VOACAP
+Mare	Laut
+Suolo buono	Tanah baik
+Suolo medio	Tanah sedang
+Suolo scarso	Tanah buruk
+ultimo dato {0}	data terakhir {0}
+Copertura VOACAP: calcolo in corso…	Cakupan VOACAP: sedang dihitung…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Cakupan VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR prakiraan di tempat yang mencapai {5} dB
+antenna di VOACAP	antena VOACAP
+antenna di VOACAP non scelta	antena VOACAP belum dipilih
+Previsti aperti	Diprakirakan terbuka
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model menyatakan terbuka {0} dari {1} spot ({2:0}%); galat mutlak rata-rata {3:0.0} dB. Setiap jam angkanya masuk ke Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	versi pengembangan: pemeriksaan otomatis mati (bisa diperiksa manual)
+controllo non riuscito: {0}	pemeriksaan gagal: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub tidak menjawab ({0}): coba lagi pukul {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Membuka lagi seketika sambungan ke PSKReporter, RBN dan klaster (mereka juga mencoba sendiri setiap 5 detik)
+Copertura VOACAP (banda in alto, ora attuale)	Cakupan VOACAP (band di atas, jam sekarang)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR prakiraan VOACAP dari stasiun saya ke seluruh dunia (atau ke saya, jika di tab Propagasi saya yang menerima), dengan pengaturan tab Propagasi: mode, daya, antena, derau. Warna seperti gelembung; tanpa warna di tempat SNR yang diperlukan tidak tercapai. Band: yang dipilih di atas (20 m jika semua).
+Antenne di VOACAP…	Antena VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antena yang menyertai VOACAP (folder default dan samples di itshfbc/antennas): tirai CCIR, rombik, log-periodik, vertikal, dipol, Yagi… dihitung dengan rutin voacapl untuk setiap MHz dari 2 sampai 30
+scegli l'antenna di VOACAP	pilih antena VOACAP
+Antenna di VOACAP	Antena VOACAP
+Riconnetti	Sambung ulang

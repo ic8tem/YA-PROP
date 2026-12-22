@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Prova del motore VOACAP di YA-PROP contro i risultati di DVOACAP (SampleIO di DVOACAP, licenza MIT): 240 casi. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>YaProp.Core.Prop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\YaProp.Core\Prop\VoaTypes.cs;..\..\src\YaProp.Core\Prop\VoaGeo.cs;..\..\src\YaProp.Core\Prop\VoaMaps.cs;..\..\src\YaProp.Core\Prop\VoaIono.cs;..\..\src\YaProp.Core\Prop\VoaMuf.cs;..\..\src\YaProp.Core\Prop\VoaNoise.cs;..\..\src\YaProp.Core\Prop\VoaEngine.cs" />
+    <EmbeddedResource Include="..\..\src\YaProp.Core\Assets\voacap-dati.gz" LogicalName="YaProp.Assets.voacap.bin.gz" WithCulture="false" />
+    <None Include="dati\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

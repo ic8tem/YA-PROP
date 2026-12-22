@@ -1,0 +1,450 @@
+# YA-PROP — hu — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — frissítés
+Apri file ADIF del log	A napló ADIF-fájljának megnyitása
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	A YA-PROP {0} verziója telepítve.\nA program következő indításakor lép érvénybe.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   következő frissítés {1} múlva
+Database di QLog (qlog.db)	QLog-adatbázis (qlog.db)
+Porta UDP non valida.	Érvénytelen UDP-port.
+Indirizzo d'ascolto non valido.	Érvénytelen figyelési cím.
+Porta di ritrasmissione non valida.	Érvénytelen továbbítási port.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	A továbbítási portnak különböznie kell a vételi porttól.
+Inserisci nome utente e password di LoTW.	Add meg a LoTW-felhasználónevet és -jelszót.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Automatikus frissítés a GitHubról ({0} percenként)
+Stato: {0}	Állapot: {0}
+Ritrasmissione: {0}	Továbbítás: {0}
+Errore di collegamento: {0}	Kapcsolódási hiba: {0}
+Nominativo non valido.	Érvénytelen hívójel.
+Il locatore deve avere 6 caratteri, es. JN70cn.	A lokátornak 6 karakterből kell állnia, pl. JN70cn.
+Opacità	Átlátszatlanság
+Banda scelta in alto	Fent kiválasztott sáv
+Tutte le bande	Minden sáv
+UHF e oltre	UHF és felette
+Tutti i file	Minden fájl
+nessuna stazione	nincs állomás
+Fonti:	Források:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	nincs QSO (tölts le a LoTW-ről, nyiss meg egy ADIF-et vagy kapcsold be a QLogot)
+confermato su tutte le bande 80-10 m	megerősítve minden sávon 80-10 m
+confermato LoTW	LoTW-n megerősítve
+confermato con QSL	QSL-lel megerősítve
+lavorato, non confermato	dolgozva, nem megerősítve
+posizione del paese (cty.dat)	az ország helye (cty.dat)
+Mi sente	Hall engem
+Sento	Hallom
+posizione da CALL3.TXT	hely a CALL3.TXT-ből
+Mia decodifica	Saját dekódolásom
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB a zaj felett)
+{0} stazioni · {1} quadrati · {2} paesi	{0} állomás · {1} négyzet · {2} ország
+più lontana: {0} {1:N0} km	legtávolabbi: {0} {1:N0} km
+migliore: {0} {1}	legjobb: {0} {1}
+Statistiche · {0} · ultimi {1}	Statisztika · {0} · utolsó {1}
+Quadrati · {0}	Négyzetek · {0}
+lavorati {0} · confermati {1} ({2:0}%)	dolgozva {0} · megerősítve {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · csak QSL {1} · nem megerősítve {2}
+confermati su tutte le bande 80-10 m: {0}	megerősítve minden sávon 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Frissítve {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G ionoszonda {0}: {1} {2:0.0} MHz (megbízhatóság {3:0.00})
+spento durante le prove automatiche	kikapcsolva az automatikus tesztek alatt
+spento nelle Impostazioni	kikapcsolva a Beállításokban
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	kikapcsolva: a program mappája nem írható (frissíts kézzel)
+gestito da un'altra finestra di YA-PROP già aperta	egy másik, már nyitott YA-PROP-ablak kezeli
+pacchetto troppo grande, non si scarica	a csomag túl nagy, nem töltődik le
+pacchetto tar.gz non gestito su questa piattaforma	a tar.gz csomag ezen a platformon nem támogatott
+nessuna versione pubblicata su {0}	nincs közzétett verzió itt: {0}
+versione pubblicata non leggibile: {0}	a közzétett verzió nem olvasható: {0}
+hai già l'ultima versione ({0})	már a legújabb verzió van meg ({0})
+aggiornato: l'ultima versione è la {0} ({1})	naprakész: a legújabb verzió a {0} ({1})
+versione {0} disponibile su {1}	a {0} verzió elérhető itt: {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	a {0} verzió közzétéve, de a(z) {1} csomag nélkül
+versione {0}: mancano impronta o firma del pacchetto, non si installa	{0} verzió: hiányzik a csomag ujjlenyomata vagy aláírása, nem települ
+scarico la versione {0} ({1})	a {0} verzió letöltése ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	{0} verzió: eltérő SHA-256 ujjlenyomat, csomag elvetve
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	{0} verzió: ÉRVÉNYTELEN ALÁÍRÁS, csomag elvetve
+controllo non riuscito: {0} (riprovo fra {1} minuti)	az ellenőrzés sikertelen: {0} (új próba {1} perc múlva)
+aggiornato da {0} a {1} il {2}	frissítve erről: {0}, erre: {1}, ekkor: {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	a {0} verzió telepítve: a YA-PROP következő indításakor lép érvénybe
+installazione della {0} non riuscita, rimessa la {1}: {2}	a {0} telepítése sikertelen, a {1} visszaállítva: {2}
+LoTW (copia salvata)	LoTW (mentett másolat)
+Collegamento a LoTW in corso…	Kapcsolódás a LoTW-hez…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	A LoTW megtagadta a hozzáférést: ellenőrizd a felhasználónevet és a jelszót.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Váratlan válasz a LoTW-től (nem ADIF-fájl). Próbáld újra később.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	A LoTW-től kapott fájl hiányosnak tűnik. Próbáld újra.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO beolvasva, összesen {2}
+Ricezione dati da LoTW: {0:N0} kB…	Adatok fogadása a LoTW-től: {0:N0} kB…
+tutte le bande	minden sáv
+{0} mi sentono · {1} sento · {2} decodifiche	{0} hall engem · {1} hallok · {2} dekódolás
+G7VRD in coda {0}	G7VRD sorban {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} továbbítás {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} görbe, {2} ionoszonda
+Aurora NOAA: previsione {0}	NOAA sarki fény: előrejelzés {0}
+Proiezione	Vetület
+Mercatore	Mercator
+Azimutale	Azimutális
+Aggiornamento	Frissítés
+Banda	Sáv
+Tutte	Mind
+Spot degli ultimi	Az utolsó spotjai
+Aggiorna ora	Frissítés most
+Vista intera	Teljes nézet
+Impostazioni	Beállítások
+Livelli della mappa	Térképrétegek
+Statistiche (in alto a destra)	Statisztika (jobbra fent)
+Chi mi sente (spot)	Ki hall engem (spotok)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	A jeledet vevő állomások: buborék az SNR-rel, kék keret
+Chi sento io (spot)	Kit hallok (spotok)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Az általad vett állomások (PSKReporter, a saját RBN-skimmered): lila keret
+Le mie decodifiche (UDP)	Saját dekódolásaim (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekódolások UDP-n: ovális felhő
+Nominativo nei fumetti	Hívójel a buborékokban
+Percorsi (cerchio massimo)	Útvonalak (főkör)
+Griglia Maidenhead	Maidenhead-rács
+Greyline (giorno/notte)	Greyline (nappal/éjszaka)
+Propagazione KC2G	KC2G terjedés
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: a MUF(3000) vagy a foF2 görbéi és az ionoszondák értékei
+Aurora NOAA (OVATION)	NOAA sarki fény (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	A NOAA SWPC sarkifény-valószínűsége, újrarajzolva Mercator- és azimutális vetületben
+Quadrati (LoTW + QLog)	Négyzetek (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Narancs = dolgozva, zöld = LoTW, kék = QSL, szürke = megerősítve minden sávon 80-10 m (a 60 m nélkül)
+Solo confermati	Csak megerősítettek
+Solo EME (PROP__MODE)	Csak EME (PROP__MODE)
+Scarica da LoTW…	Letöltés a LoTW-ről…
+Apri ADIF…	ADIF megnyitása…
+QSO del log QLog	A QLog-napló QSO-i
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Beolvassa a qlog.db-t (csak olvasható másolat): zöld négyzetek = LoTW, kék = QSL, narancs = dolgozva
+qlog.db: posizione standard di QLog	qlog.db: a QLog szokásos helye
+Fonti degli spot	Spotforrások
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, plusz az utolsó óra előzményei HTTP-n
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 7000-es (CW/RTTY) és 7001-es (FT8/FT4) port
+DM4X (cluster telnet)	DM4X (telnet-klaszter)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter-spotok klaszter formában
+DXMAPS (2° cluster)	DXMAPS (2. klaszter)
+Rete skimmer	Skimmerhálózat
+Invia set/skimmer (o set/noskimmer) al secondo cluster	set/skimmer (vagy set/noskimmer) küldése a második klaszternek
+Decodifiche UDP (WSJT-X/MSHV)	UDP-dekódolások (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP-port és továbbítás a Beállításokban
+Tema	Téma
+Chiaro (YA-NEC)	Világos (YA-NEC)
+Notte	Éjszaka
+YA-PROP — impostazioni	YA-PROP — beállítások
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP-visszaverés: továbbítja a csomagokat és visszaküldi a válaszokat
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	opcionális: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP-dekódolások (WSJT-X protokoll: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Vétel: figyelés itt
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Multicast-cím esetén (pl. 224.0.0.1) a YA-PROP csatlakozik a csoporthoz; 127.0.0.1 esetén a port nem lehet ugyanaz, mint egy másik figyelő programé.
+Ritrasmissione: verso	Továbbítás: ide
+Altre destinazioni	További célok
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	A fő cél általában a QLog; a többibe vesszővel elválasztott host:port párokat adhatsz meg (GridTracker, JTAlert). A csomagok változatlanul mennek át, a naplózott QSO-kkal együtt, így a QLog maga rögzíti a QSO-t; a válaszok (dupla kattintás, kiemelések) visszajutnak a digitális programhoz. A QLogban WSJT-X-portként ugyanazt a továbbítási portot add meg.
+Log di QLog	QLog-napló
+Sfoglia…	Tallózás…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Üres = a QLog szokásos helye (%LOCALAPPDATA%\hamradio\QLog\qlog.db). A QLog fájlja soha nem változik: egy másolatot olvas.
+Aggiornamento automatico	Automatikus frissítés
+Controlla adesso	Ellenőrzés most
+Lingua	Nyelv
+La nuova lingua vale dal prossimo avvio del programma.	Az új nyelv a program következő indításától érvényes.
+Salva	Mentés
+Annulla	Mégse
+Scarica da LoTW	Letöltés a LoTW-ről
+Ricorda il nome utente (la password non viene mai salvata)	Felhasználónév megjegyzése (a jelszót soha nem menti)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Minden LoTW-re feltöltött QSO letöltődik a megerősítések részleteivel (a partner lokátora). Nagy naplóknál a LoTW-nek néhány perc is kellhet.
+Nome utente LoTW	LoTW-felhasználónév
+Password LoTW	LoTW-jelszó
+Solo nominativo (facoltativo)	Csak hívójel (nem kötelező)
+Scarica	Letöltés
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Egy hívójel spotjai, LoTW, QLog és UDP-dekódolások rétegezett térképen
+Contatti	Kapcsolat
+Sostieni il progetto: ko-fi.com/ic8tem	Támogasd a projektet: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Köszönetnyilvánítás (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Az adatok a program mellett maradnak (YA-PROP.ini, CALL3.TXT, Dati mappa): semmi az AppData-ban. A LoTW-jelszót soha nem menti.
+Chiudi	Bezárás
+YA-PROP — avvio	YA-PROP — indítás
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spotok, LoTW, QLog és dekódolások a térképen — Costantino IC8TEM
+Nominativo	Hívójel
+Locatore (6 caratteri)	Lokátor (6 karakter)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	A lokátor az azimutális térkép középpontja, és ebből számolja minden spot távolságát és irányszögét.
+Avvia	Indítás
+Esci	Kilépés
+Stazioni che tu ricevi: bordo viola	Az általad vett állomások: lila keret
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekódolások UDP-n: ovális felhő
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: a MUF(3000) vagy a foF2 görbéi
+Solo EME (PROP_MODE)	Csak EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Beolvassa a qlog.db-t (csak olvasható másolat)
+Ricezione su	Vétel itt
+Ritrasmetti a	Továbbítás ide
+Altre (facolt.)	Egyéb (opc.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	A fő cél általában a QLog; a többibe vesszővel elválasztott host:port (GridTracker, JTAlert). A naplózott QSO-k is átmennek, így a QLog maga rögzíti a QSO-t; a válaszok visszajutnak a digitális programhoz. A QLogban WSJT-X-portként a továbbítási portot add meg.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Üres = a QLog szokásos helye (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Egy másolatot olvas: a QLog fájlja soha nem változik.
+Nome utente LoTW:	LoTW-felhasználónév:
+Password LoTW:	LoTW-jelszó:
+Solo nominativo (facoltativo):	Csak hívójel (nem kötelező):
+Mi sentono	Hallanak engem
+Sento io	Hallom
+Mie decodifiche (UDP)	Saját dekódolásaim (UDP)
+mi sentono	hallanak engem
+sento io	hallom
+mie decodifiche (UDP)	saját dekódolásaim (UDP)
+lavorato	dolgozva
+tutte 80-10 m	mind 80-10 m
+non ancora controllato	még nincs ellenőrizve
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT-adatfolyam (mqtt.pskreporter.info) és HTTP-felület
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X klaszter (dm4x.ddns.net:8500): PSKReporter-spotok klaszter formában
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: második klaszter skimmerhálózattal (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 terjedési térképek (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: a sarkifény-ovális OVATION Prime modellje
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): a megerősítések ADIF-jelentése
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: a qlog.db adatbázis szerkezete
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	A WSJT-X UDP-protokollja (K1JT és a WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ EME CALL3, JTDX grid_data.bin, MSHV-IC8TEM és LIVETROPOVHF adatbázisok
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: lokátorok keresése hívójel alapján (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC előtagok és országok
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: partvonalak és határok (közkincs)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	A LIVETROPOVHF-ből és a LoTW Grid Map v2-ből átvett kód (IC8TEM)
+: file non trovato	: a fájl nem található
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	hiányzik a Microsoft Access illesztőprogram (Access Database Engine) ehhez a Windows-verzióhoz
+i database Access si leggono solo su Windows	az Access-adatbázisok csak Windowson olvashatók
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	hiányzik a 64 bites Microsoft Access illesztőprogram (Microsoft Access Database Engine)
+: tabella del log non trovata	: a napló táblája nem található
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: add meg a címet, az API-kulcsot és az állomás számát
+QRZ: manca la chiave API del logbook	QRZ: hiányzik a napló API-kulcsa
+risposta non valida	érvénytelen válasz
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	a QSO-küldés be van kapcsolva, de nincs cél (DestinationIPs üres)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	az XML-t a(z) {0} portra küldi, ahol a YA-PROP WSJT-X protokollal figyel
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	az XML-t a QLog WSJT-X portjára küldi ({0}): a QLog nem olvassa az N1MM XML-t
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	az XML-t a QLog ADIF-vevőjére küldi ({0}): ott a QLog ADIF-et vár, nem N1MM XML-t
+nessun programma ascolta sulla porta {0}	egyetlen program sem figyel a(z) {0} porton
+in YA-PROP hai scelto di spegnere gli invii secondari	a YA-PROP-ben a másodlagos küldés kikapcsolását választottad
+manda i QSO a 	a QSO-kat ide küldi: 
+invio dei QSO spento	QSO-küldés kikapcsolva
+ (YA-PROP non lo tocca)	 (a YA-PROP nem nyúl hozzá)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: nyitva van, zárd be és próbáld újra (bezáráskor felülírná az .ini fájlt)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO-küldés kikapcsolva (másolat: {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: hibás célok eltávolítva
+ e spento l'invio	 és a küldés kikapcsolva
+ (copia in {0})	 (másolat: {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — a javításhoz a Beállításokban válaszd a másodlagos UDP-nél a „kapcsold ki” vagy „küldd ide” lehetőséget
+non leggibile: 	olvashatatlan: 
+ — 2° server UDP (ADIF)	 — 2. UDP-szerver (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO-küldés kikapcsolva (a YA-PROP nem nyúl hozzá)
+Verifica	Ellenőrzés
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	nem található program (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — „N1MM” ADIF-küldés
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	az ADIF-et a(z) {0} portra küldi, ahol a YA-PROP WSJT-X protokollal figyel: használj másik portot
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	az ADIF-et a QLog WSJT-X portjára küldi ({0}): ott a QLog WSJT-X protokollt vár, nem ADIF-et
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	az ADIF-et a QLognak küldi ({0}), miközben a QLog már megkapja a QSO-t a YA-PROP továbbításán át: dupla QSO-k veszélye
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	egyetlen program sem figyel a(z) {0} porton (napló bezárva vagy rossz port)
+in YA-PROP hai scelto di mandarla a {0}:{1}	a YA-PROP-ben azt választottad, hogy ide küldje: {0}:{1}
+in YA-PROP hai scelto di spegnerla	a YA-PROP-ben a kikapcsolását választottad
+ADIF a {0}:{1}	ADIF ide: {0}:{1}
+spenta	kikapcsolva
+ (YA-PROP non la tocca)	 (a YA-PROP nem nyúl hozzá)
+: è aperto, chiudilo e riprova	: nyitva van, zárd be és próbáld újra
+: ADIF verso {0}:{1}	: ADIF ide: {0}:{1}
+: UDP secondaria spenta	: másodlagos UDP kikapcsolva
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — a javításhoz a Beállításokban válaszd ki a másodlagos UDP célját (most: csak figyelmeztetések)
+manda a {0} invece di {1}	ide küld: {0}, nem ide: {1}
+porta {0} invece di {1}	{0}. port a(z) {1}. helyett
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	„UDP-kérések elfogadása” kikapcsolva (a QLog és a többiek válaszai figyelmen kívül maradnak)
+{0} altre configurazioni con un'altra porta	{0} további konfiguráció más porttal
+manda a {0}, richieste UDP accettate	ide küld: {0}, UDP-kérések elfogadva
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: nyitva van, zárd be és próbáld újra (bezáráskor felülírná a beállításait)
+{0}: corretto (copia in {1})	{0}: javítva (másolat: {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	„Enable Decoded Text” kikapcsolva (a YA-PROP nem látja a dekódolásokat)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	„Enable Logged QSO” kikapcsolva (a QSO-k nem jutnak el a QLogba)
+manda a {0} decodifiche e QSO	dekódolásokat és QSO-kat küld ide: {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: nyitva van, zárd be és próbáld újra (bezáráskor felülírná a beállításait)
+invio UDP dei QSO spento	a QSO-k UDP-küldése kikapcsolva
+manda i QSO a {0}	a QSO-kat ide küldi: {0}
+server UDP primario spento	elsődleges UDP-szerver kikapcsolva
+"Accetta richieste UDP" spento	„UDP-kérések elfogadása” kikapcsolva
+Aurora: è aperta, chiudila e riprova	Aurora: nyitva van, zárd be és próbáld újra
+Aurora: corretta (copia in {0})	Aurora: javítva (másolat: {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	a YA-PROP-ben ki van kapcsolva az UDP-továbbítás: kapcsold be a Beállításokban, különben semmi sem jut el a QLogba
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	a(z) {0} porton figyel, ugyanazon, mint a YA-PROP: a két program ellopja egymás csomagjait
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	a(z) {0} porton figyel, de a YA-PROP a(z) {1} portra továbbít
+ascolta sulla {0}, dove YA-PROP ritrasmette	a(z) {0} porton figyel, ahová a YA-PROP továbbít
+QLog: è aperto, chiudilo e riprova	QLog: nyitva van, zárd be és próbáld újra
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: most a(z) {0} porton figyel (másolat: {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — kapcsold be a YA-PROP UDP-továbbítását is
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	valaki figyel a továbbítási porton (általában a QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	egyetlen program sem figyel a továbbítási porton: nyisd meg a QLogot, vagy ellenőrizd a portját
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	a(z) {0} UDP-port már foglalt (talán a QLog vagy a GridTracker használja): tedd át azt a programot másik portra, pl. 2238, és vedd fel a továbbítások közé
+l'inoltro non può puntare alla porta d'ascolto 	a továbbítás nem mutathat a figyelő portra 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Induláskor ellenőrizze a többi program UDP-beállításait
+Verifica UDP…	UDP-ellenőrzés…
+non toccarla, solo avvisi	ne nyúlj hozzá, csak figyelmeztetések
+mandala a	küldd ide
+spegnila	kapcsold ki
+UDP secondaria (ADIF)	Másodlagos UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Csak a QSO-k ADIF-jét viszi egy másik naplóba (Log4OM, N1MM, HRD…). Alapból a YA-PROP nem nyúl hozzá, és csak a félrevezető beállításokat jelzi.
+Altri log di stazione	További állomásnaplók
+Aggiungi file…	Fájl hozzáadása…
+Log di stazione	Állomásnaplók
+Trova i log sul computer	Naplók keresése a számítógépen
+Nessun log trovato nelle cartelle abituali.	A szokásos mappákban nem található napló.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Soronként egy (# = kikapcsolva): ADIF-, Cabrillo-, SQLite- vagy Access-fájlok, illetve mysql:, wavelog:, qrz:. A fájlokat változáskor újraolvassa, az online naplókat 30 percenként. Más programok fájljait soha nem módosítja.
+Porta della UDP secondaria non valida.	A másodlagos UDP portja érvénytelen.
+YA-PROP — verifica UDP	YA-PROP — UDP-ellenőrzés
+YA-PROP ascolta su {0}:{1}	A YA-PROP itt figyel: {0}:{1}
+ e ritrasmette a {0}:{1}	 és ide továbbít: {0}:{1}
+ (rimbalzo UDP spento)	 (UDP-továbbítás kikapcsolva)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	A „Javítás” beírja ezeket az értékeket a bezárt programokba, miután a beállításaikat a Dati\copie-impostazioni mappába másolta. A nyitott programokat előbb be kell zárni: bezáráskor felülírják a beállításaikat.
+Controllo in corso…	Ellenőrzés folyamatban…
+aperto	nyitva
+QSO dei log (QLog e altri)	QSO-k a naplókból (QLog és mások)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Olvassa a qlog.db-t és a Beállításokban választott többi naplót (csak olvasható másolatok): zöld négyzetek = LoTW, kék = QSL, narancs = forgalmazott
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Olvassa a qlog.db-t és a Beállításokban választott többi naplót (csak olvasható másolatok)
+Quadrati (LoTW + log)	Négyzetek (LoTW + naplók)
+Correggi	Javítás
+Ricontrolla	Újraellenőrzés
+Log (ADIF, Cabrillo, SQLite, Access)	Napló (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: nyitva van, zárd be és próbáld újra
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: most a(z) {0} porton figyel (másolat: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 óra múlva itt lenyugszik a nap ({0} UTC-kor)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Itt 1 órája kelt fel a nap ({0} UTC-kor)
+Terminatore: qui il sole sorge o tramonta adesso	Terminátor: itt most kel vagy nyugszik a nap
+quadrato nuovo {0}	új négyzet {0}
+doppio clic: chiama la stazione	dupla kattintás: hívd az állomást
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	nincs UDP-n csatlakoztatott digitális program (WSJT-X, JTDX vagy MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: elküldve a kérés {1} hívására
+invio UDP non riuscito	az UDP-küldés nem sikerült
+l'ascolto UDP è spento: accendilo nelle Impostazioni	az UDP-figyelés ki van kapcsolva: kapcsold be a Beállításokban
+Clic sul fumetto: traiettoria SP e LP	Kattintás a buborékra: SP és LP útvonal
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (rövid út) ide: {0}: irány {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (hosszú út) ide: {0}: irány {1:0}°, {2:N0} km
+manuale	kézi
+manuale, indici in rete non raggiungibili	kézi, az online indexek nem érhetők el
+Calcolo della previsione…	Előrejelzés számítása…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Kattints egy buborékra a térképen (vagy írj be fent egy lokátort) az adott állomás felé szóló előrejelzéshez.
+Errore nella previsione: 	Hiba az előrejelzésben: 
+lui trasmette, io ricevo	ő ad, én veszek
+io trasmetto, lui riceve	én adok, ő vesz
+via lunga (LP)	hosszú út (LP)
+via corta (SP)	rövid út (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, irányszög {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	frissítés…
+isotropa	izotróp
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Hónap {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, szükséges SNR {6} dB (2500 Hz)   ·   zaj {7}   ·   antenna: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} és út magas mágneses szélességeken (legfeljebb {1:0}°): a modell nem látja a vihart, az előrejelzés túl optimista.
+Migliore	Legjobb
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: megbízhatóság {2:0}%, SNR {3} dB 2500 Hz-en (10%-90%: {4}…{5}), MUFday {6:0.00}, mód {7}, emelkedési szög {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · {0} dB-lel javítva az utolsó óra spotjai alapján
+Spot 60 min	Spotok 60 perc
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot az utolsó órában ({2} WSJT SNR-rel), {3} olyan utakon, amelyeket a modell zártnak adott (megbízhatóság 10% alatt). Hallott mínusz előrejelzett: {4} dB; az aktuális órára alkalmazott javítás: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP motor (a DVOACAP C# változata, VE3NEA): az aktuális hónap havi mediánja a megadott SSN-nel. Szín = megbízhatóság, szám = medián SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nem jelzi előre az Es-t, a szórást, a sarki fényt, a TEP-et és a greyline erősítést; nem látja a pillanatnyi viharokat és kitöréseket. Keret = az óra legjobb sávja.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Az utolsó óra spotjai (ki hall engem, kit hallok én) javítják a most körüli órákat: kék/piros pont = felfelé/lefelé javítva. "!" = spotok zártnak adott utakon.
+file d'antenna troppo corto	az antennafájl túl rövid
+tabella d'antenna incompleta	az antennatábla hiányos
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	a(z) {0} antennatípus nem támogatott (csak 11, 13 és 14)
+Mappa	Térkép
+Propagazione (sperimentale)	Terjedés (kísérleti)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Az állomás lokátora; üres = a térképen kattintott állomás
+Via corta (SP)	Rövid út (SP)
+Via lunga (LP)	Hosszú út (LP)
+SNR richiesto (dB)	Szükséges SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz-en, mint a WSJT-X-ben: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automatikus (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Kézi SSN (akkor is ezt használja, ha az online indexek nem érhetők el)
+Correggi con gli spot	Javítás spotokkal
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Összeveti az előrejelzést az utolsó óra spotjaival, és javítja a most körüli órákat
+Mia antenna	Saját antenna
+File VOACAP…	VOACAP fájl…
+Rotativa (punta la stazione)	Forgatható (az állomásra mutat)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Csak 13-as típusú fájlokhoz (nyereség irányszög szerint): kikapcsolva a mellette lévő rögzített irány érvényes
+direzione fissa (°)	rögzített irány (°)
+isotropa (0 dBi)	izotróp (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP antennafájl (11-es, 13-as vagy 14-es típus)
+Industriale	Ipari
+Residenziale	Lakóövezet
+Rurale	Vidéki
+Isolato	Félreeső
+Verso	Cél
+locatore	lokátor
+Io trasmetto	Én adok
+Io ricevo	Én veszek
+Modo	Mód
+Potenza (W)	Teljesítmény (W)
+Rumore	Zaj
+Manuale	Kézi
+Isotropa	Izotróp
+Ricalcola	Újraszámolás
+⚠ terreno non disponibile ({0})	⚠ a terep nem érhető el ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} {1:0} m-en a valós terep felett (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Terep az állomás felé: alap {0:0} m tszf., horizont {1:0.0}°   ·   első nyaláb: {2}
+ · mia antenna {0} dBi a quell'angolo	 · az antennám {0} dBi ennél a szögnél
+mare (nessuna mattonella)	tenger (nincs csempe)
+Terreno reale (HFTA, Copernicus GLO-30)	Valós terep (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Indulási szögek a valós helyről: a YA-NEC terepszámítása (HFTA módjára) a Copernicus GLO-30 profilon az állomás felé; a VOACAP fájl helyett
+altezza sul suolo (m)	magasság a talaj felett (m)
+locatore preciso dell'antenna	az antenna pontos lokátora
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 vagy 10 karakteres lokátor (pl. JN70CN83CL): innen indul a terepprofil; üres = az állomás lokátora
+Esporta per voacapl…	Exportálás voacapl-hez…
+Prima scegli una stazione o scrivi un locatore.	Előbb válassz állomást vagy írj be egy lokátort.
+Esporta il file d'ingresso per voacapl / VOACAP	Bemeneti fájl exportálása voacapl / VOACAP számára
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Mentve: {0} (voacapl: az itshfbc/run mappába, majd voacapl ~/itshfbc) és {1} (VOACAP Windowshoz).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Másold az antennafájlt ide: itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	A valós terep nem kerül át a VOACAP-ba: ott az antenna izotróp.
+Dipolo	Dipól
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Méret {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	A kezelőfelület és a térkép feliratainak mérete, 80 és 150 % között. A YA-PROP.ini fájlba mentődik.
+versione {0} scaricata e controllata (firma valida): pronta da installare	a(z) {0} verzió letöltve és ellenőrizve (érvényes aláírás): telepítésre kész
+il setup scaricato è cambiato: scartato	a letöltött telepítő megváltozott: elvetve
+installazione avviata: {0}	telepítés elindítva: {0}
+il setup non è partito: {0}	a telepítő nem indult el: {0}
+Installa adesso	Telepítés most
+Più tardi	Később
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	A YA-PROP {0} verziója készen áll (telepítő letöltve és az aláírással ellenőrizve).\nBezárjam a YA-PROP-t és telepítsem most? A beállítások és az adatok megmaradnak.
+file VOACAP	VOACAP-fájl
+{0} a terra	{0} a földön
+{0} a {1:0} m	{0} {1:0} m magasan
+sul terreno vero (HFTA, Copernicus GLO-30)	a valódi terepen (HFTA, Copernicus GLO-30)
+le verticali	a vertikálok
+su {0}	{0}
+Primo lobo della mia antenna verso la stazione: {0}	Az antennám első lebenye az állomás felé: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Magasság a talaj felett: a középponté (dipól, Yagi, Moxon, hurok), a csúcsé (fordított V) vagy a talpé (vertikálok, 0 = a földön radiálokkal)
+Per banda…	Sávonként…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Iránysugárzó antennákhoz: kikapcsolva a mellé írt rögzített irány érvényes
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Kisugárzási szögek a valódi helyről: a YA-NEC terepszámítása (HFTA módra) a Copernicus GLO-30 profilon az állomás felé, vízszintes antennákhoz
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Másolja a(z) {0} fájlt (az antennám erre az állomásra, 14-es típus) az itshfbc/antennas/user mappába.
+nessun file scelto	nincs fájl kiválasztva
+antenne per banda	antennák sávonként
+Antenne per banda	Antennák sávonként
+come la mia antenna	mint az antennám
+Tutte come la mia antenna	Mind mint az antennám
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Minden antennát a saját sávjára hangoltnak tekint. A VOACAP-fájl az, amelyet a „VOACAP-fájl…” gombbal választott; a talaj, az irány és a valódi terep mindegyikre érvényes.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Kész antennák a választott talaj (vagy a valódi terep) felett számolva, VOACAP-antennafájl vagy izotróp. A Yagik a kölcsönös impedanciák áramait használják; a Moxon, a quad és a delta egyszerűsített modellek.
+altezza (m)	magasság (m)
+V invertita	Fordított V
+Verticale λ/4	Vertikál λ/4
+Verticale 5/8 λ	Vertikál 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-fájl
+Mare	Tenger
+Suolo buono	Jó talaj
+Suolo medio	Közepes talaj
+Suolo scarso	Gyenge talaj
+ultimo dato {0}	utolsó adat {0}
+Copertura VOACAP: calcolo in corso…	VOACAP-lefedettség: számítás…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP-lefedettség {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: előre jelzett SNR, ahol {5} dB elérhető
+antenna di VOACAP	VOACAP-antenna
+antenna di VOACAP non scelta	nincs kiválasztva VOACAP-antenna
+Previsti aperti	Nyitottnak jelezve
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	A modell {1} spotból {0}-t jelzett nyitottnak ({2:0}%); átlagos abszolút eltérés {3:0.0} dB. Óránként a számok a Dati/verifica-previsione.csv fájlba kerülnek.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	fejlesztői változat: az automatikus ellenőrzés ki van kapcsolva (kézzel lehet ellenőrizni)
+controllo non riuscito: {0}	az ellenőrzés nem sikerült: {0}
+GitHub non risponde ({0}): riprovo alle {1}	A GitHub nem válaszol ({0}): újrapróbálás {1}-kor
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Azonnal újranyitja a kapcsolatot a PSKReporterrel, az RBN-nel és a klaszterekkel (5 másodpercenként maguktól is próbálkoznak)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP-lefedettség (fent választott sáv, aktuális óra)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	A VOACAP által előre jelzett SNR az állomásomtól az egész világra (vagy felém, ha a Terjedés lapon én veszek), a Terjedés lap beállításaival: üzemmód, teljesítmény, antenna, zaj. Színek, mint a buborékoknál; ahol a szükséges SNR nem érhető el, nincs szín. Sáv: a fent választott (20 m, ha mind).
+Antenne di VOACAP…	VOACAP-antennák…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	A VOACAP-pal érkező antennák (az itshfbc/antennas default és samples mappái): CCIR függönyök, rombuszok, log-periodikusak, vertikálok, dipólok, Yagik… a voacapl rutinjaival számolva minden MHz-re 2-től 30-ig
+scegli l'antenna di VOACAP	válassza ki a VOACAP-antennát
+Antenna di VOACAP	VOACAP-antenna
+Riconnetti	Újrakapcsolódás

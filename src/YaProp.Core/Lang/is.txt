@@ -1,0 +1,450 @@
+# YA-PROP — is — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — uppfærsla
+Apri file ADIF del log	Opna ADIF-skrá dagbókarinnar
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Útgáfa {0} af YA-PROP hefur verið sett upp.\nHún tekur gildi við næstu ræsingu forritsins.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   næsta uppfærsla eftir {1}
+Database di QLog (qlog.db)	Gagnagrunnur QLog (qlog.db)
+Porta UDP non valida.	Ógild UDP-gátt.
+Indirizzo d'ascolto non valido.	Ógilt hlustunarvistfang.
+Porta di ritrasmissione non valida.	Ógild framsendingargátt.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Framsendingargáttin verður að vera önnur en móttökugáttin.
+Inserisci nome utente e password di LoTW.	Sláðu inn notandanafn og lykilorð LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Sjálfvirk uppfærsla frá GitHub (á {0} mínútna fresti)
+Stato: {0}	Staða: {0}
+Ritrasmissione: {0}	Framsending: {0}
+Errore di collegamento: {0}	Tengingarvilla: {0}
+Nominativo non valido.	Ógilt kallmerki.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Staðsetningarkóðinn verður að vera 6 stafir, t.d. JN70cn.
+Opacità	Ógegnsæi
+Banda scelta in alto	Tíðnisvið valið efst
+Tutte le bande	Öll tíðnisvið
+UHF e oltre	UHF og ofar
+Tutti i file	Allar skrár
+nessuna stazione	engar stöðvar
+Fonti:	Heimildir:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	engin QSO (sæktu frá LoTW, opnaðu ADIF eða kveiktu á QLog)
+confermato su tutte le bande 80-10 m	staðfest á öllum tíðnisviðum 80-10 m
+confermato LoTW	staðfest á LoTW
+confermato con QSL	staðfest með QSL
+lavorato, non confermato	haft samband, ekki staðfest
+posizione del paese (cty.dat)	staðsetning landsins (cty.dat)
+Mi sente	Heyrir í mér
+Sento	Ég heyri
+posizione da CALL3.TXT	staðsetning úr CALL3.TXT
+Mia decodifica	Mín afkóðun
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB yfir suði)
+{0} stazioni · {1} quadrati · {2} paesi	{0} stöðvar · {1} reitir · {2} lönd
+più lontana: {0} {1:N0} km	lengst í burtu: {0} {1:N0} km
+migliore: {0} {1}	best: {0} {1}
+Statistiche · {0} · ultimi {1}	Tölfræði · {0} · síðustu {1}
+Quadrati · {0}	Reitir · {0}
+lavorati {0} · confermati {1} ({2:0}%)	haft samband {0} · staðfest {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · aðeins QSL {1} · óstaðfest {2}
+confermati su tutte le bande 80-10 m: {0}	staðfest á öllum tíðnisviðum 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Uppfært {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G-jónóskynjari {0}: {1} {2:0.0} MHz (áreiðanleiki {3:0.00})
+spento durante le prove automatiche	óvirkt meðan á sjálfvirkum prófunum stendur
+spento nelle Impostazioni	óvirkt í Stillingum
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	óvirkt: ekki er hægt að skrifa í möppu forritsins (uppfærðu handvirkt)
+gestito da un'altra finestra di YA-PROP già aperta	stjórnað af öðrum glugga YA-PROP sem þegar er opinn
+pacchetto troppo grande, non si scarica	pakkinn er of stór, ekki sóttur
+pacchetto tar.gz non gestito su questa piattaforma	tar.gz-pakki er ekki studdur á þessum vettvangi
+nessuna versione pubblicata su {0}	engin útgáfa birt á {0}
+versione pubblicata non leggibile: {0}	birt útgáfa ólæsileg: {0}
+hai già l'ultima versione ({0})	þú ert þegar með nýjustu útgáfuna ({0})
+aggiornato: l'ultima versione è la {0} ({1})	uppfært: nýjasta útgáfan er {0} ({1})
+versione {0} disponibile su {1}	útgáfa {0} fáanleg á {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	útgáfa {0} birt, en án pakkans {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	útgáfa {0}: fingrafar eða undirskrift pakkans vantar, ekki sett upp
+scarico la versione {0} ({1})	sæki útgáfu {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	útgáfa {0}: SHA-256-fingrafar er annað, pakka hafnað
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	útgáfa {0}: ÓGILD UNDIRSKRIFT, pakka hafnað
+controllo non riuscito: {0} (riprovo fra {1} minuti)	athugun mistókst: {0} (reyni aftur eftir {1} mínútur)
+aggiornato da {0} a {1} il {2}	uppfært úr {0} í {1} þann {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	útgáfa {0} sett upp: tekur gildi við næstu ræsingu YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	uppsetning {0} mistókst, {1} endurheimt: {2}
+LoTW (copia salvata)	LoTW (vistað afrit)
+Collegamento a LoTW in corso…	Tengist LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW hafnaði aðgangi: athugaðu notandanafn og lykilorð.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Óvænt svar frá LoTW (ekki ADIF-skrá). Reyndu aftur síðar.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Skráin sem barst frá LoTW virðist ófullgerð. Reyndu aftur.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO lesin, {2} alls
+Ricezione dati da LoTW: {0:N0} kB…	Tek á móti gögnum frá LoTW: {0:N0} kB…
+tutte le bande	öll tíðnisvið
+{0} mi sentono · {1} sento · {2} decodifiche	{0} heyra í mér · {1} heyri ég · {2} afkóðanir
+G7VRD in coda {0}	G7VRD í biðröð {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} framsending {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} ferlar, {2} jónóskynjarar
+Aurora NOAA: previsione {0}	NOAA norðurljós: spá {0}
+Proiezione	Vörpun
+Mercatore	Mercator
+Azimutale	Stefnuvörpun
+Aggiornamento	Uppfærsla
+Banda	Tíðnisvið
+Tutte	Öll
+Spot degli ultimi	Blettir síðustu
+Aggiorna ora	Uppfæra núna
+Vista intera	Allt kortið
+Impostazioni	Stillingar
+Livelli della mappa	Kortalög
+Statistiche (in alto a destra)	Tölfræði (efst til hægri)
+Chi mi sente (spot)	Hver heyrir í mér (blettir)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Stöðvar sem taka á móti merkinu þínu: blaðra með SNR, blár rammi
+Chi sento io (spot)	Í hverjum ég heyri (blettir)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Stöðvar sem þú tekur á móti (PSKReporter, RBN-skimmerinn þinn): fjólublár rammi
+Le mie decodifiche (UDP)	Mínar afkóðanir (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Afkóðanir frá WSJT-X/JTDX/MSHV um UDP: sporöskjulaga ský
+Nominativo nei fumetti	Kallmerki í blöðrunum
+Percorsi (cerchio massimo)	Leiðir (stórbaugur)
+Griglia Maidenhead	Maidenhead-net
+Greyline (giorno/notte)	Greyline (dagur/nótt)
+Propagazione KC2G	KC2G-útbreiðsla
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: ferlar MUF(3000) eða foF2 og gildi jónóskynjara
+Aurora NOAA (OVATION)	NOAA norðurljós (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Líkur á norðurljósum frá NOAA SWPC, endurteiknaðar í Mercator og stefnuvörpun
+Quadrati (LoTW + QLog)	Reitir (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Appelsínugult = haft samband, grænt = LoTW, blátt = QSL, grátt = staðfest á öllum tíðnisviðum 80-10 m (60 m undanskilin)
+Solo confermati	Aðeins staðfest
+Solo EME (PROP__MODE)	Aðeins EME (PROP__MODE)
+Scarica da LoTW…	Sækja frá LoTW…
+Apri ADIF…	Opna ADIF…
+QSO del log QLog	QSO í QLog-dagbókinni
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Les qlog.db (skrifvarið afrit): grænir reitir = LoTW, bláir = QSL, appelsínugulir = haft samband
+qlog.db: posizione standard di QLog	qlog.db: sjálfgefin staðsetning QLog
+Fonti degli spot	Heimildir blettanna
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, auk sögu síðustu klukkustundar um HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net gáttir 7000 (CW/RTTY) og 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnet-klasi)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter-blettir á klasaformi
+DXMAPS (2° cluster)	DXMAPS (2. klasi)
+Rete skimmer	Skimmer-net
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Sendir set/skimmer (eða set/noskimmer) til annars klasans
+Decodifiche UDP (WSJT-X/MSHV)	UDP-afkóðanir (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP-gátt og framsending í Stillingum
+Tema	Þema
+Chiaro (YA-NEC)	Ljóst (YA-NEC)
+Notte	Nótt
+YA-PROP — impostazioni	YA-PROP — stillingar
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP-endurvarp: framsendir pakkana og skilar svörunum til baka
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	valfrjálst: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP-afkóðanir (WSJT-X-samskiptaregla: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Móttaka: hlusta á
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Fyrir fjölvarpsvistfang (t.d. 224.0.0.1) gengur YA-PROP í hópinn; með 127.0.0.1 má gáttin ekki vera sú sama og hjá öðru forriti sem hlustar.
+Ritrasmissione: verso	Framsending: til
+Altre destinazioni	Aðrir áfangastaðir
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Aðaláfangastaðurinn er yfirleitt QLog; í hinum getur þú bætt við hýsill:gátt aðskilið með kommum (GridTracker, JTAlert). Pakkarnir fara óbreyttir í gegn, skráð QSO meðtalin, svo QLog skráir QSO-ið sjálft; svörin (tvísmellur, áherslur) fara aftur til stafræna forritsins. Í QLog skaltu setja sömu framsendingargátt sem WSJT-X-gátt.
+Log di QLog	QLog-dagbók
+Sfoglia…	Fletta…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Autt = sjálfgefin staðsetning QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). QLog-skránni er aldrei breytt: afrit er lesið.
+Aggiornamento automatico	Sjálfvirk uppfærsla
+Controlla adesso	Athuga núna
+Lingua	Tungumál
+La nuova lingua vale dal prossimo avvio del programma.	Nýja tungumálið gildir frá næstu ræsingu forritsins.
+Salva	Vista
+Annulla	Hætta við
+Scarica da LoTW	Sækja frá LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Muna notandanafnið (lykilorðið er aldrei vistað)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Öll QSO sem hlaðið hefur verið upp á LoTW eru sótt, með upplýsingum um staðfestingarnar (staðsetningarkóða mótstöðvarinnar). Með stórum dagbókum getur LoTW tekið nokkrar mínútur.
+Nome utente LoTW	LoTW-notandanafn
+Password LoTW	LoTW-lykilorð
+Solo nominativo (facoltativo)	Aðeins kallmerki (valfrjálst)
+Scarica	Sækja
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Blettir kallmerkis, LoTW, QLog og UDP-afkóðanir á korti í lögum
+Contatti	Samband
+Sostieni il progetto: ko-fi.com/ic8tem	Styddu verkefnið: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Þakkir (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Gögnin eru áfram við hlið forritsins (YA-PROP.ini, CALL3.TXT, mappan Dati): ekkert í AppData. LoTW-lykilorðið er aldrei vistað.
+Chiudi	Loka
+YA-PROP — avvio	YA-PROP — ræsing
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Blettir, LoTW, QLog og afkóðanir á kortinu — eftir Costantino IC8TEM
+Nominativo	Kallmerki
+Locatore (6 caratteri)	Staðsetningarkóði (6 stafir)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Staðsetningarkóðinn er miðja stefnuvörpunarkortsins og er notaður til að reikna fjarlægð og stefnu hvers bletts.
+Avvia	Ræsa
+Esci	Hætta
+Stazioni che tu ricevi: bordo viola	Stöðvar sem þú tekur á móti: fjólublár rammi
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Afkóðanir frá WSJT-X/JTDX/MSHV um UDP: sporöskjulaga ský
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: ferlar MUF(3000) eða foF2
+Solo EME (PROP_MODE)	Aðeins EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Les qlog.db (skrifvarið afrit)
+Ricezione su	Móttaka á
+Ritrasmetti a	Framsenda til
+Altre (facolt.)	Aðrir (valfrj.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Aðaláfangastaðurinn er yfirleitt QLog; í hinum hýsill:gátt aðskilið með kommum (GridTracker, JTAlert). Skráð QSO fara líka í gegn, svo QLog skráir QSO-ið sjálft; svörin fara aftur til stafræna forritsins. Í QLog skaltu setja framsendingargáttina sem WSJT-X-gátt.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Autt = sjálfgefin staðsetning QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Afrit er lesið: QLog-skránni er aldrei breytt.
+Nome utente LoTW:	LoTW-notandanafn:
+Password LoTW:	LoTW-lykilorð:
+Solo nominativo (facoltativo):	Aðeins kallmerki (valfrjálst):
+Mi sentono	Heyra í mér
+Sento io	Ég heyri
+Mie decodifiche (UDP)	Mínar afkóðanir (UDP)
+mi sentono	heyra í mér
+sento io	ég heyri
+mie decodifiche (UDP)	mínar afkóðanir (UDP)
+lavorato	haft samband
+tutte 80-10 m	öll 80-10 m
+non ancora controllato	ekki athugað enn
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT-straumur (mqtt.pskreporter.info) og HTTP-viðmót
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klasinn DM4X (dm4x.ddns.net:8500): PSKReporter-blettir á klasaformi
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: annar klasi með skimmer-neti (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: útbreiðslukort MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: OVATION Prime-líkan norðurljósabeltisins
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): ADIF-skýrsla staðfestinganna
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: uppbygging gagnagrunnsins qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	UDP-samskiptaregla WSJT-X (K1JT og WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), EME-CALL3 frá W7GJ, grid_data.bin frá JTDX, gagnagrunnar MSHV-IC8TEM og LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: leit að staðsetningarkóðum eftir kallmerki (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC-forskeyti og lönd
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: strandlengjur og landamæri (almenningseign)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kóði tekinn úr LIVETROPOVHF og LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: skrá fannst ekki
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	rekil Microsoft Access (Access Database Engine) vantar fyrir þessa útgáfu Windows
+i database Access si leggono solo su Windows	Access-gagnagrunna er aðeins hægt að lesa í Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64 bita rekil Microsoft Access (Microsoft Access Database Engine) vantar
+: tabella del log non trovata	: dagbókartafla fannst ekki
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: sláðu inn vistfang, API-lykil og númer stöðvar
+QRZ: manca la chiave API del logbook	QRZ: API-lykil dagbókarinnar vantar
+risposta non valida	ógilt svar
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	sending QSO er á en án áfangastaðar (DestinationIPs tómt)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	sendir XML á gátt {0}, þar sem YA-PROP hlustar með WSJT-X-samskiptareglunni
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	sendir XML á WSJT-X-gátt QLog ({0}): QLog les ekki XML frá N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	sendir XML á ADIF-viðtaka QLog ({0}): þar býst QLog við ADIF, ekki XML frá N1MM
+nessun programma ascolta sulla porta {0}	ekkert forrit hlustar á gátt {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	í YA-PROP valdir þú að slökkva á aukasendingum
+manda i QSO a 	sendir QSO til 
+invio dei QSO spento	sending QSO af
+ (YA-PROP non lo tocca)	 (YA-PROP snertir hana ekki)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: er opið, lokaðu því og reyndu aftur (við lokun myndi það endurskrifa .ini-skrána)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: slökkt á sendingu QSO (afrit í {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: rangir áfangastaðir fjarlægðir
+ e spento l'invio	 og slökkt á sendingu
+ (copia in {0})	 (afrit í {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — til að láta laga þetta, veldu „slökkva á henni“ eða „senda hana á“ fyrir auka-UDP í Stillingum
+non leggibile: 	ólæsilegt: 
+ — 2° server UDP (ADIF)	 — 2. UDP-þjónn (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	sending QSO af (YA-PROP snertir hana ekki)
+Verifica	Athugun
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	ekkert forrit fannst (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF-sending „N1MM“
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	sendir ADIF á gátt {0}, þar sem YA-PROP hlustar með WSJT-X-samskiptareglunni: notaðu aðra gátt
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	sendir ADIF á WSJT-X-gátt QLog ({0}): þar býst QLog við WSJT-X-samskiptareglunni, ekki ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	sendir ADIF til QLog ({0}) á meðan QLog fær QSO-ið þegar í gegnum endursendingu YA-PROP: hætta á tvöföldum QSO
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	ekkert forrit hlustar á gátt {0} (dagbók lokuð eða röng gátt)
+in YA-PROP hai scelto di mandarla a {0}:{1}	í YA-PROP valdir þú að senda hana á {0}:{1}
+in YA-PROP hai scelto di spegnerla	í YA-PROP valdir þú að slökkva á henni
+ADIF a {0}:{1}	ADIF á {0}:{1}
+spenta	af
+ (YA-PROP non la tocca)	 (YA-PROP snertir hana ekki)
+: è aperto, chiudilo e riprova	: er opið, lokaðu því og reyndu aftur
+: ADIF verso {0}:{1}	: ADIF á {0}:{1}
+: UDP secondaria spenta	: slökkt á auka-UDP
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — til að láta laga þetta, veldu áfangastað auka-UDP í Stillingum (núna: aðeins viðvaranir)
+manda a {0} invece di {1}	sendir á {0} í stað {1}
+porta {0} invece di {1}	gátt {0} í stað {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	„Samþykkja UDP-beiðnir“ af (svör frá QLog og hinum eru hunsuð)
+{0} altre configurazioni con un'altra porta	{0} aðrar stillingar með aðra gátt
+manda a {0}, richieste UDP accettate	sendir á {0}, UDP-beiðnir samþykktar
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: er opið, lokaðu því og reyndu aftur (við lokun myndi það endurskrifa stillingar sínar)
+{0}: corretto (copia in {1})	{0}: lagað (afrit í {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	„Enable Decoded Text“ af (YA-PROP sér ekki afkóðanirnar)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	„Enable Logged QSO“ af (QSO berast ekki til QLog)
+manda a {0} decodifiche e QSO	sendir afkóðanir og QSO á {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: er opið, lokaðu því og reyndu aftur (við lokun myndi það endurskrifa stillingar sínar)
+invio UDP dei QSO spento	UDP-sending QSO af
+manda i QSO a {0}	sendir QSO á {0}
+server UDP primario spento	aðal-UDP-þjónn af
+"Accetta richieste UDP" spento	„Samþykkja UDP-beiðnir“ af
+Aurora: è aperta, chiudila e riprova	Aurora: er opið, lokaðu því og reyndu aftur
+Aurora: corretta (copia in {0})	Aurora: lagað (afrit í {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	í YA-PROP er slökkt á UDP-endursendingu: kveiktu á henni í Stillingum, annars berst ekkert til QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	hlustar á {0}, sömu gátt og YA-PROP: forritin tvö stela pökkum hvort frá öðru
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	hlustar á {0}, en YA-PROP endursendir á {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	hlustar á {0}, þangað sem YA-PROP endursendir
+QLog: è aperto, chiudilo e riprova	QLog: er opið, lokaðu því og reyndu aftur
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: hlustar nú á {0} (afrit í {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — kveiktu líka á UDP-endursendingu í YA-PROP
+Porta	Gátt
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	einhver hlustar á endursendingargáttinni (yfirleitt QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	ekkert forrit hlustar á endursendingargáttinni: opnaðu QLog eða athugaðu gátt þess
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP-gátt {0} er þegar í notkun (kannski af QLog eða GridTracker): færðu það forrit á aðra gátt, t.d. 2238, og bættu henni við áframsendingarnar
+l'inoltro non può puntare alla porta d'ascolto 	áframsending má ekki vísa á hlustunargáttina 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Athuga UDP-stillingar hinna forritanna við ræsingu
+Verifica UDP…	UDP-athugun…
+non toccarla, solo avvisi	ekki snerta hana, aðeins viðvaranir
+mandala a	senda hana á
+spegnila	slökkva á henni
+UDP secondaria (ADIF)	Auka-UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Flytur aðeins ADIF QSO-anna í aðra dagbók (Log4OM, N1MM, HRD…). Sjálfgefið snertir YA-PROP hana ekki og bendir aðeins á villandi val.
+Altri log di stazione	Aðrar dagbækur stöðvar
+Aggiungi file…	Bæta við skrá…
+Log di stazione	Dagbækur stöðvar
+Trova i log sul computer	Finna dagbækur á tölvunni
+Nessun log trovato nelle cartelle abituali.	Engin dagbók fannst í venjulegu möppunum.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Ein í línu (# = af): ADIF-, Cabrillo-, SQLite- eða Access-skrár, eða mysql:, wavelog:, qrz:. Skrár eru lesnar aftur þegar þær breytast, netdagbækur á 30 mínútna fresti. Skrám annarra forrita er aldrei breytt.
+Porta della UDP secondaria non valida.	Ógild gátt fyrir auka-UDP.
+YA-PROP — verifica UDP	YA-PROP — UDP-athugun
+YA-PROP ascolta su {0}:{1}	YA-PROP hlustar á {0}:{1}
+ e ritrasmette a {0}:{1}	 og endursendir á {0}:{1}
+ (rimbalzo UDP spento)	 (slökkt á UDP-endursendingu)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	„Laga“ skrifar þessi gildi í lokuð forrit, eftir að stillingar þeirra hafa verið afritaðar í möppuna Dati\copie-impostazioni. Opnum forritum þarf fyrst að loka: við lokun endurskrifa þau stillingar sínar.
+Controllo in corso…	Athuga…
+aperto	opið
+QSO dei log (QLog e altri)	QSO úr dagbókunum (QLog og fleiri)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Les qlog.db og hinar dagbækurnar sem valdar eru í Stillingum (skrifvarin afrit): grænir reitir = LoTW, bláir = QSL, appelsínugulir = unnið
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Les qlog.db og hinar dagbækurnar sem valdar eru í Stillingum (skrifvarin afrit)
+Quadrati (LoTW + log)	Reitir (LoTW + dagbækur)
+Correggi	Laga
+Ricontrolla	Athuga aftur
+Log (ADIF, Cabrillo, SQLite, Access)	Dagbók (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: er opið, lokaðu því og reyndu aftur
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: hlustar nú á {0} (afrit í {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Eftir 1 klukkustund sest sólin hér (kl. {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Hér kom sólin upp fyrir 1 klukkustund (kl. {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Skuggaskil: hér kemur sólin upp eða sest núna
+quadrato nuovo {0}	nýr reitur {0}
+doppio clic: chiama la stazione	tvísmelltu: kalla á stöðina
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ekkert stafrænt forrit tengt með UDP (WSJT-X, JTDX eða MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: beiðni um að kalla á {1} send
+invio UDP non riuscito	UDP-sending mistókst
+l'ascolto UDP è spento: accendilo nelle Impostazioni	slökkt er á UDP-hlustun: kveiktu á henni í Stillingum
+Clic sul fumetto: traiettoria SP e LP	Smelltu á blöðru: leið SP og LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (stutta leið) til {0}: stefna {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (langa leið) til {0}: stefna {1:0}°, {2:N0} km
+manuale	handvirkt
+manuale, indici in rete non raggiungibili	handvirkt, vísitölur á netinu nást ekki
+Calcolo della previsione…	Reikna spána…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Smelltu á blöðru á kortinu (eða skrifaðu staðsetningarkóða hér fyrir ofan) fyrir spána til þeirrar stöðvar.
+Errore nella previsione: 	Villa í spánni: 
+lui trasmette, io ricevo	hann sendir, ég tek á móti
+io trasmetto, lui riceve	ég sendi, hann tekur á móti
+via lunga (LP)	löng leið (LP)
+via corta (SP)	stutt leið (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, stefna {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	uppfæri…
+isotropa	jafnátta
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Mánuður {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, krafist SNR {6} dB (2500 Hz)   ·   suð {7}   ·   loftnet: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} og leið á háum segulbreiddum (allt að {1:0}°): líkanið sér ekki storminn, spáin er of bjartsýn.
+Migliore	Best
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: áreiðanleiki {2:0}%, SNR {3} dB í 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, háttur {7}, hæðarhorn {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · leiðrétt um {0} dB með spottum síðustu klukkustundar
+Spot 60 min	Spot 60 mín
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot síðustu klukkustund ({2} með WSJT-SNR), {3} á leiðum sem líkanið taldi lokaðar (áreiðanleiki undir 10%). Heyrt mínus spáð: {4} dB; leiðrétting fyrir núverandi klukkustund: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-vél (C#-útgáfa af DVOACAP, VE3NEA): mánaðarmiðgildi núverandi mánaðar, með tilgreindu SSN. Litur = áreiðanleiki, tala = miðgildi SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Spáir ekki Es, dreifingu, norðurljósum, TEP né greyline-styrkingu; sér ekki storma og blossa augnabliksins. Rammi = besta band klukkustundarinnar.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spot síðustu klukkustundar (hver heyrir í mér, hvern ég heyri) leiðrétta stundirnar kringum núna: blár/rauður punktur = leiðrétt upp/niður. "!" = spot á leiðum sem taldar voru lokaðar.
+file d'antenna troppo corto	loftnetsskráin er of stutt
+tabella d'antenna incompleta	loftnetstaflan er ófullgerð
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	loftnetsgerð {0} ekki studd (aðeins 11, 13 og 14)
+Mappa	Kort
+Propagazione (sperimentale)	Útbreiðsla (tilraun)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Staðsetningarkóði stöðvarinnar; autt = stöðin sem smellt var á á kortinu
+Via corta (SP)	Stutt leið (SP)
+Via lunga (LP)	Löng leið (LP)
+SNR richiesto (dB)	Krafist SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR í 2500 Hz, eins og í WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Sjálfvirkt (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Handvirkt SSN (líka notað ef vísitölur á netinu nást ekki)
+Correggi con gli spot	Leiðrétta með spottum
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Ber spána saman við spot síðustu klukkustundar og leiðréttir stundirnar kringum núna
+Mia antenna	Loftnetið mitt
+File VOACAP…	VOACAP-skrá…
+Rotativa (punta la stazione)	Snúanlegt (bendir á stöðina)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Aðeins fyrir skrár af gerð 13 (mögnun eftir stefnu): slökkt = fasta stefnan við hliðina gildir
+direzione fissa (°)	föst stefna (°)
+isotropa (0 dBi)	jafnátta (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP-loftnetsskrá (gerð 11, 13 eða 14)
+Industriale	Iðnaður
+Residenziale	Íbúðahverfi
+Rurale	Dreifbýli
+Isolato	Afskekkt
+Verso	Til
+locatore	staðsetningarkóði
+Io trasmetto	Ég sendi
+Io ricevo	Ég tek á móti
+Modo	Háttur
+Potenza (W)	Afl (W)
+Rumore	Suð
+Manuale	Handvirkt
+Isotropa	Jafnátta
+Ricalcola	Endurreikna
+⚠ terreno non disponibile ({0})	⚠ landslag ekki tiltækt ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} í {1:0} m yfir raunverulegu landslagi (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Landslag í átt að stöðinni: grunnur {0:0} m y.s., sjóndeildarhringur {1:0.0}°   ·   fyrsti geisli: {2}
+ · mia antenna {0} dBi a quell'angolo	 · loftnetið mitt {0} dBi við það horn
+mare (nessuna mattonella)	sjór (engin flís)
+Terreno reale (HFTA, Copernicus GLO-30)	Raunverulegt landslag (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Útgeislunarhorn frá raunverulegri staðsetningu: landslagsútreikningur YA-NEC (eins og HFTA) á Copernicus GLO-30-sniðinu í átt að stöðinni; kemur í stað VOACAP-skrárinnar
+altezza sul suolo (m)	hæð yfir jörðu (m)
+locatore preciso dell'antenna	nákvæmur staðsetningarkóði loftnetsins
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Staðsetningarkóði með 8 eða 10 stöfum (t.d. JN70CN83CL): landslagssniðið byrjar hér; autt = kóði stöðvarinnar
+Esporta per voacapl…	Flytja út fyrir voacapl…
+Prima scegli una stazione o scrivi un locatore.	Veldu fyrst stöð eða skrifaðu staðsetningarkóða.
+Esporta il file d'ingresso per voacapl / VOACAP	Flytja út inntaksskrá fyrir voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Vistað {0} (voacapl: í itshfbc/run, síðan voacapl ~/itshfbc) og {1} (VOACAP fyrir Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Afritaðu loftnetsskrána í itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Raunverulega landslagið fer ekki til VOACAP: þar er loftnetið jafnátta.
+Dipolo	Tvípóll
+Yagi 2 el.	Yagi 2 ein.
+Yagi 3 el.	Yagi 3 ein.
+Yagi 4 el.	Yagi 4 ein.
+Yagi 5 el.	Yagi 5 ein.
+Yagi 6 el.	Yagi 6 ein.
+Grandezza {0} %	Stærð {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Stærð viðmótsins og textanna á kortinu, frá 80 til 150 %. Vistað í YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	útgáfa {0} sótt og athuguð (gild undirskrift): tilbúin til uppsetningar
+il setup scaricato è cambiato: scartato	sótta uppsetningarskráin hefur breyst: hent
+installazione avviata: {0}	uppsetning hafin: {0}
+il setup non è partito: {0}	uppsetningin fór ekki í gang: {0}
+Installa adesso	Setja upp núna
+Più tardi	Seinna
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP útgáfa {0} er tilbúin (uppsetning sótt og athuguð með undirskriftinni).\nLoka YA-PROP og setja upp núna? Stillingar og gögn haldast.
+file VOACAP	VOACAP-skrá
+{0} a terra	{0} á jörðu
+{0} a {1:0} m	{0} í {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	á raunverulegu landslagi (HFTA, Copernicus GLO-30)
+le verticali	lóðréttu loftnetin
+su {0}	á {0}
+Primo lobo della mia antenna verso la stazione: {0}	Fyrsta geisli loftnetsins míns í átt að stöðinni: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Hæð yfir jörðu: miðju (tvípóll, Yagi, Moxon, lykkja), topps (öfugt V) eða fótar (lóðrétt, 0 = á jörðu með geislum)
+Per banda…	Eftir bandi…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Fyrir stefnuvirk loftnet: ef slökkt gildir fasta stefnan við hliðina
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Útgeislunarhorn frá raunverulegri staðsetningu: landslagsútreikningur YA-NEC (eins og HFTA) á Copernicus GLO-30-sniðinu í átt að stöðinni, fyrir lárétt loftnet
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Afritaðu {0} (loftnetið mitt í átt að þessari stöð, gerð 14) í itshfbc/antennas/user.
+nessun file scelto	engin skrá valin
+antenne per banda	loftnet eftir bandi
+Antenne per banda	Loftnet eftir bandi
+come la mia antenna	eins og loftnetið mitt
+Tutte come la mia antenna	Öll eins og loftnetið mitt
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Hvert loftnet telst stillt á sitt band. VOACAP-skráin er sú sem valin er með „VOACAP-skrá…“; jörð, stefna og raunverulegt landslag gilda fyrir öll.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Tilbúin loftnet reiknuð yfir valinni jörð (eða raunverulegu landslagi), VOACAP-loftnetsskrá eða einsátta. Yagi-loftnetin nota strauma úr gagnkvæmu viðnámi; Moxon, quad og delta eru einfölduð líkön.
+altezza (m)	hæð (m)
+V invertita	Öfugt V
+Verticale λ/4	Lóðrétt λ/4
+Verticale 5/8 λ	Lóðrétt 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-skrá
+Mare	Sjór
+Suolo buono	Góð jörð
+Suolo medio	Meðaljörð
+Suolo scarso	Léleg jörð
+ultimo dato {0}	síðustu gögn {0}
+Copertura VOACAP: calcolo in corso…	VOACAP-útbreiðsla: reiknað…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP-útbreiðsla {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: spáð SNR þar sem {5} dB næst
+antenna di VOACAP	VOACAP-loftnet
+antenna di VOACAP non scelta	VOACAP-loftnet ekki valið
+Previsti aperti	Spáð opin
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Líkanið taldi {0} af {1} blettum opna ({2:0}%); meðalalgilt frávik {3:0.0} dB. Á hverri klukkustund fara tölurnar í Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	þróunarútgáfa: sjálfvirk athugun af (hægt að athuga handvirkt)
+controllo non riuscito: {0}	athugun mistókst: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub svarar ekki ({0}): reyni aftur kl. {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Opnar tengingarnar við PSKReporter, RBN og þyrpingarnar strax aftur (þær reyna líka sjálfar á 5 sekúndna fresti)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP-útbreiðsla (band efst, núverandi klukkustund)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR sem VOACAP spáir frá stöðinni minni um allan heim (eða til mín, ef ég tek á móti í flipanum Útbreiðsla), með stillingum flipans Útbreiðsla: hamur, afl, loftnet, suð. Litir eins og blöðrurnar; enginn litur þar sem tilskilið SNR næst ekki. Band: það sem valið er efst (20 m ef öll).
+Antenne di VOACAP…	VOACAP-loftnet…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Loftnetin sem fylgja VOACAP (möppurnar default og samples í itshfbc/antennas): CCIR-tjöld, tíglar, log-periodísk, lóðrétt, tvípólar, Yagi… reiknuð með aðferðum voacapl fyrir hvert MHz frá 2 til 30
+scegli l'antenna di VOACAP	veldu VOACAP-loftnetið
+Antenna di VOACAP	VOACAP-loftnet
+Riconnetti	Tengja aftur

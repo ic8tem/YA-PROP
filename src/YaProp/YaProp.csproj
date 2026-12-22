@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- YA-PROP per Windows 10 e 11 (e Linux/Mac in futuro): .NET 10 + Avalonia. Il motore e il disegno della mappa stanno in
+       ..\YaProp.Core e sono gli stessi file della versione per Windows 7 (cartella YaProp7, .NET Framework 4.8 + WinForms). -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>YA-PROP</AssemblyName>
+    <RootNamespace>YaProp</RootNamespace>
+    <Version>1.0.2</Version>
+    <Product>YA-PROP</Product>
+    <Authors>Costantino Cerrotta IC8TEM</Authors>
+    <Description>YA-PROP - mappa a livelli degli spot di un nominativo (PSKReporter, RBN, DM4X), LoTW, QLog, decodifiche UDP, greyline, KC2G, aurora NOAA</Description>
+    <ApplicationIcon>..\..\assets\ya-prop.ico</ApplicationIcon>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <SatelliteResourceLanguages>it;en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NoWarn>$(NoWarn);NU1603;CS0618;CS1998;CS8632</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.*" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.*" />
+    <PackageReference Include="MQTTnet" Version="4.3.*" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.*" />
+    <PackageReference Include="MySqlConnector" Version="2.4.*" />
+    <PackageReference Include="System.Data.OleDb" Version="9.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\YaProp.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="..\YaProp.Core\Prop\*.cs" Link="Core\Prop\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\YaProp.Core\Lang\*.txt" Link="Lang\%(Filename)%(Extension)" LogicalName="YaProp.Lang.%(Filename).txt" />
+    <EmbeddedResource Include="..\YaProp.Core\Assets\*.txt" Link="Assets\%(Filename)%(Extension)" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\YaProp.Core\Assets\voacap-dati.gz" Link="Assets\voacap-dati.gz" LogicalName="YaProp.Assets.voacap.bin.gz" WithCulture="false" />
+    <EmbeddedResource Condition="Exists('..\YaProp.Core\Assets\voacap-antenne.gz')" Include="..\YaProp.Core\Assets\voacap-antenne.gz" Link="Assets\voacap-antenne.gz" LogicalName="YaProp.Assets.voacap-antenne.gz" WithCulture="false" />
+    <EmbeddedResource Include="..\..\assets\ya-prop-256.png;..\..\assets\ya-prop.ico" Link="Assets\%(Filename)%(Extension)" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
+    <!-- database nominativi e prefissi accanto al programma -->
+    <None Include="..\..\CALL3.TXT" Link="CALL3.TXT" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\cty.dat" Link="cty.dat" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

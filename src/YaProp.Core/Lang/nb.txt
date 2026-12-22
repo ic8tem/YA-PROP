@@ -1,0 +1,450 @@
+# YA-PROP — nb — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — oppdatering
+Apri file ADIF del log	Åpne loggens ADIF-fil
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Versjon {0} av YA-PROP er installert.\nDen tas i bruk ved neste oppstart av programmet.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   neste oppdatering om {1}
+Database di QLog (qlog.db)	QLog-database (qlog.db)
+Porta UDP non valida.	Ugyldig UDP-port.
+Indirizzo d'ascolto non valido.	Ugyldig lytteadresse.
+Porta di ritrasmissione non valida.	Ugyldig videresendingsport.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Videresendingsporten må være forskjellig fra mottaksporten.
+Inserisci nome utente e password di LoTW.	Skriv inn brukernavn og passord for LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Automatisk oppdatering fra GitHub (hvert {0}. minutt)
+Stato: {0}	Status: {0}
+Ritrasmissione: {0}	Videresending: {0}
+Errore di collegamento: {0}	Tilkoblingsfeil: {0}
+Nominativo non valido.	Ugyldig kallesignal.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Lokatoren må ha 6 tegn, f.eks. JN70cn.
+Opacità	Opasitet
+Banda scelta in alto	Bånd valgt øverst
+Tutte le bande	Alle bånd
+UHF e oltre	UHF og høyere
+Tutti i file	Alle filer
+nessuna stazione	ingen stasjoner
+Fonti:	Kilder:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	ingen QSO-er (last ned fra LoTW, åpne en ADIF eller slå på QLog)
+confermato su tutte le bande 80-10 m	bekreftet på alle bånd 80-10 m
+confermato LoTW	bekreftet via LoTW
+confermato con QSL	bekreftet med QSL
+lavorato, non confermato	kjørt, ikke bekreftet
+posizione del paese (cty.dat)	landets posisjon (cty.dat)
+Mi sente	Hører meg
+Sento	Jeg hører
+posizione da CALL3.TXT	posisjon fra CALL3.TXT
+Mia decodifica	Min dekoding
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB over støyen)
+{0} stazioni · {1} quadrati · {2} paesi	{0} stasjoner · {1} ruter · {2} land
+più lontana: {0} {1:N0} km	lengst unna: {0} {1:N0} km
+migliore: {0} {1}	best: {0} {1}
+Statistiche · {0} · ultimi {1}	Statistikk · {0} · siste {1}
+Quadrati · {0}	Ruter · {0}
+lavorati {0} · confermati {1} ({2:0}%)	kjørt {0} · bekreftet {1} ({2:0} %)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · bare QSL {1} · ikke bekreftet {2}
+confermati su tutte le bande 80-10 m: {0}	bekreftet på alle bånd 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Oppdatert {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G-ionosonde {0}: {1} {2:0.0} MHz (pålitelighet {3:0.00})
+spento durante le prove automatiche	av under de automatiske testene
+spento nelle Impostazioni	av i Innstillinger
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	av: programmappen er ikke skrivbar (oppdater for hånd)
+gestito da un'altra finestra di YA-PROP già aperta	håndteres av et annet YA-PROP-vindu som allerede er åpent
+pacchetto troppo grande, non si scarica	pakken er for stor, lastes ikke ned
+pacchetto tar.gz non gestito su questa piattaforma	tar.gz-pakke støttes ikke på denne plattformen
+nessuna versione pubblicata su {0}	ingen versjon publisert på {0}
+versione pubblicata non leggibile: {0}	publisert versjon ikke lesbar: {0}
+hai già l'ultima versione ({0})	du har allerede den nyeste versjonen ({0})
+aggiornato: l'ultima versione è la {0} ({1})	oppdatert: den nyeste versjonen er {0} ({1})
+versione {0} disponibile su {1}	versjon {0} tilgjengelig på {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	versjon {0} publisert, men uten pakken {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	versjon {0}: pakkens fingeravtrykk eller signatur mangler, installeres ikke
+scarico la versione {0} ({1})	laster ned versjon {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	versjon {0}: SHA-256-fingeravtrykket er forskjellig, pakken forkastet
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	versjon {0}: UGYLDIG SIGNATUR, pakken forkastet
+controllo non riuscito: {0} (riprovo fra {1} minuti)	kontrollen mislyktes: {0} (nytt forsøk om {1} minutter)
+aggiornato da {0} a {1} il {2}	oppdatert fra {0} til {1} den {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	versjon {0} installert: tas i bruk ved neste oppstart av YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	installasjonen av {0} mislyktes, {1} gjenopprettet: {2}
+LoTW (copia salvata)	LoTW (lagret kopi)
+Collegamento a LoTW in corso…	Kobler til LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW nektet tilgang: sjekk brukernavn og passord.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Uventet svar fra LoTW (ikke en ADIF-fil). Prøv igjen senere.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Filen mottatt fra LoTW ser ufullstendig ut. Prøv igjen.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO-er lest, {2} totalt
+Ricezione dati da LoTW: {0:N0} kB…	Mottar data fra LoTW: {0:N0} kB…
+tutte le bande	alle bånd
+{0} mi sentono · {1} sento · {2} decodifiche	{0} hører meg · {1} hører jeg · {2} dekodinger
+G7VRD in coda {0}	G7VRD i kø {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} videresending {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} kurver, {2} ionosonder
+Aurora NOAA: previsione {0}	NOAA nordlys: prognose {0}
+Proiezione	Projeksjon
+Mercatore	Mercator
+Azimutale	Asimutal
+Aggiornamento	Oppdatering
+Banda	Bånd
+Tutte	Alle
+Spot degli ultimi	Spotter fra de siste
+Aggiorna ora	Oppdater nå
+Vista intera	Hele visningen
+Impostazioni	Innstillinger
+Livelli della mappa	Kartlag
+Statistiche (in alto a destra)	Statistikk (øverst til høyre)
+Chi mi sente (spot)	Hvem hører meg (spotter)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Stasjoner som mottar signalet ditt: boble med SNR, blå kant
+Chi sento io (spot)	Hvem jeg hører (spotter)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Stasjoner du mottar (PSKReporter, din RBN-skimmer): lilla kant
+Le mie decodifiche (UDP)	Mine dekodinger (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekodinger fra WSJT-X/JTDX/MSHV via UDP: oval sky
+Nominativo nei fumetti	Kallesignal i boblene
+Percorsi (cerchio massimo)	Baner (storsirkel)
+Griglia Maidenhead	Maidenhead-rutenett
+Greyline (giorno/notte)	Greyline (dag/natt)
+Propagazione KC2G	KC2G-utbredelse
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: kurver for MUF(3000) eller foF2 og ionosondenes verdier
+Aurora NOAA (OVATION)	NOAA nordlys (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Sannsynlighet for nordlys fra NOAA SWPC, tegnet på nytt i Mercator og asimutal
+Quadrati (LoTW + QLog)	Ruter (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Oransje = kjørt, grønn = LoTW, blå = QSL, grå = bekreftet på alle bånd 80-10 m (unntatt 60 m)
+Solo confermati	Bare bekreftede
+Solo EME (PROP__MODE)	Bare EME (PROP__MODE)
+Scarica da LoTW…	Last ned fra LoTW…
+Apri ADIF…	Åpne ADIF…
+QSO del log QLog	QSO-er i QLog-loggen
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Leser qlog.db (skrivebeskyttet kopi): grønne ruter = LoTW, blå = QSL, oransje = kjørt
+qlog.db: posizione standard di QLog	qlog.db: QLogs standardplassering
+Fonti degli spot	Spotkilder
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, pluss historikken for den siste timen via HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net portene 7000 (CW/RTTY) og 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnetkluster)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter-spotter i klusterform
+DXMAPS (2° cluster)	DXMAPS (2. kluster)
+Rete skimmer	Skimmernett
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Sender set/skimmer (eller set/noskimmer) til det andre klusteret
+Decodifiche UDP (WSJT-X/MSHV)	UDP-dekodinger (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP-port og videresending i Innstillinger
+Tema	Tema
+Chiaro (YA-NEC)	Lyst (YA-NEC)
+Notte	Natt
+YA-PROP — impostazioni	YA-PROP — innstillinger
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP-relé: videresender pakkene og sender svarene tilbake
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	valgfrie: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP-dekodinger (WSJT-X-protokoll: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Mottak: lytt på
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	For en multicastadresse (f.eks. 224.0.0.1) blir YA-PROP med i gruppen; med 127.0.0.1 kan ikke porten være den samme som for et annet lyttende program.
+Ritrasmissione: verso	Videresending: til
+Altre destinazioni	Andre mål
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Hovedmålet er vanligvis QLog; i de andre kan du legge til vert:port atskilt med komma (GridTracker, JTAlert). Pakkene går uendret gjennom, loggede QSO-er inkludert, så QLog logger QSO-en selv; svarene (dobbeltklikk, uthevinger) går tilbake til det digitale programmet. Sett i QLog den samme videresendingsporten som WSJT-X-port.
+Log di QLog	QLog-logg
+Sfoglia…	Bla gjennom…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Tomt = QLogs standardplassering (%LOCALAPPDATA%\hamradio\QLog\qlog.db). QLog-filen endres aldri: en kopi leses.
+Aggiornamento automatico	Automatisk oppdatering
+Controlla adesso	Sjekk nå
+Lingua	Språk
+La nuova lingua vale dal prossimo avvio del programma.	Det nye språket gjelder fra neste oppstart av programmet.
+Salva	Lagre
+Annulla	Avbryt
+Scarica da LoTW	Last ned fra LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Husk brukernavnet (passordet lagres aldri)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Alle QSO-er lastet opp til LoTW lastes ned, med detaljene om bekreftelsene (motstasjonens lokator). Med store logger kan LoTW bruke noen minutter.
+Nome utente LoTW	LoTW-brukernavn
+Password LoTW	LoTW-passord
+Solo nominativo (facoltativo)	Bare kallesignal (valgfritt)
+Scarica	Last ned
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spotter for et kallesignal, LoTW, QLog og UDP-dekodinger på et kart i lag
+Contatti	Kontakt
+Sostieni il progetto: ko-fi.com/ic8tem	Støtt prosjektet: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Takk (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Dataene blir liggende ved siden av programmet (YA-PROP.ini, CALL3.TXT, mappen Dati): ingenting i AppData. LoTW-passordet lagres aldri.
+Chiudi	Lukk
+YA-PROP — avvio	YA-PROP — oppstart
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spotter, LoTW, QLog og dekodinger på kartet — av Costantino IC8TEM
+Nominativo	Kallesignal
+Locatore (6 caratteri)	Lokator (6 tegn)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Lokatoren er midten av det asimutale kartet og brukes til å beregne avstand og asimut for hver spot.
+Avvia	Start
+Esci	Avslutt
+Stazioni che tu ricevi: bordo viola	Stasjoner du mottar: lilla kant
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Dekodinger fra WSJT-X/JTDX/MSHV via UDP: oval sky
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: kurver for MUF(3000) eller foF2
+Solo EME (PROP_MODE)	Bare EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Leser qlog.db (skrivebeskyttet kopi)
+Ricezione su	Mottak på
+Ritrasmetti a	Videresend til
+Altre (facolt.)	Andre (valgfr.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Hovedmålet er vanligvis QLog; i de andre vert:port atskilt med komma (GridTracker, JTAlert). Også loggede QSO-er går gjennom, så QLog logger QSO-en selv; svarene går tilbake til det digitale programmet. Sett i QLog videresendingsporten som WSJT-X-port.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Tomt = QLogs standardplassering (%LOCALAPPDATA%\hamradio\QLog\qlog.db). En kopi leses: QLog-filen endres aldri.
+Nome utente LoTW:	LoTW-brukernavn:
+Password LoTW:	LoTW-passord:
+Solo nominativo (facoltativo):	Bare kallesignal (valgfritt):
+Mi sentono	Hører meg
+Sento io	Jeg hører
+Mie decodifiche (UDP)	Mine dekodinger (UDP)
+mi sentono	hører meg
+sento io	jeg hører
+mie decodifiche (UDP)	mine dekodinger (UDP)
+lavorato	kjørt
+tutte 80-10 m	alle 80-10 m
+non ancora controllato	ikke sjekket ennå
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT-strøm (mqtt.pskreporter.info) og HTTP-grensesnitt
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klusteret DM4X (dm4x.ddns.net:8500): PSKReporter-spotter i klusterform
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: andre kluster med skimmernett (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: utbredelseskart MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: OVATION Prime-modellen av nordlysovalen
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): ADIF-rapport over bekreftelsene
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: strukturen i databasen qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	UDP-protokollen til WSJT-X (K1JT og WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), EME-CALL3 fra W7GJ, grid_data.bin fra JTDX, databaser fra MSHV-IC8TEM og LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: oppslag av lokatorer etter kallesignal (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC-prefikser og land
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: kyster og grenser (offentlig eiendom)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kode hentet fra LIVETROPOVHF og LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: fant ikke filen
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	driveren for Microsoft Access (Access Database Engine) for denne Windows-versjonen mangler
+i database Access si leggono solo su Windows	Access-databaser kan bare leses i Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64-biters driveren for Microsoft Access (Microsoft Access Database Engine) mangler
+: tabella del log non trovata	: fant ikke loggtabellen
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: skriv adresse, API-nøkkel og stasjonsnummer
+QRZ: manca la chiave API del logbook	QRZ: API-nøkkelen til loggboken mangler
+risposta non valida	ugyldig svar
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO-sending er på, men uten mål (DestinationIPs tom)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	sender XML til port {0}, der YA-PROP lytter med WSJT-X-protokollen
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	sender XML til QLogs WSJT-X-port ({0}): QLog leser ikke XML fra N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	sender XML til QLogs ADIF-mottaker ({0}): der venter QLog ADIF, ikke XML fra N1MM
+nessun programma ascolta sulla porta {0}	ingen programmer lytter på port {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	i YA-PROP har du valgt å slå av den andre sendingen
+manda i QSO a 	sender QSO-ene til 
+invio dei QSO spento	QSO-sending av
+ (YA-PROP non lo tocca)	 (YA-PROP rører den ikke)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: er åpent, lukk det og prøv igjen (ved lukking ville det skrive om .ini-filen)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO-sending slått av (kopi i {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: feil mål fjernet
+ e spento l'invio	 og sendingen slått av
+ (copia in {0})	 (kopi i {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — for å få det rettet, velg «slå den av» eller «send den til» for andre UDP i Innstillinger
+non leggibile: 	uleselig: 
+ — 2° server UDP (ADIF)	 — 2. UDP-server (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO-sending av (YA-PROP rører den ikke)
+Verifica	Kontroll
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	fant ingen programmer (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF-sending «N1MM»
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	sender ADIF til port {0}, der YA-PROP lytter med WSJT-X-protokollen: bruk en annen port
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	sender ADIF til QLogs WSJT-X-port ({0}): der venter QLog WSJT-X-protokollen, ikke ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	sender ADIF til QLog ({0}) mens QLog allerede får QSO-en via videresendingen fra YA-PROP: fare for doble QSO-er
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	ingen programmer lytter på port {0} (loggen lukket eller feil port)
+in YA-PROP hai scelto di mandarla a {0}:{1}	i YA-PROP har du valgt å sende den til {0}:{1}
+in YA-PROP hai scelto di spegnerla	i YA-PROP har du valgt å slå den av
+ADIF a {0}:{1}	ADIF til {0}:{1}
+spenta	av
+ (YA-PROP non la tocca)	 (YA-PROP rører den ikke)
+: è aperto, chiudilo e riprova	: er åpent, lukk det og prøv igjen
+: ADIF verso {0}:{1}	: ADIF til {0}:{1}
+: UDP secondaria spenta	: andre UDP slått av
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — for å få det rettet, velg målet for andre UDP i Innstillinger (nå: bare varsler)
+manda a {0} invece di {1}	sender til {0} i stedet for {1}
+porta {0} invece di {1}	port {0} i stedet for {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	«Godta UDP-forespørsler» av (svar fra QLog og de andre ignoreres)
+{0} altre configurazioni con un'altra porta	{0} andre konfigurasjoner med en annen port
+manda a {0}, richieste UDP accettate	sender til {0}, UDP-forespørsler godtas
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: er åpent, lukk det og prøv igjen (ved lukking ville det skrive om innstillingene sine)
+{0}: corretto (copia in {1})	{0}: rettet (kopi i {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	«Enable Decoded Text» av (YA-PROP ser ikke dekodingene)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	«Enable Logged QSO» av (QSO-ene når ikke QLog)
+manda a {0} decodifiche e QSO	sender dekodinger og QSO-er til {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: er åpent, lukk det og prøv igjen (ved lukking ville det skrive om innstillingene sine)
+invio UDP dei QSO spento	UDP-sending av QSO-er av
+manda i QSO a {0}	sender QSO-ene til {0}
+server UDP primario spento	primær UDP-server av
+"Accetta richieste UDP" spento	«Godta UDP-forespørsler» av
+Aurora: è aperta, chiudila e riprova	Aurora: er åpent, lukk det og prøv igjen
+Aurora: corretta (copia in {0})	Aurora: rettet (kopi i {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	i YA-PROP er UDP-videresendingen av: slå den på i Innstillinger, ellers når ingenting QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	lytter på {0}, samme port som YA-PROP: de to programmene stjeler hverandres pakker
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	lytter på {0}, men YA-PROP videresender på {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	lytter på {0}, dit YA-PROP videresender
+QLog: è aperto, chiudilo e riprova	QLog: er åpent, lukk det og prøv igjen
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: lytter nå på {0} (kopi i {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — slå også på UDP-videresendingen i YA-PROP
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	noen lytter på videresendingsporten (vanligvis QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	ingen programmer lytter på videresendingsporten: åpne QLog eller sjekk porten dens
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP-port {0} er allerede i bruk (kanskje av QLog eller GridTracker): flytt det programmet til en annen port, f.eks. 2238, og legg den til blant videresendingene
+l'inoltro non può puntare alla porta d'ascolto 	videresendingen kan ikke peke på lytteporten 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Kontroller ved oppstart UDP-innstillingene til de andre programmene
+Verifica UDP…	UDP-kontroll…
+non toccarla, solo avvisi	ikke rør den, bare varsler
+mandala a	send den til
+spegnila	slå den av
+UDP secondaria (ADIF)	Andre UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Fører bare QSO-enes ADIF til en annen logg (Log4OM, N1MM, HRD…). Som standard rører ikke YA-PROP den og varsler bare om villedende valg.
+Altri log di stazione	Andre stasjonslogger
+Aggiungi file…	Legg til fil…
+Log di stazione	Stasjonslogger
+Trova i log sul computer	Finn loggene på datamaskinen
+Nessun log trovato nelle cartelle abituali.	Fant ingen logg i de vanlige mappene.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Én per linje (# = av): ADIF-, Cabrillo-, SQLite- eller Access-filer, eller mysql:, wavelog:, qrz:. Filene leses på nytt når de endres, nettlogger hvert 30. minutt. Filene til andre programmer endres aldri.
+Porta della UDP secondaria non valida.	Ugyldig port for andre UDP.
+YA-PROP — verifica UDP	YA-PROP — UDP-kontroll
+YA-PROP ascolta su {0}:{1}	YA-PROP lytter på {0}:{1}
+ e ritrasmette a {0}:{1}	 og videresender til {0}:{1}
+ (rimbalzo UDP spento)	 (UDP-videresending av)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	«Rett» skriver disse verdiene i de lukkede programmene, etter at innstillingene deres er kopiert til mappen Dati\copie-impostazioni. Åpne programmer må lukkes først: ved lukking skriver de om innstillingene sine.
+Controllo in corso…	Kontrollerer…
+aperto	åpent
+QSO dei log (QLog e altri)	QSO-er fra loggene (QLog og andre)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Leser qlog.db og de andre loggene valgt i Innstillinger (skrivebeskyttede kopier): grønne ruter = LoTW, blå = QSL, oransje = kjørt
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Leser qlog.db og de andre loggene valgt i Innstillinger (skrivebeskyttede kopier)
+Quadrati (LoTW + log)	Ruter (LoTW + logger)
+Correggi	Rett
+Ricontrolla	Kontroller igjen
+Log (ADIF, Cabrillo, SQLite, Access)	Logg (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: er åpent, lukk det og prøv igjen
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: lytter nå på {0} (kopi i {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Om 1 time går solen ned her (kl. {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Her stod solen opp for 1 time siden (kl. {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminator: her står solen opp eller går ned nå
+quadrato nuovo {0}	ny rute {0}
+doppio clic: chiama la stazione	dobbeltklikk: kall opp stasjonen
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ingen digitalprogrammer tilkoblet via UDP (WSJT-X, JTDX eller MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: forespørsel om å kalle {1} sendt
+invio UDP non riuscito	UDP-sending mislyktes
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP-lytting er av: slå den på i Innstillinger
+Clic sul fumetto: traiettoria SP e LP	Klikk på en boble: vei SP og LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (kort vei) til {0}: asimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (lang vei) til {0}: asimut {1:0}°, {2:N0} km
+manuale	manuell
+manuale, indici in rete non raggiungibili	manuell, nettindekser kan ikke nås
+Calcolo della previsione…	Beregner prognosen…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klikk på en boble på kartet (eller skriv en lokator over) for prognosen mot den stasjonen.
+Errore nella previsione: 	Feil i prognosen: 
+lui trasmette, io ricevo	han sender, jeg mottar
+io trasmetto, lui riceve	jeg sender, han mottar
+via lunga (LP)	lang vei (LP)
+via corta (SP)	kort vei (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, asimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	oppdaterer…
+isotropa	isotrop
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Måned {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, krevd SNR {6} dB (2500 Hz)   ·   støy {7}   ·   antenne: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} og vei på høye magnetiske breddegrader (opptil {1:0}°): modellen ser ikke stormen, prognosen er optimistisk.
+Migliore	Best
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: pålitelighet {2:0}%, SNR {3} dB i 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modus {7}, elevasjon {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · korrigert med {0} dB fra spottene siste time
+Spot 60 min	Spotter 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotter siste time ({2} med WSJT-SNR), {3} på veier modellen ga som stengt (pålitelighet under 10%). Hørt minus prognose: {4} dB; korreksjon for nåværende time: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-motor (C#-port av DVOACAP, VE3NEA): månedsmedian for inneværende måned, med oppgitt SSN. Farge = pålitelighet, tall = median-SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Forutsier ikke Es, scatter, nordlys, TEP eller greyline-forsterkning; ser ikke aktuelle stormer og utbrudd. Ramme = timens beste bånd.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spotter fra siste time (hvem som hører meg, hvem jeg hører) korrigerer timene rundt nå: blå/rød prikk = korrigert opp/ned. "!" = spotter på veier som ble gitt stengt.
+file d'antenna troppo corto	antennefilen er for kort
+tabella d'antenna incompleta	antennetabellen er ufullstendig
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	antennetype {0} støttes ikke (bare 11, 13 og 14)
+Mappa	Kart
+Propagazione (sperimentale)	Utbredelse (eksperimentell)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Stasjonens lokator; tom = stasjonen klikket på kartet
+Via corta (SP)	Kort vei (SP)
+Via lunga (LP)	Lang vei (LP)
+SNR richiesto (dB)	Krevd SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR i 2500 Hz, som i WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automatisk (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manuell SSN (brukes også når nettindeksene ikke kan nås)
+Correggi con gli spot	Korriger med spotter
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Sammenligner prognosen med spottene fra siste time og korrigerer timene rundt nå
+Mia antenna	Min antenne
+File VOACAP…	VOACAP-fil…
+Rotativa (punta la stazione)	Dreibar (peker mot stasjonen)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Bare for filer av type 13 (forsterkning per asimut): av = den faste retningen ved siden av gjelder
+direzione fissa (°)	fast retning (°)
+isotropa (0 dBi)	isotrop (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP-antennefil (type 11, 13 eller 14)
+Industriale	Industri
+Residenziale	Boligområde
+Rurale	Landlig
+Isolato	Avsides
+Verso	Mot
+locatore	lokator
+Io trasmetto	Jeg sender
+Io ricevo	Jeg mottar
+Modo	Modus
+Potenza (W)	Effekt (W)
+Rumore	Støy
+Manuale	Manuell
+Isotropa	Isotrop
+Ricalcola	Beregn på nytt
+⚠ terreno non disponibile ({0})	⚠ terreng ikke tilgjengelig ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} på {1:0} m over virkelig terreng (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Terreng mot stasjonen: base {0:0} m o.h., horisont {1:0.0}°   ·   første lobe: {2}
+ · mia antenna {0} dBi a quell'angolo	 · min antenne {0} dBi ved den vinkelen
+mare (nessuna mattonella)	hav (ingen flis)
+Terreno reale (HFTA, Copernicus GLO-30)	Virkelig terreng (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Utstrålingsvinkler fra den virkelige plasseringen: terrengberegningen til YA-NEC (som HFTA) på Copernicus GLO-30-profilen mot stasjonen; erstatter VOACAP-filen
+altezza sul suolo (m)	høyde over bakken (m)
+locatore preciso dell'antenna	antennens nøyaktige lokator
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Lokator med 8 eller 10 tegn (f.eks. JN70CN83CL): terrengprofilen starter her; tom = stasjonens lokator
+Esporta per voacapl…	Eksporter for voacapl…
+Prima scegli una stazione o scrivi un locatore.	Velg først en stasjon eller skriv en lokator.
+Esporta il file d'ingresso per voacapl / VOACAP	Eksporter inndatafilen for voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Lagret {0} (voacapl: i itshfbc/run, deretter voacapl ~/itshfbc) og {1} (VOACAP for Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Kopier antennefilen til itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Det virkelige terrenget går ikke over til VOACAP: der er antennen isotrop.
+Dipolo	Dipol
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Størrelse {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Størrelse på grensesnittet og kartets tekster, fra 80 til 150 %. Lagres i YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versjon {0} lastet ned og kontrollert (gyldig signatur): klar til installering
+il setup scaricato è cambiato: scartato	det nedlastede oppsettet er endret: forkastet
+installazione avviata: {0}	installering startet: {0}
+il setup non è partito: {0}	oppsettet startet ikke: {0}
+Installa adesso	Installer nå
+Più tardi	Senere
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP versjon {0} er klar (oppsett lastet ned og kontrollert med signaturen).\nLukke YA-PROP og installere nå? Innstillinger og data beholdes.
+file VOACAP	VOACAP-fil
+{0} a terra	{0} på bakken
+{0} a {1:0} m	{0} i {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	på det virkelige terrenget (HFTA, Copernicus GLO-30)
+le verticali	vertikalene
+su {0}	på {0}
+Primo lobo della mia antenna verso la stazione: {0}	Første lobe for antennen min mot stasjonen: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Høyde over bakken: for midten (dipol, Yagi, Moxon, loop), for toppen (inverted V) eller for foten (vertikaler, 0 = på bakken med radialer)
+Per banda…	Per bånd…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	For retningsantenner: når av, gjelder den faste retningen ved siden av
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Utstrålingsvinkler fra den virkelige posisjonen: YA-NECs terrengberegning (som HFTA) på Copernicus GLO-30-profilen mot stasjonen, for horisontale antenner
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopier {0} (antennen min mot denne stasjonen, type 14) til itshfbc/antennas/user.
+nessun file scelto	ingen fil valgt
+antenne per banda	antenner per bånd
+Antenne per banda	Antenner per bånd
+come la mia antenna	som antennen min
+Tutte come la mia antenna	Alle som antennen min
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Hver antenne regnes som avstemt på sitt bånd. VOACAP-filen er den som er valgt med «VOACAP-fil…»; bakke, retning og virkelig terreng gjelder for alle.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Ferdige antenner beregnet over valgt bakke (eller virkelig terreng), en VOACAP-antennefil eller isotrop. Yagiene bruker strømmer fra gjensidige impedanser; Moxon, quad og delta er forenklede modeller.
+altezza (m)	høyde (m)
+V invertita	Inverted V
+Verticale λ/4	Vertikal λ/4
+Verticale 5/8 λ	Vertikal 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-fil
+Mare	Sjø
+Suolo buono	God bakke
+Suolo medio	Middels bakke
+Suolo scarso	Dårlig bakke
+ultimo dato {0}	siste data {0}
+Copertura VOACAP: calcolo in corso…	VOACAP-dekning: beregnes…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP-dekning {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: forventet SNR der {5} dB nås
+antenna di VOACAP	VOACAP-antenne
+antenna di VOACAP non scelta	VOACAP-antenne ikke valgt
+Previsti aperti	Forventet åpne
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Modellen ga {0} av {1} spotter som åpne ({2:0} %); gjennomsnittlig absolutt avvik {3:0.0} dB. Hver time går tallene til Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	utviklingsversjon: automatisk sjekk av (kan sjekkes manuelt)
+controllo non riuscito: {0}	sjekken mislyktes: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub svarer ikke ({0}): prøver igjen kl. {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Åpner forbindelsene til PSKReporter, RBN og klyngene på nytt med en gang (de prøver også selv hvert 5. sekund)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP-dekning (båndet øverst, nåværende time)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR forventet av VOACAP fra stasjonen min til hele verden (eller mot meg, hvis jeg tar imot i fanen Utbredelse), med innstillingene i fanen Utbredelse: modus, effekt, antenne, støy. Farger som boblene; ingen farge der nødvendig SNR ikke nås. Bånd: det som er valgt øverst (20 m hvis alle).
+Antenne di VOACAP…	VOACAP-antenner…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antennene som følger med VOACAP (mappene default og samples i itshfbc/antennas): CCIR-gardiner, romber, log-periodiske, vertikaler, dipoler, Yagi… beregnet med rutinene i voacapl for hver MHz fra 2 til 30
+scegli l'antenna di VOACAP	velg VOACAP-antennen
+Antenna di VOACAP	VOACAP-antenne
+Riconnetti	Koble til igjen

@@ -1,0 +1,450 @@
+# YA-PROP — ro — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — actualizare
+Apri file ADIF del log	Deschide fișierul ADIF al jurnalului
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Versiunea {0} a YA-PROP a fost instalată.\nIntră în funcțiune la următoarea pornire a programului.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   următoarea actualizare peste {1}
+Database di QLog (qlog.db)	Baza de date QLog (qlog.db)
+Porta UDP non valida.	Port UDP nevalid.
+Indirizzo d'ascolto non valido.	Adresă de ascultare nevalidă.
+Porta di ritrasmissione non valida.	Port de retransmisie nevalid.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Portul de retransmisie trebuie să fie diferit de cel de recepție.
+Inserisci nome utente e password di LoTW.	Introdu numele de utilizator și parola LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Actualizare automată de pe GitHub (la fiecare {0} minute)
+Stato: {0}	Stare: {0}
+Ritrasmissione: {0}	Retransmisie: {0}
+Errore di collegamento: {0}	Eroare de conexiune: {0}
+Nominativo non valido.	Indicativ nevalid.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Locatorul trebuie să aibă 6 caractere, de ex. JN70cn.
+Opacità	Opacitate
+Banda scelta in alto	Banda aleasă sus
+Tutte le bande	Toate benzile
+UHF e oltre	UHF și peste
+Tutti i file	Toate fișierele
+nessuna stazione	nicio stație
+Fonti:	Surse:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	niciun QSO (descarcă de pe LoTW, deschide un ADIF sau activează QLog)
+confermato su tutte le bande 80-10 m	confirmat pe toate benzile 80-10 m
+confermato LoTW	confirmat pe LoTW
+confermato con QSL	confirmat cu QSL
+lavorato, non confermato	lucrat, neconfirmat
+posizione del paese (cty.dat)	poziția țării (cty.dat)
+Mi sente	Mă aude
+Sento	Aud
+posizione da CALL3.TXT	poziție din CALL3.TXT
+Mia decodifica	Decodarea mea
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB peste zgomot)
+{0} stazioni · {1} quadrati · {2} paesi	{0} stații · {1} pătrate · {2} țări
+più lontana: {0} {1:N0} km	cea mai îndepărtată: {0} {1:N0} km
+migliore: {0} {1}	cea mai bună: {0} {1}
+Statistiche · {0} · ultimi {1}	Statistici · {0} · ultimele {1}
+Quadrati · {0}	Pătrate · {0}
+lavorati {0} · confermati {1} ({2:0}%)	lucrate {0} · confirmate {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · doar QSL {1} · neconfirmate {2}
+confermati su tutte le bande 80-10 m: {0}	confirmate pe toate benzile 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Actualizat {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	Ionosonda KC2G {0}: {1} {2:0.0} MHz (fiabilitate {3:0.00})
+spento durante le prove automatiche	oprit în timpul testelor automate
+spento nelle Impostazioni	oprit în Setări
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	oprit: în dosarul programului nu se poate scrie (actualizează manual)
+gestito da un'altra finestra di YA-PROP già aperta	gestionat de o altă fereastră YA-PROP deja deschisă
+pacchetto troppo grande, non si scarica	pachet prea mare, nu se descarcă
+pacchetto tar.gz non gestito su questa piattaforma	pachetul tar.gz nu este suportat pe această platformă
+nessuna versione pubblicata su {0}	nicio versiune publicată pe {0}
+versione pubblicata non leggibile: {0}	versiune publicată ilizibilă: {0}
+hai già l'ultima versione ({0})	ai deja ultima versiune ({0})
+aggiornato: l'ultima versione è la {0} ({1})	la zi: ultima versiune este {0} ({1})
+versione {0} disponibile su {1}	versiunea {0} disponibilă pe {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	versiunea {0} publicată, dar fără pachetul {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	versiunea {0}: lipsesc amprenta sau semnătura pachetului, nu se instalează
+scarico la versione {0} ({1})	se descarcă versiunea {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	versiunea {0}: amprentă SHA-256 diferită, pachet respins
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	versiunea {0}: SEMNĂTURĂ NEVALIDĂ, pachet respins
+controllo non riuscito: {0} (riprovo fra {1} minuti)	verificare eșuată: {0} (reîncerc peste {1} minute)
+aggiornato da {0} a {1} il {2}	actualizat de la {0} la {1} pe {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	versiunea {0} instalată: intră în funcțiune la următoarea pornire a YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	instalarea versiunii {0} a eșuat, restaurată {1}: {2}
+LoTW (copia salvata)	LoTW (copie salvată)
+Collegamento a LoTW in corso…	Conectare la LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW a refuzat accesul: verifică numele de utilizator și parola.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Răspuns neașteptat de la LoTW (nu este un fișier ADIF). Încearcă mai târziu.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Fișierul primit de la LoTW pare incomplet. Încearcă din nou.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO citite, {2} în total
+Ricezione dati da LoTW: {0:N0} kB…	Se primesc date de la LoTW: {0:N0} kB…
+tutte le bande	toate benzile
+{0} mi sentono · {1} sento · {2} decodifiche	{0} mă aud · {1} aud · {2} decodări
+G7VRD in coda {0}	G7VRD în coadă {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} retransmisie {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} curbe, {2} ionosonde
+Aurora NOAA: previsione {0}	Auroră NOAA: prognoză {0}
+Proiezione	Proiecție
+Mercatore	Mercator
+Azimutale	Azimutală
+Aggiornamento	Actualizare
+Banda	Bandă
+Tutte	Toate
+Spot degli ultimi	Spoturi din ultimele
+Aggiorna ora	Actualizează acum
+Vista intera	Vedere completă
+Impostazioni	Setări
+Livelli della mappa	Straturile hărții
+Statistiche (in alto a destra)	Statistici (sus în dreapta)
+Chi mi sente (spot)	Cine mă aude (spoturi)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Stații care îți recepționează semnalul: balon cu SNR, chenar albastru
+Chi sento io (spot)	Pe cine aud (spoturi)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Stații pe care le recepționezi (PSKReporter, skimmerul tău RBN): chenar violet
+Le mie decodifiche (UDP)	Decodările mele (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Decodări WSJT-X/JTDX/MSHV primite prin UDP: nor oval
+Nominativo nei fumetti	Indicativ în baloane
+Percorsi (cerchio massimo)	Trasee (cerc mare)
+Griglia Maidenhead	Grila Maidenhead
+Greyline (giorno/notte)	Greyline (zi/noapte)
+Propagazione KC2G	Propagare KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: curbele MUF(3000) sau foF2 și valorile ionosondelor
+Aurora NOAA (OVATION)	Auroră NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Probabilitatea de auroră de la NOAA SWPC, redesenată în Mercator și azimutal
+Quadrati (LoTW + QLog)	Pătrate (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Portocaliu = lucrat, verde = LoTW, albastru = QSL, gri = confirmat pe toate benzile 80-10 m (fără 60 m)
+Solo confermati	Doar confirmate
+Solo EME (PROP__MODE)	Doar EME (PROP__MODE)
+Scarica da LoTW…	Descarcă de pe LoTW…
+Apri ADIF…	Deschide ADIF…
+QSO del log QLog	QSO-urile din jurnalul QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Citește qlog.db (copie doar pentru citire): pătrățele verzi = LoTW, albastre = QSL, portocalii = lucrat
+qlog.db: posizione standard di QLog	qlog.db: locația standard QLog
+Fonti degli spot	Sursele spoturilor
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, plus istoricul ultimei ore prin HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net porturile 7000 (CW/RTTY) și 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (cluster telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spoturi PSKReporter sub formă de cluster
+DXMAPS (2° cluster)	DXMAPS (al 2-lea cluster)
+Rete skimmer	Rețea skimmer
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Trimite set/skimmer (sau set/noskimmer) celui de-al doilea cluster
+Decodifiche UDP (WSJT-X/MSHV)	Decodări UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	Port UDP și retransmisie în Setări
+Tema	Temă
+Chiaro (YA-NEC)	Luminoasă (YA-NEC)
+Notte	Noapte
+YA-PROP — impostazioni	YA-PROP — setări
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	Releu UDP: retransmite pachetele și trimite înapoi răspunsurile
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	opționale: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Decodări UDP (protocol WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Recepție: ascultă pe
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Pentru o adresă multicast (de ex. 224.0.0.1) YA-PROP intră în grup; cu 127.0.0.1 portul nu poate fi același cu al altui program care ascultă.
+Ritrasmissione: verso	Retransmisie: către
+Altre destinazioni	Alte destinații
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Destinația principală este de obicei QLog; în celelalte poți adăuga host:port separate prin virgulă (GridTracker, JTAlert). Pachetele trec neschimbate, inclusiv QSO-urile înregistrate, așa că QLog înregistrează singur QSO-ul; răspunsurile (dublu clic, evidențieri) se întorc la programul digital. În QLog pune ca port WSJT-X același port de retransmisie.
+Log di QLog	Jurnal QLog
+Sfoglia…	Răsfoiește…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Gol = locația standard QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Fișierul QLog nu este modificat niciodată: se citește o copie.
+Aggiornamento automatico	Actualizare automată
+Controlla adesso	Verifică acum
+Lingua	Limbă
+La nuova lingua vale dal prossimo avvio del programma.	Noua limbă se aplică de la următoarea pornire a programului.
+Salva	Salvează
+Annulla	Anulează
+Scarica da LoTW	Descarcă de pe LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Ține minte numele de utilizator (parola nu este salvată niciodată)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Se descarcă toate QSO-urile încărcate pe LoTW, cu detaliile confirmărilor (locatorul corespondentului). La jurnale mari LoTW poate dura câteva minute.
+Nome utente LoTW	Nume de utilizator LoTW
+Password LoTW	Parolă LoTW
+Solo nominativo (facoltativo)	Doar indicativul (opțional)
+Scarica	Descarcă
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spoturile unui indicativ, LoTW, QLog și decodări UDP pe o hartă pe straturi
+Contatti	Contact
+Sostieni il progetto: ko-fi.com/ic8tem	Susține proiectul: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Mulțumiri (credite)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Datele rămân lângă program (YA-PROP.ini, CALL3.TXT, dosarul Dati): nimic în AppData. Parola LoTW nu este salvată niciodată.
+Chiudi	Închide
+YA-PROP — avvio	YA-PROP — pornire
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spoturi, LoTW, QLog și decodări pe hartă — de Costantino IC8TEM
+Nominativo	Indicativ
+Locatore (6 caratteri)	Locator (6 caractere)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Locatorul este centrul hărții azimutale și servește la calculul distanței și azimutului fiecărui spot.
+Avvia	Pornește
+Esci	Ieșire
+Stazioni che tu ricevi: bordo viola	Stații pe care le recepționezi: chenar violet
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Decodări WSJT-X/JTDX/MSHV prin UDP: nor oval
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: curbele MUF(3000) sau foF2
+Solo EME (PROP_MODE)	Doar EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Citește qlog.db (copie doar pentru citire)
+Ricezione su	Recepție pe
+Ritrasmetti a	Retransmite către
+Altre (facolt.)	Altele (opț.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Destinația principală este de obicei QLog; în celelalte host:port separate prin virgulă (GridTracker, JTAlert). Trec și QSO-urile înregistrate, așa că QLog înregistrează singur QSO-ul; răspunsurile se întorc la programul digital. În QLog pune ca port WSJT-X portul de retransmisie.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Gol = locația standard QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Se citește o copie: fișierul QLog nu este modificat niciodată.
+Nome utente LoTW:	Nume de utilizator LoTW:
+Password LoTW:	Parolă LoTW:
+Solo nominativo (facoltativo):	Doar indicativul (opțional):
+Mi sentono	Mă aud
+Sento io	Aud
+Mie decodifiche (UDP)	Decodările mele (UDP)
+mi sentono	mă aud
+sento io	aud
+mie decodifiche (UDP)	decodările mele (UDP)
+lavorato	lucrat
+tutte 80-10 m	toate 80-10 m
+non ancora controllato	încă neverificat
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: flux MQTT (mqtt.pskreporter.info) și interfață HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Clusterul DM4X (dm4x.ddns.net:8500): spoturi PSKReporter sub formă de cluster
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: al doilea cluster cu rețea skimmer (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: hărți de propagare MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: modelul OVATION Prime al ovalului auroral
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): raportul ADIF al confirmărilor
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: structura bazei de date qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	Protocolul UDP al WSJT-X (K1JT și WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME de la W7GJ, grid_data.bin din JTDX, bazele de date MSHV-IC8TEM și LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: căutarea locatorilor după indicativ (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefixe și țări DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: coaste și granițe (domeniu public)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Cod preluat din LIVETROPOVHF și LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: fișier negăsit
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	lipsește driverul Microsoft Access (Access Database Engine) pentru această versiune de Windows
+i database Access si leggono solo su Windows	bazele de date Access se pot citi doar în Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	lipsește driverul Microsoft Access pe 64 de biți (Microsoft Access Database Engine)
+: tabella del log non trovata	: tabelul jurnalului nu a fost găsit
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: scrie adresa, cheia API și numărul stației
+QRZ: manca la chiave API del logbook	QRZ: lipsește cheia API a jurnalului
+risposta non valida	răspuns nevalid
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	trimiterea QSO este pornită, dar fără destinație (DestinationIPs gol)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	trimite XML-ul pe portul {0}, unde YA-PROP ascultă cu protocolul WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	trimite XML-ul pe portul WSJT-X al QLog ({0}): QLog nu citește XML-ul N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	trimite XML-ul la receptorul ADIF al QLog ({0}): acolo QLog așteaptă ADIF, nu XML-ul N1MM
+nessun programma ascolta sulla porta {0}	niciun program nu ascultă pe portul {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	în YA-PROP ai ales să oprești trimiterile secundare
+manda i QSO a 	trimite QSO-urile la 
+invio dei QSO spento	trimiterea QSO oprită
+ (YA-PROP non lo tocca)	 (YA-PROP nu o atinge)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: este deschis, închide-l și încearcă din nou (la închidere ar rescrie fișierul .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: trimiterea QSO oprită (copie în {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: destinațiile greșite eliminate
+ e spento l'invio	 și trimiterea oprită
+ (copia in {0})	 (copie în {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — ca să fie corectat, alege în Setări „oprește-l” sau „trimite-l la” pentru UDP-ul secundar
+non leggibile: 	ilizibil: 
+ — 2° server UDP (ADIF)	 — al 2-lea server UDP (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	trimiterea QSO oprită (YA-PROP nu o atinge)
+Verifica	Verificare
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	niciun program găsit (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — trimitere ADIF „N1MM”
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	trimite ADIF-ul pe portul {0}, unde YA-PROP ascultă cu protocolul WSJT-X: folosește alt port
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	trimite ADIF-ul pe portul WSJT-X al QLog ({0}): acolo QLog așteaptă protocolul WSJT-X, nu ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	trimite ADIF-ul la QLog ({0}) în timp ce QLog primește deja QSO-ul prin retransmisia YA-PROP: risc de QSO dublate
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	niciun program nu ascultă pe portul {0} (jurnal închis sau port greșit)
+in YA-PROP hai scelto di mandarla a {0}:{1}	în YA-PROP ai ales să-l trimiți la {0}:{1}
+in YA-PROP hai scelto di spegnerla	în YA-PROP ai ales să-l oprești
+ADIF a {0}:{1}	ADIF la {0}:{1}
+spenta	oprit
+ (YA-PROP non la tocca)	 (YA-PROP nu-l atinge)
+: è aperto, chiudilo e riprova	: este deschis, închide-l și încearcă din nou
+: ADIF verso {0}:{1}	: ADIF către {0}:{1}
+: UDP secondaria spenta	: UDP secundar oprit
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — ca să fie corectat, alege în Setări destinația UDP-ului secundar (acum: doar avertismente)
+manda a {0} invece di {1}	trimite la {0} în loc de {1}
+porta {0} invece di {1}	portul {0} în loc de {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	„Acceptă cereri UDP” oprit (răspunsurile QLog și ale celorlalți sunt ignorate)
+{0} altre configurazioni con un'altra porta	{0} alte configurații cu alt port
+manda a {0}, richieste UDP accettate	trimite la {0}, cereri UDP acceptate
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: este deschis, închide-l și încearcă din nou (la închidere și-ar rescrie setările)
+{0}: corretto (copia in {1})	{0}: corectat (copie în {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	„Enable Decoded Text” oprit (YA-PROP nu vede decodările)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	„Enable Logged QSO” oprit (QSO-urile nu ajung la QLog)
+manda a {0} decodifiche e QSO	trimite decodări și QSO-uri la {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: este deschis, închide-l și încearcă din nou (la închidere și-ar rescrie setările)
+invio UDP dei QSO spento	trimiterea UDP a QSO-urilor oprită
+manda i QSO a {0}	trimite QSO-urile la {0}
+server UDP primario spento	server UDP principal oprit
+"Accetta richieste UDP" spento	„Acceptă cereri UDP” oprit
+Aurora: è aperta, chiudila e riprova	Aurora: este deschisă, închide-o și încearcă din nou
+Aurora: corretta (copia in {0})	Aurora: corectată (copie în {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	în YA-PROP retransmisia UDP e oprită: pornește-o în Setări, altfel la QLog nu ajunge nimic
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	ascultă pe {0}, același port ca YA-PROP: cele două programe își fură pachetele
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	ascultă pe {0}, dar YA-PROP retransmite pe {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	ascultă pe {0}, unde retransmite YA-PROP
+QLog: è aperto, chiudilo e riprova	QLog: este deschis, închide-l și încearcă din nou
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: acum ascultă pe {0} (copie în {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — pornește și retransmisia UDP în YA-PROP
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	cineva ascultă pe portul de retransmisie (de obicei QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	niciun program nu ascultă pe portul de retransmisie: deschide QLog sau verifică-i portul
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	portul UDP {0} e deja ocupat (poate de QLog sau GridTracker): mută acel program pe alt port, de ex. 2238, și adaugă-l la redirecționări
+l'inoltro non può puntare alla porta d'ascolto 	redirecționarea nu poate indica portul de ascultare 
+Controlla all'avvio le impostazioni UDP degli altri programmi	La pornire verifică setările UDP ale celorlalte programe
+Verifica UDP…	Verificare UDP…
+non toccarla, solo avvisi	nu-l atinge, doar avertismente
+mandala a	trimite-l la
+spegnila	oprește-l
+UDP secondaria (ADIF)	UDP secundar (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Duce doar ADIF-ul QSO-urilor la alt jurnal (Log4OM, N1MM, HRD…). Implicit YA-PROP nu-l atinge și semnalează doar alegerile înșelătoare.
+Altri log di stazione	Alte jurnale de stație
+Aggiungi file…	Adaugă fișier…
+Log di stazione	Jurnale de stație
+Trova i log sul computer	Caută jurnalele pe calculator
+Nessun log trovato nelle cartelle abituali.	Niciun jurnal găsit în dosarele obișnuite.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Unul pe rând (# = oprit): fișiere ADIF, Cabrillo, SQLite sau Access, ori mysql:, wavelog:, qrz:. Fișierele se recitesc când se schimbă, jurnalele online la fiecare 30 de minute. Fișierele altor programe nu sunt modificate niciodată.
+Porta della UDP secondaria non valida.	Port UDP secundar nevalid.
+YA-PROP — verifica UDP	YA-PROP — verificare UDP
+YA-PROP ascolta su {0}:{1}	YA-PROP ascultă pe {0}:{1}
+ e ritrasmette a {0}:{1}	 și retransmite la {0}:{1}
+ (rimbalzo UDP spento)	 (retransmisie UDP oprită)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	„Corectează” scrie aceste valori în programele închise, după ce le copiază setările în dosarul Dati\copie-impostazioni. Programele deschise trebuie închise mai întâi: la închidere își rescriu setările.
+Controllo in corso…	Se verifică…
+aperto	deschis
+QSO dei log (QLog e altri)	QSO din jurnale (QLog și altele)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Citește qlog.db și celelalte jurnale alese în Setări (copii doar pentru citire): pătrate verzi = LoTW, albastre = QSL, portocalii = lucrate
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Citește qlog.db și celelalte jurnale alese în Setări (copii doar pentru citire)
+Quadrati (LoTW + log)	Pătrate (LoTW + jurnale)
+Correggi	Corectează
+Ricontrolla	Verifică din nou
+Log (ADIF, Cabrillo, SQLite, Access)	Jurnal (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: este deschis, închide-l și încearcă din nou
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: acum ascultă pe {0} (copie în {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Peste 1 oră aici apune soarele (la {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Aici soarele a răsărit acum 1 oră (la {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminator: aici soarele răsare sau apune acum
+quadrato nuovo {0}	pătrat nou {0}
+doppio clic: chiama la stazione	dublu clic: cheamă stația
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	niciun program digital conectat prin UDP (WSJT-X, JTDX sau MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: cererea de a chema {1} trimisă
+invio UDP non riuscito	trimiterea UDP a eșuat
+l'ascolto UDP è spento: accendilo nelle Impostazioni	ascultarea UDP e oprită: pornește-o în Setări
+Clic sul fumetto: traiettoria SP e LP	Clic pe un balon: traiectoria SP și LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (calea scurtă) spre {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (calea lungă) spre {0}: azimut {1:0}°, {2:N0} km
+manuale	manual
+manuale, indici in rete non raggiungibili	manual, indicii online nu sunt accesibili
+Calcolo della previsione…	Se calculează prognoza…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Fă clic pe un balon de pe hartă (sau scrie un locator mai sus) pentru prognoza către acea stație.
+Errore nella previsione: 	Eroare în prognoză: 
+lui trasmette, io ricevo	el transmite, eu recepționez
+io trasmetto, lui riceve	eu transmit, el recepționează
+via lunga (LP)	cale lungă (LP)
+via corta (SP)	cale scurtă (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	actualizare…
+isotropa	izotropă
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Luna {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR necesar {6} dB (2500 Hz)   ·   zgomot {7}   ·   antenă: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} și traseu la latitudini magnetice mari (până la {1:0}°): modelul nu vede furtuna, prognoza este optimistă.
+Migliore	Cea mai bună
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: fiabilitate {2:0}%, SNR {3} dB în 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mod {7}, elevație {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · corectat cu {0} dB după spoturile din ultima oră
+Spot 60 min	Spoturi 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spoturi în ultima oră ({2} cu SNR WSJT), {3} pe trasee pe care modelul le dădea închise (fiabilitate sub 10%). Auzit minus prognozat: {4} dB; corecție aplicată orei curente: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Motor VOACAP (port C# al DVOACAP, VE3NEA): mediana lunară a lunii curente, cu SSN-ul indicat. Culoare = fiabilitate, număr = SNR median.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nu prevede Es, scatter, aurora, TEP sau îmbunătățirea în greyline; nu vede furtunile și erupțiile de moment. Chenar = cea mai bună bandă a orei.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spoturile din ultima oră (cine mă aude, pe cine aud) corectează orele din jurul momentului: punct albastru/roșu = corectat în sus/jos. "!" = spoturi pe trasee date drept închise.
+file d'antenna troppo corto	fișierul antenei este prea scurt
+tabella d'antenna incompleta	tabelul antenei este incomplet
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	tipul de antenă {0} nu este suportat (doar 11, 13 și 14)
+Mappa	Hartă
+Propagazione (sperimentale)	Propagare (experimental)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Locatorul stației; gol = stația pe care ai dat clic pe hartă
+Via corta (SP)	Cale scurtă (SP)
+Via lunga (LP)	Cale lungă (LP)
+SNR richiesto (dB)	SNR necesar (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR în 2500 Hz, ca în WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automat (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (folosit și când indicii online nu sunt accesibili)
+Correggi con gli spot	Corectează cu spoturile
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Compară prognoza cu spoturile din ultima oră și corectează orele din jurul momentului
+Mia antenna	Antena mea
+File VOACAP…	Fișier VOACAP…
+Rotativa (punta la stazione)	Rotativă (îndreptată spre stație)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Doar pentru fișierele de tip 13 (câștig după azimut): dezactivat = se folosește direcția fixă alăturată
+direzione fissa (°)	direcție fixă (°)
+isotropa (0 dBi)	izotropă (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Fișier de antenă VOACAP (tip 11, 13 sau 14)
+Industriale	Industrial
+Residenziale	Rezidențial
+Rurale	Rural
+Isolato	Izolat
+Verso	Către
+locatore	locator
+Io trasmetto	Eu transmit
+Io ricevo	Eu recepționez
+Modo	Mod
+Potenza (W)	Putere (W)
+Rumore	Zgomot
+Manuale	Manual
+Isotropa	Izotropă
+Ricalcola	Recalculează
+⚠ terreno non disponibile ({0})	⚠ teren indisponibil ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} la {1:0} m deasupra terenului real (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Teren spre stație: bază {0:0} m altitudine, orizont {1:0.0}°   ·   primul lob: {2}
+ · mia antenna {0} dBi a quell'angolo	 · antena mea {0} dBi la acel unghi
+mare (nessuna mattonella)	mare (fără dală)
+Terreno reale (HFTA, Copernicus GLO-30)	Teren real (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Unghiuri de plecare din poziția reală: calculul terenului din YA-NEC (ca HFTA) pe profilul Copernicus GLO-30 spre stație; înlocuiește fișierul VOACAP
+altezza sul suolo (m)	înălțime deasupra solului (m)
+locatore preciso dell'antenna	locatorul precis al antenei
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Locator de 8 sau 10 caractere (ex. JN70CN83CL): profilul terenului pornește de aici; gol = locatorul stației
+Esporta per voacapl…	Exportă pentru voacapl…
+Prima scegli una stazione o scrivi un locatore.	Alege mai întâi o stație sau scrie un locator.
+Esporta il file d'ingresso per voacapl / VOACAP	Exportă fișierul de intrare pentru voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Salvate {0} (voacapl: în itshfbc/run, apoi voacapl ~/itshfbc) și {1} (VOACAP pentru Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Copiază fișierul antenei în itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Terenul real nu trece în VOACAP: acolo antena este izotropă.
+Dipolo	Dipol
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Mărime {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Mărimea interfeței și a textelor de pe hartă, de la 80 la 150 %. Se salvează în YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versiunea {0} descărcată și verificată (semnătură validă): gata de instalare
+il setup scaricato è cambiato: scartato	programul de instalare descărcat s-a schimbat: eliminat
+installazione avviata: {0}	instalare pornită: {0}
+il setup non è partito: {0}	programul de instalare nu a pornit: {0}
+Installa adesso	Instalează acum
+Più tardi	Mai târziu
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	Versiunea {0} a YA-PROP este gata (instalator descărcat și verificat cu semnătura).\nÎnchid YA-PROP și o instalez acum? Setările și datele rămân.
+file VOACAP	fișier VOACAP
+{0} a terra	{0} la sol
+{0} a {1:0} m	{0} la {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	pe terenul real (HFTA, Copernicus GLO-30)
+le verticali	verticalele
+su {0}	pe {0}
+Primo lobo della mia antenna verso la stazione: {0}	Primul lob al antenei mele spre stație: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Înălțime deasupra solului: a centrului (dipol, Yagi, Moxon, buclă), a vârfului (V inversat) sau a bazei (verticale, 0 = la sol cu radiale)
+Per banda…	Pe bandă…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Pentru antene directive: dacă e oprită, se aplică direcția fixă scrisă alături
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Unghiuri de plecare din poziția reală: calculul terenului din YA-NEC (ca HFTA) pe profilul Copernicus GLO-30 spre stație, pentru antenele orizontale
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Copiați {0} (antena mea spre această stație, tip 14) în itshfbc/antennas/user.
+nessun file scelto	niciun fișier ales
+antenne per banda	antene pe bandă
+Antenne per banda	Antene pe bandă
+come la mia antenna	ca antena mea
+Tutte come la mia antenna	Toate ca antena mea
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Fiecare antenă se consideră acordată pe banda ei. Fișierul VOACAP este cel ales cu „Fișier VOACAP…”; solul, direcția și terenul real se aplică tuturor.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antene gata calculate deasupra solului ales (sau a terenului real), un fișier de antenă VOACAP sau izotropă. Antenele Yagi folosesc curenții din impedanțele mutuale; Moxon, quad și delta sunt modele simplificate.
+altezza (m)	înălțime (m)
+V invertita	V inversat
+Verticale λ/4	Verticală λ/4
+Verticale 5/8 λ	Verticală 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Fișier VOACAP
+Mare	Mare
+Suolo buono	Sol bun
+Suolo medio	Sol mediu
+Suolo scarso	Sol slab
+ultimo dato {0}	ultimele date {0}
+Copertura VOACAP: calcolo in corso…	Acoperire VOACAP: se calculează…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Acoperire VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR prevăzut acolo unde se ajunge la {5} dB
+antenna di VOACAP	antenă VOACAP
+antenna di VOACAP non scelta	antenă VOACAP nealeasă
+Previsti aperti	Prevăzute deschise
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Modelul dădea deschise {0} spoturi din {1} ({2:0}%); eroare absolută medie {3:0.0} dB. În fiecare oră cifrele merg în Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	versiune de dezvoltare: verificarea automată e oprită (se poate verifica manual)
+controllo non riuscito: {0}	verificarea a eșuat: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub nu răspunde ({0}): reîncerc la {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Redeschide imediat conexiunile cu PSKReporter, RBN și clusterele (reîncearcă și singure la fiecare 5 secunde)
+Copertura VOACAP (banda in alto, ora attuale)	Acoperire VOACAP (banda de sus, ora curentă)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR prevăzut de VOACAP de la stația mea spre toată lumea (sau spre mine, dacă în fila Propagare recepționez eu), cu setările filei Propagare: mod, putere, antenă, zgomot. Culori ca bulele; fără culoare unde nu se atinge SNR-ul cerut. Banda: cea aleasă sus (20 m dacă toate).
+Antenne di VOACAP…	Antene VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antenele care vin cu VOACAP (dosarele default și samples din itshfbc/antennas): cortine CCIR, romburi, log-periodice, verticale, dipoli, Yagi… calculate cu rutinele voacapl pentru fiecare MHz de la 2 la 30
+scegli l'antenna di VOACAP	alegeți antena VOACAP
+Antenna di VOACAP	Antenă VOACAP
+Riconnetti	Reconectare

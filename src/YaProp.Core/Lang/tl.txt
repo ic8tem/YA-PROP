@@ -1,0 +1,450 @@
+# YA-PROP — tl — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — update
+Apri file ADIF del log	Buksan ang ADIF file ng log
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Na-install ang bersyon {0} ng YA-PROP.\nMagkakabisa ito sa susunod na pagbukas ng programa.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   susunod na update sa loob ng {1}
+Database di QLog (qlog.db)	Database ng QLog (qlog.db)
+Porta UDP non valida.	Hindi wastong UDP port.
+Indirizzo d'ascolto non valido.	Hindi wastong address na pakikinggan.
+Porta di ritrasmissione non valida.	Hindi wastong port ng pagpapasa.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Dapat iba ang port ng pagpapasa sa port ng pagtanggap.
+Inserisci nome utente e password di LoTW.	Ilagay ang user name at password ng LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Awtomatikong update mula sa GitHub (bawat {0} minuto)
+Stato: {0}	Kalagayan: {0}
+Ritrasmissione: {0}	Pagpapasa: {0}
+Errore di collegamento: {0}	Error sa koneksyon: {0}
+Nominativo non valido.	Hindi wastong callsign.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Dapat 6 na character ang locator, hal. JN70cn.
+Opacità	Opacity
+Banda scelta in alto	Band na pinili sa itaas
+Tutte le bande	Lahat ng band
+UHF e oltre	UHF pataas
+Tutti i file	Lahat ng file
+nessuna stazione	walang istasyon
+Fonti:	Mga pinagmulan:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	walang QSO (i-download mula sa LoTW, magbukas ng ADIF o buksan ang QLog)
+confermato su tutte le bande 80-10 m	kumpirmado sa lahat ng band 80-10 m
+confermato LoTW	kumpirmado sa LoTW
+confermato con QSL	kumpirmado sa QSL
+lavorato, non confermato	nagawa, hindi kumpirmado
+posizione del paese (cty.dat)	posisyon ng bansa (cty.dat)
+Mi sente	Naririnig ako
+Sento	Naririnig ko
+posizione da CALL3.TXT	posisyon mula sa CALL3.TXT
+Mia decodifica	Aking decode
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB sa ibabaw ng ingay)
+{0} stazioni · {1} quadrati · {2} paesi	{0} istasyon · {1} parisukat · {2} bansa
+più lontana: {0} {1:N0} km	pinakamalayo: {0} {1:N0} km
+migliore: {0} {1}	pinakamahusay: {0} {1}
+Statistiche · {0} · ultimi {1}	Estadistika · {0} · huling {1}
+Quadrati · {0}	Mga parisukat · {0}
+lavorati {0} · confermati {1} ({2:0}%)	nagawa {0} · kumpirmado {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · QSL lang {1} · hindi kumpirmado {2}
+confermati su tutte le bande 80-10 m: {0}	kumpirmado sa lahat ng band 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Na-update {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G ionosonde {0}: {1} {2:0.0} MHz (katiyakan {3:0.00})
+spento durante le prove automatiche	patay habang may awtomatikong pagsubok
+spento nelle Impostazioni	patay sa Settings
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	patay: hindi masulatan ang folder ng programa (mag-update nang mano-mano)
+gestito da un'altra finestra di YA-PROP già aperta	hinahawakan ng isa pang bukas na window ng YA-PROP
+pacchetto troppo grande, non si scarica	masyadong malaki ang package, hindi dina-download
+pacchetto tar.gz non gestito su questa piattaforma	hindi suportado ang tar.gz package sa platapormang ito
+nessuna versione pubblicata su {0}	walang bersyong nailathala sa {0}
+versione pubblicata non leggibile: {0}	hindi mabasa ang nailathalang bersyon: {0}
+hai già l'ultima versione ({0})	nasa iyo na ang pinakabagong bersyon ({0})
+aggiornato: l'ultima versione è la {0} ({1})	napapanahon: ang pinakabagong bersyon ay {0} ({1})
+versione {0} disponibile su {1}	available ang bersyon {0} sa {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	nailathala ang bersyon {0}, pero walang package na {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	bersyon {0}: walang fingerprint o pirma ang package, hindi ini-install
+scarico la versione {0} ({1})	dina-download ang bersyon {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	bersyon {0}: iba ang SHA-256 fingerprint, itinapon ang package
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	bersyon {0}: HINDI WASTONG PIRMA, itinapon ang package
+controllo non riuscito: {0} (riprovo fra {1} minuti)	nabigo ang pagsusuri: {0} (susubukan muli sa loob ng {1} minuto)
+aggiornato da {0} a {1} il {2}	na-update mula {0} papuntang {1} noong {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	na-install ang bersyon {0}: magkakabisa sa susunod na pagbukas ng YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	nabigo ang pag-install ng {0}, ibinalik ang {1}: {2}
+LoTW (copia salvata)	LoTW (naka-save na kopya)
+Collegamento a LoTW in corso…	Kumokonekta sa LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	Tinanggihan ng LoTW ang access: suriin ang user name at password.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Hindi inaasahang sagot mula sa LoTW (hindi ADIF file). Subukang muli mamaya.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Mukhang kulang ang file na natanggap mula sa LoTW. Subukang muli.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO ang nabasa, {2} lahat
+Ricezione dati da LoTW: {0:N0} kB…	Tumatanggap ng data mula sa LoTW: {0:N0} kB…
+tutte le bande	lahat ng band
+{0} mi sentono · {1} sento · {2} decodifiche	{0} nakakarinig sa akin · {1} naririnig ko · {2} decode
+G7VRD in coda {0}	G7VRD sa pila {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} pagpapasa {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} kurba, {2} ionosonde
+Aurora NOAA: previsione {0}	NOAA aurora: forecast {0}
+Proiezione	Projection
+Mercatore	Mercator
+Azimutale	Azimuthal
+Aggiornamento	Update
+Banda	Band
+Tutte	Lahat
+Spot degli ultimi	Mga spot ng huling
+Aggiorna ora	I-update ngayon
+Vista intera	Buong tanaw
+Impostazioni	Settings
+Livelli della mappa	Mga layer ng mapa
+Statistiche (in alto a destra)	Estadistika (kanang itaas)
+Chi mi sente (spot)	Sino ang nakakarinig sa akin (spot)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Mga istasyong tumatanggap ng iyong signal: lobo na may SNR, asul na gilid
+Chi sento io (spot)	Sino ang naririnig ko (spot)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Mga istasyong natatanggap mo (PSKReporter, iyong RBN skimmer): lilang gilid
+Le mie decodifiche (UDP)	Aking mga decode (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Mga decode ng WSJT-X/JTDX/MSHV sa UDP: hugis-itlog na ulap
+Nominativo nei fumetti	Callsign sa mga lobo
+Percorsi (cerchio massimo)	Mga ruta (great circle)
+Griglia Maidenhead	Maidenhead grid
+Greyline (giorno/notte)	Greyline (araw/gabi)
+Propagazione KC2G	KC2G propagation
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: mga kurba ng MUF(3000) o foF2 at mga halaga ng ionosonde
+Aurora NOAA (OVATION)	NOAA aurora (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Posibilidad ng aurora ng NOAA SWPC, iginuhit muli sa Mercator at azimuthal
+Quadrati (LoTW + QLog)	Mga parisukat (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Kahel = nagawa, berde = LoTW, asul = QSL, abo = kumpirmado sa lahat ng band 80-10 m (hindi kasama ang 60 m)
+Solo confermati	Kumpirmado lang
+Solo EME (PROP__MODE)	EME lang (PROP__MODE)
+Scarica da LoTW…	I-download mula sa LoTW…
+Apri ADIF…	Buksan ang ADIF…
+QSO del log QLog	Mga QSO ng log ng QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Binabasa ang qlog.db (kopyang pambasa lang): berdeng parisukat = LoTW, asul = QSL, kahel = nagawa
+qlog.db: posizione standard di QLog	qlog.db: karaniwang lokasyon ng QLog
+Fonti degli spot	Mga pinagmulan ng spot
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, kasama ang kasaysayan ng huling oras sa HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net port 7000 (CW/RTTY) at 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnet cluster)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, mga spot ng PSKReporter na anyong cluster
+DXMAPS (2° cluster)	DXMAPS (ika-2 cluster)
+Rete skimmer	Skimmer network
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Nagpapadala ng set/skimmer (o set/noskimmer) sa ikalawang cluster
+Decodifiche UDP (WSJT-X/MSHV)	Mga UDP decode (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP port at pagpapasa sa Settings
+Tema	Tema
+Chiaro (YA-NEC)	Maliwanag (YA-NEC)
+Notte	Gabi
+YA-PROP — impostazioni	YA-PROP — settings
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP relay: ipinapasa ang mga packet at ibinabalik ang mga sagot
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	opsyonal: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Mga UDP decode (WSJT-X protocol: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Pagtanggap: makinig sa
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Para sa multicast address (hal. 224.0.0.1) sumasali ang YA-PROP sa grupo; sa 127.0.0.1 hindi maaaring pareho ang port ng ibang programang nakikinig.
+Ritrasmissione: verso	Pagpapasa: papunta sa
+Altre destinazioni	Ibang destinasyon
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Ang pangunahing destinasyon ay karaniwang QLog; sa iba maaari kang magdagdag ng host:port na pinaghihiwalay ng kuwit (GridTracker, JTAlert). Dumaraan ang mga packet nang walang pagbabago, kasama ang mga naitalang QSO, kaya ang QLog mismo ang nagtatala ng QSO; bumabalik ang mga sagot (double click, highlight) sa digital na programa. Sa QLog ilagay bilang WSJT-X port ang parehong port ng pagpapasa.
+Log di QLog	Log ng QLog
+Sfoglia…	Mag-browse…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Walang laman = karaniwang lokasyon ng QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Hindi kailanman binabago ang file ng QLog: kopya ang binabasa.
+Aggiornamento automatico	Awtomatikong update
+Controlla adesso	Suriin ngayon
+Lingua	Wika
+La nuova lingua vale dal prossimo avvio del programma.	Magkakabisa ang bagong wika sa susunod na pagbukas ng programa.
+Salva	I-save
+Annulla	Kanselahin
+Scarica da LoTW	I-download mula sa LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Tandaan ang user name (hindi kailanman sine-save ang password)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Dina-download ang lahat ng QSO na na-upload sa LoTW, kasama ang detalye ng mga kumpirmasyon (locator ng kausap). Sa malalaking log, maaaring tumagal nang ilang minuto ang LoTW.
+Nome utente LoTW	User name ng LoTW
+Password LoTW	Password ng LoTW
+Solo nominativo (facoltativo)	Callsign lang (opsyonal)
+Scarica	I-download
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Mga spot ng isang callsign, LoTW, QLog at UDP decode sa mapang may mga layer
+Contatti	Kontak
+Sostieni il progetto: ko-fi.com/ic8tem	Suportahan ang proyekto: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Pasasalamat (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Nananatili ang data sa tabi ng programa (YA-PROP.ini, CALL3.TXT, folder na Dati): walang anuman sa AppData. Hindi kailanman sine-save ang password ng LoTW.
+Chiudi	Isara
+YA-PROP — avvio	YA-PROP — simula
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Mga spot, LoTW, QLog at decode sa mapa — ni Costantino IC8TEM
+Nominativo	Callsign
+Locatore (6 caratteri)	Locator (6 na character)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Ang locator ang gitna ng azimuthal na mapa at ginagamit upang kalkulahin ang layo at azimuth ng bawat spot.
+Avvia	Simulan
+Esci	Lumabas
+Stazioni che tu ricevi: bordo viola	Mga istasyong natatanggap mo: lilang gilid
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Mga decode ng WSJT-X/JTDX/MSHV sa UDP: hugis-itlog na ulap
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: mga kurba ng MUF(3000) o foF2
+Solo EME (PROP_MODE)	EME lang (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Binabasa ang qlog.db (kopyang pambasa lang)
+Ricezione su	Tumanggap sa
+Ritrasmetti a	Ipasa sa
+Altre (facolt.)	Iba pa (opsyonal)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Ang pangunahing destinasyon ay karaniwang QLog; sa iba host:port na pinaghihiwalay ng kuwit (GridTracker, JTAlert). Dumaraan din ang mga naitalang QSO, kaya ang QLog mismo ang nagtatala ng QSO; bumabalik ang mga sagot sa digital na programa. Sa QLog ilagay bilang WSJT-X port ang port ng pagpapasa.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Walang laman = karaniwang lokasyon ng QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Kopya ang binabasa: hindi kailanman binabago ang file ng QLog.
+Nome utente LoTW:	User name ng LoTW:
+Password LoTW:	Password ng LoTW:
+Solo nominativo (facoltativo):	Callsign lang (opsyonal):
+Mi sentono	Nakakarinig sa akin
+Sento io	Naririnig ko
+Mie decodifiche (UDP)	Aking mga decode (UDP)
+mi sentono	nakakarinig sa akin
+sento io	naririnig ko
+mie decodifiche (UDP)	aking mga decode (UDP)
+lavorato	nagawa
+tutte 80-10 m	lahat 80-10 m
+non ancora controllato	hindi pa nasusuri
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT stream (mqtt.pskreporter.info) at HTTP interface
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): mga spot ng PSKReporter na anyong cluster
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: ikalawang cluster na may skimmer network (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: mga mapa ng propagation MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: OVATION Prime model ng auroral oval
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): ADIF report ng mga kumpirmasyon
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: istruktura ng database na qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	UDP protocol ng WSJT-X (K1JT at WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), EME CALL3 ni W7GJ, grid_data.bin ng JTDX, database ng MSHV-IC8TEM at LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: paghahanap ng locator ayon sa callsign (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): mga DXCC prefix at bansa
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: mga baybayin at hangganan (pampublikong domain)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Code na kinuha mula sa LIVETROPOVHF at LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: hindi nakita ang file
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	walang driver ng Microsoft Access (Access Database Engine) para sa bersyong ito ng Windows
+i database Access si leggono solo su Windows	sa Windows lang nababasa ang mga database ng Access
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	walang 64-bit na driver ng Microsoft Access (Microsoft Access Database Engine)
+: tabella del log non trovata	: hindi nakita ang table ng log
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: ilagay ang address, API key at numero ng istasyon
+QRZ: manca la chiave API del logbook	QRZ: walang API key ng logbook
+risposta non valida	hindi wastong sagot
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	naka-on ang pagpapadala ng QSO pero walang destinasyon (walang laman ang DestinationIPs)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	ipinapadala ang XML sa port {0}, kung saan nakikinig ang YA-PROP gamit ang protocol ng WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	ipinapadala ang XML sa WSJT-X port ng QLog ({0}): hindi binabasa ng QLog ang XML ng N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	ipinapadala ang XML sa ADIF receiver ng QLog ({0}): ADIF ang hinihintay doon ng QLog, hindi XML ng N1MM
+nessun programma ascolta sulla porta {0}	walang programang nakikinig sa port {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	sa YA-PROP pinili mong i-off ang pangalawang pagpapadala
+manda i QSO a 	ipinapadala ang mga QSO sa 
+invio dei QSO spento	naka-off ang pagpapadala ng QSO
+ (YA-PROP non lo tocca)	 (hindi ito ginagalaw ng YA-PROP)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: bukas ito, isara at subukang muli (sa pagsara ay papalitan nito ang .ini file)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: in-off ang pagpapadala ng QSO (kopya sa {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: tinanggal ang maling mga destinasyon
+ e spento l'invio	 at in-off ang pagpapadala
+ (copia in {0})	 (kopya sa {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — para maitama, piliin sa Mga Setting ang "i-off ito" o "ipadala sa" para sa pangalawang UDP
+non leggibile: 	hindi mabasa: 
+ — 2° server UDP (ADIF)	 — ika-2 UDP server (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	naka-off ang pagpapadala ng QSO (hindi ito ginagalaw ng YA-PROP)
+Verifica	Pagsusuri
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	walang nakitang programa (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — pagpapadala ng ADIF "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ipinapadala ang ADIF sa port {0}, kung saan nakikinig ang YA-PROP gamit ang protocol ng WSJT-X: gumamit ng ibang port
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ipinapadala ang ADIF sa WSJT-X port ng QLog ({0}): protocol ng WSJT-X ang hinihintay doon ng QLog, hindi ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ipinapadala ang ADIF sa QLog ({0}) habang natatanggap na ng QLog ang QSO mula sa relay ng YA-PROP: panganib ng dobleng QSO
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	walang programang nakikinig sa port {0} (sarado ang log o mali ang port)
+in YA-PROP hai scelto di mandarla a {0}:{1}	sa YA-PROP pinili mong ipadala ito sa {0}:{1}
+in YA-PROP hai scelto di spegnerla	sa YA-PROP pinili mong i-off ito
+ADIF a {0}:{1}	ADIF sa {0}:{1}
+spenta	naka-off
+ (YA-PROP non la tocca)	 (hindi ito ginagalaw ng YA-PROP)
+: è aperto, chiudilo e riprova	: bukas ito, isara at subukang muli
+: ADIF verso {0}:{1}	: ADIF papunta sa {0}:{1}
+: UDP secondaria spenta	: in-off ang pangalawang UDP
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — para maitama, piliin sa Mga Setting ang destinasyon ng pangalawang UDP (ngayon: babala lang)
+manda a {0} invece di {1}	ipinapadala sa {0} sa halip na {1}
+porta {0} invece di {1}	port {0} sa halip na {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	naka-off ang "Tanggapin ang mga UDP request" (binabalewala ang mga sagot ng QLog at ng iba)
+{0} altre configurazioni con un'altra porta	{0} pang configuration na may ibang port
+manda a {0}, richieste UDP accettate	ipinapadala sa {0}, tinatanggap ang mga UDP request
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: bukas ito, isara at subukang muli (sa pagsara ay papalitan nito ang sariling mga setting)
+{0}: corretto (copia in {1})	{0}: naitama (kopya sa {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	naka-off ang "Enable Decoded Text" (hindi nakikita ng YA-PROP ang mga decode)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	naka-off ang "Enable Logged QSO" (hindi umaabot sa QLog ang mga QSO)
+manda a {0} decodifiche e QSO	ipinapadala ang mga decode at QSO sa {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: bukas ito, isara at subukang muli (sa pagsara ay papalitan nito ang sariling mga setting)
+invio UDP dei QSO spento	naka-off ang pagpapadala ng QSO sa UDP
+manda i QSO a {0}	ipinapadala ang mga QSO sa {0}
+server UDP primario spento	naka-off ang pangunahing UDP server
+"Accetta richieste UDP" spento	naka-off ang "Tanggapin ang mga UDP request"
+Aurora: è aperta, chiudila e riprova	Aurora: bukas ito, isara at subukang muli
+Aurora: corretta (copia in {0})	Aurora: naitama (kopya sa {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	sa YA-PROP naka-off ang UDP relay: i-on ito sa Mga Setting, kung hindi ay walang aabot sa QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	nakikinig sa {0}, parehong port ng YA-PROP: nagnanakawan ng packet ang dalawang programa
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	nakikinig sa {0}, pero sa {1} nagpapasa ang YA-PROP
+ascolta sulla {0}, dove YA-PROP ritrasmette	nakikinig sa {0}, kung saan nagpapasa ang YA-PROP
+QLog: è aperto, chiudilo e riprova	QLog: bukas ito, isara at subukang muli
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: nakikinig na ngayon sa {0} (kopya sa {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — i-on din ang UDP relay sa YA-PROP
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	may nakikinig sa port ng pagpapasa (karaniwan ay QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	walang programang nakikinig sa port ng pagpapasa: buksan ang QLog o suriin ang port nito
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	ginagamit na ang UDP port {0} (baka ng QLog o GridTracker): ilipat ang programang iyon sa ibang port, hal. 2238, at idagdag ito sa mga pagpapasa
+l'inoltro non può puntare alla porta d'ascolto 	hindi puwedeng tumuro ang pagpapasa sa port ng pakikinig 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Sa pagsisimula, suriin ang mga UDP setting ng ibang programa
+Verifica UDP…	Pagsusuri ng UDP…
+non toccarla, solo avvisi	huwag galawin, babala lang
+mandala a	ipadala sa
+spegnila	i-off ito
+UDP secondaria (ADIF)	Pangalawang UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Dinadala lang ang ADIF ng mga QSO sa ibang log (Log4OM, N1MM, HRD…). Bilang default, hindi ito ginagalaw ng YA-PROP at ipinapaalam lang ang nakalilitong mga pagpili.
+Altri log di stazione	Iba pang log ng istasyon
+Aggiungi file…	Magdagdag ng file…
+Log di stazione	Mga log ng istasyon
+Trova i log sul computer	Hanapin ang mga log sa computer
+Nessun log trovato nelle cartelle abituali.	Walang nakitang log sa karaniwang mga folder.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Isa bawat linya (# = naka-off): mga file na ADIF, Cabrillo, SQLite o Access, o mysql:, wavelog:, qrz:. Binabasa muli ang mga file kapag nagbago, ang mga online log bawat 30 minuto. Hindi kailanman binabago ang mga file ng ibang programa.
+Porta della UDP secondaria non valida.	Hindi wastong port ng pangalawang UDP.
+YA-PROP — verifica UDP	YA-PROP — pagsusuri ng UDP
+YA-PROP ascolta su {0}:{1}	Nakikinig ang YA-PROP sa {0}:{1}
+ e ritrasmette a {0}:{1}	 at nagpapasa sa {0}:{1}
+ (rimbalzo UDP spento)	 (naka-off ang UDP relay)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	Isinusulat ng "Itama" ang mga halagang ito sa mga saradong programa, matapos kopyahin ang kanilang mga setting sa folder na Dati\copie-impostazioni. Kailangang isara muna ang mga bukas na programa: sa pagsara ay papalitan nila ang kanilang mga setting.
+Controllo in corso…	Sinusuri…
+aperto	bukas
+QSO dei log (QLog e altri)	Mga QSO mula sa mga log (QLog at iba pa)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Binabasa ang qlog.db at ang ibang log na pinili sa Mga Setting (mga kopyang read-only): berdeng kahon = LoTW, asul = QSL, kahel = nagawa
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Binabasa ang qlog.db at ang ibang log na pinili sa Mga Setting (mga kopyang read-only)
+Quadrati (LoTW + log)	Mga kahon (LoTW + log)
+Correggi	Itama
+Ricontrolla	Suriin muli
+Log (ADIF, Cabrillo, SQLite, Access)	Log (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: bukas ito, isara at subukang muli
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: nakikinig na ngayon sa {0} (kopya sa {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Sa loob ng 1 oras lulubog ang araw dito (sa {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Dito sumikat ang araw 1 oras na ang nakaraan (sa {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminator: dito sumisikat o lumulubog ang araw ngayon
+quadrato nuovo {0}	bagong kahon {0}
+doppio clic: chiama la stazione	i-double click: tawagan ang istasyon
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	walang digital na programang nakakonekta sa UDP (WSJT-X, JTDX o MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: naipadala ang hiling na tawagan si {1}
+invio UDP non riuscito	nabigo ang pagpapadala sa UDP
+l'ascolto UDP è spento: accendilo nelle Impostazioni	naka-off ang pakikinig sa UDP: i-on ito sa Mga Setting
+Clic sul fumetto: traiettoria SP e LP	I-click ang bula: daang SP at LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (maikling daan) papunta sa {0}: azimuth {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (mahabang daan) papunta sa {0}: azimuth {1:0}°, {2:N0} km
+manuale	manwal
+manuale, indici in rete non raggiungibili	manwal, hindi maabot ang mga online index
+Calcolo della previsione…	Kinakalkula ang hula…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	I-click ang isang bula sa mapa (o mag-type ng locator sa itaas) para sa hula patungo sa istasyong iyon.
+Errore nella previsione: 	Error sa hula: 
+lui trasmette, io ricevo	siya ang nagpapadala, ako ang tumatanggap
+io trasmetto, lui riceve	ako ang nagpapadala, siya ang tumatanggap
+via lunga (LP)	mahabang daan (LP)
+via corta (SP)	maikling daan (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimuth {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	ina-update…
+isotropa	isotropic
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Buwan {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, kailangang SNR {6} dB (2500 Hz)   ·   ingay {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} at daan sa mataas na magnetic latitude (hanggang {1:0}°): hindi nakikita ng modelo ang bagyo, masyadong maganda ang hula.
+Migliore	Pinakamahusay
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: pagkamaaasahan {2:0}%, SNR {3} dB sa 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mode {7}, anggulo ng elevation {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · itinama ng {0} dB gamit ang mga spot ng huling oras
+Spot 60 min	Spot 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot sa huling oras ({2} may WSJT SNR), {3} sa mga daang itinuring ng modelo na sarado (pagkamaaasahan na mas mababa sa 10%). Narinig bawas hula: {4} dB; pagwawasto sa kasalukuyang oras: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP engine (C# port ng DVOACAP, VE3NEA): buwanang median ng kasalukuyang buwan, gamit ang ipinapakitang SSN. Kulay = pagkamaaasahan, numero = median na SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Hindi nito hinuhulaan ang Es, scatter, aurora, TEP o ang pagbuti sa greyline; hindi nito nakikita ang kasalukuyang bagyo at flare. Kahon = pinakamahusay na band ng oras.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Ang mga spot ng huling oras (sino ang nakakarinig sa akin, sino ang naririnig ko) ay nagtatama sa mga oras malapit sa ngayon: asul/pulang tuldok = itinama pataas/pababa. "!" = mga spot sa mga daang itinuring na sarado.
+file d'antenna troppo corto	masyadong maikli ang antenna file
+tabella d'antenna incompleta	kulang ang talaan ng antena
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	hindi suportado ang uri ng antena {0} (11, 13 at 14 lamang)
+Mappa	Mapa
+Propagazione (sperimentale)	Propagasyon (eksperimental)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Locator ng istasyon; walang laman = ang istasyong na-click sa mapa
+Via corta (SP)	Maikling daan (SP)
+Via lunga (LP)	Mahabang daan (LP)
+SNR richiesto (dB)	Kailangang SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR sa 2500 Hz, tulad ng sa WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Awtomatiko (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manwal na SSN (ginagamit din kapag hindi maabot ang mga online index)
+Correggi con gli spot	Itama gamit ang mga spot
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Inihahambing ang hula sa mga spot ng huling oras at itinatama ang mga oras malapit sa ngayon
+Mia antenna	Aking antena
+File VOACAP…	VOACAP file…
+Rotativa (punta la stazione)	Naiikot (nakaturo sa istasyon)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Para lamang sa mga file na uri 13 (gain ayon sa azimuth): kapag naka-off, ang nakapirming direksyon sa tabi ang gagamitin
+direzione fissa (°)	nakapirming direksyon (°)
+isotropa (0 dBi)	isotropic (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP antenna file (uri 11, 13 o 14)
+Industriale	Industriyal
+Residenziale	Residensyal
+Rurale	Rural
+Isolato	Liblib
+Verso	Patungo sa
+locatore	locator
+Io trasmetto	Ako ang nagpapadala
+Io ricevo	Ako ang tumatanggap
+Modo	Mode
+Potenza (W)	Lakas (W)
+Rumore	Ingay
+Manuale	Manwal
+Isotropa	Isotropic
+Ricalcola	Kalkulahin muli
+⚠ terreno non disponibile ({0})	⚠ hindi available ang lupain ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} sa {1:0} m sa ibabaw ng tunay na lupain (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Lupain patungo sa istasyon: base {0:0} m mula sa dagat, horizon {1:0.0}°   ·   unang lobe: {2}
+ · mia antenna {0} dBi a quell'angolo	 · aking antena {0} dBi sa anggulong iyon
+mare (nessuna mattonella)	dagat (walang tile)
+Terreno reale (HFTA, Copernicus GLO-30)	Tunay na lupain (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Mga anggulo ng paglabas mula sa tunay na lokasyon: ang kalkulasyon ng lupain ng YA-NEC (tulad ng HFTA) sa profile ng Copernicus GLO-30 patungo sa istasyon; pinapalitan ang VOACAP file
+altezza sul suolo (m)	taas mula sa lupa (m)
+locatore preciso dell'antenna	eksaktong locator ng antena
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Locator na 8 o 10 karakter (hal. JN70CN83CL): dito nagsisimula ang profile ng lupain; walang laman = locator ng istasyon
+Esporta per voacapl…	I-export para sa voacapl…
+Prima scegli una stazione o scrivi un locatore.	Pumili muna ng istasyon o mag-type ng locator.
+Esporta il file d'ingresso per voacapl / VOACAP	I-export ang input file para sa voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Na-save ang {0} (voacapl: sa itshfbc/run, saka voacapl ~/itshfbc) at {1} (VOACAP para sa Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Kopyahin ang antenna file sa itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Hindi napupunta sa VOACAP ang tunay na lupain: doon isotropic ang antena.
+Dipolo	Dipole
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Laki {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Laki ng interface at ng mga teksto sa mapa, mula 80 hanggang 150 %. Naka-save sa YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	na-download at nasuri ang bersyon {0} (wastong pirma): handa nang i-install
+il setup scaricato è cambiato: scartato	nagbago ang na-download na setup: itinapon
+installazione avviata: {0}	nagsimula ang pag-install: {0}
+il setup non è partito: {0}	hindi tumakbo ang setup: {0}
+Installa adesso	I-install ngayon
+Più tardi	Mamaya
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	Handa na ang bersyon {0} ng YA-PROP (na-download ang setup at nasuri gamit ang pirma).\nIsara ang YA-PROP at i-install ngayon? Mananatili ang mga setting at data.
+file VOACAP	file ng VOACAP
+{0} a terra	{0} sa lupa
+{0} a {1:0} m	{0} sa {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	sa tunay na lupain (HFTA, Copernicus GLO-30)
+le verticali	ang mga patayong antena
+su {0}	sa {0}
+Primo lobo della mia antenna verso la stazione: {0}	Unang lobe ng aking antena patungo sa istasyon: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Taas mula sa lupa: ng gitna (dipole, Yagi, Moxon, loop), ng tuktok (baligtad na V) o ng base (patayo, 0 = sa lupa na may radial)
+Per banda…	Bawat banda…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Para sa mga directional na antena: kapag naka-off, ang nakapirming direksiyon sa tabi ang gagamitin
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Mga anggulo ng paglabas mula sa tunay na posisyon: ang kalkulasyon ng lupain ng YA-NEC (gaya ng HFTA) sa profile ng Copernicus GLO-30 patungo sa istasyon, para sa mga pahigang antena
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopyahin ang {0} (aking antena patungo sa istasyong ito, uri 14) sa itshfbc/antennas/user.
+nessun file scelto	walang napiling file
+antenne per banda	mga antena bawat banda
+Antenne per banda	Mga antena bawat banda
+come la mia antenna	gaya ng aking antena
+Tutte come la mia antenna	Lahat gaya ng aking antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Itinuturing na naka-tune ang bawat antena sa banda nito. Ang file ng VOACAP ay ang pinili gamit ang "File ng VOACAP…"; ang lupa, direksiyon at tunay na lupain ay para sa lahat.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Mga handang antena na kinalkula sa napiling lupa (o tunay na lupain), isang file ng antena ng VOACAP o isotropic. Ang mga Yagi ay gumagamit ng mga kuryente mula sa mutual impedance; ang Moxon, quad at delta ay pinasimpleng modelo.
+altezza (m)	taas (m)
+V invertita	Baligtad na V
+Verticale λ/4	Patayo λ/4
+Verticale 5/8 λ	Patayo 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	File ng VOACAP
+Mare	Dagat
+Suolo buono	Mabuting lupa
+Suolo medio	Katamtamang lupa
+Suolo scarso	Mahinang lupa
+ultimo dato {0}	huling datos {0}
+Copertura VOACAP: calcolo in corso…	Saklaw ng VOACAP: kinakalkula…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Saklaw ng VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: inaasahang SNR kung saan naaabot ang {5} dB
+antenna di VOACAP	antena ng VOACAP
+antenna di VOACAP non scelta	walang napiling antena ng VOACAP
+Previsti aperti	Inaasahang bukas
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Itinuring ng modelo na bukas ang {0} sa {1} spot ({2:0}%); karaniwang ganap na kamalian {3:0.0} dB. Bawat oras napupunta ang mga bilang sa Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	bersyong pang-develop: patay ang awtomatikong pagsuri (maaaring suriin nang mano-mano)
+controllo non riuscito: {0}	nabigo ang pagsuri: {0}
+GitHub non risponde ({0}): riprovo alle {1}	Hindi sumasagot ang GitHub ({0}): susubukan muli sa {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Muling binubuksan agad ang koneksyon sa PSKReporter, RBN at mga cluster (sumusubok din sila mismo kada 5 segundo)
+Copertura VOACAP (banda in alto, ora attuale)	Saklaw ng VOACAP (banda sa itaas, kasalukuyang oras)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR na inaasahan ng VOACAP mula sa aking istasyon sa buong mundo (o patungo sa akin, kung sa tab na Propagation ako ang tumatanggap), gamit ang mga setting ng tab na Propagation: mode, lakas, antena, ingay. Kulay gaya ng mga bula; walang kulay kung saan hindi naaabot ang kinakailangang SNR. Banda: ang napili sa itaas (20 m kung lahat).
+Antenne di VOACAP…	Mga antena ng VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Ang mga antenang kasama ng VOACAP (mga folder na default at samples ng itshfbc/antennas): mga kurtinang CCIR, rhombic, log-periodic, patayo, dipole, Yagi… kinalkula gamit ang mga routine ng voacapl para sa bawat MHz mula 2 hanggang 30
+scegli l'antenna di VOACAP	piliin ang antena ng VOACAP
+Antenna di VOACAP	Antena ng VOACAP
+Riconnetti	Kumonekta muli

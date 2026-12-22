@@ -1,0 +1,450 @@
+# YA-PROP — tr — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — güncelleme
+Apri file ADIF del log	Kayıt defterinin ADIF dosyasını aç
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP'nin {0} sürümü kuruldu.\nProgramın bir sonraki açılışında etkinleşir.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   sonraki güncelleme {1} sonra
+Database di QLog (qlog.db)	QLog veritabanı (qlog.db)
+Porta UDP non valida.	Geçersiz UDP bağlantı noktası.
+Indirizzo d'ascolto non valido.	Geçersiz dinleme adresi.
+Porta di ritrasmissione non valida.	Geçersiz yönlendirme bağlantı noktası.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Yönlendirme bağlantı noktası alım noktasından farklı olmalıdır.
+Inserisci nome utente e password di LoTW.	LoTW kullanıcı adını ve parolasını girin.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	GitHub'dan otomatik güncelleme (her {0} dakikada)
+Stato: {0}	Durum: {0}
+Ritrasmissione: {0}	Yönlendirme: {0}
+Errore di collegamento: {0}	Bağlantı hatası: {0}
+Nominativo non valido.	Geçersiz çağrı işareti.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Lokatör 6 karakter olmalıdır, örn. JN70cn.
+Opacità	Opaklık
+Banda scelta in alto	Üstte seçilen bant
+Tutte le bande	Tüm bantlar
+UHF e oltre	UHF ve üstü
+Tutti i file	Tüm dosyalar
+nessuna stazione	istasyon yok
+Fonti:	Kaynaklar:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	QSO yok (LoTW'den indirin, bir ADIF açın veya QLog'u etkinleştirin)
+confermato su tutte le bande 80-10 m	80-10 m tüm bantlarda onaylandı
+confermato LoTW	LoTW'de onaylandı
+confermato con QSL	QSL ile onaylandı
+lavorato, non confermato	çalışıldı, onaylanmadı
+posizione del paese (cty.dat)	ülke konumu (cty.dat)
+Mi sente	Beni duyuyor
+Sento	Duyuyorum
+posizione da CALL3.TXT	CALL3.TXT'den konum
+Mia decodifica	Benim çözümlemem
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: gürültünün üzerinde dB)
+{0} stazioni · {1} quadrati · {2} paesi	{0} istasyon · {1} kare · {2} ülke
+più lontana: {0} {1:N0} km	en uzak: {0} {1:N0} km
+migliore: {0} {1}	en iyi: {0} {1}
+Statistiche · {0} · ultimi {1}	İstatistikler · {0} · son {1}
+Quadrati · {0}	Kareler · {0}
+lavorati {0} · confermati {1} ({2:0}%)	çalışılan {0} · onaylanan {1} (%{2:0})
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · yalnız QSL {1} · onaylanmamış {2}
+confermati su tutte le bande 80-10 m: {0}	80-10 m tüm bantlarda onaylanan: {0}
+Aggiornato {0:HH:mm} UTC	Güncellendi {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G iyonosondu {0}: {1} {2:0.0} MHz (güvenilirlik {3:0.00})
+spento durante le prove automatiche	otomatik testler sırasında kapalı
+spento nelle Impostazioni	Ayarlar'da kapalı
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	kapalı: program klasörü yazılabilir değil (elle güncelleyin)
+gestito da un'altra finestra di YA-PROP già aperta	zaten açık olan başka bir YA-PROP penceresi yönetiyor
+pacchetto troppo grande, non si scarica	paket çok büyük, indirilmiyor
+pacchetto tar.gz non gestito su questa piattaforma	tar.gz paketi bu platformda desteklenmiyor
+nessuna versione pubblicata su {0}	{0} üzerinde yayımlanmış sürüm yok
+versione pubblicata non leggibile: {0}	yayımlanan sürüm okunamıyor: {0}
+hai già l'ultima versione ({0})	zaten en son sürüme sahipsiniz ({0})
+aggiornato: l'ultima versione è la {0} ({1})	güncel: en son sürüm {0} ({1})
+versione {0} disponibile su {1}	{0} sürümü {1} üzerinde mevcut
+versione {0} pubblicata, ma senza il pacchetto {1}	{0} sürümü yayımlandı ama {1} paketi yok
+versione {0}: mancano impronta o firma del pacchetto, non si installa	{0} sürümü: paketin parmak izi veya imzası eksik, kurulmuyor
+scarico la versione {0} ({1})	{0} sürümü indiriliyor ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	{0} sürümü: SHA-256 parmak izi farklı, paket reddedildi
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	{0} sürümü: İMZA GEÇERSİZ, paket reddedildi
+controllo non riuscito: {0} (riprovo fra {1} minuti)	denetim başarısız: {0} ({1} dakika sonra yeniden denenecek)
+aggiornato da {0} a {1} il {2}	{0} sürümünden {1} sürümüne güncellendi, {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	{0} sürümü kuruldu: YA-PROP'nin bir sonraki açılışında etkinleşir
+installazione della {0} non riuscita, rimessa la {1}: {2}	{0} kurulumu başarısız, {1} geri yüklendi: {2}
+LoTW (copia salvata)	LoTW (kaydedilmiş kopya)
+Collegamento a LoTW in corso…	LoTW'ye bağlanılıyor…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW erişimi reddetti: kullanıcı adını ve parolayı kontrol edin.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	LoTW'den beklenmeyen yanıt (ADIF dosyası değil). Daha sonra yeniden deneyin.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	LoTW'den alınan dosya eksik görünüyor. Yeniden deneyin.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO okundu, toplam {2}
+Ricezione dati da LoTW: {0:N0} kB…	LoTW'den veri alınıyor: {0:N0} kB…
+tutte le bande	tüm bantlar
+{0} mi sentono · {1} sento · {2} decodifiche	{0} beni duyuyor · {1} duyuyorum · {2} çözümleme
+G7VRD in coda {0}	G7VRD kuyrukta {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} yönlendirme {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} eğri, {2} iyonosond
+Aurora NOAA: previsione {0}	NOAA kutup ışığı: tahmin {0}
+Proiezione	İzdüşüm
+Mercatore	Mercator
+Azimutale	Azimutal
+Aggiornamento	Güncelleme
+Banda	Bant
+Tutte	Tümü
+Spot degli ultimi	Son spotlar:
+Aggiorna ora	Şimdi güncelle
+Vista intera	Tüm görünüm
+Impostazioni	Ayarlar
+Livelli della mappa	Harita katmanları
+Statistiche (in alto a destra)	İstatistikler (sağ üstte)
+Chi mi sente (spot)	Beni kim duyuyor (spotlar)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Sinyalinizi alan istasyonlar: SNR'li balon, mavi kenar
+Chi sento io (spot)	Kimi duyuyorum (spotlar)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Aldığınız istasyonlar (PSKReporter, RBN skimmer'ınız): mor kenar
+Le mie decodifiche (UDP)	Çözümlemelerim (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP ile alınan WSJT-X/JTDX/MSHV çözümlemeleri: oval bulut
+Nominativo nei fumetti	Balonlarda çağrı işareti
+Percorsi (cerchio massimo)	Yollar (büyük daire)
+Griglia Maidenhead	Maidenhead ızgarası
+Greyline (giorno/notte)	Greyline (gündüz/gece)
+Propagazione KC2G	KC2G yayılımı
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) veya foF2 eğrileri ve iyonosond değerleri
+Aurora NOAA (OVATION)	NOAA kutup ışığı (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC kutup ışığı olasılığı, Mercator ve azimutal olarak yeniden çizildi
+Quadrati (LoTW + QLog)	Kareler (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Turuncu = çalışıldı, yeşil = LoTW, mavi = QSL, gri = 80-10 m tüm bantlarda onaylandı (60 m hariç)
+Solo confermati	Yalnızca onaylananlar
+Solo EME (PROP__MODE)	Yalnızca EME (PROP__MODE)
+Scarica da LoTW…	LoTW'den indir…
+Apri ADIF…	ADIF aç…
+QSO del log QLog	QLog kayıt defterinin QSO'ları
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db'yi okur (salt okunur kopya): yeşil kareler = LoTW, mavi = QSL, turuncu = çalışıldı
+qlog.db: posizione standard di QLog	qlog.db: QLog'un standart konumu
+Fonti degli spot	Spot kaynakları
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, artı son saatin geçmişi HTTP ile
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 7000 (CW/RTTY) ve 7001 (FT8/FT4) bağlantı noktaları
+DM4X (cluster telnet)	DM4X (telnet kümesi)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, küme biçiminde PSKReporter spotları
+DXMAPS (2° cluster)	DXMAPS (2. küme)
+Rete skimmer	Skimmer ağı
+Invia set/skimmer (o set/noskimmer) al secondo cluster	İkinci kümeye set/skimmer (veya set/noskimmer) gönderir
+Decodifiche UDP (WSJT-X/MSHV)	UDP çözümlemeleri (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP bağlantı noktası ve yönlendirme Ayarlar'da
+Tema	Tema
+Chiaro (YA-NEC)	Açık (YA-NEC)
+Notte	Gece
+YA-PROP — impostazioni	YA-PROP — ayarlar
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP aktarımı: paketleri iletir ve yanıtları geri gönderir
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	isteğe bağlı: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP çözümlemeleri (WSJT-X protokolü: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Alım: dinleme adresi
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Çok noktaya yayın adresinde (örn. 224.0.0.1) YA-PROP gruba katılır; 127.0.0.1 ile bağlantı noktası dinleyen başka bir programınkiyle aynı olamaz.
+Ritrasmissione: verso	Yönlendirme: hedef
+Altre destinazioni	Diğer hedefler
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Ana hedef genellikle QLog'dur; diğerlerine virgülle ayrılmış host:port ekleyebilirsiniz (GridTracker, JTAlert). Paketler kaydedilen QSO'lar dahil değişmeden geçer, böylece QLog QSO'yu kendisi kaydeder; yanıtlar (çift tıklama, vurgular) dijital programa geri döner. QLog'da WSJT-X bağlantı noktası olarak aynı yönlendirme noktasını ayarlayın.
+Log di QLog	QLog kayıt defteri
+Sfoglia…	Gözat…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Boş = QLog'un standart konumu (%LOCALAPPDATA%\hamradio\QLog\qlog.db). QLog dosyası hiçbir zaman değiştirilmez: bir kopyası okunur.
+Aggiornamento automatico	Otomatik güncelleme
+Controlla adesso	Şimdi denetle
+Lingua	Dil
+La nuova lingua vale dal prossimo avvio del programma.	Yeni dil programın bir sonraki açılışından itibaren geçerlidir.
+Salva	Kaydet
+Annulla	İptal
+Scarica da LoTW	LoTW'den indir
+Ricorda il nome utente (la password non viene mai salvata)	Kullanıcı adını hatırla (parola hiçbir zaman kaydedilmez)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	LoTW'ye yüklenen tüm QSO'lar onay ayrıntılarıyla (karşı istasyonun lokatörü) indirilir. Büyük kayıt defterlerinde LoTW birkaç dakika sürebilir.
+Nome utente LoTW	LoTW kullanıcı adı
+Password LoTW	LoTW parolası
+Solo nominativo (facoltativo)	Yalnızca çağrı işareti (isteğe bağlı)
+Scarica	İndir
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Bir çağrı işaretinin spotları, LoTW, QLog ve UDP çözümlemeleri katmanlı bir haritada
+Contatti	İletişim
+Sostieni il progetto: ko-fi.com/ic8tem	Projeyi destekleyin: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Teşekkürler (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Veriler programın yanında kalır (YA-PROP.ini, CALL3.TXT, Dati klasörü): AppData'da hiçbir şey yok. LoTW parolası hiçbir zaman kaydedilmez.
+Chiudi	Kapat
+YA-PROP — avvio	YA-PROP — başlangıç
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Haritada spotlar, LoTW, QLog ve çözümlemeler — Costantino IC8TEM
+Nominativo	Çağrı işareti
+Locatore (6 caratteri)	Lokatör (6 karakter)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Lokatör azimutal haritanın merkezidir ve her spotun mesafesini ve azimutunu hesaplamak için kullanılır.
+Avvia	Başlat
+Esci	Çıkış
+Stazioni che tu ricevi: bordo viola	Aldığınız istasyonlar: mor kenar
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	UDP ile WSJT-X/JTDX/MSHV çözümlemeleri: oval bulut
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: MUF(3000) veya foF2 eğrileri
+Solo EME (PROP_MODE)	Yalnızca EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	qlog.db'yi okur (salt okunur kopya)
+Ricezione su	Alım adresi
+Ritrasmetti a	Yönlendirilecek yer
+Altre (facolt.)	Diğerleri (isteğe bağlı)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Ana hedef genellikle QLog'dur; diğerlerinde virgülle ayrılmış host:port (GridTracker, JTAlert). Kaydedilen QSO'lar da geçer, böylece QLog QSO'yu kendisi kaydeder; yanıtlar dijital programa geri döner. QLog'da WSJT-X bağlantı noktası olarak yönlendirme noktasını ayarlayın.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Boş = QLog'un standart konumu (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Bir kopyası okunur: QLog dosyası hiçbir zaman değiştirilmez.
+Nome utente LoTW:	LoTW kullanıcı adı:
+Password LoTW:	LoTW parolası:
+Solo nominativo (facoltativo):	Yalnızca çağrı işareti (isteğe bağlı):
+Mi sentono	Beni duyanlar
+Sento io	Duyuyorum
+Mie decodifiche (UDP)	Çözümlemelerim (UDP)
+mi sentono	beni duyanlar
+sento io	duyuyorum
+mie decodifiche (UDP)	çözümlemelerim (UDP)
+lavorato	çalışıldı
+tutte 80-10 m	tümü 80-10 m
+non ancora controllato	henüz denetlenmedi
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT akışı (mqtt.pskreporter.info) ve HTTP arayüzü
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X kümesi (dm4x.ddns.net:8500): küme biçiminde PSKReporter spotları
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: skimmer ağlı ikinci küme (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 yayılım haritaları (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: kutup ışığı ovalinin OVATION Prime modeli
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): onayların ADIF raporu
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: qlog.db veritabanının yapısı
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X UDP protokolü (K1JT ve WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ EME CALL3, JTDX grid_data.bin, MSHV-IC8TEM ve LIVETROPOVHF veritabanları
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: çağrı işaretine göre lokatör arama (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC önekleri ve ülkeleri
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: kıyı şeritleri ve sınırlar (kamu malı)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF ve LoTW Grid Map v2'den alınan kod (IC8TEM)
+: file non trovato	: dosya bulunamadı
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	bu Windows sürümü için Microsoft Access sürücüsü (Access Database Engine) eksik
+i database Access si leggono solo su Windows	Access veritabanları yalnızca Windows'ta okunabilir
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64 bit Microsoft Access sürücüsü (Microsoft Access Database Engine) eksik
+: tabella del log non trovata	: kayıt defteri tablosu bulunamadı
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: adresi, API anahtarını ve istasyon numarasını yazın
+QRZ: manca la chiave API del logbook	QRZ: kayıt defterinin API anahtarı eksik
+risposta non valida	geçersiz yanıt
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO gönderimi açık ama hedef yok (DestinationIPs boş)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	XML'i {0} portuna gönderiyor, YA-PROP orada WSJT-X protokolüyle dinliyor
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	XML'i QLog'un WSJT-X portuna gönderiyor ({0}): QLog N1MM XML'ini okumaz
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	XML'i QLog'un ADIF alıcısına gönderiyor ({0}): QLog orada N1MM XML'i değil ADIF bekler
+nessun programma ascolta sulla porta {0}	{0} portunu hiçbir program dinlemiyor
+in YA-PROP hai scelto di spegnere gli invii secondari	YA-PROP'de ikincil gönderimleri kapatmayı seçtiniz
+manda i QSO a 	QSO'ları şuraya gönderiyor: 
+invio dei QSO spento	QSO gönderimi kapalı
+ (YA-PROP non lo tocca)	 (YA-PROP ona dokunmaz)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: açık, kapatıp yeniden deneyin (kapanırken .ini dosyasını yeniden yazar)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO gönderimi kapatıldı (kopya: {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: yanlış hedefler kaldırıldı
+ e spento l'invio	 ve gönderim kapatıldı
+ (copia in {0})	 (kopya: {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — düzeltmek için Ayarlar'da ikincil UDP için "kapat" veya "şuraya gönder" seçin
+non leggibile: 	okunamıyor: 
+ — 2° server UDP (ADIF)	 — 2. UDP sunucusu (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO gönderimi kapalı (YA-PROP ona dokunmaz)
+Verifica	Kontrol
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	hiçbir program bulunamadı (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — "N1MM" ADIF gönderimi
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ADIF'i {0} portuna gönderiyor, YA-PROP orada WSJT-X protokolüyle dinliyor: başka bir port kullanın
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ADIF'i QLog'un WSJT-X portuna gönderiyor ({0}): QLog orada ADIF değil WSJT-X protokolü bekler
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ADIF'i QLog'a gönderiyor ({0}), oysa QLog QSO'yu zaten YA-PROP aktarımından alıyor: çift QSO riski
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	{0} portunu hiçbir program dinlemiyor (kayıt defteri kapalı veya port yanlış)
+in YA-PROP hai scelto di mandarla a {0}:{1}	YA-PROP'de onu {0}:{1} adresine göndermeyi seçtiniz
+in YA-PROP hai scelto di spegnerla	YA-PROP'de onu kapatmayı seçtiniz
+ADIF a {0}:{1}	ADIF → {0}:{1}
+spenta	kapalı
+ (YA-PROP non la tocca)	 (YA-PROP ona dokunmaz)
+: è aperto, chiudilo e riprova	: açık, kapatıp yeniden deneyin
+: ADIF verso {0}:{1}	: ADIF → {0}:{1}
+: UDP secondaria spenta	: ikincil UDP kapatıldı
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — düzeltmek için Ayarlar'da ikincil UDP'nin hedefini seçin (şimdilik: yalnızca uyarılar)
+manda a {0} invece di {1}	{1} yerine {0} adresine gönderiyor
+porta {0} invece di {1}	{1} yerine {0} portu
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	"UDP isteklerini kabul et" kapalı (QLog ve diğerlerinin yanıtları yok sayılır)
+{0} altre configurazioni con un'altra porta	başka porta sahip {0} yapılandırma daha
+manda a {0}, richieste UDP accettate	{0} adresine gönderiyor, UDP istekleri kabul ediliyor
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: açık, kapatıp yeniden deneyin (kapanırken ayarlarını yeniden yazar)
+{0}: corretto (copia in {1})	{0}: düzeltildi (kopya: {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	"Enable Decoded Text" kapalı (YA-PROP çözümlemeleri görmüyor)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	"Enable Logged QSO" kapalı (QSO'lar QLog'a ulaşmıyor)
+manda a {0} decodifiche e QSO	çözümlemeleri ve QSO'ları {0} adresine gönderiyor
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: açık, kapatıp yeniden deneyin (kapanırken ayarlarını yeniden yazar)
+invio UDP dei QSO spento	QSO'ların UDP gönderimi kapalı
+manda i QSO a {0}	QSO'ları {0} adresine gönderiyor
+server UDP primario spento	birincil UDP sunucusu kapalı
+"Accetta richieste UDP" spento	"UDP isteklerini kabul et" kapalı
+Aurora: è aperta, chiudila e riprova	Aurora: açık, kapatıp yeniden deneyin
+Aurora: corretta (copia in {0})	Aurora: düzeltildi (kopya: {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP'de UDP aktarımı kapalı: Ayarlar'da açın, yoksa QLog'a hiçbir şey ulaşmaz
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	{0} portunu dinliyor, YA-PROP ile aynı port: iki program birbirinin paketlerini çalıyor
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	{0} portunu dinliyor, ama YA-PROP {1} portuna aktarıyor
+ascolta sulla {0}, dove YA-PROP ritrasmette	{0} portunu dinliyor, YA-PROP de oraya aktarıyor
+QLog: è aperto, chiudilo e riprova	QLog: açık, kapatıp yeniden deneyin
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: artık {0} portunu dinliyor (kopya: {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — YA-PROP'de UDP aktarımını da açın
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	aktarım portunu biri dinliyor (genellikle QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	aktarım portunu hiçbir program dinlemiyor: QLog'u açın veya portunu kontrol edin
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP portu {0} zaten kullanımda (belki QLog veya GridTracker): o programı başka bir porta alın, ör. 2238, ve yönlendirmelere ekleyin
+l'inoltro non può puntare alla porta d'ascolto 	yönlendirme dinleme portunu gösteremez 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Açılışta diğer programların UDP ayarlarını kontrol et
+Verifica UDP…	UDP kontrolü…
+non toccarla, solo avvisi	dokunma, yalnızca uyarılar
+mandala a	şuraya gönder
+spegnila	kapat
+UDP secondaria (ADIF)	İkincil UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Yalnızca QSO'ların ADIF'ini başka bir kayıt defterine taşır (Log4OM, N1MM, HRD…). Varsayılan olarak YA-PROP ona dokunmaz, yalnızca yanıltıcı seçimleri bildirir.
+Altri log di stazione	Diğer istasyon kayıt defterleri
+Aggiungi file…	Dosya ekle…
+Log di stazione	İstasyon kayıt defterleri
+Trova i log sul computer	Bilgisayarda kayıt defterlerini bul
+Nessun log trovato nelle cartelle abituali.	Olağan klasörlerde kayıt defteri bulunamadı.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Satır başına bir tane (# = kapalı): ADIF, Cabrillo, SQLite veya Access dosyaları ya da mysql:, wavelog:, qrz:. Dosyalar değiştiğinde yeniden okunur, çevrim içi kayıt defterleri 30 dakikada bir. Diğer programların dosyaları asla değiştirilmez.
+Porta della UDP secondaria non valida.	Geçersiz ikincil UDP portu.
+YA-PROP — verifica UDP	YA-PROP — UDP kontrolü
+YA-PROP ascolta su {0}:{1}	YA-PROP {0}:{1} adresinde dinliyor
+ e ritrasmette a {0}:{1}	 ve {0}:{1} adresine aktarıyor
+ (rimbalzo UDP spento)	 (UDP aktarımı kapalı)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"Düzelt", ayarlarını Dati\copie-impostazioni klasörüne kopyaladıktan sonra bu değerleri kapalı programlara yazar. Açık programlar önce kapatılmalıdır: kapanırken ayarlarını yeniden yazarlar.
+Controllo in corso…	Kontrol ediliyor…
+aperto	açık
+QSO dei log (QLog e altri)	Kayıt defterlerindeki QSO'lar (QLog ve diğerleri)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db'yi ve Ayarlar'da seçilen diğer kayıt defterlerini okur (salt okunur kopyalar): yeşil kareler = LoTW, mavi = QSL, turuncu = yapıldı
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	qlog.db'yi ve Ayarlar'da seçilen diğer kayıt defterlerini okur (salt okunur kopyalar)
+Quadrati (LoTW + log)	Kareler (LoTW + kayıt defterleri)
+Correggi	Düzelt
+Ricontrolla	Yeniden kontrol et
+Log (ADIF, Cabrillo, SQLite, Access)	Kayıt defteri (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: açık, kapatıp yeniden deneyin
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: artık {0} portunu dinliyor (kopya: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 saat sonra burada güneş batıyor (saat {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Burada güneş 1 saat önce doğdu (saat {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminatör: burada güneş şu anda doğuyor ya da batıyor
+quadrato nuovo {0}	yeni kare {0}
+doppio clic: chiama la stazione	çift tıklama: istasyonu çağır
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP ile bağlı dijital program yok (WSJT-X, JTDX veya MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} istasyonunu çağırma isteği gönderildi
+invio UDP non riuscito	UDP gönderimi başarısız
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP dinleme kapalı: Ayarlar'da açın
+Clic sul fumetto: traiettoria SP e LP	Baloncuğa tıklayın: SP ve LP yolu
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (kısa yol) → {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (uzun yol) → {0}: azimut {1:0}°, {2:N0} km
+manuale	elle
+manuale, indici in rete non raggiungibili	elle, çevrim içi endeksler erişilemiyor
+Calcolo della previsione…	Tahmin hesaplanıyor…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	O istasyona tahmin için haritada bir balona tıklayın (veya yukarıya bir lokatör yazın).
+Errore nella previsione: 	Tahminde hata: 
+lui trasmette, io ricevo	o gönderiyor, ben alıyorum
+io trasmetto, lui riceve	ben gönderiyorum, o alıyor
+via lunga (LP)	uzun yol (LP)
+via corta (SP)	kısa yol (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	güncelleniyor…
+isotropa	izotropik
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Ay {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, gereken SNR {6} dB (2500 Hz)   ·   gürültü {7}   ·   anten: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} ve yüksek manyetik enlemlerde yol (en fazla {1:0}°): model fırtınayı görmüyor, tahmin iyimser.
+Migliore	En iyi
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: güvenilirlik %{2:0}, SNR {3} dB 2500 Hz'de (%10-%90: {4}…{5}), MUFday {6:0.00}, mod {7}, yükseliş açısı {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · son saatin spotlarıyla {0} dB düzeltildi
+Spot 60 min	Spot 60 dk
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: son saatte {1} spot ({2} tanesi WSJT SNR'li), {3} tanesi modelin kapalı saydığı yollarda (güvenilirlik %10'un altında). Duyulan eksi tahmin: {4} dB; şimdiki saate uygulanan düzeltme: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP motoru (DVOACAP'ın C# uyarlaması, VE3NEA): bu ayın aylık medyanı, gösterilen SSN ile. Renk = güvenilirlik, sayı = medyan SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es, saçılma, kutup ışığı, TEP ve greyline iyileşmesini öngörmez; anlık fırtına ve patlamaları görmez. Çerçeve = saatin en iyi bandı.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Son saatin spotları (beni kim duyuyor, ben kimi duyuyorum) şimdiye yakın saatleri düzeltir: mavi/kırmızı nokta = yukarı/aşağı düzeltildi. "!" = kapalı sayılan yollardaki spotlar.
+file d'antenna troppo corto	anten dosyası çok kısa
+tabella d'antenna incompleta	anten tablosu eksik
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	{0} anten türü desteklenmiyor (yalnızca 11, 13 ve 14)
+Mappa	Harita
+Propagazione (sperimentale)	Yayılım (deneysel)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	İstasyonun lokatörü; boş = haritada tıklanan istasyon
+Via corta (SP)	Kısa yol (SP)
+Via lunga (LP)	Uzun yol (LP)
+SNR richiesto (dB)	Gereken SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	WSJT-X'teki gibi 2500 Hz'de SNR: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Otomatik (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Elle SSN (çevrim içi endeksler erişilemezse de kullanılır)
+Correggi con gli spot	Spotlarla düzelt
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Tahmini son saatin spotlarıyla karşılaştırır ve şimdiye yakın saatleri düzeltir
+Mia antenna	Antenim
+File VOACAP…	VOACAP dosyası…
+Rotativa (punta la stazione)	Döner (istasyona yönelir)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Yalnızca tür 13 dosyalar için (azimuta göre kazanç): kapalıysa yanındaki sabit yön geçerlidir
+direzione fissa (°)	sabit yön (°)
+isotropa (0 dBi)	izotropik (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP anten dosyası (tür 11, 13 veya 14)
+Industriale	Sanayi
+Residenziale	Yerleşim
+Rurale	Kırsal
+Isolato	Ücra
+Verso	Hedef
+locatore	lokatör
+Io trasmetto	Ben gönderiyorum
+Io ricevo	Ben alıyorum
+Modo	Mod
+Potenza (W)	Güç (W)
+Rumore	Gürültü
+Manuale	Elle
+Isotropa	İzotropik
+Ricalcola	Yeniden hesapla
+⚠ terreno non disponibile ({0})	⚠ arazi kullanılamıyor ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}, gerçek arazinin {1:0} m üzerinde (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	İstasyona doğru arazi: taban {0:0} m rakım, ufuk {1:0.0}°   ·   ilk lob: {2}
+ · mia antenna {0} dBi a quell'angolo	 · antenim o açıda {0} dBi
+mare (nessuna mattonella)	deniz (pafta yok)
+Terreno reale (HFTA, Copernicus GLO-30)	Gerçek arazi (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Gerçek konumdan kalkış açıları: YA-NEC'in arazi hesabı (HFTA gibi), istasyona doğru Copernicus GLO-30 profili üzerinde; VOACAP dosyasının yerini alır
+altezza sul suolo (m)	yerden yükseklik (m)
+locatore preciso dell'antenna	antenin tam lokatörü
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 veya 10 karakterli lokatör (ör. JN70CN83CL): arazi profili buradan başlar; boş = istasyonun lokatörü
+Esporta per voacapl…	voacapl için dışa aktar…
+Prima scegli una stazione o scrivi un locatore.	Önce bir istasyon seçin veya bir lokatör yazın.
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP için giriş dosyasını dışa aktar
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Kaydedildi: {0} (voacapl: itshfbc/run içine, sonra voacapl ~/itshfbc) ve {1} (Windows için VOACAP).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Anten dosyasını itshfbc/antennas/user/{0} konumuna kopyalayın.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Gerçek arazi VOACAP'a aktarılmaz: orada anten izotropiktir.
+Dipolo	Dipol
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Boyut %{0}
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Arayüzün ve harita yazılarının boyutu, %80 ile %150 arası. YA-PROP.ini dosyasına kaydedilir.
+versione {0} scaricata e controllata (firma valida): pronta da installare	{0} sürümü indirildi ve denetlendi (geçerli imza): kuruluma hazır
+il setup scaricato è cambiato: scartato	indirilen kurulum dosyası değişmiş: atıldı
+installazione avviata: {0}	kurulum başlatıldı: {0}
+il setup non è partito: {0}	kurulum dosyası başlamadı: {0}
+Installa adesso	Şimdi kur
+Più tardi	Sonra
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP {0} sürümü hazır (kurulum dosyası indirildi ve imzayla denetlendi).\nYA-PROP kapatılıp şimdi kurulsun mu? Ayarlar ve veriler korunur.
+file VOACAP	VOACAP dosyası
+{0} a terra	{0} yerde
+{0} a {1:0} m	{0}, {1:0} m'de
+sul terreno vero (HFTA, Copernicus GLO-30)	gerçek arazide (HFTA, Copernicus GLO-30)
+le verticali	dikey antenler
+su {0}	{0} üzerinde
+Primo lobo della mia antenna verso la stazione: {0}	Antenimin istasyona doğru ilk lobu: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Yerden yükseklik: merkezin (dipol, Yagi, Moxon, loop), tepenin (ters V) veya tabanın (dikeyler, 0 = radyallerle yerde)
+Per banda…	Bant başına…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Yönlü antenler için: kapalıyken yanına yazılan sabit yön geçerlidir
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Gerçek konumdan kalkış açıları: YA-NEC'in arazi hesabı (HFTA gibi) istasyona doğru Copernicus GLO-30 profili üzerinde, yatay antenler için
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} dosyasını (bu istasyona doğru antenim, tip 14) itshfbc/antennas/user klasörüne kopyalayın.
+nessun file scelto	dosya seçilmedi
+antenne per banda	bant başına antenler
+Antenne per banda	Bant başına antenler
+come la mia antenna	antenim gibi
+Tutte come la mia antenna	Hepsi antenim gibi
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Her anten kendi bandına ayarlı kabul edilir. VOACAP dosyası "VOACAP dosyası…" ile seçilendir; zemin, yön ve gerçek arazi hepsi için geçerlidir.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Seçilen zemin (veya gerçek arazi) üzerinde hesaplanan hazır antenler, bir VOACAP anten dosyası ya da izotropik. Yagi'ler karşılıklı empedans akımlarını kullanır; Moxon, quad ve delta basitleştirilmiş modellerdir.
+altezza (m)	yükseklik (m)
+V invertita	Ters V
+Verticale λ/4	Dikey λ/4
+Verticale 5/8 λ	Dikey 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP dosyası
+Mare	Deniz
+Suolo buono	İyi zemin
+Suolo medio	Orta zemin
+Suolo scarso	Zayıf zemin
+ultimo dato {0}	son veri {0}
+Copertura VOACAP: calcolo in corso…	VOACAP kapsama: hesaplanıyor…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP kapsama {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: {5} dB'ye ulaşılan yerde öngörülen SNR
+antenna di VOACAP	VOACAP anteni
+antenna di VOACAP non scelta	VOACAP anteni seçilmedi
+Previsti aperti	Açık öngörülen
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model {1} spotun {0} tanesini açık veriyordu (%{2:0}); ortalama mutlak sapma {3:0.0} dB. Her saat sayılar Dati/verifica-previsione.csv dosyasına yazılır.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	geliştirme sürümü: otomatik denetim kapalı (elle denetlenebilir)
+controllo non riuscito: {0}	denetim başarısız: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub yanıt vermiyor ({0}): {1} saatinde yeniden denenecek
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN ve kümelerle bağlantıları hemen yeniden açar (kendileri de her 5 saniyede bir dener)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP kapsama (üstteki bant, şimdiki saat)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP'ın istasyonumdan tüm dünyaya (ya da Yayılım sekmesinde alan bensem bana doğru) öngördüğü SNR, Yayılım sekmesinin ayarlarıyla: mod, güç, anten, gürültü. Renkler baloncuklardaki gibi; gerekli SNR'ye ulaşılmayan yerde renk yok. Bant: üstte seçilen (hepsi seçiliyse 20 m).
+Antenne di VOACAP…	VOACAP antenleri…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP ile gelen antenler (itshfbc/antennas içindeki default ve samples klasörleri): CCIR perdeleri, eşkenar dörtgenler, log-periyodikler, dikeyler, dipoller, Yagi'ler… voacapl yordamlarıyla 2'den 30'a her MHz için hesaplanmış
+scegli l'antenna di VOACAP	VOACAP antenini seçin
+Antenna di VOACAP	VOACAP anteni
+Riconnetti	Yeniden bağlan

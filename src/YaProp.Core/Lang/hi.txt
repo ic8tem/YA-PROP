@@ -1,0 +1,450 @@
+# YA-PROP — hi — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — अपडेट
+Apri file ADIF del log	लॉग की ADIF फ़ाइल खोलें
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP का संस्करण {0} इंस्टॉल हो गया है।\nयह प्रोग्राम के अगली बार शुरू होने पर लागू होगा।
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   अगला अपडेट {1} में
+Database di QLog (qlog.db)	QLog डेटाबेस (qlog.db)
+Porta UDP non valida.	अमान्य UDP पोर्ट।
+Indirizzo d'ascolto non valido.	अमान्य सुनने का पता।
+Porta di ritrasmissione non valida.	अमान्य अग्रेषण पोर्ट।
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	अग्रेषण पोर्ट प्राप्ति पोर्ट से अलग होना चाहिए।
+Inserisci nome utente e password di LoTW.	LoTW का उपयोगकर्ता नाम और पासवर्ड दर्ज करें।
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	GitHub से स्वचालित अपडेट (हर {0} मिनट)
+Stato: {0}	स्थिति: {0}
+Ritrasmissione: {0}	अग्रेषण: {0}
+Errore di collegamento: {0}	कनेक्शन त्रुटि: {0}
+Nominativo non valido.	अमान्य कॉल साइन।
+Il locatore deve avere 6 caratteri, es. JN70cn.	लोकेटर में 6 अक्षर होने चाहिए, जैसे JN70cn।
+Opacità	अपारदर्शिता
+Banda scelta in alto	ऊपर चुना गया बैंड
+Tutte le bande	सभी बैंड
+UHF e oltre	UHF और ऊपर
+Tutti i file	सभी फ़ाइलें
+nessuna stazione	कोई स्टेशन नहीं
+Fonti:	स्रोत:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	कोई QSO नहीं (LoTW से डाउनलोड करें, ADIF खोलें या QLog चालू करें)
+confermato su tutte le bande 80-10 m	सभी बैंड 80-10 m पर पुष्ट
+confermato LoTW	LoTW पर पुष्ट
+confermato con QSL	QSL से पुष्ट
+lavorato, non confermato	संपर्क हुआ, पुष्ट नहीं
+posizione del paese (cty.dat)	देश की स्थिति (cty.dat)
+Mi sente	मुझे सुनता है
+Sento	मैं सुनता हूँ
+posizione da CALL3.TXT	CALL3.TXT से स्थिति
+Mia decodifica	मेरा डिकोड
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: शोर से ऊपर dB)
+{0} stazioni · {1} quadrati · {2} paesi	{0} स्टेशन · {1} वर्ग · {2} देश
+più lontana: {0} {1:N0} km	सबसे दूर: {0} {1:N0} km
+migliore: {0} {1}	सबसे अच्छा: {0} {1}
+Statistiche · {0} · ultimi {1}	आँकड़े · {0} · पिछले {1}
+Quadrati · {0}	वर्ग · {0}
+lavorati {0} · confermati {1} ({2:0}%)	संपर्क {0} · पुष्ट {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · केवल QSL {1} · अपुष्ट {2}
+confermati su tutte le bande 80-10 m: {0}	सभी बैंड 80-10 m पर पुष्ट: {0}
+Aggiornato {0:HH:mm} UTC	{0:HH:mm} UTC पर अपडेट
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G आयनोसोंड {0}: {1} {2:0.0} MHz (विश्वसनीयता {3:0.00})
+spento durante le prove automatiche	स्वचालित परीक्षणों के दौरान बंद
+spento nelle Impostazioni	सेटिंग्स में बंद
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	बंद: प्रोग्राम फ़ोल्डर में लिखा नहीं जा सकता (हाथ से अपडेट करें)
+gestito da un'altra finestra di YA-PROP già aperta	पहले से खुली दूसरी YA-PROP विंडो द्वारा संभाला जा रहा है
+pacchetto troppo grande, non si scarica	पैकेज बहुत बड़ा है, डाउनलोड नहीं होगा
+pacchetto tar.gz non gestito su questa piattaforma	इस प्लेटफ़ॉर्म पर tar.gz पैकेज समर्थित नहीं है
+nessuna versione pubblicata su {0}	{0} पर कोई संस्करण प्रकाशित नहीं
+versione pubblicata non leggibile: {0}	प्रकाशित संस्करण पढ़ा नहीं जा सका: {0}
+hai già l'ultima versione ({0})	आपके पास पहले से नवीनतम संस्करण है ({0})
+aggiornato: l'ultima versione è la {0} ({1})	अद्यतित: नवीनतम संस्करण {0} है ({1})
+versione {0} disponibile su {1}	संस्करण {0} {1} पर उपलब्ध
+versione {0} pubblicata, ma senza il pacchetto {1}	संस्करण {0} प्रकाशित, पर पैकेज {1} के बिना
+versione {0}: mancano impronta o firma del pacchetto, non si installa	संस्करण {0}: पैकेज का फ़िंगरप्रिंट या हस्ताक्षर नहीं है, इंस्टॉल नहीं होगा
+scarico la versione {0} ({1})	संस्करण {0} डाउनलोड हो रहा है ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	संस्करण {0}: SHA-256 फ़िंगरप्रिंट अलग है, पैकेज अस्वीकृत
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	संस्करण {0}: हस्ताक्षर अमान्य, पैकेज अस्वीकृत
+controllo non riuscito: {0} (riprovo fra {1} minuti)	जाँच विफल: {0} ({1} मिनट में फिर प्रयास)
+aggiornato da {0} a {1} il {2}	{0} से {1} में अपडेट, {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	संस्करण {0} इंस्टॉल: YA-PROP के अगली बार शुरू होने पर लागू होगा
+installazione della {0} non riuscita, rimessa la {1}: {2}	{0} का इंस्टॉलेशन विफल, {1} बहाल: {2}
+LoTW (copia salvata)	LoTW (सहेजी गई प्रति)
+Collegamento a LoTW in corso…	LoTW से कनेक्ट हो रहा है…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW ने पहुँच अस्वीकार की: उपयोगकर्ता नाम और पासवर्ड जाँचें।
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	LoTW से अप्रत्याशित उत्तर (ADIF फ़ाइल नहीं)। बाद में फिर प्रयास करें।
+Il file ricevuto da LoTW sembra incompleto. Riprova.	LoTW से मिली फ़ाइल अधूरी लगती है। फिर प्रयास करें।
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO पढ़े गए, कुल {2}
+Ricezione dati da LoTW: {0:N0} kB…	LoTW से डेटा प्राप्त हो रहा है: {0:N0} kB…
+tutte le bande	सभी बैंड
+{0} mi sentono · {1} sento · {2} decodifiche	{0} मुझे सुनते हैं · {1} मैं सुनता हूँ · {2} डिकोड
+G7VRD in coda {0}	G7VRD कतार में {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} अग्रेषण {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} वक्र, {2} आयनोसोंड
+Aurora NOAA: previsione {0}	NOAA ध्रुवीय ज्योति: पूर्वानुमान {0}
+Proiezione	प्रक्षेप
+Mercatore	मर्केटर
+Azimutale	दिगंशीय
+Aggiornamento	अपडेट
+Banda	बैंड
+Tutte	सभी
+Spot degli ultimi	पिछले के स्पॉट
+Aggiorna ora	अभी अपडेट करें
+Vista intera	पूरा दृश्य
+Impostazioni	सेटिंग्स
+Livelli della mappa	मानचित्र परतें
+Statistiche (in alto a destra)	आँकड़े (ऊपर दाएँ)
+Chi mi sente (spot)	मुझे कौन सुनता है (स्पॉट)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	आपका सिग्नल पाने वाले स्टेशन: SNR वाला गुब्बारा, नीला किनारा
+Chi sento io (spot)	मैं किसे सुनता हूँ (स्पॉट)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	आप जिन्हें पाते हैं (PSKReporter, आपका RBN स्किमर): बैंगनी किनारा
+Le mie decodifiche (UDP)	मेरे डिकोड (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP से मिले WSJT-X/JTDX/MSHV डिकोड: अंडाकार बादल
+Nominativo nei fumetti	गुब्बारों में कॉल साइन
+Percorsi (cerchio massimo)	पथ (महावृत्त)
+Griglia Maidenhead	Maidenhead ग्रिड
+Greyline (giorno/notte)	ग्रेलाइन (दिन/रात)
+Propagazione KC2G	KC2G प्रसार
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) या foF2 के वक्र और आयनोसोंड के मान
+Aurora NOAA (OVATION)	NOAA ध्रुवीय ज्योति (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC की ध्रुवीय ज्योति संभावना, मर्केटर और दिगंशीय में फिर से बनाई गई
+Quadrati (LoTW + QLog)	वर्ग (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	नारंगी = संपर्क, हरा = LoTW, नीला = QSL, धूसर = सभी बैंड 80-10 m पर पुष्ट (60 m को छोड़कर)
+Solo confermati	केवल पुष्ट
+Solo EME (PROP__MODE)	केवल EME (PROP__MODE)
+Scarica da LoTW…	LoTW से डाउनलोड…
+Apri ADIF…	ADIF खोलें…
+QSO del log QLog	QLog लॉग के QSO
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db पढ़ता है (केवल-पठन प्रति): हरे वर्ग = LoTW, नीले = QSL, नारंगी = संपर्क
+qlog.db: posizione standard di QLog	qlog.db: QLog का मानक स्थान
+Fonti degli spot	स्पॉट के स्रोत
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, साथ में HTTP से पिछले घंटे का इतिहास
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net पोर्ट 7000 (CW/RTTY) और 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnet क्लस्टर)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, क्लस्टर रूप में PSKReporter स्पॉट
+DXMAPS (2° cluster)	DXMAPS (दूसरा क्लस्टर)
+Rete skimmer	स्किमर नेटवर्क
+Invia set/skimmer (o set/noskimmer) al secondo cluster	दूसरे क्लस्टर को set/skimmer (या set/noskimmer) भेजता है
+Decodifiche UDP (WSJT-X/MSHV)	UDP डिकोड (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP पोर्ट और अग्रेषण सेटिंग्स में
+Tema	थीम
+Chiaro (YA-NEC)	हल्का (YA-NEC)
+Notte	रात
+YA-PROP — impostazioni	YA-PROP — सेटिंग्स
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP रिले: पैकेट आगे भेजता है और उत्तर वापस लाता है
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	वैकल्पिक: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP डिकोड (WSJT-X प्रोटोकॉल: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	प्राप्ति: इस पर सुनें
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	मल्टीकास्ट पते (जैसे 224.0.0.1) के लिए YA-PROP समूह से जुड़ता है; 127.0.0.1 के साथ पोर्ट किसी दूसरे सुन रहे प्रोग्राम जैसा नहीं हो सकता।
+Ritrasmissione: verso	अग्रेषण: इस ओर
+Altre destinazioni	अन्य गंतव्य
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	मुख्य गंतव्य आम तौर पर QLog है; अन्य में आप अल्पविराम से अलग host:port जोड़ सकते हैं (GridTracker, JTAlert)। पैकेट बिना बदले गुजरते हैं, दर्ज QSO सहित, इसलिए QLog स्वयं QSO दर्ज करता है; उत्तर (डबल क्लिक, हाइलाइट) डिजिटल प्रोग्राम में लौटते हैं। QLog में WSJT-X पोर्ट वही अग्रेषण पोर्ट रखें।
+Log di QLog	QLog लॉग
+Sfoglia…	ब्राउज़ करें…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	खाली = QLog का मानक स्थान (%LOCALAPPDATA%\hamradio\QLog\qlog.db)। QLog फ़ाइल कभी नहीं बदली जाती: एक प्रति पढ़ी जाती है।
+Aggiornamento automatico	स्वचालित अपडेट
+Controlla adesso	अभी जाँचें
+Lingua	भाषा
+La nuova lingua vale dal prossimo avvio del programma.	नई भाषा प्रोग्राम के अगली बार शुरू होने से लागू होगी।
+Salva	सहेजें
+Annulla	रद्द करें
+Scarica da LoTW	LoTW से डाउनलोड करें
+Ricorda il nome utente (la password non viene mai salvata)	उपयोगकर्ता नाम याद रखें (पासवर्ड कभी सहेजा नहीं जाता)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	LoTW पर अपलोड सभी QSO पुष्टि के विवरण (सामने वाले स्टेशन का लोकेटर) के साथ डाउनलोड होते हैं। बड़े लॉग में LoTW को कुछ मिनट लग सकते हैं।
+Nome utente LoTW	LoTW उपयोगकर्ता नाम
+Password LoTW	LoTW पासवर्ड
+Solo nominativo (facoltativo)	केवल कॉल साइन (वैकल्पिक)
+Scarica	डाउनलोड
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	कॉल साइन के स्पॉट, LoTW, QLog और UDP डिकोड परतों वाले मानचित्र पर
+Contatti	संपर्क
+Sostieni il progetto: ko-fi.com/ic8tem	परियोजना का समर्थन करें: ko-fi.com/ic8tem
+Riconoscimenti (credits)	आभार (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	डेटा प्रोग्राम के पास रहता है (YA-PROP.ini, CALL3.TXT, Dati फ़ोल्डर): AppData में कुछ नहीं। LoTW पासवर्ड कभी सहेजा नहीं जाता।
+Chiudi	बंद करें
+YA-PROP — avvio	YA-PROP — प्रारंभ
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	मानचित्र पर स्पॉट, LoTW, QLog और डिकोड — Costantino IC8TEM
+Nominativo	कॉल साइन
+Locatore (6 caratteri)	लोकेटर (6 अक्षर)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	लोकेटर दिगंशीय मानचित्र का केंद्र है और हर स्पॉट की दूरी और दिगंश की गणना में काम आता है।
+Avvia	शुरू करें
+Esci	बाहर निकलें
+Stazioni che tu ricevi: bordo viola	आप जिन्हें पाते हैं: बैंगनी किनारा
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	UDP से WSJT-X/JTDX/MSHV डिकोड: अंडाकार बादल
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: MUF(3000) या foF2 के वक्र
+Solo EME (PROP_MODE)	केवल EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	qlog.db पढ़ता है (केवल-पठन प्रति)
+Ricezione su	प्राप्ति
+Ritrasmetti a	आगे भेजें
+Altre (facolt.)	अन्य (वैक.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	मुख्य गंतव्य आम तौर पर QLog है; अन्य में अल्पविराम से अलग host:port (GridTracker, JTAlert)। दर्ज QSO भी गुजरते हैं, इसलिए QLog स्वयं QSO दर्ज करता है; उत्तर डिजिटल प्रोग्राम में लौटते हैं। QLog में WSJT-X पोर्ट अग्रेषण पोर्ट रखें।
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	खाली = QLog का मानक स्थान (%LOCALAPPDATA%\hamradio\QLog\qlog.db)। एक प्रति पढ़ी जाती है: QLog फ़ाइल कभी नहीं बदली जाती।
+Nome utente LoTW:	LoTW उपयोगकर्ता नाम:
+Password LoTW:	LoTW पासवर्ड:
+Solo nominativo (facoltativo):	केवल कॉल साइन (वैकल्पिक):
+Mi sentono	मुझे सुनते हैं
+Sento io	मैं सुनता हूँ
+Mie decodifiche (UDP)	मेरे डिकोड (UDP)
+mi sentono	मुझे सुनते हैं
+sento io	मैं सुनता हूँ
+mie decodifiche (UDP)	मेरे डिकोड (UDP)
+lavorato	संपर्क हुआ
+tutte 80-10 m	सभी 80-10 m
+non ancora controllato	अभी जाँचा नहीं
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT धारा (mqtt.pskreporter.info) और HTTP इंटरफ़ेस
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X क्लस्टर (dm4x.ddns.net:8500): क्लस्टर रूप में PSKReporter स्पॉट
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: स्किमर नेटवर्क वाला दूसरा क्लस्टर (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 प्रसार मानचित्र (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: ध्रुवीय ज्योति अंडाकार का OVATION Prime मॉडल
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): पुष्टियों की ADIF रिपोर्ट
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: qlog.db डेटाबेस की संरचना
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X का UDP प्रोटोकॉल (K1JT और WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ का EME CALL3, JTDX का grid_data.bin, MSHV-IC8TEM और LIVETROPOVHF डेटाबेस
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: कॉल साइन से लोकेटर खोज (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC उपसर्ग और देश
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: तटरेखाएँ और सीमाएँ (सार्वजनिक डोमेन)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF और LoTW Grid Map v2 से लिया गया कोड (IC8TEM)
+: file non trovato	: फ़ाइल नहीं मिली
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	Windows के इस संस्करण के लिए Microsoft Access ड्राइवर (Access Database Engine) नहीं है
+i database Access si leggono solo su Windows	Access डेटाबेस केवल Windows पर पढ़े जा सकते हैं
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64-बिट Microsoft Access ड्राइवर (Microsoft Access Database Engine) नहीं है
+: tabella del log non trovata	: लॉग की तालिका नहीं मिली
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: पता, API कुंजी और स्टेशन संख्या लिखें
+QRZ: manca la chiave API del logbook	QRZ: लॉगबुक की API कुंजी नहीं है
+risposta non valida	अमान्य उत्तर
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO भेजना चालू है पर कोई गंतव्य नहीं (DestinationIPs खाली)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	XML को पोर्ट {0} पर भेजता है, जहाँ YA-PROP WSJT-X प्रोटोकॉल से सुनता है
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	XML को QLog के WSJT-X पोर्ट ({0}) पर भेजता है: QLog N1MM का XML नहीं पढ़ता
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	XML को QLog के ADIF रिसीवर ({0}) पर भेजता है: वहाँ QLog को ADIF चाहिए, N1MM का XML नहीं
+nessun programma ascolta sulla porta {0}	पोर्ट {0} पर कोई प्रोग्राम नहीं सुन रहा
+in YA-PROP hai scelto di spegnere gli invii secondari	YA-PROP में आपने द्वितीयक भेजना बंद करना चुना
+manda i QSO a 	QSO यहाँ भेजता है: 
+invio dei QSO spento	QSO भेजना बंद
+ (YA-PROP non lo tocca)	 (YA-PROP इसे नहीं छूता)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: खुला है, इसे बंद करके फिर कोशिश करें (बंद होते समय यह .ini फ़ाइल फिर से लिख देगा)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO भेजना बंद किया गया (प्रति {0} में)
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: गलत गंतव्य हटाए गए
+ e spento l'invio	 और भेजना बंद किया गया
+ (copia in {0})	 (प्रति {0} में)
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — ठीक करवाने के लिए सेटिंग्स में द्वितीयक UDP के लिए "बंद करें" या "यहाँ भेजें" चुनें
+non leggibile: 	पढ़ा नहीं जा सका: 
+ — 2° server UDP (ADIF)	 — दूसरा UDP सर्वर (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO भेजना बंद (YA-PROP इसे नहीं छूता)
+Verifica	जाँच
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	कोई प्रोग्राम नहीं मिला (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF भेजना "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ADIF को पोर्ट {0} पर भेजता है, जहाँ YA-PROP WSJT-X प्रोटोकॉल से सुनता है: दूसरा पोर्ट उपयोग करें
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ADIF को QLog के WSJT-X पोर्ट ({0}) पर भेजता है: वहाँ QLog को WSJT-X प्रोटोकॉल चाहिए, ADIF नहीं
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ADIF को QLog ({0}) पर भेजता है जबकि QLog पहले से YA-PROP के रिले से QSO पा रहा है: दोहरे QSO का जोखिम
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	पोर्ट {0} पर कोई प्रोग्राम नहीं सुन रहा (लॉग बंद या गलत पोर्ट)
+in YA-PROP hai scelto di mandarla a {0}:{1}	YA-PROP में आपने इसे {0}:{1} पर भेजना चुना
+in YA-PROP hai scelto di spegnerla	YA-PROP में आपने इसे बंद करना चुना
+ADIF a {0}:{1}	ADIF → {0}:{1}
+spenta	बंद
+ (YA-PROP non la tocca)	 (YA-PROP इसे नहीं छूता)
+: è aperto, chiudilo e riprova	: खुला है, इसे बंद करके फिर कोशिश करें
+: ADIF verso {0}:{1}	: ADIF → {0}:{1}
+: UDP secondaria spenta	: द्वितीयक UDP बंद
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — ठीक करवाने के लिए सेटिंग्स में द्वितीयक UDP का गंतव्य चुनें (अभी: केवल चेतावनियाँ)
+manda a {0} invece di {1}	{1} की जगह {0} पर भेजता है
+porta {0} invece di {1}	{1} की जगह पोर्ट {0}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	"UDP अनुरोध स्वीकारें" बंद (QLog और अन्य के उत्तर अनदेखे होते हैं)
+{0} altre configurazioni con un'altra porta	दूसरे पोर्ट वाले {0} और विन्यास
+manda a {0}, richieste UDP accettate	{0} पर भेजता है, UDP अनुरोध स्वीकार
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: खुला है, इसे बंद करके फिर कोशिश करें (बंद होते समय यह अपनी सेटिंग्स फिर से लिख देगा)
+{0}: corretto (copia in {1})	{0}: ठीक किया गया (प्रति {1} में)
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	"Enable Decoded Text" बंद (YA-PROP डिकोड नहीं देखता)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	"Enable Logged QSO" बंद (QSO QLog तक नहीं पहुँचते)
+manda a {0} decodifiche e QSO	डिकोड और QSO को {0} पर भेजता है
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: खुला है, इसे बंद करके फिर कोशिश करें (बंद होते समय यह अपनी सेटिंग्स फिर से लिख देगा)
+invio UDP dei QSO spento	QSO का UDP से भेजना बंद
+manda i QSO a {0}	QSO को {0} पर भेजता है
+server UDP primario spento	प्राथमिक UDP सर्वर बंद
+"Accetta richieste UDP" spento	"UDP अनुरोध स्वीकारें" बंद
+Aurora: è aperta, chiudila e riprova	Aurora: खुला है, इसे बंद करके फिर कोशिश करें
+Aurora: corretta (copia in {0})	Aurora: ठीक किया गया (प्रति {0} में)
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP में UDP रिले बंद है: इसे सेटिंग्स में चालू करें, वरना QLog तक कुछ नहीं पहुँचेगा
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	{0} पर सुनता है, वही पोर्ट जो YA-PROP का है: दोनों प्रोग्राम एक-दूसरे के पैकेट चुरा लेते हैं
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	{0} पर सुनता है, पर YA-PROP {1} पर आगे भेजता है
+ascolta sulla {0}, dove YA-PROP ritrasmette	{0} पर सुनता है, जहाँ YA-PROP आगे भेजता है
+QLog: è aperto, chiudilo e riprova	QLog: खुला है, इसे बंद करके फिर कोशिश करें
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: अब {0} पर सुनता है (प्रति {1} में)
+ — accendi anche il rimbalzo UDP in YA-PROP	 — YA-PROP में UDP रिले भी चालू करें
+Porta	पोर्ट
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	कोई आगे-भेजने वाले पोर्ट पर सुन रहा है (आमतौर पर QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	आगे-भेजने वाले पोर्ट पर कोई प्रोग्राम नहीं सुन रहा: QLog खोलें या उसका पोर्ट जाँचें
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP पोर्ट {0} पहले से उपयोग में है (शायद QLog या GridTracker): उस प्रोग्राम को दूसरे पोर्ट पर ले जाएँ, जैसे 2238, और उसे आगे-भेजने की सूची में जोड़ें
+l'inoltro non può puntare alla porta d'ascolto 	आगे भेजना सुनने वाले पोर्ट की ओर नहीं हो सकता 
+Controlla all'avvio le impostazioni UDP degli altri programmi	शुरू होते समय अन्य प्रोग्रामों की UDP सेटिंग्स जाँचें
+Verifica UDP…	UDP जाँच…
+non toccarla, solo avvisi	न छुएँ, केवल चेतावनियाँ
+mandala a	यहाँ भेजें
+spegnila	बंद करें
+UDP secondaria (ADIF)	द्वितीयक UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	केवल QSO का ADIF किसी दूसरे लॉग तक ले जाता है (Log4OM, N1MM, HRD…). डिफ़ॉल्ट रूप से YA-PROP इसे नहीं छूता और केवल भ्रामक विकल्प बताता है।
+Altri log di stazione	स्टेशन के अन्य लॉग
+Aggiungi file…	फ़ाइल जोड़ें…
+Log di stazione	स्टेशन लॉग
+Trova i log sul computer	कंप्यूटर पर लॉग खोजें
+Nessun log trovato nelle cartelle abituali.	सामान्य फ़ोल्डरों में कोई लॉग नहीं मिला।
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	प्रति पंक्ति एक (# = बंद): ADIF, Cabrillo, SQLite या Access फ़ाइलें, या mysql:, wavelog:, qrz:. फ़ाइलें बदलने पर दोबारा पढ़ी जाती हैं, ऑनलाइन लॉग हर 30 मिनट में। अन्य प्रोग्रामों की फ़ाइलें कभी नहीं बदली जातीं।
+Porta della UDP secondaria non valida.	द्वितीयक UDP का पोर्ट अमान्य है।
+YA-PROP — verifica UDP	YA-PROP — UDP जाँच
+YA-PROP ascolta su {0}:{1}	YA-PROP यहाँ सुनता है: {0}:{1}
+ e ritrasmette a {0}:{1}	 और आगे भेजता है: {0}:{1}
+ (rimbalzo UDP spento)	 (UDP रिले बंद)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"ठीक करें" ये मान बंद प्रोग्रामों में लिखता है, उनकी सेटिंग्स को फ़ोल्डर Dati\copie-impostazioni में कॉपी करने के बाद। खुले प्रोग्राम पहले बंद करने होंगे: बंद होते समय वे अपनी सेटिंग्स फिर से लिखते हैं।
+Controllo in corso…	जाँच हो रही है…
+aperto	खुला
+QSO dei log (QLog e altri)	लॉग से QSO (QLog और अन्य)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db और सेटिंग्स में चुने गए अन्य लॉग पढ़ता है (केवल-पठन प्रतियाँ): हरे वर्ग = LoTW, नीले = QSL, नारंगी = किया गया
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	qlog.db और सेटिंग्स में चुने गए अन्य लॉग पढ़ता है (केवल-पठन प्रतियाँ)
+Quadrati (LoTW + log)	वर्ग (LoTW + लॉग)
+Correggi	ठीक करें
+Ricontrolla	फिर से जाँचें
+Log (ADIF, Cabrillo, SQLite, Access)	लॉग (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: खुला है, इसे बंद करके फिर कोशिश करें
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: अब {0} पर सुनता है (प्रति {1} में)
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 घंटे बाद यहाँ सूर्य अस्त होगा ({0} UTC पर)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	यहाँ सूर्य 1 घंटे पहले उगा ({0} UTC पर)
+Terminatore: qui il sole sorge o tramonta adesso	टर्मिनेटर: यहाँ सूर्य अभी उग रहा है या अस्त हो रहा है
+quadrato nuovo {0}	नया वर्ग {0}
+doppio clic: chiama la stazione	डबल क्लिक: स्टेशन को कॉल करें
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP से कोई डिजिटल प्रोग्राम जुड़ा नहीं (WSJT-X, JTDX या MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} को कॉल करने का अनुरोध भेजा गया
+invio UDP non riuscito	UDP भेजना विफल
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP सुनना बंद है: इसे सेटिंग्स में चालू करें
+Clic sul fumetto: traiettoria SP e LP	बबल पर क्लिक: SP और LP मार्ग
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (छोटा मार्ग) {0} की ओर: दिगंश {1:0}°, {2:N0} किमी
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (लंबा मार्ग) {0} की ओर: दिगंश {1:0}°, {2:N0} किमी
+manuale	मैनुअल
+manuale, indici in rete non raggiungibili	मैनुअल, ऑनलाइन सूचकांक उपलब्ध नहीं
+Calcolo della previsione…	पूर्वानुमान की गणना…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	उस स्टेशन की ओर पूर्वानुमान के लिए मानचित्र पर किसी बुलबुले पर क्लिक करें (या ऊपर लोकेटर लिखें)।
+Errore nella previsione: 	पूर्वानुमान में त्रुटि: 
+lui trasmette, io ricevo	वह भेजता है, मैं प्राप्त करता हूँ
+io trasmetto, lui riceve	मैं भेजता हूँ, वह प्राप्त करता है
+via lunga (LP)	लंबा पथ (LP)
+via corta (SP)	छोटा पथ (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} किमी, दिगंश {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	अद्यतन…
+isotropa	समदैशिक
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	महीना {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, आवश्यक SNR {6} dB (2500 Hz)   ·   शोर {7}   ·   एंटीना: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} और ऊँचे चुंबकीय अक्षांशों पर पथ ({1:0}° तक): मॉडल तूफ़ान नहीं देखता, पूर्वानुमान आशावादी है।
+Migliore	सर्वश्रेष्ठ
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: विश्वसनीयता {2:0}%, SNR {3} dB 2500 Hz में (10%-90%: {4}…{5}), MUFday {6:0.00}, मोड {7}, उन्नयन कोण {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · पिछले घंटे के स्पॉट से {0} dB सुधारा गया
+Spot 60 min	स्पॉट 60 मिनट
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: पिछले घंटे में {1} स्पॉट ({2} WSJT SNR के साथ), {3} उन पथों पर जिन्हें मॉडल बंद मानता था (विश्वसनीयता 10% से कम)। सुना गया घटा पूर्वानुमान: {4} dB; वर्तमान घंटे पर लागू सुधार: {5} dB।
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP इंजन (DVOACAP का C# संस्करण, VE3NEA): वर्तमान महीने की मासिक माध्यिका, दिखाए गए SSN के साथ। रंग = विश्वसनीयता, संख्या = माध्यिका SNR।
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	यह Es, प्रकीर्णन, ध्रुवीय ज्योति, TEP या ग्रेलाइन सुधार का पूर्वानुमान नहीं करता; वर्तमान तूफ़ान और विस्फोट नहीं देखता। फ़्रेम = घंटे का सर्वश्रेष्ठ बैंड।
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	पिछले घंटे के स्पॉट (मुझे कौन सुनता है, मैं किसे सुनता हूँ) अभी के आसपास के घंटों को सुधारते हैं: नीला/लाल बिंदु = ऊपर/नीचे सुधार। "!" = बंद माने गए पथों पर स्पॉट।
+file d'antenna troppo corto	एंटीना फ़ाइल बहुत छोटी है
+tabella d'antenna incompleta	एंटीना तालिका अधूरी है
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	एंटीना प्रकार {0} समर्थित नहीं (केवल 11, 13 और 14)
+Mappa	मानचित्र
+Propagazione (sperimentale)	प्रसार (प्रायोगिक)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	स्टेशन का लोकेटर; खाली = मानचित्र पर क्लिक किया गया स्टेशन
+Via corta (SP)	छोटा पथ (SP)
+Via lunga (LP)	लंबा पथ (LP)
+SNR richiesto (dB)	आवश्यक SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz में SNR, WSJT-X की तरह: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	स्वचालित (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	मैनुअल SSN (ऑनलाइन सूचकांक उपलब्ध न होने पर भी उपयोग होता है)
+Correggi con gli spot	स्पॉट से सुधारें
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	पूर्वानुमान की पिछले घंटे के स्पॉट से तुलना करता है और अभी के आसपास के घंटों को सुधारता है
+Mia antenna	मेरा एंटीना
+File VOACAP…	VOACAP फ़ाइल…
+Rotativa (punta la stazione)	घूमने वाला (स्टेशन की ओर)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	केवल प्रकार 13 फ़ाइलों के लिए (दिगंश के अनुसार लाभ): बंद होने पर बगल की स्थिर दिशा लागू होती है
+direzione fissa (°)	स्थिर दिशा (°)
+isotropa (0 dBi)	समदैशिक (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP एंटीना फ़ाइल (प्रकार 11, 13 या 14)
+Industriale	औद्योगिक
+Residenziale	आवासीय
+Rurale	ग्रामीण
+Isolato	दूरस्थ
+Verso	की ओर
+locatore	लोकेटर
+Io trasmetto	मैं भेजता हूँ
+Io ricevo	मैं प्राप्त करता हूँ
+Modo	मोड
+Potenza (W)	शक्ति (W)
+Rumore	शोर
+Manuale	मैनुअल
+Isotropa	समदैशिक
+Ricalcola	फिर से गणना
+⚠ terreno non disponibile ({0})	⚠ भूभाग उपलब्ध नहीं ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} वास्तविक भूभाग से {1:0} मी ऊपर (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	स्टेशन की ओर भूभाग: आधार {0:0} मी समुद्र तल से, क्षितिज {1:0.0}°   ·   पहला लोब: {2}
+ · mia antenna {0} dBi a quell'angolo	 · मेरा एंटीना उस कोण पर {0} dBi
+mare (nessuna mattonella)	समुद्र (कोई टाइल नहीं)
+Terreno reale (HFTA, Copernicus GLO-30)	वास्तविक भूभाग (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	वास्तविक स्थान से प्रस्थान कोण: YA-NEC की भूभाग गणना (HFTA जैसी) स्टेशन की ओर Copernicus GLO-30 प्रोफ़ाइल पर; VOACAP फ़ाइल की जगह लेती है
+altezza sul suolo (m)	ज़मीन से ऊँचाई (मी)
+locatore preciso dell'antenna	एंटीना का सटीक लोकेटर
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 या 10 अक्षरों का लोकेटर (जैसे JN70CN83CL): भूभाग प्रोफ़ाइल यहीं से शुरू होती है; खाली = स्टेशन का लोकेटर
+Esporta per voacapl…	voacapl के लिए निर्यात…
+Prima scegli una stazione o scrivi un locatore.	पहले कोई स्टेशन चुनें या लोकेटर लिखें।
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP के लिए इनपुट फ़ाइल निर्यात करें
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	सहेजे गए {0} (voacapl: itshfbc/run में, फिर voacapl ~/itshfbc) और {1} (Windows के लिए VOACAP)।
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	एंटीना फ़ाइल को itshfbc/antennas/user/{0} में कॉपी करें।
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	वास्तविक भूभाग VOACAP में नहीं जाता: वहाँ एंटीना समदैशिक है।
+Dipolo	द्विध्रुव
+Yagi 2 el.	यागी 2 तत्व
+Yagi 3 el.	यागी 3 तत्व
+Yagi 4 el.	यागी 4 तत्व
+Yagi 5 el.	यागी 5 तत्व
+Yagi 6 el.	यागी 6 तत्व
+Grandezza {0} %	आकार {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	इंटरफ़ेस और मानचित्र के लेखों का आकार, 80 से 150 % तक। YA-PROP.ini में सहेजा जाता है।
+versione {0} scaricata e controllata (firma valida): pronta da installare	संस्करण {0} डाउनलोड और जाँचा गया (मान्य हस्ताक्षर): इंस्टॉल के लिए तैयार
+il setup scaricato è cambiato: scartato	डाउनलोड किया गया सेटअप बदल गया है: रद्द
+installazione avviata: {0}	इंस्टॉलेशन शुरू: {0}
+il setup non è partito: {0}	सेटअप शुरू नहीं हुआ: {0}
+Installa adesso	अभी इंस्टॉल करें
+Più tardi	बाद में
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP का संस्करण {0} तैयार है (सेटअप डाउनलोड और हस्ताक्षर से जाँचा गया)।\nYA-PROP बंद करके अभी इंस्टॉल करूँ? सेटिंग्स और डेटा बने रहते हैं।
+file VOACAP	VOACAP फ़ाइल
+{0} a terra	{0} ज़मीन पर
+{0} a {1:0} m	{0}, {1:0} मी पर
+sul terreno vero (HFTA, Copernicus GLO-30)	वास्तविक भू-भाग पर (HFTA, Copernicus GLO-30)
+le verticali	वर्टिकल
+su {0}	{0} पर
+Primo lobo della mia antenna verso la stazione: {0}	स्टेशन की ओर मेरे एंटीना का पहला लोब: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	ज़मीन से ऊँचाई: केंद्र की (डाइपोल, Yagi, Moxon, लूप), शीर्ष की (उल्टा V) या आधार की (वर्टिकल, 0 = रेडियल के साथ ज़मीन पर)
+Per banda…	हर बैंड के लिए…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	दिशात्मक एंटीना के लिए: बंद होने पर बगल में लिखी स्थिर दिशा लागू होती है
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	वास्तविक स्थान से प्रस्थान कोण: स्टेशन की ओर Copernicus GLO-30 प्रोफ़ाइल पर YA-NEC की भू-भाग गणना (HFTA की तरह), क्षैतिज एंटीना के लिए
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} (इस स्टेशन की ओर मेरा एंटीना, प्रकार 14) को itshfbc/antennas/user में कॉपी करें।
+nessun file scelto	कोई फ़ाइल नहीं चुनी
+antenne per banda	हर बैंड के एंटीना
+Antenne per banda	हर बैंड के एंटीना
+come la mia antenna	मेरे एंटीना जैसा
+Tutte come la mia antenna	सभी मेरे एंटीना जैसे
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	हर एंटीना अपने बैंड पर ट्यून माना जाता है। VOACAP फ़ाइल वही है जो "VOACAP फ़ाइल…" से चुनी गई; ज़मीन, दिशा और वास्तविक भू-भाग सभी पर लागू हैं।
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	चुनी गई ज़मीन (या वास्तविक भू-भाग) पर गणना किए तैयार एंटीना, VOACAP एंटीना फ़ाइल या आइसोट्रॉपिक। Yagi पारस्परिक प्रतिबाधा की धाराएँ उपयोग करते हैं; Moxon, quad और delta सरल मॉडल हैं।
+altezza (m)	ऊँचाई (मी)
+V invertita	उल्टा V
+Verticale λ/4	वर्टिकल λ/4
+Verticale 5/8 λ	वर्टिकल 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 एलि.)
+Delta loop	Delta loop
+File VOACAP	VOACAP फ़ाइल
+Mare	समुद्र
+Suolo buono	अच्छी ज़मीन
+Suolo medio	औसत ज़मीन
+Suolo scarso	कमज़ोर ज़मीन
+ultimo dato {0}	अंतिम डेटा {0}
+Copertura VOACAP: calcolo in corso…	VOACAP कवरेज: गणना हो रही है…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP कवरेज {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: अनुमानित SNR जहाँ {5} dB तक पहुँचा जाता है
+antenna di VOACAP	VOACAP एंटीना
+antenna di VOACAP non scelta	VOACAP एंटीना नहीं चुना
+Previsti aperti	अनुमानित खुले
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	मॉडल ने {1} में से {0} स्पॉट खुले बताए ({2:0}%); औसत निरपेक्ष त्रुटि {3:0.0} dB। हर घंटे आँकड़े Dati/verifica-previsione.csv में जाते हैं।
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	विकास संस्करण: स्वचालित जाँच बंद (हाथ से जाँच सकते हैं)
+controllo non riuscito: {0}	जाँच विफल: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub जवाब नहीं दे रहा ({0}): {1} पर फिर कोशिश
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN और क्लस्टरों से कनेक्शन तुरंत फिर खोलता है (वे खुद भी हर 5 सेकंड में कोशिश करते हैं)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP कवरेज (ऊपर का बैंड, वर्तमान घंटा)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	मेरे स्टेशन से पूरी दुनिया तक (या मेरी ओर, यदि प्रसार टैब में मैं प्राप्त करता हूँ) VOACAP द्वारा अनुमानित SNR, प्रसार टैब की सेटिंग्स के साथ: मोड, शक्ति, एंटीना, शोर। रंग बुलबुलों जैसे; जहाँ आवश्यक SNR नहीं पहुँचता वहाँ रंग नहीं। बैंड: ऊपर चुना गया (सभी हों तो 20 m)।
+Antenne di VOACAP…	VOACAP एंटीना…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP के साथ आने वाले एंटीना (itshfbc/antennas के default और samples फ़ोल्डर): CCIR पर्दे, रॉम्बिक, लॉग-पीरियॉडिक, वर्टिकल, डाइपोल, Yagi… voacapl की रूटीनों से 2 से 30 तक हर MHz के लिए गणना किए गए
+scegli l'antenna di VOACAP	VOACAP एंटीना चुनें
+Antenna di VOACAP	VOACAP एंटीना
+Riconnetti	फिर से जोड़ें

@@ -1,0 +1,450 @@
+# YA-PROP — ar — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — تحديث
+Apri file ADIF del log	فتح ملف ADIF للسجل
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	تم تثبيت الإصدار {0} من YA-PROP.\nيسري عند التشغيل التالي للبرنامج.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   التحديث التالي بعد {1}
+Database di QLog (qlog.db)	قاعدة بيانات QLog (qlog.db)
+Porta UDP non valida.	منفذ UDP غير صالح.
+Indirizzo d'ascolto non valido.	عنوان الاستماع غير صالح.
+Porta di ritrasmissione non valida.	منفذ إعادة الإرسال غير صالح.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	يجب أن يختلف منفذ إعادة الإرسال عن منفذ الاستقبال.
+Inserisci nome utente e password di LoTW.	أدخل اسم المستخدم وكلمة المرور في LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	تحديث تلقائي من GitHub (كل {0} دقيقة)
+Stato: {0}	الحالة: {0}
+Ritrasmissione: {0}	إعادة الإرسال: {0}
+Errore di collegamento: {0}	خطأ في الاتصال: {0}
+Nominativo non valido.	نداء غير صالح.
+Il locatore deve avere 6 caratteri, es. JN70cn.	يجب أن يتكون المحدد من 6 أحرف، مثل JN70cn.
+Opacità	العتامة
+Banda scelta in alto	النطاق المختار في الأعلى
+Tutte le bande	كل النطاقات
+UHF e oltre	UHF وما فوق
+Tutti i file	كل الملفات
+nessuna stazione	لا توجد محطات
+Fonti:	المصادر:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	لا توجد اتصالات QSO (نزّل من LoTW أو افتح ملف ADIF أو فعّل QLog)
+confermato su tutte le bande 80-10 m	مؤكَّد على كل نطاقات 80-10 m
+confermato LoTW	مؤكَّد في LoTW
+confermato con QSL	مؤكَّد ببطاقة QSL
+lavorato, non confermato	تم الاتصال، غير مؤكَّد
+posizione del paese (cty.dat)	موقع البلد (cty.dat)
+Mi sente	يسمعني
+Sento	أسمع
+posizione da CALL3.TXT	الموقع من CALL3.TXT
+Mia decodifica	فك الترميز الخاص بي
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB فوق الضجيج)
+{0} stazioni · {1} quadrati · {2} paesi	{0} محطة · {1} مربع · {2} بلد
+più lontana: {0} {1:N0} km	الأبعد: {0} {1:N0} km
+migliore: {0} {1}	الأفضل: {0} {1}
+Statistiche · {0} · ultimi {1}	إحصاءات · {0} · آخر {1}
+Quadrati · {0}	المربعات · {0}
+lavorati {0} · confermati {1} ({2:0}%)	تم الاتصال {0} · مؤكَّد {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · QSL فقط {1} · غير مؤكَّد {2}
+confermati su tutte le bande 80-10 m: {0}	مؤكَّد على كل نطاقات 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	تم التحديث {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	مسبار الأيونوسفير KC2G {0}: {1} {2:0.0} MHz (الموثوقية {3:0.00})
+spento durante le prove automatiche	متوقف أثناء الاختبارات التلقائية
+spento nelle Impostazioni	متوقف في الإعدادات
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	متوقف: لا يمكن الكتابة في مجلد البرنامج (حدّث يدويًا)
+gestito da un'altra finestra di YA-PROP già aperta	تديره نافذة أخرى مفتوحة من YA-PROP
+pacchetto troppo grande, non si scarica	الحزمة كبيرة جدًا، لن تُنزَّل
+pacchetto tar.gz non gestito su questa piattaforma	حزمة tar.gz غير مدعومة على هذه المنصة
+nessuna versione pubblicata su {0}	لا يوجد إصدار منشور على {0}
+versione pubblicata non leggibile: {0}	الإصدار المنشور غير مقروء: {0}
+hai già l'ultima versione ({0})	لديك بالفعل أحدث إصدار ({0})
+aggiornato: l'ultima versione è la {0} ({1})	محدّث: أحدث إصدار هو {0} ({1})
+versione {0} disponibile su {1}	الإصدار {0} متاح على {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	نُشر الإصدار {0} لكن من دون الحزمة {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	الإصدار {0}: بصمة الحزمة أو توقيعها مفقود، لن يُثبَّت
+scarico la versione {0} ({1})	جارٍ تنزيل الإصدار {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	الإصدار {0}: بصمة SHA-256 مختلفة، رُفضت الحزمة
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	الإصدار {0}: التوقيع غير صالح، رُفضت الحزمة
+controllo non riuscito: {0} (riprovo fra {1} minuti)	فشل الفحص: {0} (إعادة المحاولة بعد {1} دقيقة)
+aggiornato da {0} a {1} il {2}	حُدّث من {0} إلى {1} في {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	تم تثبيت الإصدار {0}: يسري عند التشغيل التالي لـ YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	فشل تثبيت {0}، أُعيد {1}: {2}
+LoTW (copia salvata)	LoTW (نسخة محفوظة)
+Collegamento a LoTW in corso…	جارٍ الاتصال بـ LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	رفض LoTW الوصول: تحقق من اسم المستخدم وكلمة المرور.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	رد غير متوقع من LoTW (ليس ملف ADIF). أعد المحاولة لاحقًا.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	يبدو الملف المستلم من LoTW غير مكتمل. أعد المحاولة.
+{0}: {1} QSO letti, {2} in totale	{0}: قُرئت {1} QSO، المجموع {2}
+Ricezione dati da LoTW: {0:N0} kB…	جارٍ استقبال البيانات من LoTW: {0:N0} kB…
+tutte le bande	كل النطاقات
+{0} mi sentono · {1} sento · {2} decodifiche	{0} يسمعونني · {1} أسمعهم · {2} فك ترميز
+G7VRD in coda {0}	G7VRD في الانتظار {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} إعادة إرسال {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} منحنى، {2} مسبار
+Aurora NOAA: previsione {0}	شفق NOAA: توقع {0}
+Proiezione	الإسقاط
+Mercatore	ميركاتور
+Azimutale	سمتي
+Aggiornamento	التحديث
+Banda	النطاق
+Tutte	الكل
+Spot degli ultimi	بلاغات آخر
+Aggiorna ora	حدّث الآن
+Vista intera	العرض الكامل
+Impostazioni	الإعدادات
+Livelli della mappa	طبقات الخريطة
+Statistiche (in alto a destra)	إحصاءات (أعلى اليمين)
+Chi mi sente (spot)	من يسمعني (بلاغات)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	محطات تستقبل إشارتك: فقاعة مع SNR، إطار أزرق
+Chi sento io (spot)	من أسمع (بلاغات)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	محطات تستقبلها (PSKReporter، جهاز RBN skimmer الخاص بك): إطار بنفسجي
+Le mie decodifiche (UDP)	فك الترميز الخاص بي (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	فك ترميز WSJT-X/JTDX/MSHV المستلم عبر UDP: سحابة بيضوية
+Nominativo nei fumetti	النداء في الفقاعات
+Percorsi (cerchio massimo)	المسارات (الدائرة العظمى)
+Griglia Maidenhead	شبكة Maidenhead
+Greyline (giorno/notte)	Greyline (نهار/ليل)
+Propagazione KC2G	انتشار KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: منحنيات MUF(3000) أو foF2 وقيم المسابير
+Aurora NOAA (OVATION)	شفق NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	احتمال الشفق من NOAA SWPC، معاد رسمه بإسقاط ميركاتور والسمتي
+Quadrati (LoTW + QLog)	المربعات (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	برتقالي = تم الاتصال، أخضر = LoTW، أزرق = QSL، رمادي = مؤكَّد على كل نطاقات 80-10 m (عدا 60 m)
+Solo confermati	المؤكَّدة فقط
+Solo EME (PROP__MODE)	EME فقط (PROP__MODE)
+Scarica da LoTW…	تنزيل من LoTW…
+Apri ADIF…	فتح ADIF…
+QSO del log QLog	اتصالات سجل QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	يقرأ qlog.db (نسخة للقراءة فقط): مربعات خضراء = LoTW، زرقاء = QSL، برتقالية = تم الاتصال
+qlog.db: posizione standard di QLog	qlog.db: الموقع الافتراضي لـ QLog
+Fonti degli spot	مصادر البلاغات
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info، إضافة إلى سجل الساعة الأخيرة عبر HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net المنفذان 7000 (CW/RTTY) و7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (عنقود telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500، بلاغات PSKReporter بصيغة عنقود
+DXMAPS (2° cluster)	DXMAPS (العنقود الثاني)
+Rete skimmer	شبكة skimmer
+Invia set/skimmer (o set/noskimmer) al secondo cluster	يرسل set/skimmer (أو set/noskimmer) إلى العنقود الثاني
+Decodifiche UDP (WSJT-X/MSHV)	فك ترميز UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	منفذ UDP وإعادة الإرسال في الإعدادات
+Tema	السمة
+Chiaro (YA-NEC)	فاتح (YA-NEC)
+Notte	ليلي
+YA-PROP — impostazioni	YA-PROP — الإعدادات
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	ترحيل UDP: يعيد إرسال الحزم ويرجع الردود
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	اختياري: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	فك ترميز UDP (بروتوكول WSJT-X: WSJT-X، JTDX، MSHV)
+Ricezione: ascolta su	الاستقبال: استمع على
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	لعنوان البث المتعدد (مثل 224.0.0.1) ينضم YA-PROP إلى المجموعة؛ ومع 127.0.0.1 لا يمكن أن يكون المنفذ نفس منفذ برنامج آخر يستمع.
+Ritrasmissione: verso	إعادة الإرسال: إلى
+Altre destinazioni	وجهات أخرى
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	الوجهة الرئيسية عادةً QLog؛ ويمكنك في الوجهات الأخرى إضافة host:port مفصولة بفواصل (GridTracker، JTAlert). تمر الحزم دون تغيير، بما فيها الاتصالات المسجلة، فيسجل QLog الاتصال بنفسه؛ وتعود الردود (النقر المزدوج، التمييز) إلى البرنامج الرقمي. في QLog اضبط منفذ WSJT-X على منفذ إعادة الإرسال نفسه.
+Log di QLog	سجل QLog
+Sfoglia…	استعراض…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	فارغ = الموقع الافتراضي لـ QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). لا يُعدَّل ملف QLog أبدًا: تُقرأ نسخة منه.
+Aggiornamento automatico	التحديث التلقائي
+Controlla adesso	افحص الآن
+Lingua	اللغة
+La nuova lingua vale dal prossimo avvio del programma.	تسري اللغة الجديدة من التشغيل التالي للبرنامج.
+Salva	حفظ
+Annulla	إلغاء
+Scarica da LoTW	تنزيل من LoTW
+Ricorda il nome utente (la password non viene mai salvata)	تذكّر اسم المستخدم (لا تُحفظ كلمة المرور أبدًا)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	تُنزَّل كل الاتصالات المرفوعة إلى LoTW مع تفاصيل التأكيدات (محدد المحطة المقابلة). مع السجلات الكبيرة قد يستغرق LoTW بضع دقائق.
+Nome utente LoTW	اسم مستخدم LoTW
+Password LoTW	كلمة مرور LoTW
+Solo nominativo (facoltativo)	النداء فقط (اختياري)
+Scarica	تنزيل
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	بلاغات نداء وLoTW وQLog وفك ترميز UDP على خريطة متعددة الطبقات
+Contatti	التواصل
+Sostieni il progetto: ko-fi.com/ic8tem	ادعم المشروع: ko-fi.com/ic8tem
+Riconoscimenti (credits)	شكر وتقدير (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	تبقى البيانات بجوار البرنامج (YA-PROP.ini، CALL3.TXT، مجلد Dati): لا شيء في AppData. لا تُحفظ كلمة مرور LoTW أبدًا.
+Chiudi	إغلاق
+YA-PROP — avvio	YA-PROP — البدء
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	البلاغات وLoTW وQLog وفك الترميز على الخريطة — Costantino IC8TEM
+Nominativo	النداء
+Locatore (6 caratteri)	المحدد (6 أحرف)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	المحدد هو مركز الخريطة السمتية ويُستخدم لحساب مسافة كل بلاغ وسمته.
+Avvia	ابدأ
+Esci	خروج
+Stazioni che tu ricevi: bordo viola	محطات تستقبلها: إطار بنفسجي
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	فك ترميز WSJT-X/JTDX/MSHV عبر UDP: سحابة بيضوية
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: منحنيات MUF(3000) أو foF2
+Solo EME (PROP_MODE)	EME فقط (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	يقرأ qlog.db (نسخة للقراءة فقط)
+Ricezione su	الاستقبال على
+Ritrasmetti a	إعادة الإرسال إلى
+Altre (facolt.)	أخرى (اختياري)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	الوجهة الرئيسية عادةً QLog؛ وفي الأخرى host:port مفصولة بفواصل (GridTracker، JTAlert). تمر الاتصالات المسجلة أيضًا، فيسجل QLog الاتصال بنفسه؛ وتعود الردود إلى البرنامج الرقمي. في QLog اضبط منفذ WSJT-X على منفذ إعادة الإرسال.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	فارغ = الموقع الافتراضي لـ QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). تُقرأ نسخة: لا يُعدَّل ملف QLog أبدًا.
+Nome utente LoTW:	اسم مستخدم LoTW:
+Password LoTW:	كلمة مرور LoTW:
+Solo nominativo (facoltativo):	النداء فقط (اختياري):
+Mi sentono	يسمعونني
+Sento io	أسمع
+Mie decodifiche (UDP)	فك الترميز الخاص بي (UDP)
+mi sentono	يسمعونني
+sento io	أسمع
+mie decodifiche (UDP)	فك الترميز الخاص بي (UDP)
+lavorato	تم الاتصال
+tutte 80-10 m	كل 80-10 m
+non ancora controllato	لم يُفحص بعد
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: تدفق MQTT (mqtt.pskreporter.info) وواجهة HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	عنقود DM4X (dm4x.ddns.net:8500): بلاغات PSKReporter بصيغة عنقود
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: عنقود ثانٍ مع شبكة skimmer (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: خرائط انتشار MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: نموذج OVATION Prime للشكل البيضوي للشفق
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): تقرير ADIF بالتأكيدات
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: بنية قاعدة البيانات qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	بروتوكول UDP في WSJT-X (K1JT وWSJT Development Group)؛ JTDX؛ MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB)، EME CALL3 من W7GJ، grid_data.bin من JTDX، قواعد بيانات MSHV-IC8TEM وLIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: البحث عن المحددات حسب النداء (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): بادئات وبلدان DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: السواحل والحدود (ملكية عامة)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	شيفرة مأخوذة من LIVETROPOVHF وLoTW Grid Map v2 (IC8TEM)
+: file non trovato	: الملف غير موجود
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	برنامج تشغيل Microsoft Access (Access Database Engine) مفقود لهذا الإصدار من Windows
+i database Access si leggono solo su Windows	لا تُقرأ قواعد بيانات Access إلا في Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	برنامج تشغيل Microsoft Access بنظام 64 بت (Microsoft Access Database Engine) مفقود
+: tabella del log non trovata	: جدول السجل غير موجود
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: اكتب العنوان ومفتاح API ورقم المحطة
+QRZ: manca la chiave API del logbook	QRZ: مفتاح API للسجل مفقود
+risposta non valida	رد غير صالح
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	إرسال QSO مفعّل لكن دون وجهة (DestinationIPs فارغ)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	يرسل XML إلى المنفذ {0} حيث يستمع YA-PROP ببروتوكول WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	يرسل XML إلى منفذ WSJT-X في QLog ‏({0}): لا يقرأ QLog ملفات XML من N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	يرسل XML إلى مستقبل ADIF في QLog ‏({0}): ينتظر QLog هناك ADIF وليس XML من N1MM
+nessun programma ascolta sulla porta {0}	لا يستمع أي برنامج على المنفذ {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	اخترت في YA-PROP إيقاف الإرسال الثانوي
+manda i QSO a 	يرسل QSO إلى 
+invio dei QSO spento	إرسال QSO متوقف
+ (YA-PROP non lo tocca)	 (لا يغيّره YA-PROP)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: مفتوح، أغلقه وحاول مجددًا (عند الإغلاق سيعيد كتابة ملف .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: أُوقف إرسال QSO (نسخة في {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: أُزيلت الوجهات الخاطئة
+ e spento l'invio	 وأُوقف الإرسال
+ (copia in {0})	 (نسخة في {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — لتصحيحه اختر في الإعدادات «أوقفه» أو «أرسله إلى» لمنفذ UDP الثانوي
+non leggibile: 	غير مقروء: 
+ — 2° server UDP (ADIF)	 — خادم UDP الثاني (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	إرسال QSO متوقف (لا يغيّره YA-PROP)
+Verifica	فحص
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	لم يُعثر على أي برنامج (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — إرسال ADIF «N1MM»
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	يرسل ADIF إلى المنفذ {0} حيث يستمع YA-PROP ببروتوكول WSJT-X: استخدم منفذًا آخر
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	يرسل ADIF إلى منفذ WSJT-X في QLog ‏({0}): ينتظر QLog هناك بروتوكول WSJT-X وليس ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	يرسل ADIF إلى QLog ‏({0}) بينما يتلقى QLog الـQSO من إعادة توجيه YA-PROP: خطر تكرار QSO
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	لا يستمع أي برنامج على المنفذ {0} (السجل مغلق أو المنفذ خاطئ)
+in YA-PROP hai scelto di mandarla a {0}:{1}	اخترت في YA-PROP إرساله إلى {0}:{1}
+in YA-PROP hai scelto di spegnerla	اخترت في YA-PROP إيقافه
+ADIF a {0}:{1}	ADIF إلى {0}:{1}
+spenta	متوقف
+ (YA-PROP non la tocca)	 (لا يغيّره YA-PROP)
+: è aperto, chiudilo e riprova	: مفتوح، أغلقه وحاول مجددًا
+: ADIF verso {0}:{1}	: ADIF نحو {0}:{1}
+: UDP secondaria spenta	: أُوقف UDP الثانوي
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — لتصحيحه اختر في الإعدادات وجهة UDP الثانوي (الآن: تنبيهات فقط)
+manda a {0} invece di {1}	يرسل إلى {0} بدلًا من {1}
+porta {0} invece di {1}	المنفذ {0} بدلًا من {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	«قبول طلبات UDP» متوقف (تُتجاهل ردود QLog والآخرين)
+{0} altre configurazioni con un'altra porta	{0} إعدادات أخرى بمنفذ آخر
+manda a {0}, richieste UDP accettate	يرسل إلى {0}، وطلبات UDP مقبولة
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: مفتوح، أغلقه وحاول مجددًا (عند الإغلاق سيعيد كتابة إعداداته)
+{0}: corretto (copia in {1})	{0}: صُحّح (نسخة في {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	«Enable Decoded Text» متوقف (لا يرى YA-PROP فك الترميز)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	«Enable Logged QSO» متوقف (لا تصل الـQSO إلى QLog)
+manda a {0} decodifiche e QSO	يرسل فك الترميز والـQSO إلى {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: مفتوح، أغلقه وحاول مجددًا (عند الإغلاق سيعيد كتابة إعداداته)
+invio UDP dei QSO spento	إرسال QSO عبر UDP متوقف
+manda i QSO a {0}	يرسل QSO إلى {0}
+server UDP primario spento	خادم UDP الرئيسي متوقف
+"Accetta richieste UDP" spento	«قبول طلبات UDP» متوقف
+Aurora: è aperta, chiudila e riprova	Aurora: مفتوح، أغلقه وحاول مجددًا
+Aurora: corretta (copia in {0})	Aurora: صُحّح (نسخة في {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	إعادة توجيه UDP متوقفة في YA-PROP: فعّلها في الإعدادات وإلا فلن يصل شيء إلى QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	يستمع على {0}، المنفذ نفسه الذي يستخدمه YA-PROP: البرنامجان يسرقان حزم بعضهما
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	يستمع على {0}، لكن YA-PROP يعيد الإرسال على {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	يستمع على {0}، حيث يعيد YA-PROP الإرسال
+QLog: è aperto, chiudilo e riprova	QLog: مفتوح، أغلقه وحاول مجددًا
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: يستمع الآن على {0} (نسخة في {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — فعّل أيضًا إعادة توجيه UDP في YA-PROP
+Porta	المنفذ
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	هناك من يستمع على منفذ إعادة الإرسال (عادةً QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	لا يستمع أي برنامج على منفذ إعادة الإرسال: افتح QLog أو تحقق من منفذه
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	منفذ UDP ‏{0} مشغول (ربما من QLog أو GridTracker): انقل ذلك البرنامج إلى منفذ آخر، مثل 2238، وأضفه إلى إعادة التوجيه
+l'inoltro non può puntare alla porta d'ascolto 	لا يمكن أن تشير إعادة التوجيه إلى منفذ الاستماع 
+Controlla all'avvio le impostazioni UDP degli altri programmi	افحص عند التشغيل إعدادات UDP للبرامج الأخرى
+Verifica UDP…	فحص UDP…
+non toccarla, solo avvisi	لا تغيّره، تنبيهات فقط
+mandala a	أرسله إلى
+spegnila	أوقفه
+UDP secondaria (ADIF)	UDP الثانوي (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	ينقل فقط ADIF الخاص بالـQSO إلى سجل آخر (Log4OM, N1MM, HRD…). افتراضيًا لا يغيّره YA-PROP وينبّه فقط إلى الخيارات المضللة.
+Altri log di stazione	سجلات أخرى للمحطة
+Aggiungi file…	إضافة ملف…
+Log di stazione	سجلات المحطة
+Trova i log sul computer	ابحث عن السجلات في الحاسوب
+Nessun log trovato nelle cartelle abituali.	لم يُعثر على أي سجل في المجلدات المعتادة.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	واحد في كل سطر (# = متوقف): ملفات ADIF أو Cabrillo أو SQLite أو Access، أو mysql:, wavelog:, qrz:. تُعاد قراءة الملفات عند تغيّرها، والسجلات عبر الإنترنت كل 30 دقيقة. لا تُعدَّل ملفات البرامج الأخرى أبدًا.
+Porta della UDP secondaria non valida.	منفذ UDP الثانوي غير صالح.
+YA-PROP — verifica UDP	YA-PROP — فحص UDP
+YA-PROP ascolta su {0}:{1}	يستمع YA-PROP على {0}:{1}
+ e ritrasmette a {0}:{1}	 ويعيد الإرسال إلى {0}:{1}
+ (rimbalzo UDP spento)	 (إعادة توجيه UDP متوقفة)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	«تصحيح» يكتب هذه القيم في البرامج المغلقة بعد نسخ إعداداتها إلى المجلد Dati\copie-impostazioni. يجب إغلاق البرامج المفتوحة أولًا: عند الإغلاق تعيد كتابة إعداداتها.
+Controllo in corso…	جارٍ الفحص…
+aperto	مفتوح
+QSO dei log (QLog e altri)	QSO من السجلات (QLog وغيره)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	يقرأ qlog.db والسجلات الأخرى المختارة في الإعدادات (نسخ للقراءة فقط): المربعات الخضراء = LoTW، الزرقاء = QSL، البرتقالية = اتصال تم
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	يقرأ qlog.db والسجلات الأخرى المختارة في الإعدادات (نسخ للقراءة فقط)
+Quadrati (LoTW + log)	المربعات (LoTW + السجلات)
+Correggi	تصحيح
+Ricontrolla	افحص مجددًا
+Log (ADIF, Cabrillo, SQLite, Access)	سجل (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: مفتوح، أغلقه وحاول مجددًا
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: يستمع الآن على {0} (نسخة في {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	بعد ساعة تغرب الشمس هنا (عند {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	هنا أشرقت الشمس قبل ساعة (عند {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	خط الفاصل: هنا تشرق الشمس أو تغرب الآن
+quadrato nuovo {0}	مربع جديد {0}
+doppio clic: chiama la stazione	نقر مزدوج: استدعِ المحطة
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	لا يوجد برنامج رقمي متصل عبر UDP ‏(WSJT-X أو JTDX أو MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: أُرسل طلب استدعاء {1}
+invio UDP non riuscito	فشل الإرسال عبر UDP
+l'ascolto UDP è spento: accendilo nelle Impostazioni	الاستماع عبر UDP متوقف: فعّله في الإعدادات
+Clic sul fumetto: traiettoria SP e LP	النقر على الفقاعة: مسار SP وLP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (المسار القصير) نحو {0}: السمت {1:0}°، {2:N0} كم
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (المسار الطويل) نحو {0}: السمت {1:0}°، {2:N0} كم
+manuale	يدوي
+manuale, indici in rete non raggiungibili	يدوي، المؤشرات على الإنترنت غير متاحة
+Calcolo della previsione…	جارٍ حساب التنبؤ…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	انقر فقاعة على الخريطة (أو اكتب محدد موقع في الأعلى) للحصول على التنبؤ نحو تلك المحطة.
+Errore nella previsione: 	خطأ في التنبؤ: 
+lui trasmette, io ricevo	هو يرسل، أنا أستقبل
+io trasmetto, lui riceve	أنا أرسل، هو يستقبل
+via lunga (LP)	المسار الطويل (LP)
+via corta (SP)	المسار القصير (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} كم، السمت {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	جارٍ التحديث…
+isotropa	متناحية
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	الشهر {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}، SNR المطلوبة {6} dB (2500 Hz)   ·   الضوضاء {7}   ·   الهوائي: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} ومسار في خطوط عرض مغناطيسية عالية (حتى {1:0}°): النموذج لا يرى العاصفة، والتنبؤ متفائل.
+Migliore	الأفضل
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC، {1}: الموثوقية {2:0}%، SNR {3} dB في 2500 Hz (10%-90%: {4}…{5})، MUFday {6:0.00}، النمط {7}، زاوية الارتفاع {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · مصحح بمقدار {0} dB حسب سبوتات الساعة الأخيرة
+Spot 60 min	سبوتات 60 دقيقة
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} سبوت في الساعة الأخيرة ({2} مع SNR WSJT)، و{3} على مسارات اعتبرها النموذج مغلقة (الموثوقية أقل من 10%). المسموع ناقص المتوقع: {4} dB؛ التصحيح المطبق على الساعة الحالية: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	محرك VOACAP (نقل DVOACAP إلى C#، VE3NEA): الوسيط الشهري للشهر الحالي مع SSN المعروض. اللون = الموثوقية، الرقم = SNR الوسيطة.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	لا يتنبأ بـ Es أو التشتت أو الشفق أو TEP أو التحسن في الخط الرمادي؛ ولا يرى العواصف والتوهجات الحالية. الإطار = أفضل نطاق في الساعة.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	سبوتات الساعة الأخيرة (من يسمعني، ومن أسمعه) تصحح الساعات القريبة من الآن: نقطة زرقاء/حمراء = تصحيح للأعلى/للأسفل. "!" = سبوتات على مسارات اعتُبرت مغلقة.
+file d'antenna troppo corto	ملف الهوائي قصير جدًا
+tabella d'antenna incompleta	جدول الهوائي غير مكتمل
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	نوع الهوائي {0} غير مدعوم (فقط 11 و13 و14)
+Mappa	الخريطة
+Propagazione (sperimentale)	الانتشار (تجريبي)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	محدد موقع المحطة؛ فارغ = المحطة التي نُقرت على الخريطة
+Via corta (SP)	المسار القصير (SP)
+Via lunga (LP)	المسار الطويل (LP)
+SNR richiesto (dB)	SNR المطلوبة (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR في 2500 Hz، كما في WSJT-X: FT8 -21، FT4 -17، CW -15، SSB +3
+Automatico (eSSN KC2G)	تلقائي (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN يدوي (يُستخدم أيضًا إذا كانت المؤشرات على الإنترنت غير متاحة)
+Correggi con gli spot	التصحيح بالسبوتات
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	يقارن التنبؤ بسبوتات الساعة الأخيرة ويصحح الساعات القريبة من الآن
+Mia antenna	هوائيي
+File VOACAP…	ملف VOACAP…
+Rotativa (punta la stazione)	دوّار (موجّه نحو المحطة)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	لملفات النوع 13 فقط (الكسب حسب السمت): عند الإيقاف يُستخدم الاتجاه الثابت المجاور
+direzione fissa (°)	اتجاه ثابت (°)
+isotropa (0 dBi)	متناحية (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	ملف هوائي VOACAP (النوع 11 أو 13 أو 14)
+Industriale	صناعي
+Residenziale	سكني
+Rurale	ريفي
+Isolato	نائي
+Verso	نحو
+locatore	محدد الموقع
+Io trasmetto	أنا أرسل
+Io ricevo	أنا أستقبل
+Modo	النمط
+Potenza (W)	القدرة (W)
+Rumore	الضوضاء
+Manuale	يدوي
+Isotropa	متناحية
+Ricalcola	إعادة الحساب
+⚠ terreno non disponibile ({0})	⚠ التضاريس غير متاحة ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} على ارتفاع {1:0} م فوق التضاريس الحقيقية (HFTA، Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	التضاريس نحو المحطة: القاعدة {0:0} م فوق سطح البحر، الأفق {1:0.0}°   ·   الفص الأول: {2}
+ · mia antenna {0} dBi a quell'angolo	 · هوائيي {0} dBi عند تلك الزاوية
+mare (nessuna mattonella)	بحر (لا توجد بلاطة)
+Terreno reale (HFTA, Copernicus GLO-30)	التضاريس الحقيقية (HFTA، Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	زوايا الانطلاق من الموقع الحقيقي: حساب التضاريس في YA-NEC (على طريقة HFTA) على مقطع Copernicus GLO-30 نحو المحطة؛ يحل محل ملف VOACAP
+altezza sul suolo (m)	الارتفاع فوق الأرض (م)
+locatore preciso dell'antenna	محدد الموقع الدقيق للهوائي
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	محدد موقع من 8 أو 10 محارف (مثل JN70CN83CL): يبدأ مقطع التضاريس من هنا؛ فارغ = محدد موقع المحطة
+Esporta per voacapl…	تصدير لـ voacapl…
+Prima scegli una stazione o scrivi un locatore.	اختر محطة أولًا أو اكتب محدد موقع.
+Esporta il file d'ingresso per voacapl / VOACAP	تصدير ملف الإدخال لـ voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	تم حفظ {0} (voacapl: في itshfbc/run ثم voacapl ~/itshfbc) و{1} (VOACAP لنظام Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	انسخ ملف الهوائي إلى itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	التضاريس الحقيقية لا تنتقل إلى VOACAP: هناك يكون الهوائي متناحيًا.
+Dipolo	ثنائي القطب
+Yagi 2 el.	ياغي 2 عناصر
+Yagi 3 el.	ياغي 3 عناصر
+Yagi 4 el.	ياغي 4 عناصر
+Yagi 5 el.	ياغي 5 عناصر
+Yagi 6 el.	ياغي 6 عناصر
+Grandezza {0} %	الحجم {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	حجم الواجهة ونصوص الخريطة، من 80 إلى 150 %. يُحفظ في YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	تم تنزيل الإصدار {0} والتحقق منه (توقيع صالح): جاهز للتثبيت
+il setup scaricato è cambiato: scartato	برنامج الإعداد الذي تم تنزيله تغيّر: تم تجاهله
+installazione avviata: {0}	بدأ التثبيت: {0}
+il setup non è partito: {0}	لم يبدأ برنامج الإعداد: {0}
+Installa adesso	ثبّت الآن
+Più tardi	لاحقًا
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	الإصدار {0} من YA-PROP جاهز (تم تنزيل برنامج الإعداد والتحقق منه بالتوقيع).\nهل أغلق YA-PROP وأثبّته الآن؟ تبقى الإعدادات والبيانات.
+file VOACAP	ملف VOACAP
+{0} a terra	{0} على الأرض
+{0} a {1:0} m	{0} على ارتفاع {1:0} م
+sul terreno vero (HFTA, Copernicus GLO-30)	على التضاريس الحقيقية (HFTA، Copernicus GLO-30)
+le verticali	الهوائيات الرأسية
+su {0}	على {0}
+Primo lobo della mia antenna verso la stazione: {0}	الفص الأول لهوائيي نحو المحطة: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	الارتفاع فوق الأرض: للمركز (ثنائي القطب، Yagi، Moxon، حلقة)، أو للقمة (V مقلوب) أو للقاعدة (الرأسية، 0 = على الأرض مع أسلاك أرضية)
+Per banda…	لكل نطاق…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	للهوائيات الموجهة: عند الإيقاف يُعتمد الاتجاه الثابت المكتوب بجانبه
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	زوايا الإقلاع من الموقع الحقيقي: حساب التضاريس في YA-NEC (على طريقة HFTA) على مقطع Copernicus GLO-30 نحو المحطة، للهوائيات الأفقية
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	انسخ {0} (هوائيي نحو هذه المحطة، النوع 14) إلى itshfbc/antennas/user.
+nessun file scelto	لم يُختر أي ملف
+antenne per banda	هوائيات لكل نطاق
+Antenne per banda	هوائيات لكل نطاق
+come la mia antenna	مثل هوائيي
+Tutte come la mia antenna	الكل مثل هوائيي
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	يُعتبر كل هوائي مضبوطًا على نطاقه. ملف VOACAP هو المختار بزر «ملف VOACAP…»؛ والتربة والاتجاه والتضاريس الحقيقية تنطبق على الجميع.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	هوائيات جاهزة محسوبة فوق التربة المختارة (أو التضاريس الحقيقية)، أو ملف هوائي VOACAP أو متناحٍ. تستخدم هوائيات Yagi تيارات الممانعات المتبادلة؛ أما Moxon وquad وdelta فنماذج مبسطة.
+altezza (m)	الارتفاع (م)
+V invertita	V مقلوب
+Verticale λ/4	رأسي λ/4
+Verticale 5/8 λ	رأسي 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (عنصر واحد)
+Delta loop	Delta loop
+File VOACAP	ملف VOACAP
+Mare	بحر
+Suolo buono	تربة جيدة
+Suolo medio	تربة متوسطة
+Suolo scarso	تربة ضعيفة
+ultimo dato {0}	آخر بيانات {0}
+Copertura VOACAP: calcolo in corso…	تغطية VOACAP: جارٍ الحساب…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	تغطية VOACAP {0}، {1:00} UTC، {2} {3:0} واط، SSN {4:0}: نسبة SNR المتوقعة حيث يُبلغ {5} dB
+antenna di VOACAP	هوائي VOACAP
+antenna di VOACAP non scelta	لم يُختر هوائي VOACAP
+Previsti aperti	متوقعة مفتوحة
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	عدّ النموذج {0} من {1} بقعة مفتوحة ({2:0}%)؛ متوسط الخطأ المطلق {3:0.0} dB. كل ساعة تُكتب الأرقام في Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	نسخة تطوير: الفحص التلقائي متوقف (يمكن الفحص يدويًا)
+controllo non riuscito: {0}	فشل الفحص: {0}
+GitHub non risponde ({0}): riprovo alle {1}	لا يجيب GitHub ({0}): إعادة المحاولة في {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	يعيد فتح الاتصالات مع PSKReporter وRBN والعناقيد فورًا (وهي تعيد المحاولة وحدها كل 5 ثوانٍ)
+Copertura VOACAP (banda in alto, ora attuale)	تغطية VOACAP (النطاق في الأعلى، الساعة الحالية)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	نسبة SNR التي يتوقعها VOACAP من محطتي إلى العالم كله (أو نحوي إن كنت أستقبل في تبويب الانتشار)، بإعدادات تبويب الانتشار: النمط والقدرة والهوائي والضجيج. الألوان كالفقاعات؛ بلا لون حيث لا تُبلغ نسبة SNR المطلوبة. النطاق: المختار في الأعلى (20 م إن كانت كلها).
+Antenne di VOACAP…	هوائيات VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	الهوائيات المرفقة مع VOACAP (مجلدا default وsamples في itshfbc/antennas): ستائر CCIR ومعيّنات ولوغاريتمية دورية وعمودية وثنائيات أقطاب وYagi… محسوبة بإجراءات voacapl لكل ميغاهرتز من 2 إلى 30
+scegli l'antenna di VOACAP	اختر هوائي VOACAP
+Antenna di VOACAP	هوائي VOACAP
+Riconnetti	إعادة الاتصال

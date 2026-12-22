@@ -1,0 +1,450 @@
+# YA-PROP — ko — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — 업데이트
+Apri file ADIF del log	로그의 ADIF 파일 열기
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP {0} 버전이 설치되었습니다.\n프로그램을 다음에 시작할 때 적용됩니다.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   다음 업데이트까지 {1}
+Database di QLog (qlog.db)	QLog 데이터베이스 (qlog.db)
+Porta UDP non valida.	UDP 포트가 올바르지 않습니다.
+Indirizzo d'ascolto non valido.	수신 대기 주소가 올바르지 않습니다.
+Porta di ritrasmissione non valida.	전달 포트가 올바르지 않습니다.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	전달 포트는 수신 포트와 달라야 합니다.
+Inserisci nome utente e password di LoTW.	LoTW 사용자 이름과 비밀번호를 입력하세요.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	GitHub에서 자동 업데이트({0}분마다)
+Stato: {0}	상태: {0}
+Ritrasmissione: {0}	전달: {0}
+Errore di collegamento: {0}	연결 오류: {0}
+Nominativo non valido.	호출부호가 올바르지 않습니다.
+Il locatore deve avere 6 caratteri, es. JN70cn.	로케이터는 6자여야 합니다(예: JN70cn).
+Opacità	불투명도
+Banda scelta in alto	위에서 선택한 밴드
+Tutte le bande	모든 밴드
+UHF e oltre	UHF 이상
+Tutti i file	모든 파일
+nessuna stazione	국 없음
+Fonti:	출처:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	QSO 없음(LoTW에서 내려받거나 ADIF를 열거나 QLog를 켜세요)
+confermato su tutte le bande 80-10 m	80-10 m 모든 밴드에서 확인됨
+confermato LoTW	LoTW로 확인됨
+confermato con QSL	QSL로 확인됨
+lavorato, non confermato	교신함, 확인 안 됨
+posizione del paese (cty.dat)	국가 위치(cty.dat)
+Mi sente	나를 수신
+Sento	수신함
+posizione da CALL3.TXT	CALL3.TXT의 위치
+Mia decodifica	내 디코드
+SNR dB (RBN CW: dB sul rumore)	SNR dB(RBN CW: 잡음 대비 dB)
+{0} stazioni · {1} quadrati · {2} paesi	{0}개 국 · {1}개 그리드 · {2}개 나라
+più lontana: {0} {1:N0} km	가장 먼 곳: {0} {1:N0} km
+migliore: {0} {1}	최고: {0} {1}
+Statistiche · {0} · ultimi {1}	통계 · {0} · 최근 {1}
+Quadrati · {0}	그리드 · {0}
+lavorati {0} · confermati {1} ({2:0}%)	교신 {0} · 확인 {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · QSL만 {1} · 미확인 {2}
+confermati su tutte le bande 80-10 m: {0}	80-10 m 모든 밴드에서 확인: {0}
+Aggiornato {0:HH:mm} UTC	{0:HH:mm} UTC 업데이트
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G 이오노존데 {0}: {1} {2:0.0} MHz(신뢰도 {3:0.00})
+spento durante le prove automatiche	자동 테스트 중 꺼짐
+spento nelle Impostazioni	설정에서 꺼짐
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	꺼짐: 프로그램 폴더에 쓸 수 없습니다(수동으로 업데이트하세요)
+gestito da un'altra finestra di YA-PROP già aperta	이미 열려 있는 다른 YA-PROP 창이 관리 중
+pacchetto troppo grande, non si scarica	패키지가 너무 커서 내려받지 않음
+pacchetto tar.gz non gestito su questa piattaforma	이 플랫폼에서는 tar.gz 패키지를 지원하지 않음
+nessuna versione pubblicata su {0}	{0}에 게시된 버전이 없음
+versione pubblicata non leggibile: {0}	게시된 버전을 읽을 수 없음: {0}
+hai già l'ultima versione ({0})	이미 최신 버전입니다({0})
+aggiornato: l'ultima versione è la {0} ({1})	최신: 최신 버전은 {0}입니다({1})
+versione {0} disponibile su {1}	{0} 버전을 {1}에서 받을 수 있음
+versione {0} pubblicata, ma senza il pacchetto {1}	{0} 버전이 게시되었지만 {1} 패키지가 없음
+versione {0}: mancano impronta o firma del pacchetto, non si installa	{0} 버전: 패키지 지문이나 서명이 없어 설치하지 않음
+scarico la versione {0} ({1})	{0} 버전 내려받는 중({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	{0} 버전: SHA-256 지문이 달라 패키지를 버림
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	{0} 버전: 서명이 올바르지 않아 패키지를 버림
+controllo non riuscito: {0} (riprovo fra {1} minuti)	확인 실패: {0}({1}분 후 다시 시도)
+aggiornato da {0} a {1} il {2}	{0}에서 {1}(으)로 업데이트됨, {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	{0} 버전 설치됨: YA-PROP를 다음에 시작할 때 적용됨
+installazione della {0} non riuscita, rimessa la {1}: {2}	{0} 설치 실패, {1} 복원됨: {2}
+LoTW (copia salvata)	LoTW(저장된 사본)
+Collegamento a LoTW in corso…	LoTW에 연결 중…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW가 접근을 거부했습니다: 사용자 이름과 비밀번호를 확인하세요.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	LoTW에서 예상치 못한 응답(ADIF 파일 아님). 나중에 다시 시도하세요.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	LoTW에서 받은 파일이 불완전한 것 같습니다. 다시 시도하세요.
+{0}: {1} QSO letti, {2} in totale	{0}: QSO {1}개 읽음, 총 {2}개
+Ricezione dati da LoTW: {0:N0} kB…	LoTW에서 데이터 받는 중: {0:N0} kB…
+tutte le bande	모든 밴드
+{0} mi sentono · {1} sento · {2} decodifiche	나를 수신 {0} · 내가 수신 {1} · 디코드 {2}
+G7VRD in coda {0}	G7VRD 대기열 {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} 전달 {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: 등치선 {1}개, 이오노존데 {2}개
+Aurora NOAA: previsione {0}	NOAA 오로라: 예보 {0}
+Proiezione	투영법
+Mercatore	메르카토르
+Azimutale	방위
+Aggiornamento	업데이트
+Banda	밴드
+Tutte	전체
+Spot degli ultimi	최근 스팟
+Aggiorna ora	지금 업데이트
+Vista intera	전체 보기
+Impostazioni	설정
+Livelli della mappa	지도 레이어
+Statistiche (in alto a destra)	통계(오른쪽 위)
+Chi mi sente (spot)	나를 수신한 국(스팟)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	내 신호를 수신한 국: SNR 말풍선, 파란 테두리
+Chi sento io (spot)	내가 수신한 국(스팟)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	내가 수신한 국(PSKReporter, 내 RBN 스키머): 보라 테두리
+Le mie decodifiche (UDP)	내 디코드(UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP로 받은 WSJT-X/JTDX/MSHV 디코드: 타원 구름
+Nominativo nei fumetti	말풍선에 호출부호
+Percorsi (cerchio massimo)	경로(대권)
+Griglia Maidenhead	메이든헤드 그리드
+Greyline (giorno/notte)	그레이라인(낮/밤)
+Propagazione KC2G	KC2G 전파
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) 또는 foF2 등치선과 이오노존데 값
+Aurora NOAA (OVATION)	NOAA 오로라(OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC 오로라 확률, 메르카토르와 방위 투영으로 다시 그림
+Quadrati (LoTW + QLog)	그리드(LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	주황 = 교신, 초록 = LoTW, 파랑 = QSL, 회색 = 80-10 m 모든 밴드에서 확인(60 m 제외)
+Solo confermati	확인된 것만
+Solo EME (PROP__MODE)	EME만 (PROP__MODE)
+Scarica da LoTW…	LoTW에서 내려받기…
+Apri ADIF…	ADIF 열기…
+QSO del log QLog	QLog 로그의 QSO
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db를 읽음(읽기 전용 사본): 초록 사각형 = LoTW, 파랑 = QSL, 주황 = 교신
+qlog.db: posizione standard di QLog	qlog.db: QLog 기본 위치
+Fonti degli spot	스팟 출처
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info와 HTTP로 최근 1시간 기록
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 포트 7000(CW/RTTY)과 7001(FT8/FT4)
+DM4X (cluster telnet)	DM4X(telnet 클러스터)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, 클러스터 형식의 PSKReporter 스팟
+DXMAPS (2° cluster)	DXMAPS(두 번째 클러스터)
+Rete skimmer	스키머 네트워크
+Invia set/skimmer (o set/noskimmer) al secondo cluster	두 번째 클러스터에 set/skimmer(또는 set/noskimmer)를 보냄
+Decodifiche UDP (WSJT-X/MSHV)	UDP 디코드(WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP 포트와 전달은 설정에서
+Tema	테마
+Chiaro (YA-NEC)	밝게 (YA-NEC)
+Notte	야간
+YA-PROP — impostazioni	YA-PROP — 설정
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP 중계: 패킷을 전달하고 응답을 되돌려 보냄
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	선택 사항: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP 디코드(WSJT-X 프로토콜: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	수신: 대기 주소
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	멀티캐스트 주소(예: 224.0.0.1)에서는 YA-PROP가 그룹에 참여합니다. 127.0.0.1에서는 포트가 수신 대기 중인 다른 프로그램과 같을 수 없습니다.
+Ritrasmissione: verso	전달: 대상
+Altre destinazioni	기타 대상
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	주 대상은 보통 QLog입니다. 다른 대상에는 쉼표로 구분한 host:port를 추가할 수 있습니다(GridTracker, JTAlert). 패킷은 기록된 QSO를 포함해 그대로 통과하므로 QLog가 직접 QSO를 기록합니다. 응답(더블 클릭, 강조 표시)은 디지털 프로그램으로 돌아갑니다. QLog의 WSJT-X 포트를 같은 전달 포트로 설정하세요.
+Log di QLog	QLog 로그
+Sfoglia…	찾아보기…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	비워 두면 = QLog 기본 위치(%LOCALAPPDATA%\hamradio\QLog\qlog.db). QLog 파일은 절대 수정하지 않습니다: 사본을 읽습니다.
+Aggiornamento automatico	자동 업데이트
+Controlla adesso	지금 확인
+Lingua	언어
+La nuova lingua vale dal prossimo avvio del programma.	새 언어는 프로그램을 다음에 시작할 때부터 적용됩니다.
+Salva	저장
+Annulla	취소
+Scarica da LoTW	LoTW에서 내려받기
+Ricorda il nome utente (la password non viene mai salvata)	사용자 이름 기억(비밀번호는 저장하지 않음)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	LoTW에 올린 모든 QSO를 확인 세부 정보(상대국 로케이터)와 함께 내려받습니다. 로그가 크면 LoTW가 몇 분 걸릴 수 있습니다.
+Nome utente LoTW	LoTW 사용자 이름
+Password LoTW	LoTW 비밀번호
+Solo nominativo (facoltativo)	호출부호만(선택)
+Scarica	내려받기
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	호출부호의 스팟, LoTW, QLog, UDP 디코드를 레이어 지도에 표시
+Contatti	연락처
+Sostieni il progetto: ko-fi.com/ic8tem	프로젝트 후원: ko-fi.com/ic8tem
+Riconoscimenti (credits)	감사의 말(credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	데이터는 프로그램 옆에 있습니다(YA-PROP.ini, CALL3.TXT, Dati 폴더): AppData에는 아무것도 없습니다. LoTW 비밀번호는 저장하지 않습니다.
+Chiudi	닫기
+YA-PROP — avvio	YA-PROP — 시작
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	지도 위의 스팟, LoTW, QLog, 디코드 — Costantino IC8TEM
+Nominativo	호출부호
+Locatore (6 caratteri)	로케이터(6자)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	로케이터는 방위 지도의 중심이며 각 스팟의 거리와 방위각을 계산하는 데 쓰입니다.
+Avvia	시작
+Esci	종료
+Stazioni che tu ricevi: bordo viola	내가 수신한 국: 보라 테두리
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	UDP로 받은 WSJT-X/JTDX/MSHV 디코드: 타원 구름
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: MUF(3000) 또는 foF2 등치선
+Solo EME (PROP_MODE)	EME만 (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	qlog.db를 읽음(읽기 전용 사본)
+Ricezione su	수신 주소
+Ritrasmetti a	전달 대상
+Altre (facolt.)	기타(선택)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	주 대상은 보통 QLog입니다. 다른 대상은 쉼표로 구분한 host:port(GridTracker, JTAlert). 기록된 QSO도 통과하므로 QLog가 직접 QSO를 기록합니다. 응답은 디지털 프로그램으로 돌아갑니다. QLog의 WSJT-X 포트를 전달 포트로 설정하세요.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	비워 두면 = QLog 기본 위치(%LOCALAPPDATA%\hamradio\QLog\qlog.db). 사본을 읽습니다: QLog 파일은 절대 수정하지 않습니다.
+Nome utente LoTW:	LoTW 사용자 이름:
+Password LoTW:	LoTW 비밀번호:
+Solo nominativo (facoltativo):	호출부호만(선택):
+Mi sentono	나를 수신
+Sento io	내가 수신
+Mie decodifiche (UDP)	내 디코드(UDP)
+mi sentono	나를 수신
+sento io	내가 수신
+mie decodifiche (UDP)	내 디코드(UDP)
+lavorato	교신함
+tutte 80-10 m	모두 80-10 m
+non ancora controllato	아직 확인 안 함
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT 피드(mqtt.pskreporter.info)와 HTTP 인터페이스
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X 클러스터(dm4x.ddns.net:8500): 클러스터 형식의 PSKReporter 스팟
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: 스키머 네트워크가 있는 두 번째 클러스터(dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 전파 지도(GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: 오로라 타원의 OVATION Prime 모델
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): 확인 ADIF 보고서
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: qlog.db 데이터베이스 구조
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X UDP 프로토콜(K1JT와 WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ의 EME CALL3, JTDX의 grid_data.bin, MSHV-IC8TEM과 LIVETROPOVHF 데이터베이스
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: 호출부호로 로케이터 찾기(api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC 접두어와 나라
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: 해안선과 국경(퍼블릭 도메인)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF와 LoTW Grid Map v2에서 가져온 코드(IC8TEM)
+: file non trovato	: 파일을 찾을 수 없음
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	이 Windows 버전용 Microsoft Access 드라이버(Access Database Engine)가 없습니다
+i database Access si leggono solo su Windows	Access 데이터베이스는 Windows에서만 읽을 수 있습니다
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	64비트 Microsoft Access 드라이버(Microsoft Access Database Engine)가 없습니다
+: tabella del log non trovata	: 로그 테이블을 찾을 수 없음
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: 주소, API 키, 국 번호를 입력하세요
+QRZ: manca la chiave API del logbook	QRZ: 로그북 API 키가 없습니다
+risposta non valida	잘못된 응답
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO 전송이 켜져 있지만 목적지가 없습니다(DestinationIPs 비어 있음)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	XML을 포트 {0}(으)로 보냅니다. 그곳에서 YA-PROP가 WSJT-X 프로토콜로 수신합니다
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	XML을 QLog의 WSJT-X 포트({0})로 보냅니다: QLog는 N1MM의 XML을 읽지 못합니다
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	XML을 QLog의 ADIF 수신기({0})로 보냅니다: QLog는 그곳에서 N1MM의 XML이 아니라 ADIF를 기다립니다
+nessun programma ascolta sulla porta {0}	포트 {0}에서 수신하는 프로그램이 없습니다
+in YA-PROP hai scelto di spegnere gli invii secondari	YA-PROP에서 보조 전송을 끄도록 선택했습니다
+manda i QSO a 	QSO를 보내는 곳: 
+invio dei QSO spento	QSO 전송 꺼짐
+ (YA-PROP non lo tocca)	 (YA-PROP는 건드리지 않음)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: 열려 있습니다. 닫고 다시 시도하세요(닫을 때 .ini 파일을 다시 씁니다)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO 전송을 껐습니다(사본: {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: 잘못된 목적지를 제거했습니다
+ e spento l'invio	 그리고 전송을 껐습니다
+ (copia in {0})	 (사본: {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — 고치려면 설정에서 보조 UDP에 "끄기" 또는 "보낼 곳"을 선택하세요
+non leggibile: 	읽을 수 없음: 
+ — 2° server UDP (ADIF)	 — 두 번째 UDP 서버(ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO 전송 꺼짐 (YA-PROP는 건드리지 않음)
+Verifica	검사
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	프로그램을 찾지 못했습니다(WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF 전송 "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	ADIF를 포트 {0}(으)로 보냅니다. 그곳에서 YA-PROP가 WSJT-X 프로토콜로 수신합니다: 다른 포트를 쓰세요
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	ADIF를 QLog의 WSJT-X 포트({0})로 보냅니다: QLog는 그곳에서 ADIF가 아니라 WSJT-X 프로토콜을 기다립니다
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	ADIF를 QLog({0})로 보내지만 QLog는 이미 YA-PROP 중계로 QSO를 받고 있습니다: QSO 중복 위험
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	포트 {0}에서 수신하는 프로그램이 없습니다(로그가 닫혔거나 포트가 틀림)
+in YA-PROP hai scelto di mandarla a {0}:{1}	YA-PROP에서 {0}:{1}(으)로 보내도록 선택했습니다
+in YA-PROP hai scelto di spegnerla	YA-PROP에서 끄도록 선택했습니다
+ADIF a {0}:{1}	ADIF → {0}:{1}
+spenta	꺼짐
+ (YA-PROP non la tocca)	 (YA-PROP는 건드리지 않음)
+: è aperto, chiudilo e riprova	: 열려 있습니다. 닫고 다시 시도하세요
+: ADIF verso {0}:{1}	: ADIF → {0}:{1}
+: UDP secondaria spenta	: 보조 UDP를 껐습니다
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — 고치려면 설정에서 보조 UDP의 목적지를 선택하세요(현재: 경고만)
+manda a {0} invece di {1}	{1} 대신 {0}(으)로 보냅니다
+porta {0} invece di {1}	{1} 대신 포트 {0}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	"UDP 요청 수락" 꺼짐(QLog 등의 응답이 무시됩니다)
+{0} altre configurazioni con un'altra porta	다른 포트를 쓰는 설정이 {0}개 더 있음
+manda a {0}, richieste UDP accettate	{0}(으)로 보내며 UDP 요청을 수락합니다
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: 열려 있습니다. 닫고 다시 시도하세요(닫을 때 설정을 다시 씁니다)
+{0}: corretto (copia in {1})	{0}: 수정됨(사본: {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	"Enable Decoded Text" 꺼짐(YA-PROP가 디코드를 보지 못함)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	"Enable Logged QSO" 꺼짐(QSO가 QLog에 도착하지 않음)
+manda a {0} decodifiche e QSO	디코드와 QSO를 {0}(으)로 보냅니다
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: 열려 있습니다. 닫고 다시 시도하세요(닫을 때 설정을 다시 씁니다)
+invio UDP dei QSO spento	QSO UDP 전송 꺼짐
+manda i QSO a {0}	QSO를 {0}(으)로 보냅니다
+server UDP primario spento	기본 UDP 서버 꺼짐
+"Accetta richieste UDP" spento	"UDP 요청 수락" 꺼짐
+Aurora: è aperta, chiudila e riprova	Aurora: 열려 있습니다. 닫고 다시 시도하세요
+Aurora: corretta (copia in {0})	Aurora: 수정됨(사본: {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP의 UDP 중계가 꺼져 있습니다: 설정에서 켜세요. 그렇지 않으면 QLog에 아무것도 도착하지 않습니다
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	{0}에서 수신합니다. YA-PROP와 같은 포트입니다: 두 프로그램이 서로 패킷을 빼앗습니다
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	{0}에서 수신하지만 YA-PROP는 {1}(으)로 중계합니다
+ascolta sulla {0}, dove YA-PROP ritrasmette	{0}에서 수신합니다. YA-PROP가 중계하는 곳입니다
+QLog: è aperto, chiudilo e riprova	QLog: 열려 있습니다. 닫고 다시 시도하세요
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: 이제 {0}에서 수신합니다(사본: {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — YA-PROP의 UDP 중계도 켜세요
+Porta	포트
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	중계 포트에서 수신하는 프로그램이 있습니다(보통 QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	중계 포트에서 수신하는 프로그램이 없습니다: QLog를 열거나 포트를 확인하세요
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP 포트 {0}이(가) 이미 사용 중입니다(QLog 또는 GridTracker일 수 있음): 그 프로그램을 다른 포트(예: 2238)로 옮기고 전달 목록에 추가하세요
+l'inoltro non può puntare alla porta d'ascolto 	전달 대상을 수신 포트로 할 수 없습니다 
+Controlla all'avvio le impostazioni UDP degli altri programmi	시작할 때 다른 프로그램의 UDP 설정 검사
+Verifica UDP…	UDP 검사…
+non toccarla, solo avvisi	건드리지 않음, 경고만
+mandala a	보낼 곳
+spegnila	끄기
+UDP secondaria (ADIF)	보조 UDP(ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	QSO의 ADIF만 다른 로그(Log4OM, N1MM, HRD…)로 보냅니다. 기본적으로 YA-PROP는 건드리지 않고 오해를 부르는 설정만 알립니다.
+Altri log di stazione	다른 국 로그
+Aggiungi file…	파일 추가…
+Log di stazione	국 로그
+Trova i log sul computer	컴퓨터에서 로그 찾기
+Nessun log trovato nelle cartelle abituali.	일반 폴더에서 로그를 찾지 못했습니다.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	한 줄에 하나(# = 꺼짐): ADIF, Cabrillo, SQLite, Access 파일 또는 mysql:, wavelog:, qrz:. 파일은 바뀌면 다시 읽고 온라인 로그는 30분마다 읽습니다. 다른 프로그램의 파일은 절대 바꾸지 않습니다.
+Porta della UDP secondaria non valida.	보조 UDP 포트가 잘못되었습니다.
+YA-PROP — verifica UDP	YA-PROP — UDP 검사
+YA-PROP ascolta su {0}:{1}	YA-PROP 수신: {0}:{1}
+ e ritrasmette a {0}:{1}	 , 중계: {0}:{1}
+ (rimbalzo UDP spento)	 (UDP 중계 꺼짐)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"수정"은 설정을 Dati\copie-impostazioni 폴더에 복사한 뒤 닫혀 있는 프로그램에 이 값들을 씁니다. 열려 있는 프로그램은 먼저 닫아야 합니다: 닫을 때 설정을 다시 씁니다.
+Controllo in corso…	검사 중…
+aperto	열림
+QSO dei log (QLog e altri)	로그의 QSO(QLog 등)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	qlog.db와 설정에서 고른 다른 로그를 읽습니다(읽기 전용 사본): 초록 = LoTW, 파랑 = QSL, 주황 = 교신함
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	qlog.db와 설정에서 고른 다른 로그를 읽습니다(읽기 전용 사본)
+Quadrati (LoTW + log)	그리드(LoTW + 로그)
+Correggi	수정
+Ricontrolla	다시 검사
+Log (ADIF, Cabrillo, SQLite, Access)	로그(ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: 열려 있습니다. 닫고 다시 시도하세요
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: 이제 {0}에서 수신합니다(사본: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1시간 뒤 이곳에서 해가 집니다({0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	이곳에서는 1시간 전에 해가 떴습니다({0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	명암 경계선: 이곳에서 지금 해가 뜨거나 지고 있습니다
+quadrato nuovo {0}	새 그리드 {0}
+doppio clic: chiama la stazione	더블클릭: 이 국을 호출
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP로 연결된 디지털 모드 프로그램이 없습니다(WSJT-X, JTDX, MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} 호출 요청을 보냈습니다
+invio UDP non riuscito	UDP 전송 실패
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 수신이 꺼져 있습니다: 설정에서 켜세요
+Clic sul fumetto: traiettoria SP e LP	말풍선 클릭: SP와 LP 경로
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP(짧은 경로) {0} 방향: 방위각 {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP(긴 경로) {0} 방향: 방위각 {1:0}°, {2:N0} km
+manuale	수동
+manuale, indici in rete non raggiungibili	수동, 온라인 지수에 연결할 수 없음
+Calcolo della previsione…	예보 계산 중…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	지도의 말풍선을 클릭(또는 위에 로케이터 입력)하면 그 국으로의 예보가 나옵니다.
+Errore nella previsione: 	예보 오류: 
+lui trasmette, io ricevo	상대가 송신, 내가 수신
+io trasmetto, lui riceve	내가 송신, 상대가 수신
+via lunga (LP)	롱 패스 (LP)
+via corta (SP)	쇼트 패스 (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, 방위 {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	업데이트 중…
+isotropa	등방성
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	{0}월   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, 필요 SNR {6} dB (2500 Hz)   ·   잡음 {7}   ·   안테나: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0}이고 경로가 높은 자기 위도(최대 {1:0}°)를 지납니다: 모델은 폭풍을 보지 못하므로 예보가 낙관적입니다.
+Migliore	최적
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: 신뢰도 {2:0}%, SNR {3} dB (2500 Hz) (10%-90%: {4}…{5}), MUFday {6:0.00}, 모드 {7}, 앙각 {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · 최근 1시간 스팟으로 {0} dB 보정됨
+Spot 60 min	스팟 60분
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: 최근 1시간 스팟 {1}개 (WSJT SNR 포함 {2}개), 그중 {3}개는 모델이 닫혔다고 본 경로 (신뢰도 10% 미만). 수신값 빼기 예보: {4} dB; 현재 시각에 적용한 보정: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP 엔진 (DVOACAP의 C# 이식, VE3NEA): 이번 달의 월간 중앙값, 표시된 SSN 사용. 색 = 신뢰도, 숫자 = SNR 중앙값.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es, 산란, 오로라, TEP, 그레이라인 향상은 예보하지 않으며 현재의 폭풍과 플레어도 보지 못합니다. 테두리 = 그 시간의 최적 밴드.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	최근 1시간 스팟(나를 들은 국, 내가 들은 국)이 현재 전후 시간을 보정합니다: 파랑/빨강 점 = 위/아래로 보정. "!" = 닫혔다고 본 경로의 스팟.
+file d'antenna troppo corto	안테나 파일이 너무 짧습니다
+tabella d'antenna incompleta	안테나 표가 불완전합니다
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	안테나 유형 {0}은(는) 지원되지 않습니다 (11, 13, 14만)
+Mappa	지도
+Propagazione (sperimentale)	전파 (실험)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	상대국 로케이터; 비우면 = 지도에서 클릭한 국
+Via corta (SP)	쇼트 패스 (SP)
+Via lunga (LP)	롱 패스 (LP)
+SNR richiesto (dB)	필요 SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 기준 SNR, WSJT-X와 같음: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	자동 (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	수동 SSN (온라인 지수에 연결할 수 없을 때도 사용)
+Correggi con gli spot	스팟으로 보정
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	예보를 최근 1시간 스팟과 비교해 현재 전후 시간을 보정합니다
+Mia antenna	내 안테나
+File VOACAP…	VOACAP 파일…
+Rotativa (punta la stazione)	회전식 (상대국을 향함)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	유형 13 파일(방위별 이득)만 해당: 끄면 옆의 고정 방향을 사용
+direzione fissa (°)	고정 방향 (°)
+isotropa (0 dBi)	등방성 (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP 안테나 파일 (유형 11, 13 또는 14)
+Industriale	공업 지역
+Residenziale	주거 지역
+Rurale	시골
+Isolato	외딴 곳
+Verso	대상
+locatore	로케이터
+Io trasmetto	내가 송신
+Io ricevo	내가 수신
+Modo	모드
+Potenza (W)	출력 (W)
+Rumore	잡음
+Manuale	수동
+Isotropa	등방성
+Ricalcola	다시 계산
+⚠ terreno non disponibile ({0})	⚠ 지형을 사용할 수 없음 ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}, 실제 지형 위 {1:0} m (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	상대국 방향 지형: 기준 해발 {0:0} m, 수평선 {1:0.0}°   ·   첫 로브: {2}
+ · mia antenna {0} dBi a quell'angolo	 · 내 안테나는 그 각도에서 {0} dBi
+mare (nessuna mattonella)	바다 (타일 없음)
+Terreno reale (HFTA, Copernicus GLO-30)	실제 지형 (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	실제 위치에서의 발사각: YA-NEC의 지형 계산(HFTA 방식)을 상대국 방향 Copernicus GLO-30 단면에 적용; VOACAP 파일을 대신함
+altezza sul suolo (m)	지상고 (m)
+locatore preciso dell'antenna	안테나의 정확한 로케이터
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8자 또는 10자 로케이터(예: JN70CN83CL): 지형 단면이 여기서 시작; 비우면 = 국의 로케이터
+Esporta per voacapl…	voacapl용 내보내기…
+Prima scegli una stazione o scrivi un locatore.	먼저 국을 선택하거나 로케이터를 입력하세요.
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP용 입력 파일 내보내기
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	{0} 저장됨 (voacapl: itshfbc/run에 넣고 voacapl ~/itshfbc 실행) 및 {1} (Windows용 VOACAP).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	안테나 파일을 itshfbc/antennas/user/{0}에 복사하세요.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	실제 지형은 VOACAP으로 넘어가지 않습니다: 그곳에서 안테나는 등방성입니다.
+Dipolo	다이폴
+Yagi 2 el.	야기 2소자
+Yagi 3 el.	야기 3소자
+Yagi 4 el.	야기 4소자
+Yagi 5 el.	야기 5소자
+Yagi 6 el.	야기 6소자
+Grandezza {0} %	크기 {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	화면과 지도 글자의 크기, 80~150 %. YA-PROP.ini에 저장됩니다.
+versione {0} scaricata e controllata (firma valida): pronta da installare	버전 {0} 다운로드 및 확인 완료 (서명 유효): 설치 준비됨
+il setup scaricato è cambiato: scartato	다운로드한 설치 파일이 바뀌었습니다: 폐기함
+installazione avviata: {0}	설치 시작: {0}
+il setup non è partito: {0}	설치 파일이 시작되지 않았습니다: {0}
+Installa adesso	지금 설치
+Più tardi	나중에
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP 버전 {0} 준비 완료 (설치 파일을 다운로드하고 서명으로 확인함).\nYA-PROP를 닫고 지금 설치할까요? 설정과 데이터는 유지됩니다.
+file VOACAP	VOACAP 파일
+{0} a terra	{0} (지면 설치)
+{0} a {1:0} m	{0} (높이 {1:0} m)
+sul terreno vero (HFTA, Copernicus GLO-30)	실제 지형 위 (HFTA, Copernicus GLO-30)
+le verticali	수직 안테나
+su {0}	{0} 위
+Primo lobo della mia antenna verso la stazione: {0}	국 방향 내 안테나의 첫 로브: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	지상 높이: 중심(다이폴, Yagi, Moxon, 루프), 꼭짓점(역 V) 또는 바닥(수직, 0 = 래디얼과 함께 지면)의 높이
+Per banda…	밴드별…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	지향성 안테나: 끄면 옆에 적은 고정 방향이 적용됩니다
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	실제 위치에서의 발사각: 국 방향 Copernicus GLO-30 단면에 대한 YA-NEC의 지형 계산(HFTA 방식), 수평 안테나용
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0}(이 국을 향한 내 안테나, 유형 14)을 itshfbc/antennas/user에 복사하세요.
+nessun file scelto	선택된 파일 없음
+antenne per banda	밴드별 안테나
+Antenne per banda	밴드별 안테나
+come la mia antenna	내 안테나와 같음
+Tutte come la mia antenna	모두 내 안테나와 같음
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	각 안테나는 자기 밴드에 동조된 것으로 봅니다. VOACAP 파일은 "VOACAP 파일…"로 선택한 것이며, 지면·방향·실제 지형은 모두에 적용됩니다.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	선택한 지면(또는 실제 지형) 위에서 계산한 기성 안테나, VOACAP 안테나 파일 또는 등방성. Yagi는 상호 임피던스로 구한 전류를 쓰고, Moxon·quad·delta는 단순화된 모델입니다.
+altezza (m)	높이 (m)
+V invertita	역 V
+Verticale λ/4	수직 λ/4
+Verticale 5/8 λ	수직 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 소자)
+Delta loop	Delta loop
+File VOACAP	VOACAP 파일
+Mare	바다
+Suolo buono	좋은 지면
+Suolo medio	보통 지면
+Suolo scarso	나쁜 지면
+ultimo dato {0}	마지막 데이터 {0}
+Copertura VOACAP: calcolo in corso…	VOACAP 커버리지: 계산 중…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP 커버리지 {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: {5} dB에 도달하는 곳의 예측 SNR
+antenna di VOACAP	VOACAP 안테나
+antenna di VOACAP non scelta	VOACAP 안테나 선택 안 됨
+Previsti aperti	예측 개통
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	모델은 {1}개 스팟 중 {0}개를 개통으로 봄 ({2:0}%); 평균 절대 오차 {3:0.0} dB. 매시간 수치가 Dati/verifica-previsione.csv에 기록됩니다.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	개발 버전: 자동 확인 꺼짐 (수동 확인 가능)
+controllo non riuscito: {0}	확인 실패: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub 응답 없음 ({0}): {1}에 재시도
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN, 클러스터 연결을 즉시 다시 엽니다 (5초마다 스스로도 재시도)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP 커버리지 (위쪽 밴드, 현재 시간)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP이 예측한 내 국에서 전 세계로의 (전파 탭에서 내가 수신하면 나에게로의) SNR, 전파 탭 설정 사용: 모드, 출력, 안테나, 잡음. 색은 말풍선과 같음; 필요한 SNR에 못 미치는 곳은 색 없음. 밴드: 위에서 선택한 것 (전체면 20 m).
+Antenne di VOACAP…	VOACAP 안테나…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP과 함께 제공되는 안테나 (itshfbc/antennas의 default 및 samples 폴더): CCIR 커튼, 롬빅, 로그 주기, 버티컬, 다이폴, Yagi… voacapl 루틴으로 2~30 MHz 각 MHz에 대해 계산
+scegli l'antenna di VOACAP	VOACAP 안테나를 선택하세요
+Antenna di VOACAP	VOACAP 안테나
+Riconnetti	다시 연결

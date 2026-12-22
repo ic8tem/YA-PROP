@@ -1,0 +1,450 @@
+# YA-PROP — cs — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — aktualizace
+Apri file ADIF del log	Otevřít soubor ADIF deníku
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Byla nainstalována verze {0} programu YA-PROP.\nProjeví se při příštím spuštění programu.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   další aktualizace za {1}
+Database di QLog (qlog.db)	Databáze QLog (qlog.db)
+Porta UDP non valida.	Neplatný port UDP.
+Indirizzo d'ascolto non valido.	Neplatná adresa naslouchání.
+Porta di ritrasmissione non valida.	Neplatný port přeposílání.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Port přeposílání musí být jiný než port příjmu.
+Inserisci nome utente e password di LoTW.	Zadejte uživatelské jméno a heslo LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Automatická aktualizace z GitHubu (každých {0} minut)
+Stato: {0}	Stav: {0}
+Ritrasmissione: {0}	Přeposílání: {0}
+Errore di collegamento: {0}	Chyba připojení: {0}
+Nominativo non valido.	Neplatná značka.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Lokátor musí mít 6 znaků, např. JN70cn.
+Opacità	Krytí
+Banda scelta in alto	Pásmo zvolené nahoře
+Tutte le bande	Všechna pásma
+UHF e oltre	UHF a výše
+Tutti i file	Všechny soubory
+nessuna stazione	žádné stanice
+Fonti:	Zdroje:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	žádná spojení (stáhněte z LoTW, otevřete ADIF nebo zapněte QLog)
+confermato su tutte le bande 80-10 m	potvrzeno na všech pásmech 80-10 m
+confermato LoTW	potvrzeno v LoTW
+confermato con QSL	potvrzeno lístkem QSL
+lavorato, non confermato	navázáno, nepotvrzeno
+posizione del paese (cty.dat)	poloha země (cty.dat)
+Mi sente	Slyší mě
+Sento	Slyším
+posizione da CALL3.TXT	poloha z CALL3.TXT
+Mia decodifica	Moje dekódování
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB nad šumem)
+{0} stazioni · {1} quadrati · {2} paesi	{0} stanic · {1} čtverců · {2} zemí
+più lontana: {0} {1:N0} km	nejvzdálenější: {0} {1:N0} km
+migliore: {0} {1}	nejlepší: {0} {1}
+Statistiche · {0} · ultimi {1}	Statistiky · {0} · posledních {1}
+Quadrati · {0}	Čtverce · {0}
+lavorati {0} · confermati {1} ({2:0}%)	navázáno {0} · potvrzeno {1} ({2:0} %)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · jen QSL {1} · nepotvrzeno {2}
+confermati su tutte le bande 80-10 m: {0}	potvrzeno na všech pásmech 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Aktualizováno {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	Ionosonda KC2G {0}: {1} {2:0.0} MHz (spolehlivost {3:0.00})
+spento durante le prove automatiche	vypnuto během automatických testů
+spento nelle Impostazioni	vypnuto v Nastavení
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	vypnuto: do složky programu nelze zapisovat (aktualizujte ručně)
+gestito da un'altra finestra di YA-PROP già aperta	spravováno jiným, již otevřeným oknem YA-PROP
+pacchetto troppo grande, non si scarica	balíček je příliš velký, nestahuje se
+pacchetto tar.gz non gestito su questa piattaforma	balíček tar.gz není na této platformě podporován
+nessuna versione pubblicata su {0}	žádná verze zveřejněná na {0}
+versione pubblicata non leggibile: {0}	zveřejněná verze je nečitelná: {0}
+hai già l'ultima versione ({0})	už máte nejnovější verzi ({0})
+aggiornato: l'ultima versione è la {0} ({1})	aktuální: nejnovější verze je {0} ({1})
+versione {0} disponibile su {1}	verze {0} dostupná na {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	verze {0} zveřejněna, ale bez balíčku {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	verze {0}: chybí otisk nebo podpis balíčku, neinstaluje se
+scarico la versione {0} ({1})	stahuji verzi {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	verze {0}: jiný otisk SHA-256, balíček zahozen
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	verze {0}: NEPLATNÝ PODPIS, balíček zahozen
+controllo non riuscito: {0} (riprovo fra {1} minuti)	kontrola selhala: {0} (nový pokus za {1} minut)
+aggiornato da {0} a {1} il {2}	aktualizováno z {0} na {1} dne {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	verze {0} nainstalována: projeví se při příštím spuštění YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	instalace verze {0} selhala, obnovena {1}: {2}
+LoTW (copia salvata)	LoTW (uložená kopie)
+Collegamento a LoTW in corso…	Připojování k LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW odmítl přístup: zkontrolujte uživatelské jméno a heslo.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Neočekávaná odpověď LoTW (nejde o soubor ADIF). Zkuste to později.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Soubor přijatý z LoTW se zdá neúplný. Zkuste to znovu.
+{0}: {1} QSO letti, {2} in totale	{0}: načteno {1} spojení, celkem {2}
+Ricezione dati da LoTW: {0:N0} kB…	Příjem dat z LoTW: {0:N0} kB…
+tutte le bande	všechna pásma
+{0} mi sentono · {1} sento · {2} decodifiche	{0} mě slyší · {1} slyším · {2} dekódování
+G7VRD in coda {0}	G7VRD ve frontě {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} přeposílání {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} křivek, {2} ionosond
+Aurora NOAA: previsione {0}	Polární záře NOAA: předpověď {0}
+Proiezione	Projekce
+Mercatore	Mercator
+Azimutale	Azimutální
+Aggiornamento	Aktualizace
+Banda	Pásmo
+Tutte	Vše
+Spot degli ultimi	Spoty za posledních
+Aggiorna ora	Aktualizovat
+Vista intera	Celý pohled
+Impostazioni	Nastavení
+Livelli della mappa	Vrstvy mapy
+Statistiche (in alto a destra)	Statistiky (vpravo nahoře)
+Chi mi sente (spot)	Kdo mě slyší (spoty)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Stanice, které přijímají váš signál: bublina se SNR, modrý okraj
+Chi sento io (spot)	Koho slyším (spoty)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Stanice, které přijímáte (PSKReporter, váš skimmer RBN): fialový okraj
+Le mie decodifiche (UDP)	Moje dekódování (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekódování WSJT-X/JTDX/MSHV přijatá přes UDP: oválný obláček
+Nominativo nei fumetti	Značka v bublinách
+Percorsi (cerchio massimo)	Trasy (ortodroma)
+Griglia Maidenhead	Mřížka Maidenhead
+Greyline (giorno/notte)	Greyline (den/noc)
+Propagazione KC2G	Šíření KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: křivky MUF(3000) nebo foF2 a hodnoty ionosond
+Aurora NOAA (OVATION)	Polární záře NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Pravděpodobnost polární záře z NOAA SWPC, překreslená v Mercatorově a azimutální projekci
+Quadrati (LoTW + QLog)	Čtverce (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Oranžová = navázáno, zelená = LoTW, modrá = QSL, šedá = potvrzeno na všech pásmech 80-10 m (bez 60 m)
+Solo confermati	Jen potvrzené
+Solo EME (PROP__MODE)	Jen EME (PROP__MODE)
+Scarica da LoTW…	Stáhnout z LoTW…
+Apri ADIF…	Otevřít ADIF…
+QSO del log QLog	Spojení z deníku QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Čte qlog.db (kopie jen pro čtení): zelené čtverečky = LoTW, modré = QSL, oranžové = navázáno
+qlog.db: posizione standard di QLog	qlog.db: standardní umístění QLog
+Fonti degli spot	Zdroje spotů
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info a historie poslední hodiny přes HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net porty 7000 (CW/RTTY) a 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnetový cluster)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spoty PSKReporter ve formě clusteru
+DXMAPS (2° cluster)	DXMAPS (2. cluster)
+Rete skimmer	Síť skimmerů
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Posílá set/skimmer (nebo set/noskimmer) druhému clusteru
+Decodifiche UDP (WSJT-X/MSHV)	Dekódování UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	Port UDP a přeposílání v Nastavení
+Tema	Motiv
+Chiaro (YA-NEC)	Světlý (YA-NEC)
+Notte	Noc
+YA-PROP — impostazioni	YA-PROP — nastavení
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	Odraz UDP: přeposílá pakety a vrací odpovědi
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	volitelné: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Dekódování UDP (protokol WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Příjem: naslouchat na
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	U adresy multicast (např. 224.0.0.1) se YA-PROP připojí ke skupině; s 127.0.0.1 nesmí být port stejný jako u jiného naslouchajícího programu.
+Ritrasmissione: verso	Přeposílání: na
+Altre destinazioni	Další cíle
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Hlavním cílem je obvykle QLog; do dalších můžete přidat host:port oddělené čárkami (GridTracker, JTAlert). Pakety procházejí beze změny, včetně zapsaných spojení, takže QLog spojení zapíše sám; odpovědi (dvojklik, zvýraznění) se vracejí do digitálního programu. V QLog nastavte jako port WSJT-X stejný port přeposílání.
+Log di QLog	Deník QLog
+Sfoglia…	Procházet…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Prázdné = standardní umístění QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Soubor QLog se nikdy nemění: čte se kopie.
+Aggiornamento automatico	Automatická aktualizace
+Controlla adesso	Zkontrolovat
+Lingua	Jazyk
+La nuova lingua vale dal prossimo avvio del programma.	Nový jazyk platí od příštího spuštění programu.
+Salva	Uložit
+Annulla	Zrušit
+Scarica da LoTW	Stáhnout z LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Zapamatovat uživatelské jméno (heslo se nikdy neukládá)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Stáhnou se všechna spojení nahraná do LoTW s podrobnostmi potvrzení (lokátor protistanice). U velkých deníků může LoTW potřebovat několik minut.
+Nome utente LoTW	Uživatelské jméno LoTW
+Password LoTW	Heslo LoTW
+Solo nominativo (facoltativo)	Jen značka (volitelné)
+Scarica	Stáhnout
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spoty značky, LoTW, QLog a dekódování UDP na mapě ve vrstvách
+Contatti	Kontakty
+Sostieni il progetto: ko-fi.com/ic8tem	Podpořte projekt: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Poděkování (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Data zůstávají vedle programu (YA-PROP.ini, CALL3.TXT, složka Dati): nic v AppData. Heslo LoTW se nikdy neukládá.
+Chiudi	Zavřít
+YA-PROP — avvio	YA-PROP — spuštění
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spoty, LoTW, QLog a dekódování na mapě — Costantino IC8TEM
+Nominativo	Značka
+Locatore (6 caratteri)	Lokátor (6 znaků)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Lokátor je středem azimutální mapy a slouží k výpočtu vzdálenosti a azimutu každého spotu.
+Avvia	Spustit
+Esci	Konec
+Stazioni che tu ricevi: bordo viola	Stanice, které přijímáte: fialový okraj
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Dekódování WSJT-X/JTDX/MSHV přes UDP: oválný obláček
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: křivky MUF(3000) nebo foF2
+Solo EME (PROP_MODE)	Jen EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Čte qlog.db (kopie jen pro čtení)
+Ricezione su	Příjem na
+Ritrasmetti a	Přeposílat na
+Altre (facolt.)	Další (volit.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Hlavním cílem je obvykle QLog; do dalších host:port oddělené čárkami (GridTracker, JTAlert). Procházejí i zapsaná spojení, takže QLog spojení zapíše sám; odpovědi se vracejí do digitálního programu. V QLog nastavte jako port WSJT-X port přeposílání.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Prázdné = standardní umístění QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Čte se kopie: soubor QLog se nikdy nemění.
+Nome utente LoTW:	Uživatelské jméno LoTW:
+Password LoTW:	Heslo LoTW:
+Solo nominativo (facoltativo):	Jen značka (volitelné):
+Mi sentono	Slyší mě
+Sento io	Slyším
+Mie decodifiche (UDP)	Moje dekódování (UDP)
+mi sentono	slyší mě
+sento io	slyším
+mie decodifiche (UDP)	moje dekódování (UDP)
+lavorato	navázáno
+tutte 80-10 m	všechna 80-10 m
+non ancora controllato	zatím nekontrolováno
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: proud MQTT (mqtt.pskreporter.info) a rozhraní HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): spoty PSKReporter ve formě clusteru
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: druhý cluster se sítí skimmerů (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: mapy šíření MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: model OVATION Prime aurorálního oválu
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): zpráva ADIF o potvrzeních
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: struktura databáze qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	Protokol UDP WSJT-X (K1JT a WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), EME CALL3 od W7GJ, grid_data.bin z JTDX, databáze MSHV-IC8TEM a LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: vyhledání lokátorů podle značky (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefixy a země DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: pobřeží a hranice (volné dílo)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kód převzatý z LIVETROPOVHF a LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: soubor nenalezen
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	chybí ovladač Microsoft Access (Access Database Engine) pro tuto verzi Windows
+i database Access si leggono solo su Windows	databáze Access lze číst jen ve Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	chybí 64bitový ovladač Microsoft Access (Microsoft Access Database Engine)
+: tabella del log non trovata	: tabulka deníku nenalezena
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: zadejte adresu, klíč API a číslo stanice
+QRZ: manca la chiave API del logbook	QRZ: chybí klíč API deníku
+risposta non valida	neplatná odpověď
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	odesílání QSO je zapnuté, ale bez cíle (DestinationIPs prázdné)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	posílá XML na port {0}, kde YA-PROP naslouchá protokolem WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	posílá XML na port WSJT-X programu QLog ({0}): QLog nečte XML z N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	posílá XML na přijímač ADIF programu QLog ({0}): tam QLog čeká ADIF, ne XML z N1MM
+nessun programma ascolta sulla porta {0}	na portu {0} nenaslouchá žádný program
+in YA-PROP hai scelto di spegnere gli invii secondari	v YA-PROP jste zvolili vypnout vedlejší odesílání
+manda i QSO a 	posílá QSO na 
+invio dei QSO spento	odesílání QSO vypnuto
+ (YA-PROP non lo tocca)	 (YA-PROP na něj nesahá)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: je otevřený, zavřete ho a zkuste znovu (při zavření by přepsal soubor .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: odesílání QSO vypnuto (kopie v {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: chybné cíle odstraněny
+ e spento l'invio	 a odesílání vypnuto
+ (copia in {0})	 (kopie v {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — pro opravu zvolte v Nastavení „vypnout“ nebo „posílat na“ u vedlejšího UDP
+non leggibile: 	nečitelné: 
+ — 2° server UDP (ADIF)	 — 2. server UDP (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	odesílání QSO vypnuto (YA-PROP na něj nesahá)
+Verifica	Kontrola
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	nenalezen žádný program (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — odesílání ADIF „N1MM“
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	posílá ADIF na port {0}, kde YA-PROP naslouchá protokolem WSJT-X: použijte jiný port
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	posílá ADIF na port WSJT-X programu QLog ({0}): tam QLog čeká protokol WSJT-X, ne ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	posílá ADIF do QLog ({0}), přestože QLog už dostává QSO přes přeposílání YA-PROP: riziko zdvojených QSO
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	na portu {0} nenaslouchá žádný program (deník zavřený nebo špatný port)
+in YA-PROP hai scelto di mandarla a {0}:{1}	v YA-PROP jste zvolili posílat ho na {0}:{1}
+in YA-PROP hai scelto di spegnerla	v YA-PROP jste zvolili ho vypnout
+ADIF a {0}:{1}	ADIF na {0}:{1}
+spenta	vypnuto
+ (YA-PROP non la tocca)	 (YA-PROP na něj nesahá)
+: è aperto, chiudilo e riprova	: je otevřený, zavřete ho a zkuste znovu
+: ADIF verso {0}:{1}	: ADIF na {0}:{1}
+: UDP secondaria spenta	: vedlejší UDP vypnuto
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — pro opravu zvolte v Nastavení cíl vedlejšího UDP (nyní: jen upozornění)
+manda a {0} invece di {1}	posílá na {0} místo {1}
+porta {0} invece di {1}	port {0} místo {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	„Přijímat požadavky UDP“ vypnuto (odpovědi QLog a ostatních se ignorují)
+{0} altre configurazioni con un'altra porta	{0} dalších konfigurací s jiným portem
+manda a {0}, richieste UDP accettate	posílá na {0}, požadavky UDP přijímány
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: je otevřený, zavřete ho a zkuste znovu (při zavření by přepsal svá nastavení)
+{0}: corretto (copia in {1})	{0}: opraveno (kopie v {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	„Enable Decoded Text“ vypnuto (YA-PROP nevidí dekódování)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	„Enable Logged QSO“ vypnuto (QSO se nedostanou do QLog)
+manda a {0} decodifiche e QSO	posílá dekódování a QSO na {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: je otevřený, zavřete ho a zkuste znovu (při zavření by přepsal svá nastavení)
+invio UDP dei QSO spento	odesílání QSO přes UDP vypnuto
+manda i QSO a {0}	posílá QSO na {0}
+server UDP primario spento	hlavní server UDP vypnutý
+"Accetta richieste UDP" spento	„Přijímat požadavky UDP“ vypnuto
+Aurora: è aperta, chiudila e riprova	Aurora: je otevřená, zavřete ji a zkuste znovu
+Aurora: corretta (copia in {0})	Aurora: opraveno (kopie v {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	v YA-PROP je přeposílání UDP vypnuté: zapněte ho v Nastavení, jinak se do QLog nic nedostane
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	naslouchá na {0}, stejném portu jako YA-PROP: oba programy si kradou pakety
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	naslouchá na {0}, ale YA-PROP přeposílá na {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	naslouchá na {0}, kam YA-PROP přeposílá
+QLog: è aperto, chiudilo e riprova	QLog: je otevřený, zavřete ho a zkuste znovu
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: nyní naslouchá na {0} (kopie v {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — zapněte také přeposílání UDP v YA-PROP
+Porta	Port
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	někdo naslouchá na portu přeposílání (obvykle QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	na portu přeposílání nenaslouchá žádný program: otevřete QLog nebo zkontrolujte jeho port
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	port UDP {0} je už obsazený (možná programem QLog nebo GridTracker): přesuňte ten program na jiný port, např. 2238, a přidejte ho mezi přeposílání
+l'inoltro non può puntare alla porta d'ascolto 	přeposílání nesmí mířit na port pro naslouchání 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Při spuštění kontrolovat nastavení UDP ostatních programů
+Verifica UDP…	Kontrola UDP…
+non toccarla, solo avvisi	nesahat, jen upozornění
+mandala a	posílat na
+spegnila	vypnout
+UDP secondaria (ADIF)	Vedlejší UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Nese jen ADIF spojení do jiného deníku (Log4OM, N1MM, HRD…). Ve výchozím stavu na něj YA-PROP nesahá a upozorňuje jen na zavádějící volby.
+Altri log di stazione	Další staniční deníky
+Aggiungi file…	Přidat soubor…
+Log di stazione	Staniční deníky
+Trova i log sul computer	Najít deníky v počítači
+Nessun log trovato nelle cartelle abituali.	V obvyklých složkách nebyl nalezen žádný deník.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Jeden na řádek (# = vypnuto): soubory ADIF, Cabrillo, SQLite nebo Access, nebo mysql:, wavelog:, qrz:. Soubory se znovu načtou při změně, online deníky každých 30 minut. Soubory jiných programů se nikdy nemění.
+Porta della UDP secondaria non valida.	Neplatný port vedlejšího UDP.
+YA-PROP — verifica UDP	YA-PROP — kontrola UDP
+YA-PROP ascolta su {0}:{1}	YA-PROP naslouchá na {0}:{1}
+ e ritrasmette a {0}:{1}	 a přeposílá na {0}:{1}
+ (rimbalzo UDP spento)	 (přeposílání UDP vypnuto)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	„Opravit“ zapíše tyto hodnoty do zavřených programů po zkopírování jejich nastavení do složky Dati\copie-impostazioni. Otevřené programy je třeba nejprve zavřít: při zavření přepisují svá nastavení.
+Controllo in corso…	Probíhá kontrola…
+aperto	otevřený
+QSO dei log (QLog e altri)	QSO z deníků (QLog a další)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Čte qlog.db a další deníky zvolené v Nastavení (kopie jen pro čtení): zelené čtverce = LoTW, modré = QSL, oranžové = navázané
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Čte qlog.db a další deníky zvolené v Nastavení (kopie jen pro čtení)
+Quadrati (LoTW + log)	Čtverce (LoTW + deníky)
+Correggi	Opravit
+Ricontrolla	Zkontrolovat znovu
+Log (ADIF, Cabrillo, SQLite, Access)	Deník (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: je otevřený, zavřete ho a zkuste znovu
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: nyní naslouchá na {0} (kopie v {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Za 1 hodinu tu zapadne slunce (v {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Tady vyšlo slunce před 1 hodinou (v {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminátor: tady slunce právě vychází nebo zapadá
+quadrato nuovo {0}	nový čtverec {0}
+doppio clic: chiama la stazione	dvojklik: zavolat stanici
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	přes UDP není připojen žádný digitální program (WSJT-X, JTDX nebo MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: požadavek zavolat {1} odeslán
+invio UDP non riuscito	odeslání UDP selhalo
+l'ascolto UDP è spento: accendilo nelle Impostazioni	naslouchání UDP je vypnuté: zapněte ho v Nastavení
+Clic sul fumetto: traiettoria SP e LP	Klik na bublinu: trasa SP a LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (krátká cesta) k {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (dlouhá cesta) k {0}: azimut {1:0}°, {2:N0} km
+manuale	ručně
+manuale, indici in rete non raggiungibili	ručně, online indexy nedostupné
+Calcolo della previsione…	Výpočet předpovědi…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klikněte na bublinu na mapě (nebo nahoře napište lokátor) pro předpověď k této stanici.
+Errore nella previsione: 	Chyba předpovědi: 
+lui trasmette, io ricevo	on vysílá, já přijímám
+io trasmetto, lui riceve	já vysílám, on přijímá
+via lunga (LP)	dlouhá cesta (LP)
+via corta (SP)	krátká cesta (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	aktualizace…
+isotropa	izotropní
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Měsíc {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, požadovaný SNR {6} dB (2500 Hz)   ·   šum {7}   ·   anténa: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} a cesta ve vysokých magnetických šířkách (až {1:0}°): model bouři nevidí, předpověď je optimistická.
+Migliore	Nejlepší
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: spolehlivost {2:0}%, SNR {3} dB v 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mód {7}, elevace {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · opraveno o {0} dB podle spotů z poslední hodiny
+Spot 60 min	Spoty 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotů za poslední hodinu ({2} se SNR WSJT), {3} na cestách, které model dával za zavřené (spolehlivost pod 10%). Slyšeno minus předpověď: {4} dB; oprava pro aktuální hodinu: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Motor VOACAP (port DVOACAP do C#, VE3NEA): měsíční medián aktuálního měsíce s uvedeným SSN. Barva = spolehlivost, číslo = medián SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nepředpovídá Es, rozptyl, polární záři, TEP ani zesílení v greyline; nevidí aktuální bouře a erupce. Rámeček = nejlepší pásmo hodiny.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spoty z poslední hodiny (kdo mě slyší, koho slyším) opravují hodiny kolem teď: modrá/červená tečka = opraveno nahoru/dolů. "!" = spoty na cestách dávaných za zavřené.
+file d'antenna troppo corto	soubor antény je příliš krátký
+tabella d'antenna incompleta	tabulka antény je neúplná
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	typ antény {0} není podporován (jen 11, 13 a 14)
+Mappa	Mapa
+Propagazione (sperimentale)	Šíření (experimentální)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Lokátor stanice; prázdné = stanice kliknutá na mapě
+Via corta (SP)	Krátká cesta (SP)
+Via lunga (LP)	Dlouhá cesta (LP)
+SNR richiesto (dB)	Požadovaný SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR v 2500 Hz, jako ve WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automaticky (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Ruční SSN (použije se i tehdy, když online indexy nejsou dostupné)
+Correggi con gli spot	Opravit podle spotů
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Porovná předpověď se spoty z poslední hodiny a opraví hodiny kolem teď
+Mia antenna	Moje anténa
+File VOACAP…	Soubor VOACAP…
+Rotativa (punta la stazione)	Otočná (míří na stanici)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Jen pro soubory typu 13 (zisk podle azimutu): vypnuto = platí pevný směr vedle
+direzione fissa (°)	pevný směr (°)
+isotropa (0 dBi)	izotropní (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Soubor antény VOACAP (typ 11, 13 nebo 14)
+Industriale	Průmyslový
+Residenziale	Obytný
+Rurale	Venkovský
+Isolato	Odlehlý
+Verso	K
+locatore	lokátor
+Io trasmetto	Já vysílám
+Io ricevo	Já přijímám
+Modo	Mód
+Potenza (W)	Výkon (W)
+Rumore	Šum
+Manuale	Ručně
+Isotropa	Izotropní
+Ricalcola	Přepočítat
+⚠ terreno non disponibile ({0})	⚠ terén není k dispozici ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} ve výšce {1:0} m nad skutečným terénem (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Terén směrem ke stanici: základna {0:0} m n. m., horizont {1:0.0}°   ·   první lalok: {2}
+ · mia antenna {0} dBi a quell'angolo	 · moje anténa {0} dBi pod tímto úhlem
+mare (nessuna mattonella)	moře (bez dlaždice)
+Terreno reale (HFTA, Copernicus GLO-30)	Skutečný terén (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Vyzařovací úhly ze skutečného místa: výpočet terénu z YA-NEC (jako HFTA) na profilu Copernicus GLO-30 směrem ke stanici; nahrazuje soubor VOACAP
+altezza sul suolo (m)	výška nad zemí (m)
+locatore preciso dell'antenna	přesný lokátor antény
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Lokátor s 8 nebo 10 znaky (např. JN70CN83CL): odsud začíná profil terénu; prázdné = lokátor stanice
+Esporta per voacapl…	Exportovat pro voacapl…
+Prima scegli una stazione o scrivi un locatore.	Nejprve vyberte stanici nebo napište lokátor.
+Esporta il file d'ingresso per voacapl / VOACAP	Exportovat vstupní soubor pro voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Uloženo {0} (voacapl: do itshfbc/run, pak voacapl ~/itshfbc) a {1} (VOACAP pro Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Zkopírujte soubor antény do itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Skutečný terén do VOACAP nepřechází: tam je anténa izotropní.
+Dipolo	Dipól
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Velikost {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Velikost rozhraní a textů na mapě, od 80 do 150 %. Ukládá se do YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	verze {0} stažena a ověřena (platný podpis): připravena k instalaci
+il setup scaricato è cambiato: scartato	stažený instalátor se změnil: zahozen
+installazione avviata: {0}	instalace spuštěna: {0}
+il setup non è partito: {0}	instalátor se nespustil: {0}
+Installa adesso	Nainstalovat teď
+Più tardi	Později
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	Verze {0} YA-PROP je připravena (instalátor stažen a ověřen podpisem).\nZavřít YA-PROP a nainstalovat ji teď? Nastavení a data zůstanou.
+file VOACAP	soubor VOACAP
+{0} a terra	{0} na zemi
+{0} a {1:0} m	{0} ve výšce {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	na skutečném terénu (HFTA, Copernicus GLO-30)
+le verticali	vertikály
+su {0}	na {0}
+Primo lobo della mia antenna verso la stazione: {0}	První lalok mé antény směrem ke stanici: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Výška nad zemí: středu (dipól, Yagi, Moxon, smyčka), vrcholu (obrácené V) nebo paty (vertikály, 0 = na zemi s radiály)
+Per banda…	Po pásmech…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Pro směrové antény: když je vypnuto, platí pevný směr zapsaný vedle
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Vyzařovací úhly ze skutečné polohy: výpočet terénu z YA-NEC (jako HFTA) na profilu Copernicus GLO-30 směrem ke stanici, pro horizontální antény
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Zkopírujte {0} (moje anténa směrem k této stanici, typ 14) do itshfbc/antennas/user.
+nessun file scelto	nevybrán žádný soubor
+antenne per banda	antény po pásmech
+Antenne per banda	Antény po pásmech
+come la mia antenna	jako moje anténa
+Tutte come la mia antenna	Všechny jako moje anténa
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Každá anténa se považuje za naladěnou na své pásmo. Soubor VOACAP je ten zvolený tlačítkem „Soubor VOACAP…“; půda, směr a skutečný terén platí pro všechny.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Hotové antény vypočtené nad zvolenou půdou (nebo skutečným terénem), soubor antény VOACAP nebo izotropní. Yagi používají proudy ze vzájemných impedancí; Moxon, quad a delta jsou zjednodušené modely.
+altezza (m)	výška (m)
+V invertita	Obrácené V
+Verticale λ/4	Vertikál λ/4
+Verticale 5/8 λ	Vertikál 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Soubor VOACAP
+Mare	Moře
+Suolo buono	Dobrá půda
+Suolo medio	Průměrná půda
+Suolo scarso	Špatná půda
+ultimo dato {0}	poslední data {0}
+Copertura VOACAP: calcolo in corso…	Pokrytí VOACAP: počítá se…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Pokrytí VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: předpovězený SNR tam, kde se dosáhne {5} dB
+antenna di VOACAP	anténa VOACAP
+antenna di VOACAP non scelta	anténa VOACAP nevybrána
+Previsti aperti	Předpovězeno otevřeno
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model dával otevřených {0} spotů z {1} ({2:0} %); průměrná absolutní odchylka {3:0.0} dB. Každou hodinu jdou čísla do Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	vývojová verze: automatická kontrola vypnuta (lze zkontrolovat ručně)
+controllo non riuscito: {0}	kontrola selhala: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub neodpovídá ({0}): další pokus v {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Hned znovu otevře spojení s PSKReporter, RBN a clustery (samy to zkoušejí každých 5 sekund)
+Copertura VOACAP (banda in alto, ora attuale)	Pokrytí VOACAP (pásmo nahoře, aktuální hodina)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR předpovězený VOACAP z mé stanice do celého světa (nebo ke mně, pokud na kartě Šíření přijímám já), s nastavením karty Šíření: druh provozu, výkon, anténa, šum. Barvy jako bubliny; bez barvy tam, kde se nedosáhne požadovaného SNR. Pásmo: zvolené nahoře (20 m, pokud všechna).
+Antenne di VOACAP…	Antény VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antény, které přicházejí s VOACAP (složky default a samples v itshfbc/antennas): záclony CCIR, kosočtverce, log-periodické, vertikály, dipóly, Yagi… spočtené rutinami voacapl pro každý MHz od 2 do 30
+scegli l'antenna di VOACAP	vyberte anténu VOACAP
+Antenna di VOACAP	Anténa VOACAP
+Riconnetti	Znovu připojit

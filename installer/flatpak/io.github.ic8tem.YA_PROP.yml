@@ -1,0 +1,27 @@
+# YA-PROP come Flatpak (pacchetto .flatpak nella Release). Il programma compilato (linux-x64, autosufficiente)
+# viene messo in build/YA-PROP dalla compilazione su GitHub prima di flatpak-builder.
+app-id: io.github.ic8tem.YA_PROP
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: ya-prop
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  # QLog e gli altri log della stazione stanno nella cartella personale
+  - --filesystem=home
+modules:
+  - name: ya-prop
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/ya-prop && cp -R YA-PROP/. /app/lib/ya-prop/
+      - chmod +x /app/lib/ya-prop/YA-PROP
+      - install -Dm755 ya-prop.sh /app/bin/ya-prop
+      - install -Dm644 io.github.ic8tem.YA_PROP.desktop /app/share/applications/io.github.ic8tem.YA_PROP.desktop
+      - install -Dm644 ya-prop-256.png /app/share/icons/hicolor/256x256/apps/io.github.ic8tem.YA_PROP.png
+      - install -Dm644 io.github.ic8tem.YA_PROP.metainfo.xml /app/share/metainfo/io.github.ic8tem.YA_PROP.metainfo.xml
+    sources:
+      - type: dir
+        path: build

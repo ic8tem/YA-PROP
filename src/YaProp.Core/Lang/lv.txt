@@ -1,0 +1,450 @@
+# YA-PROP — lv — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — atjaunināšana
+Apri file ADIF del log	Atvērt žurnāla ADIF failu
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP versija {0} ir instalēta.\nTā stāsies spēkā nākamajā programmas palaišanas reizē.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   nākamā atjaunināšana pēc {1}
+Database di QLog (qlog.db)	QLog datubāze (qlog.db)
+Porta UDP non valida.	Nederīgs UDP ports.
+Indirizzo d'ascolto non valido.	Nederīga klausīšanās adrese.
+Porta di ritrasmissione non valida.	Nederīgs pārsūtīšanas ports.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Pārsūtīšanas portam jāatšķiras no uztveršanas porta.
+Inserisci nome utente e password di LoTW.	Ievadiet LoTW lietotājvārdu un paroli.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Automātiska atjaunināšana no GitHub (ik pēc {0} minūtēm)
+Stato: {0}	Statuss: {0}
+Ritrasmissione: {0}	Pārsūtīšana: {0}
+Errore di collegamento: {0}	Savienojuma kļūda: {0}
+Nominativo non valido.	Nederīgs izsaukuma signāls.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Lokatoram jābūt 6 rakstzīmēm, piem., JN70cn.
+Opacità	Necaurredzamība
+Banda scelta in alto	Augšā izvēlētā josla
+Tutte le bande	Visas joslas
+UHF e oltre	UHF un augstāk
+Tutti i file	Visi faili
+nessuna stazione	nav staciju
+Fonti:	Avoti:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	nav QSO (lejupielādējiet no LoTW, atveriet ADIF vai ieslēdziet QLog)
+confermato su tutte le bande 80-10 m	apstiprināts visās joslās 80-10 m
+confermato LoTW	apstiprināts LoTW
+confermato con QSL	apstiprināts ar QSL
+lavorato, non confermato	strādāts, nav apstiprināts
+posizione del paese (cty.dat)	valsts atrašanās vieta (cty.dat)
+Mi sente	Dzird mani
+Sento	Dzirdu
+posizione da CALL3.TXT	atrašanās vieta no CALL3.TXT
+Mia decodifica	Mana dekodēšana
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB virs trokšņa)
+{0} stazioni · {1} quadrati · {2} paesi	{0} stacijas · {1} kvadrāti · {2} valstis
+più lontana: {0} {1:N0} km	tālākā: {0} {1:N0} km
+migliore: {0} {1}	labākā: {0} {1}
+Statistiche · {0} · ultimi {1}	Statistika · {0} · pēdējās {1}
+Quadrati · {0}	Kvadrāti · {0}
+lavorati {0} · confermati {1} ({2:0}%)	strādāti {0} · apstiprināti {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · tikai QSL {1} · neapstiprināti {2}
+confermati su tutte le bande 80-10 m: {0}	apstiprināti visās joslās 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Atjaunināts {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G jonozonde {0}: {1} {2:0.0} MHz (uzticamība {3:0.00})
+spento durante le prove automatiche	izslēgts automātisko testu laikā
+spento nelle Impostazioni	izslēgts Iestatījumos
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	izslēgts: programmas mapē nevar rakstīt (atjauniniet manuāli)
+gestito da un'altra finestra di YA-PROP già aperta	pārvalda cits jau atvērts YA-PROP logs
+pacchetto troppo grande, non si scarica	pakotne ir pārāk liela, netiek lejupielādēta
+pacchetto tar.gz non gestito su questa piattaforma	tar.gz pakotne šajā platformā netiek atbalstīta
+nessuna versione pubblicata su {0}	neviena versija nav publicēta vietnē {0}
+versione pubblicata non leggibile: {0}	publicētā versija nav nolasāma: {0}
+hai già l'ultima versione ({0})	jums jau ir jaunākā versija ({0})
+aggiornato: l'ultima versione è la {0} ({1})	atjaunināts: jaunākā versija ir {0} ({1})
+versione {0} disponibile su {1}	versija {0} pieejama vietnē {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	versija {0} publicēta, bet bez pakotnes {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	versija {0}: trūkst pakotnes nospieduma vai paraksta, netiek instalēta
+scarico la versione {0} ({1})	lejupielādē versiju {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	versija {0}: atšķiras SHA-256 nospiedums, pakotne noraidīta
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	versija {0}: NEDERĪGS PARAKSTS, pakotne noraidīta
+controllo non riuscito: {0} (riprovo fra {1} minuti)	pārbaude neizdevās: {0} (atkārtošu pēc {1} minūtēm)
+aggiornato da {0} a {1} il {2}	atjaunināts no {0} uz {1} {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	versija {0} instalēta: stāsies spēkā nākamajā YA-PROP palaišanas reizē
+installazione della {0} non riuscita, rimessa la {1}: {2}	versijas {0} instalēšana neizdevās, atjaunota {1}: {2}
+LoTW (copia salvata)	LoTW (saglabāta kopija)
+Collegamento a LoTW in corso…	Savienojas ar LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW atteica piekļuvi: pārbaudiet lietotājvārdu un paroli.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Negaidīta LoTW atbilde (nav ADIF fails). Mēģiniet vēlāk.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	No LoTW saņemtais fails šķiet nepilnīgs. Mēģiniet vēlreiz.
+{0}: {1} QSO letti, {2} in totale	{0}: nolasīti {1} QSO, kopā {2}
+Ricezione dati da LoTW: {0:N0} kB…	Saņem datus no LoTW: {0:N0} kB…
+tutte le bande	visas joslas
+{0} mi sentono · {1} sento · {2} decodifiche	{0} dzird mani · {1} dzirdu · {2} dekodējumi
+G7VRD in coda {0}	G7VRD rindā {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} pārsūtīšana {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} līknes, {2} jonozondes
+Aurora NOAA: previsione {0}	NOAA polārblāzma: prognoze {0}
+Proiezione	Projekcija
+Mercatore	Merkatora
+Azimutale	Azimutālā
+Aggiornamento	Atjaunināšana
+Banda	Josla
+Tutte	Visas
+Spot degli ultimi	Pēdējo spoti
+Aggiorna ora	Atjaunināt tagad
+Vista intera	Pilns skats
+Impostazioni	Iestatījumi
+Livelli della mappa	Kartes slāņi
+Statistiche (in alto a destra)	Statistika (augšā labajā pusē)
+Chi mi sente (spot)	Kas mani dzird (spoti)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Stacijas, kas uztver jūsu signālu: burbulis ar SNR, zila mala
+Chi sento io (spot)	Ko es dzirdu (spoti)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Stacijas, ko jūs uztverat (PSKReporter, jūsu RBN skimmers): violeta mala
+Le mie decodifiche (UDP)	Mani dekodējumi (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekodējumi caur UDP: ovāls mākonis
+Nominativo nei fumetti	Izsaukuma signāls burbuļos
+Percorsi (cerchio massimo)	Ceļi (lielais loks)
+Griglia Maidenhead	Maidenhead režģis
+Greyline (giorno/notte)	Greyline (diena/nakts)
+Propagazione KC2G	KC2G izplatīšanās
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) vai foF2 līknes un jonozonžu vērtības
+Aurora NOAA (OVATION)	NOAA polārblāzma (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	NOAA SWPC polārblāzmas varbūtība, pārzīmēta Merkatora un azimutālajā projekcijā
+Quadrati (LoTW + QLog)	Kvadrāti (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Oranžs = strādāts, zaļš = LoTW, zils = QSL, pelēks = apstiprināts visās joslās 80-10 m (izņemot 60 m)
+Solo confermati	Tikai apstiprinātie
+Solo EME (PROP__MODE)	Tikai EME (PROP__MODE)
+Scarica da LoTW…	Lejupielādēt no LoTW…
+Apri ADIF…	Atvērt ADIF…
+QSO del log QLog	QLog žurnāla QSO
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Nolasa qlog.db (tikai lasāma kopija): zaļi kvadrātiņi = LoTW, zili = QSL, oranži = strādāts
+qlog.db: posizione standard di QLog	qlog.db: QLog standarta atrašanās vieta
+Fonti degli spot	Spotu avoti
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, plus pēdējās stundas vēsture caur HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net porti 7000 (CW/RTTY) un 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (telnet klasteris)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter spoti klastera formā
+DXMAPS (2° cluster)	DXMAPS (2. klasteris)
+Rete skimmer	Skimmeru tīkls
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Sūta set/skimmer (vai set/noskimmer) otrajam klasterim
+Decodifiche UDP (WSJT-X/MSHV)	UDP dekodējumi (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	UDP ports un pārsūtīšana Iestatījumos
+Tema	Tēma
+Chiaro (YA-NEC)	Gaišā (YA-NEC)
+Notte	Nakts
+YA-PROP — impostazioni	YA-PROP — iestatījumi
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	UDP retranslācija: pārsūta paketes un nosūta atpakaļ atbildes
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	neobligāti: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	UDP dekodējumi (WSJT-X protokols: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Uztveršana: klausīties uz
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Multiraides adresei (piem., 224.0.0.1) YA-PROP pievienojas grupai; ar 127.0.0.1 ports nedrīkst būt tāds pats kā citai klausošai programmai.
+Ritrasmissione: verso	Pārsūtīšana: uz
+Altre destinazioni	Citi galamērķi
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Galvenais galamērķis parasti ir QLog; citos varat pievienot host:port, atdalot ar komatiem (GridTracker, JTAlert). Paketes iziet nemainītas, ieskaitot reģistrētos QSO, tāpēc QLog pats reģistrē QSO; atbildes (dubultklikšķis, izcēlumi) atgriežas digitālajā programmā. QLog iestatiet kā WSJT-X portu to pašu pārsūtīšanas portu.
+Log di QLog	QLog žurnāls
+Sfoglia…	Pārlūkot…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Tukšs = QLog standarta atrašanās vieta (%LOCALAPPDATA%\hamradio\QLog\qlog.db). QLog fails nekad netiek mainīts: tiek nolasīta kopija.
+Aggiornamento automatico	Automātiska atjaunināšana
+Controlla adesso	Pārbaudīt tagad
+Lingua	Valoda
+La nuova lingua vale dal prossimo avvio del programma.	Jaunā valoda ir spēkā no nākamās programmas palaišanas.
+Salva	Saglabāt
+Annulla	Atcelt
+Scarica da LoTW	Lejupielādēt no LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Atcerēties lietotājvārdu (parole nekad netiek saglabāta)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Tiek lejupielādēti visi uz LoTW augšupielādētie QSO ar apstiprinājumu informāciju (korespondenta lokators). Lieliem žurnāliem LoTW var vajadzēt dažas minūtes.
+Nome utente LoTW	LoTW lietotājvārds
+Password LoTW	LoTW parole
+Solo nominativo (facoltativo)	Tikai izsaukuma signāls (neobligāti)
+Scarica	Lejupielādēt
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Izsaukuma signāla spoti, LoTW, QLog un UDP dekodējumi slāņainā kartē
+Contatti	Kontakti
+Sostieni il progetto: ko-fi.com/ic8tem	Atbalstiet projektu: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Pateicības (credits)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Dati paliek blakus programmai (YA-PROP.ini, CALL3.TXT, mape Dati): nekas AppData. LoTW parole nekad netiek saglabāta.
+Chiudi	Aizvērt
+YA-PROP — avvio	YA-PROP — palaišana
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spoti, LoTW, QLog un dekodējumi kartē — Costantino IC8TEM
+Nominativo	Izsaukuma signāls
+Locatore (6 caratteri)	Lokators (6 rakstzīmes)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Lokators ir azimutālās kartes centrs, un ar to aprēķina katra spota attālumu un azimutu.
+Avvia	Sākt
+Esci	Iziet
+Stazioni che tu ricevi: bordo viola	Stacijas, ko jūs uztverat: violeta mala
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekodējumi caur UDP: ovāls mākonis
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: MUF(3000) vai foF2 līknes
+Solo EME (PROP_MODE)	Tikai EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Nolasa qlog.db (tikai lasāma kopija)
+Ricezione su	Uztveršana uz
+Ritrasmetti a	Pārsūtīt uz
+Altre (facolt.)	Citi (neobl.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Galvenais galamērķis parasti ir QLog; citos host:port, atdalot ar komatiem (GridTracker, JTAlert). Iziet arī reģistrētie QSO, tāpēc QLog pats reģistrē QSO; atbildes atgriežas digitālajā programmā. QLog iestatiet kā WSJT-X portu pārsūtīšanas portu.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Tukšs = QLog standarta atrašanās vieta (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Tiek nolasīta kopija: QLog fails nekad netiek mainīts.
+Nome utente LoTW:	LoTW lietotājvārds:
+Password LoTW:	LoTW parole:
+Solo nominativo (facoltativo):	Tikai izsaukuma signāls (neobligāti):
+Mi sentono	Dzird mani
+Sento io	Dzirdu
+Mie decodifiche (UDP)	Mani dekodējumi (UDP)
+mi sentono	dzird mani
+sento io	dzirdu
+mie decodifiche (UDP)	mani dekodējumi (UDP)
+lavorato	strādāts
+tutte 80-10 m	visas 80-10 m
+non ancora controllato	vēl nav pārbaudīts
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT plūsma (mqtt.pskreporter.info) un HTTP saskarne
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klasteris DM4X (dm4x.ddns.net:8500): PSKReporter spoti klastera formā
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: otrais klasteris ar skimmeru tīklu (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 izplatīšanās kartes (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: polārblāzmas ovāla modelis OVATION Prime
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): apstiprinājumu ADIF pārskats
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: datubāzes qlog.db struktūra
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	WSJT-X UDP protokols (K1JT un WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ EME CALL3, JTDX grid_data.bin, MSHV-IC8TEM un LIVETROPOVHF datubāzes
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: lokatoru meklēšana pēc izsaukuma signāla (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC prefiksi un valstis
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: krasta līnijas un robežas (publiskais īpašums)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kods ņemts no LIVETROPOVHF un LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: fails nav atrasts
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	šai Windows versijai trūkst Microsoft Access draivera (Access Database Engine)
+i database Access si leggono solo su Windows	Access datubāzes var lasīt tikai Windows vidē
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	trūkst Microsoft Access 64 bitu draivera (Microsoft Access Database Engine)
+: tabella del log non trovata	: žurnāla tabula nav atrasta
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: ievadi adresi, API atslēgu un stacijas numuru
+QRZ: manca la chiave API del logbook	QRZ: trūkst žurnāla API atslēgas
+risposta non valida	nederīga atbilde
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	QSO sūtīšana ir ieslēgta, bet bez galamērķa (DestinationIPs tukšs)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	sūta XML uz portu {0}, kur YA-PROP klausās ar WSJT-X protokolu
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	sūta XML uz QLog WSJT-X portu ({0}): QLog nelasa N1MM XML
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	sūta XML uz QLog ADIF uztvērēju ({0}): tur QLog gaida ADIF, nevis N1MM XML
+nessun programma ascolta sulla porta {0}	neviena programma neklausās portā {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	YA-PROP tu izvēlējies izslēgt otro sūtīšanu
+manda i QSO a 	sūta QSO uz 
+invio dei QSO spento	QSO sūtīšana izslēgta
+ (YA-PROP non lo tocca)	 (YA-PROP to neaiztiek)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: ir atvērts, aizver to un mēģini vēlreiz (aizverot tas pārrakstītu .ini failu)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: QSO sūtīšana izslēgta (kopija: {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: nepareizie galamērķi noņemti
+ e spento l'invio	 un sūtīšana izslēgta
+ (copia in {0})	 (kopija: {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — lai to izlabotu, Iestatījumos otrajam UDP izvēlies „izslēgt“ vai „sūtīt uz“
+non leggibile: 	nelasāms: 
+ — 2° server UDP (ADIF)	 — 2. UDP serveris (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	QSO sūtīšana izslēgta (YA-PROP to neaiztiek)
+Verifica	Pārbaude
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	neviena programma nav atrasta (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — ADIF sūtīšana „N1MM“
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	sūta ADIF uz portu {0}, kur YA-PROP klausās ar WSJT-X protokolu: izmanto citu portu
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	sūta ADIF uz QLog WSJT-X portu ({0}): tur QLog gaida WSJT-X protokolu, nevis ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	sūta ADIF uz QLog ({0}), lai gan QLog jau saņem QSO caur YA-PROP pārsūtīšanu: dubultu QSO risks
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	neviena programma neklausās portā {0} (žurnāls aizvērts vai nepareizs ports)
+in YA-PROP hai scelto di mandarla a {0}:{1}	YA-PROP tu izvēlējies to sūtīt uz {0}:{1}
+in YA-PROP hai scelto di spegnerla	YA-PROP tu izvēlējies to izslēgt
+ADIF a {0}:{1}	ADIF uz {0}:{1}
+spenta	izslēgta
+ (YA-PROP non la tocca)	 (YA-PROP to neaiztiek)
+: è aperto, chiudilo e riprova	: ir atvērts, aizver to un mēģini vēlreiz
+: ADIF verso {0}:{1}	: ADIF uz {0}:{1}
+: UDP secondaria spenta	: otrais UDP izslēgts
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — lai to izlabotu, Iestatījumos izvēlies otrā UDP galamērķi (pašlaik: tikai brīdinājumi)
+manda a {0} invece di {1}	sūta uz {0}, nevis {1}
+porta {0} invece di {1}	ports {0}, nevis {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	„Pieņemt UDP pieprasījumus“ izslēgts (QLog un citu atbildes tiek ignorētas)
+{0} altre configurazioni con un'altra porta	{0} citas konfigurācijas ar citu portu
+manda a {0}, richieste UDP accettate	sūta uz {0}, UDP pieprasījumi tiek pieņemti
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: ir atvērts, aizver to un mēģini vēlreiz (aizverot tas pārrakstītu savus iestatījumus)
+{0}: corretto (copia in {1})	{0}: izlabots (kopija: {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	„Enable Decoded Text“ izslēgts (YA-PROP neredz dekodējumus)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	„Enable Logged QSO“ izslēgts (QSO nenonāk līdz QLog)
+manda a {0} decodifiche e QSO	sūta dekodējumus un QSO uz {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: ir atvērts, aizver to un mēģini vēlreiz (aizverot tas pārrakstītu savus iestatījumus)
+invio UDP dei QSO spento	QSO UDP sūtīšana izslēgta
+manda i QSO a {0}	sūta QSO uz {0}
+server UDP primario spento	galvenais UDP serveris izslēgts
+"Accetta richieste UDP" spento	„Pieņemt UDP pieprasījumus“ izslēgts
+Aurora: è aperta, chiudila e riprova	Aurora: ir atvērta, aizver to un mēģini vēlreiz
+Aurora: corretta (copia in {0})	Aurora: izlabota (kopija: {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	YA-PROP UDP pārsūtīšana ir izslēgta: ieslēdz to Iestatījumos, citādi līdz QLog nekas nenonāk
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	klausās portā {0}, tajā pašā, kur YA-PROP: abas programmas zog viena otras paketes
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	klausās portā {0}, bet YA-PROP pārsūta uz {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	klausās portā {0}, uz kurieni YA-PROP pārsūta
+QLog: è aperto, chiudilo e riprova	QLog: ir atvērts, aizver to un mēģini vēlreiz
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: tagad klausās portā {0} (kopija: {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — ieslēdz arī YA-PROP UDP pārsūtīšanu
+Porta	Ports
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	kāds klausās pārsūtīšanas portā (parasti QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	neviena programma neklausās pārsūtīšanas portā: atver QLog vai pārbaudi tā portu
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	UDP ports {0} jau aizņemts (varbūt QLog vai GridTracker): pārliec šo programmu uz citu portu, piem. 2238, un pievieno to pārsūtīšanām
+l'inoltro non può puntare alla porta d'ascolto 	pārsūtīšana nedrīkst norādīt uz klausīšanās portu 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Startējot pārbaudīt citu programmu UDP iestatījumus
+Verifica UDP…	UDP pārbaude…
+non toccarla, solo avvisi	neaiztikt, tikai brīdinājumi
+mandala a	sūtīt uz
+spegnila	izslēgt
+UDP secondaria (ADIF)	Otrais UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Nes tikai QSO ADIF uz citu žurnālu (Log4OM, N1MM, HRD…). Pēc noklusējuma YA-PROP to neaiztiek un norāda tikai uz maldinošām izvēlēm.
+Altri log di stazione	Citi stacijas žurnāli
+Aggiungi file…	Pievienot failu…
+Log di stazione	Stacijas žurnāli
+Trova i log sul computer	Meklēt žurnālus datorā
+Nessun log trovato nelle cartelle abituali.	Ierastajās mapēs neviens žurnāls nav atrasts.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Viens rindā (# = izslēgts): ADIF, Cabrillo, SQLite vai Access faili, vai mysql:, wavelog:, qrz:. Faili tiek pārlasīti, kad mainās, tiešsaistes žurnāli ik pēc 30 minūtēm. Citu programmu faili nekad netiek mainīti.
+Porta della UDP secondaria non valida.	Nederīgs otrā UDP ports.
+YA-PROP — verifica UDP	YA-PROP — UDP pārbaude
+YA-PROP ascolta su {0}:{1}	YA-PROP klausās {0}:{1}
+ e ritrasmette a {0}:{1}	 un pārsūta uz {0}:{1}
+ (rimbalzo UDP spento)	 (UDP pārsūtīšana izslēgta)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	„Labot“ ieraksta šīs vērtības aizvērtajās programmās pēc to iestatījumu kopēšanas mapē Dati\copie-impostazioni. Atvērtās programmas vispirms jāaizver: aizverot tās pārraksta savus iestatījumus.
+Controllo in corso…	Pārbauda…
+aperto	atvērts
+QSO dei log (QLog e altri)	Žurnālu QSO (QLog un citi)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Lasa qlog.db un citus Iestatījumos izvēlētos žurnālus (tikai lasāmas kopijas): zaļi lauki = LoTW, zili = QSL, oranži = strādāts
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Lasa qlog.db un citus Iestatījumos izvēlētos žurnālus (tikai lasāmas kopijas)
+Quadrati (LoTW + log)	Lauki (LoTW + žurnāli)
+Correggi	Labot
+Ricontrolla	Pārbaudīt vēlreiz
+Log (ADIF, Cabrillo, SQLite, Access)	Žurnāls (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: ir atvērts, aizver to un mēģini vēlreiz
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: tagad klausās portā {0} (kopija: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Pēc 1 stundas šeit noriet saule ({0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Šeit saule uzlēca pirms 1 stundas ({0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminators: šeit saule tagad lec vai noriet
+quadrato nuovo {0}	jauns lauks {0}
+doppio clic: chiama la stazione	dubultklikšķis: izsaukt staciju
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	nav pievienota neviena digitālā programma caur UDP (WSJT-X, JTDX vai MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: pieprasījums izsaukt {1} nosūtīts
+invio UDP non riuscito	UDP sūtīšana neizdevās
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP klausīšanās ir izslēgta: ieslēdz to Iestatījumos
+Clic sul fumetto: traiettoria SP e LP	Klikšķis uz burbuļa: ceļš SP un LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (īsais ceļš) uz {0}: azimuts {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (garais ceļš) uz {0}: azimuts {1:0}°, {2:N0} km
+manuale	manuāli
+manuale, indici in rete non raggiungibili	manuāli, tiešsaistes indeksi nav pieejami
+Calcolo della previsione…	Aprēķina prognozi…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Noklikšķini uz burbuļa kartē (vai ieraksti lokatoru augšā), lai iegūtu prognozi līdz šai stacijai.
+Errore nella previsione: 	Kļūda prognozē: 
+lui trasmette, io ricevo	viņš raida, es uztveru
+io trasmetto, lui riceve	es raidu, viņš uztver
+via lunga (LP)	garais ceļš (LP)
+via corta (SP)	īsais ceļš (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimuts {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	atjaunina…
+isotropa	izotropa
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Mēnesis {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, vajadzīgais SNR {6} dB (2500 Hz)   ·   troksnis {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} un ceļš augstos magnētiskos platuma grādos (līdz {1:0}°): modelis neredz vētru, prognoze ir optimistiska.
+Migliore	Labākā
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: uzticamība {2:0}%, SNR {3} dB 2500 Hz joslā (10%-90%: {4}…{5}), MUFday {6:0.00}, režīms {7}, pacēluma leņķis {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · koriģēts par {0} dB ar pēdējās stundas spotiem
+Spot 60 min	Spoti 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spoti pēdējā stundā ({2} ar WSJT SNR), {3} ceļos, kurus modelis uzskatīja par slēgtiem (uzticamība zem 10%). Dzirdēts mīnus prognozēts: {4} dB; korekcija pašreizējai stundai: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP dzinējs (DVOACAP C# ports, VE3NEA): pašreizējā mēneša mediāna ar norādīto SSN. Krāsa = uzticamība, skaitlis = SNR mediāna.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozē Es, izkliedi, polārblāzmu, TEP vai greyline pastiprinājumu; neredz pašreizējās vētras un uzliesmojumus. Rāmis = stundas labākā josla.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Pēdējās stundas spoti (kas mani dzird, ko es dzirdu) koriģē stundas ap tagadni: zils/sarkans punkts = koriģēts uz augšu/leju. "!" = spoti ceļos, kas uzskatīti par slēgtiem.
+file d'antenna troppo corto	antenas fails ir pārāk īss
+tabella d'antenna incompleta	antenas tabula ir nepilnīga
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	antenas tips {0} netiek atbalstīts (tikai 11, 13 un 14)
+Mappa	Karte
+Propagazione (sperimentale)	Izplatīšanās (eksperimentāla)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Stacijas lokators; tukšs = kartē noklikšķinātā stacija
+Via corta (SP)	Īsais ceļš (SP)
+Via lunga (LP)	Garais ceļš (LP)
+SNR richiesto (dB)	Vajadzīgais SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz joslā, kā WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automātiski (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manuāls SSN (izmanto arī tad, ja tiešsaistes indeksi nav pieejami)
+Correggi con gli spot	Koriģēt ar spotiem
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Salīdzina prognozi ar pēdējās stundas spotiem un koriģē stundas ap tagadni
+Mia antenna	Mana antena
+File VOACAP…	VOACAP fails…
+Rotativa (punta la stazione)	Grozāma (vērsta uz staciju)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Tikai 13. tipa failiem (pastiprinājums pēc azimuta): izslēgts = derīgs blakus norādītais fiksētais virziens
+direzione fissa (°)	fiksēts virziens (°)
+isotropa (0 dBi)	izotropa (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP antenas fails (tips 11, 13 vai 14)
+Industriale	Rūpnieciska
+Residenziale	Dzīvojamā
+Rurale	Lauku
+Isolato	Nomaļa
+Verso	Uz
+locatore	lokators
+Io trasmetto	Es raidu
+Io ricevo	Es uztveru
+Modo	Režīms
+Potenza (W)	Jauda (W)
+Rumore	Troksnis
+Manuale	Manuāli
+Isotropa	Izotropa
+Ricalcola	Pārrēķināt
+⚠ terreno non disponibile ({0})	⚠ reljefs nav pieejams ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} {1:0} m augstumā virs reālā reljefa (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Reljefs stacijas virzienā: pamats {0:0} m v.j.l., horizonts {1:0.0}°   ·   pirmā daiva: {2}
+ · mia antenna {0} dBi a quell'angolo	 · mana antena {0} dBi šajā leņķī
+mare (nessuna mattonella)	jūra (nav flīzes)
+Terreno reale (HFTA, Copernicus GLO-30)	Reālais reljefs (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Starojuma leņķi no reālās atrašanās vietas: YA-NEC reljefa aprēķins (kā HFTA) uz Copernicus GLO-30 profila stacijas virzienā; aizstāj VOACAP failu
+altezza sul suolo (m)	augstums virs zemes (m)
+locatore preciso dell'antenna	precīzs antenas lokators
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 vai 10 rakstzīmju lokators (piem. JN70CN83CL): reljefa profils sākas šeit; tukšs = stacijas lokators
+Esporta per voacapl…	Eksportēt priekš voacapl…
+Prima scegli una stazione o scrivi un locatore.	Vispirms izvēlies staciju vai ieraksti lokatoru.
+Esporta il file d'ingresso per voacapl / VOACAP	Eksportēt ievades failu priekš voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Saglabāts {0} (voacapl: uz itshfbc/run, tad voacapl ~/itshfbc) un {1} (VOACAP priekš Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Nokopē antenas failu uz itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Reālais reljefs netiek nodots VOACAP: tur antena ir izotropa.
+Dipolo	Dipols
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Izmērs {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Saskarnes un kartes tekstu izmērs, no 80 līdz 150 %. Tiek saglabāts YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versija {0} lejupielādēta un pārbaudīta (derīgs paraksts): gatava instalēšanai
+il setup scaricato è cambiato: scartato	lejupielādētais instalētājs ir mainījies: atmests
+installazione avviata: {0}	instalēšana sākta: {0}
+il setup non è partito: {0}	instalētājs nepalaidās: {0}
+Installa adesso	Instalēt tagad
+Più tardi	Vēlāk
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	YA-PROP versija {0} ir gatava (instalētājs lejupielādēts un pārbaudīts ar parakstu).\nAizvērt YA-PROP un instalēt tagad? Iestatījumi un dati saglabājas.
+file VOACAP	VOACAP fails
+{0} a terra	{0} uz zemes
+{0} a {1:0} m	{0} {1:0} m augstumā
+sul terreno vero (HFTA, Copernicus GLO-30)	uz reālā reljefa (HFTA, Copernicus GLO-30)
+le verticali	vertikālās
+su {0}	uz {0}
+Primo lobo della mia antenna verso la stazione: {0}	Manas antenas pirmā vēzīte stacijas virzienā: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Augstums virs zemes: centram (dipols, Yagi, Moxon, cilpa), virsotnei (apgrieztā V) vai pamatam (vertikālās, 0 = uz zemes ar radiāļiem)
+Per banda…	Pa joslām…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Virziena antenām: ja izslēgts, ir spēkā blakus ierakstītais fiksētais virziens
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Starojuma leņķi no reālās atrašanās vietas: YA-NEC reljefa aprēķins (HFTA stilā) pēc Copernicus GLO-30 profila stacijas virzienā, horizontālajām antenām
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopējiet {0} (mana antena uz šo staciju, tips 14) uz itshfbc/antennas/user.
+nessun file scelto	nav izvēlēts fails
+antenne per banda	antenas pa joslām
+Antenne per banda	Antenas pa joslām
+come la mia antenna	kā mana antena
+Tutte come la mia antenna	Visas kā mana antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Katra antena tiek uzskatīta par noskaņotu savā joslā. VOACAP fails ir tas, kas izvēlēts ar „VOACAP fails…”; grunts, virziens un reālais reljefs attiecas uz visām.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Gatavas antenas, aprēķinātas virs izvēlētās grunts (vai reālā reljefa), VOACAP antenas fails vai izotropa. Yagi antenas izmanto savstarpējo pretestību strāvas; Moxon, quad un delta ir vienkāršoti modeļi.
+altezza (m)	augstums (m)
+V invertita	Apgrieztā V
+Verticale λ/4	Vertikālā λ/4
+Verticale 5/8 λ	Vertikālā 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP fails
+Mare	Jūra
+Suolo buono	Laba grunts
+Suolo medio	Vidēja grunts
+Suolo scarso	Slikta grunts
+ultimo dato {0}	pēdējie dati {0}
+Copertura VOACAP: calcolo in corso…	VOACAP pārklājums: aprēķina…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP pārklājums {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: prognozētais SNR, kur sasniedz {5} dB
+antenna di VOACAP	VOACAP antena
+antenna di VOACAP non scelta	VOACAP antena nav izvēlēta
+Previsti aperti	Prognozēti atvērti
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Modelis uzskatīja atvērtus {0} no {1} spotiem ({2:0}%); vidējā absolūtā kļūda {3:0.0} dB. Katru stundu skaitļi nonāk Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	izstrādes versija: automātiskā pārbaude izslēgta (var pārbaudīt manuāli)
+controllo non riuscito: {0}	pārbaude neizdevās: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub neatbild ({0}): mēģinu vēlreiz {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Uzreiz atver no jauna savienojumus ar PSKReporter, RBN un klasteriem (tie paši mēģina ik pēc 5 sekundēm)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP pārklājums (augšā izvēlētā josla, pašreizējā stunda)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP prognozētais SNR no manas stacijas uz visu pasauli (vai uz mani, ja cilnē Izplatīšanās uztveru es), ar cilnes Izplatīšanās iestatījumiem: režīms, jauda, antena, troksnis. Krāsas kā burbuļiem; bez krāsas, kur nepieciešamo SNR nesasniedz. Josla: augšā izvēlētā (20 m, ja visas).
+Antenne di VOACAP…	VOACAP antenas…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antenas, kas nāk ar VOACAP (itshfbc/antennas mapes default un samples): CCIR aizkari, rombi, log-periodiskās, vertikālās, dipoli, Yagi… aprēķinātas ar voacapl rutīnām katram MHz no 2 līdz 30
+scegli l'antenna di VOACAP	izvēlieties VOACAP antenu
+Antenna di VOACAP	VOACAP antena
+Riconnetti	Savienot vēlreiz

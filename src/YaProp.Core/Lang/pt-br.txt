@@ -1,0 +1,450 @@
+# YA-PROP — pt-br — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-PROP — aggiornamento	YA-PROP — atualização
+Apri file ADIF del log	Abrir o arquivo ADIF do log
+È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Foi instalada a versão {0} do YA-PROP.\nEntra em funcionamento na próxima inicialização do programa.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   próxima atualização em {1}
+Database di QLog (qlog.db)	Base de dados do QLog (qlog.db)
+Porta UDP non valida.	Porta UDP inválida.
+Indirizzo d'ascolto non valido.	Endereço de escuta inválido.
+Porta di ritrasmissione non valida.	Porta de retransmissão inválida.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	A porta de retransmissão deve ser diferente da de recepção.
+Inserisci nome utente e password di LoTW.	Digite o nome de usuário e a senha do LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Atualização automática pelo GitHub (a cada {0} minutos)
+Stato: {0}	Estado: {0}
+Ritrasmissione: {0}	Retransmissão: {0}
+Errore di collegamento: {0}	Erro de conexão: {0}
+Nominativo non valido.	Indicativo inválido.
+Il locatore deve avere 6 caratteri, es. JN70cn.	O locator deve ter 6 caracteres, p. ex. JN70cn.
+Opacità	Opacidade
+Banda scelta in alto	Banda escolhida em cima
+Tutte le bande	Todas as bandas
+UHF e oltre	UHF e acima
+Tutti i file	Todos os arquivos
+nessuna stazione	nenhuma estação
+Fonti:	Fontes:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	nenhum QSO (baixe do LoTW, abra um ADIF ou ative o QLog)
+confermato su tutte le bande 80-10 m	confirmado em todas as bandas 80-10 m
+confermato LoTW	confirmado no LoTW
+confermato con QSL	confirmado com QSL
+lavorato, non confermato	trabalhado, não confirmado
+posizione del paese (cty.dat)	posição do país (cty.dat)
+Mi sente	Me ouve
+Sento	Ouço
+posizione da CALL3.TXT	posição do CALL3.TXT
+Mia decodifica	Minha decodificação
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB acima do ruído)
+{0} stazioni · {1} quadrati · {2} paesi	{0} estações · {1} quadrículas · {2} países
+più lontana: {0} {1:N0} km	a mais distante: {0} {1:N0} km
+migliore: {0} {1}	a melhor: {0} {1}
+Statistiche · {0} · ultimi {1}	Estatísticas · {0} · últimos {1}
+Quadrati · {0}	Quadrículas · {0}
+lavorati {0} · confermati {1} ({2:0}%)	trabalhadas {0} · confirmadas {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · só QSL {1} · não confirmadas {2}
+confermati su tutte le bande 80-10 m: {0}	confirmadas em todas as bandas 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Atualizado {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	Ionossonda KC2G {0}: {1} {2:0.0} MHz (fiabilidade {3:0.00})
+spento durante le prove automatiche	desligado durante os testes automáticos
+spento nelle Impostazioni	desligado nas Configurações
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	desligado: a pasta do programa não permite escrita (atualizar manualmente)
+gestito da un'altra finestra di YA-PROP già aperta	gerido por outra janela do YA-PROP já aberta
+pacchetto troppo grande, non si scarica	pacote grande demais, não é baixado
+pacchetto tar.gz non gestito su questa piattaforma	pacote tar.gz não suportado nesta plataforma
+nessuna versione pubblicata su {0}	nenhuma versão publicada em {0}
+versione pubblicata non leggibile: {0}	versão publicada ilegível: {0}
+hai già l'ultima versione ({0})	você já tem a última versão ({0})
+aggiornato: l'ultima versione è la {0} ({1})	atualizado: a última versão é a {0} ({1})
+versione {0} disponibile su {1}	versão {0} disponível em {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	versão {0} publicada, mas sem o pacote {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	versão {0}: faltam a impressão digital ou a assinatura do pacote, não é instalada
+scarico la versione {0} ({1})	baixando a versão {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	versão {0}: impressão digital SHA-256 diferente, pacote rejeitado
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	versão {0}: ASSINATURA INVÁLIDA, pacote rejeitado
+controllo non riuscito: {0} (riprovo fra {1} minuti)	falha na verificação: {0} (nova tentativa em {1} minutos)
+aggiornato da {0} a {1} il {2}	atualizado de {0} para {1} em {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-PROP	versão {0} instalada: entra em funcionamento na próxima inicialização do YA-PROP
+installazione della {0} non riuscita, rimessa la {1}: {2}	instalação da {0} falhada, reposta a {1}: {2}
+LoTW (copia salvata)	LoTW (cópia salva)
+Collegamento a LoTW in corso…	Conectando ao LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	O LoTW recusou o acesso: verifique o nome de usuário e a senha.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Resposta inesperada do LoTW (não é um arquivo ADIF). Tente mais tarde.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	O arquivo recebido do LoTW parece incompleto. Tente novamente.
+{0}: {1} QSO letti, {2} in totale	{0}: {1} QSO lidos, {2} no total
+Ricezione dati da LoTW: {0:N0} kB…	A receber dados do LoTW: {0:N0} kB…
+tutte le bande	todas as bandas
+{0} mi sentono · {1} sento · {2} decodifiche	{0} me ouvem · {1} ouço · {2} decodificações
+G7VRD in coda {0}	G7VRD em fila {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} encaminhamento {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} curvas, {2} ionossondas
+Aurora NOAA: previsione {0}	Aurora NOAA: previsão {0}
+Proiezione	Projeção
+Mercatore	Mercator
+Azimutale	Azimutal
+Aggiornamento	Atualização
+Banda	Banda
+Tutte	Todas
+Spot degli ultimi	Spots dos últimos
+Aggiorna ora	Atualizar agora
+Vista intera	Vista inteira
+Impostazioni	Configurações
+Livelli della mappa	Camadas do mapa
+Statistiche (in alto a destra)	Estatísticas (em cima à direita)
+Chi mi sente (spot)	Quem me ouve (spots)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Estações que recebem seu sinal: balão com o SNR, contorno azul
+Chi sento io (spot)	Quem eu ouço (spots)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Estações que você recebe (PSKReporter, seu skimmer RBN): contorno violeta
+Le mie decodifiche (UDP)	Minhas decodificações (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Decodificações do WSJT-X/JTDX/MSHV recebidas por UDP: nuvem oval
+Nominativo nei fumetti	Indicativo nos balões
+Percorsi (cerchio massimo)	Percursos (círculo máximo)
+Griglia Maidenhead	Grade Maidenhead
+Greyline (giorno/notte)	Greyline (dia/noite)
+Propagazione KC2G	Propagação KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: curvas da MUF(3000) ou da foF2 e valores das ionossondas
+Aurora NOAA (OVATION)	Aurora NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Probabilidade de aurora do NOAA SWPC, redesenhada em Mercator e em azimutal
+Quadrati (LoTW + QLog)	Quadrículas (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Laranja = trabalhada, verde = LoTW, azul = QSL, cinza = confirmada em todas as bandas 80-10 m (excluídos os 60 m)
+Solo confermati	Só confirmadas
+Solo EME (PROP__MODE)	Só EME (PROP__MODE)
+Scarica da LoTW…	Baixar do LoTW…
+Apri ADIF…	Abrir ADIF…
+QSO del log QLog	QSO do log do QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Lê o qlog.db (cópia só de leitura): quadradinhos verdes = LoTW, azuis = QSL, laranja = trabalhado
+qlog.db: posizione standard di QLog	qlog.db: localização padrão do QLog
+Fonti degli spot	Fontes dos spots
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info, mais o histórico da última hora por HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net portas 7000 (CW/RTTY) e 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (cluster telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spots do PSKReporter em forma de cluster
+DXMAPS (2° cluster)	DXMAPS (2.º cluster)
+Rete skimmer	Rede skimmer
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Envia set/skimmer (ou set/noskimmer) ao segundo cluster
+Decodifiche UDP (WSJT-X/MSHV)	Decodificações UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	Porta UDP e encaminhamento nas Configurações
+Tema	Tema
+Chiaro (YA-NEC)	Claro (YA-NEC)
+Notte	Noite
+YA-PROP — impostazioni	YA-PROP — configurações
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	Rebote UDP: encaminha os pacotes e devolve as respostas
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	opcionais: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Decodificações UDP (protocolo WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Recepção: escuta em
+Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Com um endereço multicast (p. ex. 224.0.0.1) o YA-PROP se junta ao grupo; com 127.0.0.1 a porta não pode ser a mesma de outro programa escutando.
+Ritrasmissione: verso	Retransmissão: para
+Altre destinazioni	Outros destinos
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	O destino principal é normalmente o QLog; nos outros você pode adicionar host:porta separados por vírgulas (GridTracker, JTAlert). Os pacotes passam idênticos, QSO registrados incluídos, por isso o QLog registra o QSO sozinho; as respostas (duplo clique, realces) voltam ao programa digital. No QLog coloque como porta WSJT-X a mesma porta de retransmissão.
+Log di QLog	Log do QLog
+Sfoglia…	Procurar…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Vazio = localização padrão do QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). O arquivo do QLog nunca é alterado: é lida uma cópia.
+Aggiornamento automatico	Atualização automática
+Controlla adesso	Verificar agora
+Lingua	Idioma
+La nuova lingua vale dal prossimo avvio del programma.	O novo idioma vale a partir da próxima inicialização do programa.
+Salva	Salvar
+Annulla	Cancelar
+Scarica da LoTW	Baixar do LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Lembrar o nome de usuário (a senha nunca é salva)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	São baixados todos os QSO enviados para o LoTW, com os detalhes das confirmações (locator do correspondente). Com logs grandes o LoTW pode demorar alguns minutos.
+Nome utente LoTW	Nome de usuário LoTW
+Password LoTW	Senha LoTW
+Solo nominativo (facoltativo)	Só indicativo (opcional)
+Scarica	Baixar
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spots de um indicativo, LoTW, QLog e decodificações UDP num mapa por camadas
+Contatti	Contatos
+Sostieni il progetto: ko-fi.com/ic8tem	Apoie o projeto: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Agradecimentos (créditos)
+I dati restano accanto al programma (YA-PROP.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Os dados ficam junto ao programa (YA-PROP.ini, CALL3.TXT, pasta Dati): nada em AppData. A senha do LoTW nunca é salva.
+Chiudi	Fechar
+YA-PROP — avvio	YA-PROP — inicialização
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spots, LoTW, QLog e decodificações no mapa — de Costantino IC8TEM
+Nominativo	Indicativo
+Locatore (6 caratteri)	Locator (6 caracteres)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	O locator é o centro do mapa azimutal e serve para calcular a distância e o azimute de cada spot.
+Avvia	Iniciar
+Esci	Sair
+Stazioni che tu ricevi: bordo viola	Estações que você recebe: contorno violeta
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Decodificações do WSJT-X/JTDX/MSHV por UDP: nuvem oval
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: curvas da MUF(3000) ou da foF2
+Solo EME (PROP_MODE)	Só EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Lê o qlog.db (cópia só de leitura)
+Ricezione su	Recepção em
+Ritrasmetti a	Retransmitir para
+Altre (facolt.)	Outros (opc.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	O destino principal é normalmente o QLog; nos outros host:porta separados por vírgulas (GridTracker, JTAlert). Também passam os QSO registrados, por isso o QLog registra o QSO sozinho; as respostas voltam ao programa digital. No QLog coloque como porta WSJT-X a porta de retransmissão.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Vazio = localização padrão do QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). É lida uma cópia: o arquivo do QLog nunca é alterado.
+Nome utente LoTW:	Nome de usuário LoTW:
+Password LoTW:	Senha LoTW:
+Solo nominativo (facoltativo):	Só indicativo (opcional):
+Mi sentono	Me ouvem
+Sento io	Ouço
+Mie decodifiche (UDP)	Minhas decodificações (UDP)
+mi sentono	me ouvem
+sento io	ouço
+mie decodifiche (UDP)	minhas decodificações (UDP)
+lavorato	trabalhado
+tutte 80-10 m	todas 80-10 m
+non ancora controllato	ainda não verificado
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: fluxo MQTT (mqtt.pskreporter.info) e interface HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): spots do PSKReporter em forma de cluster
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: segundo cluster com rede skimmer (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: mapas de propagação MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: modelo OVATION Prime da oval auroral
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): relatório ADIF das confirmações
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: estrutura da base de dados qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	Protocolo UDP do WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME de W7GJ, grid_data.bin do JTDX, bases de dados do MSHV-IC8TEM e do LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: pesquisa de locators por indicativo (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefixos e países DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: costas e fronteiras (domínio público)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Código retirado do LIVETROPOVHF e do LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: arquivo não encontrado
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	falta o driver do Microsoft Access (Access Database Engine) para esta versão do Windows
+i database Access si leggono solo su Windows	bancos de dados Access só podem ser lidos no Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	falta o driver do Microsoft Access de 64 bits (Microsoft Access Database Engine)
+: tabella del log non trovata	: tabela do log não encontrada
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: digite endereço, chave de API e número da estação
+QRZ: manca la chiave API del logbook	QRZ: falta a chave de API do logbook
+risposta non valida	resposta inválida
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	envio de QSO ligado mas sem destino (DestinationIPs vazio)
+manda l'XML alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X	envia o XML para a porta {0}, onde o YA-PROP escuta com o protocolo WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	envia o XML para a porta WSJT-X do QLog ({0}): o QLog não lê o XML do N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	envia o XML para o receptor ADIF do QLog ({0}): ali o QLog espera ADIF, não o XML do N1MM
+nessun programma ascolta sulla porta {0}	nenhum programa escuta na porta {0}
+in YA-PROP hai scelto di spegnere gli invii secondari	no YA-PROP você escolheu desligar os envios secundários
+manda i QSO a 	envia os QSOs para 
+invio dei QSO spento	envio de QSOs desligado
+ (YA-PROP non lo tocca)	 (o YA-PROP não mexe)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: está aberto, feche-o e tente de novo (ao fechar ele reescreveria o arquivo .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: envio de QSOs desligado (cópia em {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: destinos errados removidos
+ e spento l'invio	 e envio desligado
+ (copia in {0})	 (cópia em {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — para corrigir, escolha em Configurações "desligar" ou "enviar para" na UDP secundária
+non leggibile: 	ilegível: 
+ — 2° server UDP (ADIF)	 — 2º servidor UDP (ADIF)
+invio dei QSO spento (YA-PROP non lo tocca)	envio de QSOs desligado (o YA-PROP não mexe)
+Verifica	Verificação
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	nenhum programa encontrado (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — envio ADIF "N1MM"
+manda l'ADIF alla porta {0}, dove ascolta YA-PROP con il protocollo WSJT-X: va su un'altra porta	envia o ADIF para a porta {0}, onde o YA-PROP escuta com o protocolo WSJT-X: use outra porta
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	envia o ADIF para a porta WSJT-X do QLog ({0}): ali o QLog espera o protocolo WSJT-X, não ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-PROP: rischio di QSO doppi	envia o ADIF para o QLog ({0}) enquanto o QLog já recebe o QSO pelo repasse do YA-PROP: risco de QSOs duplicados
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	nenhum programa escuta na porta {0} (log fechado ou porta errada)
+in YA-PROP hai scelto di mandarla a {0}:{1}	no YA-PROP você escolheu enviá-la para {0}:{1}
+in YA-PROP hai scelto di spegnerla	no YA-PROP você escolheu desligá-la
+ADIF a {0}:{1}	ADIF para {0}:{1}
+spenta	desligada
+ (YA-PROP non la tocca)	 (o YA-PROP não mexe)
+: è aperto, chiudilo e riprova	: está aberto, feche-o e tente de novo
+: ADIF verso {0}:{1}	: ADIF para {0}:{1}
+: UDP secondaria spenta	: UDP secundária desligada
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — para corrigir, escolha em Configurações o destino da UDP secundária (agora: só avisos)
+manda a {0} invece di {1}	envia para {0} em vez de {1}
+porta {0} invece di {1}	porta {0} em vez de {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	"Aceitar solicitações UDP" desligado (as respostas do QLog e dos outros são ignoradas)
+{0} altre configurazioni con un'altra porta	{0} outras configurações com outra porta
+manda a {0}, richieste UDP accettate	envia para {0}, solicitações UDP aceitas
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: está aberto, feche-o e tente de novo (ao fechar ele reescreveria as configurações)
+{0}: corretto (copia in {1})	{0}: corrigido (cópia em {1})
+"Enable Decoded Text" spento (YA-PROP non vede le decodifiche)	"Enable Decoded Text" desligado (o YA-PROP não vê as decodificações)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	"Enable Logged QSO" desligado (os QSOs não chegam ao QLog)
+manda a {0} decodifiche e QSO	envia decodificações e QSOs para {0}
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: está aberto, feche-o e tente de novo (ao fechar ele reescreveria as configurações)
+invio UDP dei QSO spento	envio UDP dos QSOs desligado
+manda i QSO a {0}	envia os QSOs para {0}
+server UDP primario spento	servidor UDP principal desligado
+"Accetta richieste UDP" spento	"Aceitar solicitações UDP" desligado
+Aurora: è aperta, chiudila e riprova	Aurora: está aberta, feche-a e tente de novo
+Aurora: corretta (copia in {0})	Aurora: corrigida (cópia em {0})
+in YA-PROP il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	no YA-PROP o repasse UDP está desligado: ligue-o em Configurações, senão nada chega ao QLog
+ascolta sulla {0}, la stessa porta di YA-PROP: i due programmi si rubano i pacchetti	escuta na {0}, a mesma porta do YA-PROP: os dois programas roubam os pacotes um do outro
+ascolta sulla {0}, ma YA-PROP ritrasmette sulla {1}	escuta na {0}, mas o YA-PROP retransmite na {1}
+ascolta sulla {0}, dove YA-PROP ritrasmette	escuta na {0}, onde o YA-PROP retransmite
+QLog: è aperto, chiudilo e riprova	QLog: está aberto, feche-o e tente de novo
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: agora escuta na {0} (cópia em {1})
+ — accendi anche il rimbalzo UDP in YA-PROP	 — ligue também o repasse UDP no YA-PROP
+Porta	Porta
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	alguém escuta na porta de retransmissão (geralmente o QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	nenhum programa escuta na porta de retransmissão: abra o QLog ou verifique a porta dele
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	porta UDP {0} já em uso (talvez pelo QLog ou GridTracker): coloque esse programa em outra porta, ex. 2238, e adicione-a aos encaminhamentos
+l'inoltro non può puntare alla porta d'ascolto 	o encaminhamento não pode apontar para a porta de escuta 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Verificar na inicialização as configurações UDP dos outros programas
+Verifica UDP…	Verificação UDP…
+non toccarla, solo avvisi	não mexer, só avisos
+mandala a	enviar para
+spegnila	desligar
+UDP secondaria (ADIF)	UDP secundária (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.	Leva só o ADIF dos QSOs para outro log (Log4OM, N1MM, HRD…). Por padrão o YA-PROP não mexe e só aponta as escolhas enganosas.
+Altri log di stazione	Outros logs da estação
+Aggiungi file…	Adicionar arquivo…
+Log di stazione	Logs da estação
+Trova i log sul computer	Procurar os logs no computador
+Nessun log trovato nelle cartelle abituali.	Nenhum log encontrado nas pastas de costume.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Um por linha (# = desligado): arquivos ADIF, Cabrillo, SQLite ou Access, ou mysql:, wavelog:, qrz:. Os arquivos são relidos quando mudam, os logs online a cada 30 minutos. Os arquivos dos outros programas nunca são alterados.
+Porta della UDP secondaria non valida.	Porta da UDP secundária inválida.
+YA-PROP — verifica UDP	YA-PROP — verificação UDP
+YA-PROP ascolta su {0}:{1}	O YA-PROP escuta em {0}:{1}
+ e ritrasmette a {0}:{1}	 e retransmite para {0}:{1}
+ (rimbalzo UDP spento)	 (repasse UDP desligado)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	"Corrigir" grava estes valores nos programas fechados, depois de copiar as configurações para a pasta Dati\copie-impostazioni. Os programas abertos precisam ser fechados antes: ao fechar eles reescrevem as configurações.
+Controllo in corso…	Verificando…
+aperto	aberto
+QSO dei log (QLog e altri)	QSOs dos logs (QLog e outros)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Lê o qlog.db e os outros logs escolhidos em Configurações (cópias somente leitura): quadrados verdes = LoTW, azuis = QSL, laranja = trabalhado
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Lê o qlog.db e os outros logs escolhidos em Configurações (cópias somente leitura)
+Quadrati (LoTW + log)	Quadrículas (LoTW + logs)
+Correggi	Corrigir
+Ricontrolla	Verificar de novo
+Log (ADIF, Cabrillo, SQLite, Access)	Log (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: está aberto, feche-o e tente de novo
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: agora escuta na {0} (cópia em {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Em 1 hora o sol se põe aqui (às {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Aqui o sol nasceu há 1 hora (às {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminador: aqui o sol está nascendo ou se pondo agora
+quadrato nuovo {0}	quadrícula nova {0}
+doppio clic: chiama la stazione	clique duplo: chamar a estação
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	nenhum programa digital conectado por UDP (WSJT-X, JTDX ou MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: pedido para chamar {1} enviado
+invio UDP non riuscito	envio UDP falhou
+l'ascolto UDP è spento: accendilo nelle Impostazioni	a escuta UDP está desligada: ligue-a em Configurações
+Clic sul fumetto: traiettoria SP e LP	Clique em um balão: trajeto SP e LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (caminho curto) para {0}: azimute {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (caminho longo) para {0}: azimute {1:0}°, {2:N0} km
+manuale	manual
+manuale, indici in rete non raggiungibili	manual, índices online indisponíveis
+Calcolo della previsione…	Calculando a previsão…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Clique em um balão do mapa (ou digite um locator acima) para a previsão para essa estação.
+Errore nella previsione: 	Erro na previsão: 
+lui trasmette, io ricevo	ele transmite, eu recebo
+io trasmetto, lui riceve	eu transmito, ele recebe
+via lunga (LP)	caminho longo (LP)
+via corta (SP)	caminho curto (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimute {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	atualizando…
+isotropa	isotrópica
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Mês {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR exigida {6} dB (2500 Hz)   ·   ruído {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} e trajeto em latitudes magnéticas altas (até {1:0}°): o modelo não vê a tempestade, a previsão é otimista.
+Migliore	Melhor
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: confiabilidade {2:0}%, SNR {3} dB em 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevação {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · corrigido em {0} dB com os spots da última hora
+Spot 60 min	Spots 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spots na última hora ({2} com SNR WSJT), {3} em trajetos que o modelo dava fechados (confiabilidade abaixo de 10%). Ouvido menos previsto: {4} dB; correção aplicada à hora atual: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Motor VOACAP (port em C# do DVOACAP, VE3NEA): mediana mensal do mês atual, com o SSN indicado. Cor = confiabilidade, número = SNR mediana.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Não prevê Es, scatter, aurora, TEP nem a melhora em greyline; não vê tempestades e erupções do momento. Contorno = melhor banda da hora.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Os spots da última hora (quem me ouve, quem eu ouço) corrigem as horas próximas de agora: ponto azul/vermelho = corrigido para cima/baixo. "!" = spots em trajetos dados como fechados.
+file d'antenna troppo corto	arquivo de antena muito curto
+tabella d'antenna incompleta	tabela de antena incompleta
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	tipo de antena {0} não suportado (só 11, 13 e 14)
+Mappa	Mapa
+Propagazione (sperimentale)	Propagação (experimental)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Locator da estação; vazio = a estação clicada no mapa
+Via corta (SP)	Caminho curto (SP)
+Via lunga (LP)	Caminho longo (LP)
+SNR richiesto (dB)	SNR exigida (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR em 2500 Hz, como no WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automático (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (usado também se os índices online estiverem indisponíveis)
+Correggi con gli spot	Corrigir com os spots
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Compara a previsão com os spots da última hora e corrige as horas próximas de agora
+Mia antenna	Minha antena
+File VOACAP…	Arquivo VOACAP…
+Rotativa (punta la stazione)	Rotativa (aponta para a estação)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Só para arquivos de tipo 13 (ganho por azimute): se desligada, vale a direção fixa ao lado
+direzione fissa (°)	direção fixa (°)
+isotropa (0 dBi)	isotrópica (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Arquivo de antena VOACAP (tipo 11, 13 ou 14)
+Industriale	Industrial
+Residenziale	Residencial
+Rurale	Rural
+Isolato	Isolado
+Verso	Para
+locatore	locator
+Io trasmetto	Eu transmito
+Io ricevo	Eu recebo
+Modo	Modo
+Potenza (W)	Potência (W)
+Rumore	Ruído
+Manuale	Manual
+Isotropa	Isotrópica
+Ricalcola	Recalcular
+⚠ terreno non disponibile ({0})	⚠ terreno indisponível ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} a {1:0} m sobre o terreno real (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Terreno em direção à estação: base {0:0} m de altitude, horizonte {1:0.0}°   ·   primeiro lóbulo: {2}
+ · mia antenna {0} dBi a quell'angolo	 · minha antena {0} dBi nesse ângulo
+mare (nessuna mattonella)	mar (sem bloco)
+Terreno reale (HFTA, Copernicus GLO-30)	Terreno real (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Ângulos de saída a partir da posição real: o cálculo de terreno do YA-NEC (no estilo HFTA) no perfil Copernicus GLO-30 em direção à estação; substitui o arquivo VOACAP
+altezza sul suolo (m)	altura acima do solo (m)
+locatore preciso dell'antenna	locator preciso da antena
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Locator de 8 ou 10 caracteres (ex. JN70CN83CL): o perfil do terreno começa aqui; vazio = o locator da estação
+Esporta per voacapl…	Exportar para voacapl…
+Prima scegli una stazione o scrivi un locatore.	Escolha primeiro uma estação ou digite um locator.
+Esporta il file d'ingresso per voacapl / VOACAP	Exportar o arquivo de entrada para voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Salvos {0} (voacapl: em itshfbc/run, depois voacapl ~/itshfbc) e {1} (VOACAP para Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Copie o arquivo de antena para itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	O terreno real não passa para o VOACAP: lá a antena é isotrópica.
+Dipolo	Dipolo
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Tamanho {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-PROP.ini.	Tamanho da interface e dos textos do mapa, de 80 a 150 %. Salvo em YA-PROP.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versão {0} baixada e verificada (assinatura válida): pronta para instalar
+il setup scaricato è cambiato: scartato	o instalador baixado mudou: descartado
+installazione avviata: {0}	instalação iniciada: {0}
+il setup non è partito: {0}	o instalador não iniciou: {0}
+Installa adesso	Instalar agora
+Più tardi	Mais tarde
+È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.	A versão {0} do YA-PROP está pronta (instalador baixado e verificado com a assinatura).\nFechar o YA-PROP e instalar agora? Configurações e dados são mantidos.
+file VOACAP	arquivo VOACAP
+{0} a terra	{0} no nível do solo
+{0} a {1:0} m	{0} a {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	sobre o terreno real (HFTA, Copernicus GLO-30)
+le verticali	as verticais
+su {0}	sobre {0}
+Primo lobo della mia antenna verso la stazione: {0}	Primeiro lóbulo da minha antena em direção à estação: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Altura acima do solo: do centro (dipolo, Yagi, Moxon, loop), do vértice (V invertido) ou da base (verticais, 0 = no solo com radiais)
+Per banda…	Por banda…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Para antenas diretivas: se desligada, vale a direção fixa escrita ao lado
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Ângulos de saída a partir da posição real: o cálculo de terreno do YA-NEC (no estilo HFTA) sobre o perfil Copernicus GLO-30 em direção à estação, para antenas horizontais
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Copie {0} (minha antena em direção a esta estação, tipo 14) para itshfbc/antennas/user.
+nessun file scelto	nenhum arquivo escolhido
+antenne per banda	antenas por banda
+Antenne per banda	Antenas por banda
+come la mia antenna	como minha antena
+Tutte come la mia antenna	Todas como minha antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Cada antena é considerada sintonizada em sua banda. O arquivo VOACAP é o escolhido com "Arquivo VOACAP…"; o solo, a direção e o terreno real valem para todas.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antenas prontas calculadas sobre o solo escolhido (ou o terreno real), um arquivo de antena VOACAP ou isotrópica. As Yagi usam correntes das impedâncias mútuas; Moxon, quad e delta são modelos simplificados.
+altezza (m)	altura (m)
+V invertita	V invertido
+Verticale λ/4	Vertical λ/4
+Verticale 5/8 λ	Vertical 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Arquivo VOACAP
+Mare	Mar
+Suolo buono	Solo bom
+Suolo medio	Solo médio
+Suolo scarso	Solo pobre
+ultimo dato {0}	último dado {0}
+Copertura VOACAP: calcolo in corso…	Cobertura VOACAP: calculando…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Cobertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto onde se chega a {5} dB
+antenna di VOACAP	antena do VOACAP
+antenna di VOACAP non scelta	antena do VOACAP não escolhida
+Previsti aperti	Previstos abertos
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	O modelo dava abertos {0} spots de {1} ({2:0}%); erro absoluto médio {3:0.0} dB. A cada hora os valores vão para Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	compilação de desenvolvimento: verificação automática desligada (dá para verificar manualmente)
+controllo non riuscito: {0}	verificação falhou: {0}
+GitHub non risponde ({0}): riprovo alle {1}	O GitHub não responde ({0}): nova tentativa às {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Reabre na hora as conexões com PSKReporter, RBN e os clusters (elas também tentam sozinhas a cada 5 segundos)
+Copertura VOACAP (banda in alto, ora attuale)	Cobertura VOACAP (banda no alto, hora atual)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR previsto pelo VOACAP da minha estação para o mundo todo (ou para mim, se na aba Propagação eu recebo), com as configurações da aba Propagação: modo, potência, antena, ruído. Cores como os balões; sem cor onde não se chega ao SNR exigido. Banda: a escolhida no alto (20 m se forem todas).
+Antenne di VOACAP…	Antenas do VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	As antenas que vêm com o VOACAP (pastas default e samples de itshfbc/antennas): cortinas CCIR, rômbicas, log-periódicas, verticais, dipolos, Yagi… calculadas com as rotinas do voacapl para cada MHz de 2 a 30
+scegli l'antenna di VOACAP	escolha a antena do VOACAP
+Antenna di VOACAP	Antena do VOACAP
+Riconnetti	Reconectar
