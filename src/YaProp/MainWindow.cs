@@ -465,6 +465,9 @@ public sealed class MainWindow : Window
                 case 5: _tourWin = _propView.TourBandDialog(); break;
                 // mappa con la copertura VOACAP dei 20 m e la destinazione
                 case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
+                // mappe per banda e attività FT8
+                case 7: _tabs.SelectedIndex = 3; break;
+                case 8: _tabs.SelectedIndex = 2; break;
                 default: t.Stop(); break;
             }
             _map.InvalidateVisual();

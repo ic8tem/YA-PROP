@@ -9,8 +9,8 @@ def sha(n):
     return open(os.path.join(dist, n + '.sha256')).read().split()[0].upper()
 setup = 'YA-PROP-%s-windows-x64-setup.exe' % ver
 zipw = 'YA-PROP-%s-windows-x64-portatile.zip' % ver
-desc = ('Layered map of who hears you and who you hear (PSKReporter, RBN, DX clusters), greyline, KC2G MUF, NOAA aurora, '
-        'LoTW grids, QLog and UDP decodes, with a VOACAP propagation tab. By Costantino Cerrotta IC8TEM.')
+desc = ('HF propagation from your station on a layered map: VOACAP quality and reach maps by band, MUF by world area, sporadic E with GIRO '
+        'ionosondes, real terrain, KC2G MUF, greyline, NOAA aurora, FT8 activity around you. By Costantino Cerrotta IC8TEM.')
 # --- winget (manifest 1.6, tre file); YA-PROP per Windows 7 resta fuori: winget non esiste su Windows 7
 w = os.path.join(out, 'winget', 'manifests', 'i', 'ic8tem', 'YA-PROP', ver); os.makedirs(w, exist_ok=True)
 open(os.path.join(w, 'ic8tem.YA-PROP.yaml'), 'w').write(
@@ -22,8 +22,8 @@ open(os.path.join(w, 'ic8tem.YA-PROP.installer.yaml'), 'w').write(
 open(os.path.join(w, 'ic8tem.YA-PROP.locale.en-US.yaml'), 'w').write(
     'PackageIdentifier: ic8tem.YA-PROP\nPackageVersion: %s\nPackageLocale: en-US\nPublisher: ic8tem\nAuthor: Costantino Cerrotta IC8TEM\n'
     'PublisherUrl: https://github.com/ic8tem\nPackageName: YA-PROP\nPackageUrl: https://github.com/ic8tem/ya-prop\nLicense: GPL-3.0\n'
-    'LicenseUrl: https://github.com/ic8tem/ya-prop/blob/main/LICENSE\nShortDescription: Spot map of a callsign with VOACAP propagation\n'
-    'Description: %s\nTags:\n  - ham-radio\n  - pskreporter\n  - ft8\n  - propagation\n  - voacap\nManifestType: defaultLocale\nManifestVersion: 1.6.0\n' % (ver, desc))
+    'LicenseUrl: https://github.com/ic8tem/ya-prop/blob/main/LICENSE\nShortDescription: HF propagation maps from your station\n'
+    'Description: %s\nTags:\n  - ham-radio\n  - hf\n  - muf\n  - propagation\n  - voacap\nManifestType: defaultLocale\nManifestVersion: 1.6.0\n' % (ver, desc))
 # --- Scoop (zip portatile; YA-PROP.ini, CALL3.TXT e Dati conservati tra un aggiornamento e l'altro)
 sc = {'version': ver, 'description': desc, 'homepage': 'https://github.com/ic8tem/ya-prop', 'license': 'GPL-3.0-only',
       'architecture': {'64bit': {'url': R + zipw, 'hash': sha(zipw).lower()}},
@@ -46,8 +46,8 @@ open(os.path.join(c, 'ya-prop.nuspec'), 'w').write('''<?xml version="1.0" encodi
     <licenseUrl>https://github.com/ic8tem/ya-prop/blob/main/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <projectSourceUrl>https://github.com/ic8tem/ya-prop</projectSourceUrl>
-    <tags>ya-prop ham-radio pskreporter ft8 propagation voacap</tags>
-    <summary>Spot map of a callsign with VOACAP propagation</summary>
+    <tags>ya-prop ham-radio hf muf propagation voacap</tags>
+    <summary>HF propagation maps from your station</summary>
     <description>%s</description>
   </metadata>
   <files><file src="tools\\**" target="tools" /></files>

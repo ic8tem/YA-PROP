@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=YA-PROP
-Comment=Map of who hears you and who you hear (PSKReporter, RBN, DX cluster), LoTW, VOACAP propagation
-Comment[it]=Mappa di chi ti ascolta e di chi ascolti (PSKReporter, RBN, DX cluster), LoTW, propagazione VOACAP
+Comment=HF propagation maps from your station: VOACAP forecast, MUF, sporadic E, ionosondes
+Comment[it]=Mappe della propagazione HF dalla tua stazione: previsione VOACAP, MUF, E sporadico, ionosonde
 Exec=ya-prop
 Icon=io.github.ic8tem.YA_PROP
 Terminal=false

@@ -56,8 +56,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; librerie della versione precedente (anche se era per un altro Windows): si rimettono da capo; dati e impostazioni restano
 Type: files; Name: "{app}\*.dll"
-; dati VOACAP messi per errore in una DLL satellite dalla 1.2.0
-Type: filesandordirs; Name: "{app}\bin"
 
 [Files]
 ; programma: aggiornati a ogni installazione

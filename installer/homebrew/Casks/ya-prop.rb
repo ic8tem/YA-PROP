@@ -8,7 +8,7 @@ cask "ya-prop" do
 
   url "https://github.com/ic8tem/ya-prop/releases/download/v#{version}/YA-PROP-#{version}-mac-#{arch}-app.zip"
   name "YA-PROP"
-  desc "Spot map of a callsign with VOACAP propagation for radio amateurs"
+  desc "HF propagation maps from your station, computed with VOACAP"
   homepage "https://github.com/ic8tem/ya-prop"
 
   livecheck do

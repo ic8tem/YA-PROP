@@ -2,21 +2,22 @@
 <component type="desktop-application">
   <id>io.github.ic8tem.YA_PROP</id>
   <name>YA-PROP</name>
-  <summary>Spot map of a callsign with VOACAP propagation</summary>
-  <summary xml:lang="it">Mappa degli spot di un nominativo con la propagazione VOACAP</summary>
+  <summary>HF propagation maps from your station</summary>
+  <summary xml:lang="it">Mappe della propagazione HF dalla tua stazione</summary>
   <developer id="io.github.ic8tem">
     <name>Costantino Cerrotta IC8TEM</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
   <description>
-    <p>Layered map of who hears you and who you hear (PSKReporter, Reverse Beacon Network, DX clusters), with greyline,
-    KC2G MUF maps, NOAA aurora, LoTW confirmed grids, your QLog log and the decodes of WSJT-X, JTDX or MSHV over UDP.
-    The Propagation tab forecasts the path to any station with a C# port of DVOACAP, ready-made antennas and the real terrain.</p>
-    <p xml:lang="it">Mappa a livelli di chi ti ascolta e di chi ascolti (PSKReporter, Reverse Beacon Network, DX cluster), con
-    greyline, mappe MUF di KC2G, aurora NOAA, quadrati confermati su LoTW, il log di QLog e le decodifiche di WSJT-X, JTDX o
-    MSHV via UDP. La linguetta Propagazione prevede il percorso verso qualunque stazione con il port in C# di DVOACAP,
-    antenne pronte e il terreno vero.</p>
+    <p>HF propagation (up to 50 MHz) from your station on a layered map, computed with a C# port of DVOACAP: quality of each band,
+    where your own antenna, height, power and mode can reach, MUF by world area, best band, 24-hour animation. Sporadic E (foEs,
+    MUF, probability at 50 MHz) from monthly statistics corrected with GIRO ionosondes, real terrain on Copernicus GLO-30, KC2G
+    MUF maps, greyline, NOAA aurora, FT8 activity around you.</p>
+    <p xml:lang="it">La propagazione HF (fino a 50 MHz) dalla tua stazione su una mappa a livelli, calcolata con il port in C# di
+    DVOACAP: qualità di ogni banda, dove arrivi con la tua antenna, altezza, potenza e modo, MUF per zona del mondo, banda migliore,
+    animazione delle 24 ore. E sporadico (foEs, MUF, probabilità a 50 MHz) dalle statistiche del mese corrette con le ionosonde GIRO,
+    terreno reale su Copernicus GLO-30, mappe MUF di KC2G, greyline, aurora NOAA, attività FT8 intorno a te.</p>
   </description>
   <launchable type="desktop-id">io.github.ic8tem.YA_PROP.desktop</launchable>
   <url type="homepage">https://github.com/ic8tem/ya-prop</url>
@@ -25,7 +26,7 @@
   <categories><category>HamRadio</category><category>Network</category></categories>
   <screenshots>
     <screenshot type="default">
-      <caption>Who hears me and who I hear, with SNR bubbles, greyline and the VOACAP coverage map</caption>
+      <caption>Forecast map from the station with country labels, ionosondes and greyline</caption>
       <image>https://raw.githubusercontent.com/ic8tem/ya-prop/main/docs/screenshots/mappa.png</image>
     </screenshot>
     <screenshot>
@@ -39,12 +40,10 @@
   </branding>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="1.4.0" date="2026-12-03">
+    <release version="@VER@" date="@DATE@">
       <description>
-        <p>VOACAP coverage map layer, forecast-versus-spots check, the 71 VOACAP antennas built in, IC8TEM common base (settings, update checks, reconnection, small screens).</p>
+        <p>First release.</p>
       </description>
     </release>
-    <release version="1.3.1" date="2026-12-02"/>
-    <release version="1.3.0" date="2026-12-02"/>
   </releases>
 </component>

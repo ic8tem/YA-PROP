@@ -116,14 +116,15 @@ jobs:
           Set-Content "$d\YA-PROP.ini" "call=IC8TEM`r`nloc=JN70cn`r`nsrc_rbn=0`r`nsrc_dm4x=0`r`nsrc_cl2=0`r`nrefresh_min=1"
           $env:YAPROP_SKIPSTART = "1"; $env:YAPROP_DEMO = "1"; $env:YAPROP_TOUR = "15"; $env:YAPROP_MAXIMIZED = "1"
           $p = Start-Process "$d\YA-PROP.exe" -PassThru
-          Start-Sleep 12; Shot "01-mercatore"
-          Start-Sleep 18; Shot "02-kc2g-aurora"
-          Start-Sleep 15; Shot "03-azimutale"
-          Start-Sleep 15; Shot "04-percorsi"
-          Start-Sleep 15; Shot "05-lotw-mercatore"
-          Start-Sleep 13; Shot "06-propagazione"
-          Start-Sleep 12; Shot "07-antenne-per-banda"
-          Start-Sleep 25; Shot "08-copertura-20m"
+          Start-Sleep 12; Shot "01-mappa"
+          Start-Sleep 14; Shot "02-aurora"
+          Start-Sleep 14; Shot "03-azimutale"
+          Start-Sleep 14; Shot "04-decodifiche-lotw"
+          Start-Sleep 14; Shot "05-propagazione"
+          Start-Sleep 14; Shot "06-antenne-per-banda"
+          Start-Sleep 14; Shot "07-copertura-20m"
+          Start-Sleep 14; Shot "08-mappe-per-banda"
+          Start-Sleep 14; Shot "09-attivita-ft8"
           $alive = -not $p.HasExited
           foreach ($f in @("errore-avvio.txt", "Dati\errori.txt")) { if (Test-Path "$d\$f") { Copy-Item "$d\$f" ("shots\" + (Split-Path $f -Leaf)) } }
           Set-Content shots\stato.txt "in esecuzione: $alive"
@@ -214,12 +215,15 @@ jobs:
           printf 'call=IC8TEM\nloc=JN70cn\nsrc_rbn=0\nsrc_dm4x=0\nsrc_cl2=0\nrefresh_min=1\n' > $D/YA-PROP.ini
           YAPROP_SKIPSTART=1 YAPROP_DEMO=1 YAPROP_TOUR=15 YAPROP_MAXIMIZED=1 $D/YA-PROP > shots/console.txt 2>&1 &
           PID=$!
-          sleep 15; import -window root shots/01-mercatore.png
-          sleep 18; import -window root shots/02-kc2g-aurora.png
+          sleep 12; import -window root shots/01-mappa.png
+          sleep 15; import -window root shots/02-aurora.png
           sleep 15; import -window root shots/03-azimutale.png
-          sleep 40; import -window root shots/06-propagazione.png
-          sleep 12; import -window root shots/07-antenne-per-banda.png
-          sleep 25; import -window root shots/08-copertura-20m.png
+          sleep 15; import -window root shots/04-decodifiche-lotw.png
+          sleep 15; import -window root shots/05-propagazione.png
+          sleep 15; import -window root shots/06-antenne-per-banda.png
+          sleep 15; import -window root shots/07-copertura-20m.png
+          sleep 15; import -window root shots/08-mappe-per-banda.png
+          sleep 15; import -window root shots/09-attivita-ft8.png
           ALIVE=0; if kill -0 $PID 2>/dev/null; then ALIVE=1; echo "in esecuzione: True" > shots/stato.txt; kill $PID; else echo "in esecuzione: False" > shots/stato.txt; fi
           for f in errore-avvio.txt Dati/errori.txt; do [ -f "$D/$f" ] && cp "$D/$f" shots/ || true; done
           git config user.name "IC8TEM"; git config user.email "ic8tem@users.noreply.github.com"
@@ -292,11 +296,15 @@ jobs:
           printf 'call=IC8TEM\nloc=JN70cn\nsrc_rbn=0\nsrc_dm4x=0\nsrc_cl2=0\nrefresh_min=1\n' > $D/YA-PROP.ini
           YAPROP_SKIPSTART=1 YAPROP_DEMO=1 YAPROP_TOUR=15 YAPROP_MAXIMIZED=1 $D/YA-PROP.app/Contents/MacOS/YA-PROP > shots/console.txt 2>&1 &
           PID=$!
-          sleep 20; screencapture -x shots/01-mac.png || true
-          sleep 20; screencapture -x shots/02-mac.png || true
-          sleep 48; screencapture -x shots/06-propagazione.png || true
-          sleep 12; screencapture -x shots/07-antenne-per-banda.png || true
-          sleep 25; screencapture -x shots/08-copertura-20m.png || true
+          sleep 15; screencapture -x shots/01-mappa.png || true
+          sleep 15; screencapture -x shots/02-aurora.png || true
+          sleep 15; screencapture -x shots/03-azimutale.png || true
+          sleep 15; screencapture -x shots/04-decodifiche-lotw.png || true
+          sleep 15; screencapture -x shots/05-propagazione.png || true
+          sleep 15; screencapture -x shots/06-antenne-per-banda.png || true
+          sleep 15; screencapture -x shots/07-copertura-20m.png || true
+          sleep 15; screencapture -x shots/08-mappe-per-banda.png || true
+          sleep 15; screencapture -x shots/09-attivita-ft8.png || true
           ALIVE=0; if kill -0 $PID 2>/dev/null; then ALIVE=1; echo "in esecuzione: True" > shots/stato.txt; kill $PID; else echo "in esecuzione: False" > shots/stato.txt; fi
           ls $D > shots/cartella.txt
           for f in errore-avvio.txt Dati/errori.txt; do [ -f "$D/$f" ] && cp "$D/$f" shots/ || true; done

@@ -1,12 +1,14 @@
 # YA-PROP
 
-**[English below](#english)** · Programma in sviluppo: non c'è ancora una versione pubblicata.
+**[English below](#english)** · [Scarica l'ultima versione](https://github.com/ic8tem/YA-PROP/releases/latest): Windows 10/11, Windows 7/8.1, Linux, Mac.
 
 YA-PROP mostra su una mappa a livelli la propagazione HF dalla tua stazione, calcolata con VOACAP. Nasce da [YA-GT](https://github.com/ic8tem/ya-gt), senza la visualizzazione degli spot di PSKReporter (chi mi sente, chi sento io): qui gli spot servono solo a confrontare e correggere la previsione.
 
 A cura di **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.com/db/ic8tem) · [ko-fi.com/ic8tem](https://ko-fi.com/ic8tem)
 
-## Che cosa c'è adesso nei sorgenti
+![La mappa di YA-PROP](docs/screenshots/mappa.png)
+
+## Che cosa fa
 
 - **Mappa della previsione**: qualità della propagazione per banda (stazione di riferimento, 100 W e antenna isotropa), «Dove arrivo io» con la propria antenna, altezza, potenza e modo, SNR, affidabilità, banda migliore, MUF per zona del mondo. Ora UTC a scelta e animazione delle 24 ore. Linguetta «Mappe per banda» con tutte le bande insieme.
 - **Strato Es**: foEs, MUF Es e probabilità a 50 MHz, dalle statistiche del mese corrette con le ionosonde GIRO.
@@ -19,9 +21,7 @@ A cura di **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@g
 
 Il programma riguarda l'HF e si ferma ai 50 MHz. Che cosa vuol dire ogni mappa, con le soglie e i limiti: **[guida alle mappe della propagazione](docs/PROPAGAZIONE.md)**.
 
-## In preparazione
-
-Prove, pacchetti.
+![La previsione verso una stazione](docs/screenshots/propagazione.png)
 
 ## Licenza
 
@@ -36,11 +36,11 @@ PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X ·
 <a id="english"></a>
 ## English
 
-Work in progress: there is no published release yet.
+[Download the latest release](https://github.com/ic8tem/YA-PROP/releases/latest): Windows 10/11, Windows 7/8.1, Linux, Mac.
 
 YA-PROP shows the HF propagation from your station on a layered map, computed with VOACAP. It comes from [YA-GT](https://github.com/ic8tem/ya-gt), without the PSKReporter spot display (who hears me, who I hear): here spots are only used to check and correct the forecast.
 
-**In the sources today:** forecast maps: propagation quality per band (reference station, 100 W and isotropic antenna), "where I get to" with your own antenna, height, power and mode, SNR, reliability, best band, MUF by world area; any UTC hour and a 24-hour animation; a tab with all bands side by side · sporadic E: foEs, Es MUF and probability at 50 MHz, from monthly statistics corrected with GIRO ionosondes · forecast to a destination (click the map, or type a locator or a callsign): 24 UTC hours, 160-10 m, reliability, SNR, MUF, best band, short and long path · your antenna (ready-made, one per band, VOACAP files, the 71 VOACAP antennas, lobes imported from YA-NEC) over flat ground or real terrain (YA-NEC's HFTA-style calculation on Copernicus GLO-30) · FT8 activity around your station by band and world area, from PSKReporter, RBN, DM4X or a DX cluster of your choice (58 listed nodes, DXMAPS, two addresses of your own) · daily eSSN and Kp, correction with the last-hour spots · KC2G MUF/foF2, GIRO ionosondes, greyline, NOAA aurora, LoTW and log squares, your UDP decodes · Mercator or azimuthal map, borders always on, optional WWL squares, labels for DXCC entities, call areas and IOTA groups (the IOTA list is downloaded separately from iota-world.org).
+**What it does:** forecast maps: propagation quality per band (reference station, 100 W and isotropic antenna), "where I get to" with your own antenna, height, power and mode, SNR, reliability, best band, MUF by world area; any UTC hour and a 24-hour animation; a tab with all bands side by side · sporadic E: foEs, Es MUF and probability at 50 MHz, from monthly statistics corrected with GIRO ionosondes · forecast to a destination (click the map, or type a locator or a callsign): 24 UTC hours, 160-10 m, reliability, SNR, MUF, best band, short and long path · your antenna (ready-made, one per band, VOACAP files, the 71 VOACAP antennas, lobes imported from YA-NEC) over flat ground or real terrain (YA-NEC's HFTA-style calculation on Copernicus GLO-30) · FT8 activity around your station by band and world area, from PSKReporter, RBN, DM4X or a DX cluster of your choice (58 listed nodes, DXMAPS, two addresses of your own) · daily eSSN and Kp, correction with the last-hour spots · KC2G MUF/foF2, GIRO ionosondes, greyline, NOAA aurora, LoTW and log squares, your UDP decodes · Mercator or azimuthal map, borders always on, optional WWL squares, labels for DXCC entities, call areas and IOTA groups (the IOTA list is downloaded separately from iota-world.org).
 
 HF only, up to 50 MHz. Guide to the maps, with thresholds and limits (in Italian): [docs/PROPAGAZIONE.md](docs/PROPAGAZIONE.md).
 

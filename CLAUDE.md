@@ -56,9 +56,9 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 1. (fatto) Sottotitolo della finestra di avvio.
 2. (fatto) Traduzioni delle frasi nuove, 36 lingue. Restano in italiano i nomi delle regioni nelle call area. `python3 tools/chiavi.py .` elenca le chiavi non più usate, alcune ereditate da YA-GT.
 3. (fatto) `Credits.cs`.
-4. README e note di versione completi: quelli attuali sono provvisori (i testi di YA-GT da cui partire sono in `10fee31`). Fotografie vere del programma.
-5. Pacchetti: `installer/homebrew/Casks/ya-prop.rb` ha ancora versione e impronte di YA-GT 1.3.1; testi di Flatpak, `Info.plist` e `installer/gestori/genera.py` da riscrivere; in `YA-PROP.iss` la pulizia della cartella `bin` non serve.
-6. Workflow: adeguare le fotografie al giro di prova di 6 passi (`MainWindow.StartTour`); valutare il lavoro FreeBSD del ramo `freebsd-sperimentale` di YA-GT.
+4. (fatto) README, note di versione e fotografie (`docs/screenshots`).
+5. (fatto) Testi dei pacchetti. La cask di Homebrew va aggiornata con versione e impronte dopo ogni release.
+6. (fatto) Fotografie del workflow sul giro di 8 passi (`StartTour`). Da valutare il lavoro FreeBSD del ramo `freebsd-sperimentale` di YA-GT.
 7. Aggiornamento automatico firmato: l'autore deve aggiungere da sé il segreto `UPDATE_SIGNING_KEY` in questo repository (la chiave pubblica nel codice è la stessa di YA-GT).
 8. Prove: versione Windows 7, finestre e lingue non ancora guardate.
 
