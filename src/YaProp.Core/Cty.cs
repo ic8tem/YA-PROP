@@ -14,10 +14,15 @@ public sealed class Cty
         public string Name = "";
         public string Prefix = "";
         public double Lat, Lon;
+        /// <summary>Paese valido solo per il WAE (asterisco in cty.dat), non per il DXCC.</summary>
+        public bool WaeOnly;
+        /// <summary>Quanti prefissi e nominativi ha in cty.dat: un'idea di quanto è attivo, per scegliere quali etichette mostrare prima.</summary>
+        public int Weight;
     }
 
     readonly Dictionary<string, (Entity e, double lat, double lon)> _prefix = new Dictionary<string, (Entity, double, double)>(StringComparer.Ordinal);
     readonly Dictionary<string, (Entity e, double lat, double lon)> _exact = new Dictionary<string, (Entity, double, double)>(StringComparer.Ordinal);
+    public readonly List<Entity> Entities = new List<Entity>();
     int _maxLen;
     public bool Loaded { get; private set; }
 
@@ -39,7 +44,8 @@ public sealed class Cty
                 var p = line.Split(':');
                 if (p.Length >= 8)
                 {
-                    cur = new Entity { Name = p[0].Trim(), Prefix = p[7].Trim().TrimStart('*') };
+                    cur = new Entity { Name = p[0].Trim(), Prefix = p[7].Trim().TrimStart('*'), WaeOnly = p[7].Trim().StartsWith("*") };
+                    Entities.Add(cur);
                     double.TryParse(p[4].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out cur.Lat);
                     double.TryParse(p[5].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var w);
                     cur.Lon = -w;   // in cty.dat la longitudine è positiva verso ovest
@@ -64,6 +70,7 @@ public sealed class Cty
                 }
                 var key = ReMods.Replace(tok, "").Trim().ToUpperInvariant();
                 if (key.Length == 0) continue;
+                cur.Weight++;
                 if (key[0] == '=') _exact[key.Substring(1)] = (cur, lat, lon);
                 else { _prefix[key] = (cur, lat, lon); if (key.Length > _maxLen) _maxLen = key.Length; }
             }

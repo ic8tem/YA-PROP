@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	私のデコード (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP で受信した WSJT-X/JTDX/MSHV のデコード: 楕円の雲
 Nominativo nei fumetti	吹き出しにコールサイン
 Percorsi (cerchio massimo)	経路（大円）
-Griglia Maidenhead	メイデンヘッドグリッド
 Greyline (giorno/notte)	グレイライン（昼/夜）
 Propagazione KC2G	KC2G 伝搬
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) または foF2 の等値線とイオノゾンデの値
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net ポート 7000 (CW/RTTY) と 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X（telnet クラスター）
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500、クラスター形式の PSKReporter スポット
-DXMAPS (2° cluster)	DXMAPS（第 2 クラスター）
 Rete skimmer	スキマーネットワーク
-Invia set/skimmer (o set/noskimmer) al secondo cluster	2 つ目のクラスターに set/skimmer（または set/noskimmer）を送信
 Decodifiche UDP (WSJT-X/MSHV)	UDP デコード (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP ポートと転送は設定で
 Tema	テーマ
@@ -186,7 +183,6 @@ tutte 80-10 m	全 80-10 m
 non ancora controllato	未チェック
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT フィード (mqtt.pskreporter.info) と HTTP インターフェース
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X クラスター (dm4x.ddns.net:8500): クラスター形式の PSKReporter スポット
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: スキマーネットワーク付きの第 2 クラスター (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 伝搬マップ (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: オーロラオーバルの OVATION Prime モデル
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): 確認の ADIF レポート
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: コールサインからロケーターを検索 (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC プリフィックスと国
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: 海岸線と国境（パブリックドメイン）
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF と LoTW Grid Map v2 から流用したコード (IC8TEM)
 : file non trovato	: ファイルが見つかりません
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	この Windows 用の Microsoft Access ドライバー (Access Database Engine) がありません
 i database Access si leggono solo su Windows	Access データベースは Windows でのみ読めます
@@ -331,7 +326,6 @@ Spot 60 min	スポット 60分
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}：直近1時間のスポット {1} 件（WSJT の SNR 付き {2} 件）、うち {3} 件はモデルが閉じているとしたパス上（信頼度 10% 未満）。受信値－予報：{4} dB、現在時刻への補正：{5} dB。
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP エンジン（DVOACAP の C# 移植、VE3NEA）：今月の月間中央値、表示の SSN を使用。色＝信頼度、数字＝SNR 中央値。
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es、散乱、オーロラ、TEP、グレイラインでの向上は予報しません。現在の磁気嵐やフレアも考慮しません。枠＝その時間の最適バンド。
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	直近1時間のスポット（自分を受信した局、自分が受信した局）で現在前後の時間を補正：青/赤の点＝上/下に補正。"!"＝閉じているとされたパス上のスポット。
 file d'antenna troppo corto	アンテナファイルが短すぎます
 tabella d'antenna incompleta	アンテナ表が不完全です
@@ -343,7 +337,6 @@ Via corta (SP)	ショートパス (SP)
 Via lunga (LP)	ロングパス (LP)
 SNR richiesto (dB)	必要 SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz での SNR（WSJT-X と同じ）：FT8 -21、FT4 -17、CW -15、SSB +3
-Automatico (eSSN KC2G)	自動（eSSN KC2G）
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	手動の SSN（オンライン指数に接続できない場合にも使用）
 Correggi con gli spot	スポットで補正
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	予報を直近1時間のスポットと比較し、現在前後の時間を補正します
@@ -403,13 +396,11 @@ file VOACAP	VOACAP ファイル
 {0} a terra	{0}（地上設置）
 {0} a {1:0} m	{0}（高さ {1:0} m）
 sul terreno vero (HFTA, Copernicus GLO-30)	実地形上（HFTA、Copernicus GLO-30）
-le verticali	垂直アンテナ
 su {0}	{0}上
 Primo lobo della mia antenna verso la stazione: {0}	局方向の自分のアンテナの第1ローブ：{0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	地上高：中心（ダイポール、八木、Moxon、ループ）、頂点（逆V）、または基部（垂直、0 = ラジアル付きで地上）の高さ
 Per banda…	バンド別…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	指向性アンテナ用：オフのときは横に書いた固定方向を使います
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	実際の位置からの打ち上げ角：局方向の Copernicus GLO-30 断面で YA-NEC の地形計算（HFTA 方式）、水平アンテナ用
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0}（この局へ向けた自分のアンテナ、タイプ 14）を itshfbc/antennas/user にコピーしてください。
 nessun file scelto	ファイル未選択
 antenne per banda	バンド別アンテナ
@@ -432,7 +423,6 @@ Suolo medio	平均的な地面
 Suolo scarso	悪い地面
 ultimo dato {0}	最終データ {0}
 Copertura VOACAP: calcolo in corso…	VOACAP カバレッジ：計算中…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP カバレッジ {0}、{1:00} UTC、{2} {3:0} W、SSN {4:0}：{5} dB に届く場所の予測 SNR
 antenna di VOACAP	VOACAP アンテナ
 antenna di VOACAP non scelta	VOACAP アンテナが未選択
 Previsti aperti	予測で開
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	チェック失敗：{0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub が応答しません（{0}）：{1} に再試行
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter、RBN、クラスターへの接続をすぐに開き直します（5 秒ごとに自動でも再試行します）
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP カバレッジ（上のバンド、現在の時刻）
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP が予測する自局から全世界への（伝搬タブで自分が受信なら自分への）SNR。伝搬タブの設定（モード、電力、アンテナ、ノイズ）を使用。色は吹き出しと同じ；必要な SNR に届かない所は色なし。バンド：上で選んだもの（全バンドなら 20 m）。
 Antenne di VOACAP…	VOACAP のアンテナ…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP に付属するアンテナ（itshfbc/antennas の default と samples フォルダ）：CCIR カーテン、ロンビック、ログペリ、バーチカル、ダイポール、八木…voacapl のルーチンで 2〜30 MHz の各 MHz について計算
 scegli l'antenna di VOACAP	VOACAP アンテナを選んでください
 Antenna di VOACAP	VOACAP のアンテナ
 Riconnetti	再接続
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	IOTA グループの一覧ではありません：iota-world.org の groups.json ファイルが必要です。
+non ci si arriva	届きません
+Banda migliore	最適バンド
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es：foEs {0:0.0} MHz、MUF {1:0.0} MHz、確率 10 m {2:0}%、6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	{0} km 以内の FT8、15 分：{1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	パスの MUF 中央値、{0:00} UTC：地点により {1:0.0}～{2:0.0} MHz
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	最適使用周波数（85%）：{0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO イオノゾンデ {0}（{1}）、{2:HH:mm} UTC：foEs {3} MHz（月間中央値 {4}）、foF2 {5} MHz（月間中央値 {6}）、MUF(3000) {7} MHz
+dato vecchio, non usato	データが古いため不使用
+mediana del mese corretta con {0} ionosonde	月間中央値をイオノゾンデ {0} 局で補正
+mediana del mese, senza ionosonde	月間中央値、イオノゾンデなし
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP カバレッジ {0}、{1:00} UTC、{2}：{3} dB に達する地域の予測 SNR
+Qualità della propagazione in {0}	{0} の伝搬状況
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC、SSN {1:0}：月間中央値の日に 100 W と等方性アンテナで届く範囲
+Da dove mi arrivano in {0}	{0} で自分に届く地域
+Dove arrivo in {0}	{0} で自分の電波が届く範囲
+Affidabilità	信頼度
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}、{1:00} UTC、{2}：{3} dB に達する日の割合（月間）
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP、{0:00} UTC、{1}：信頼度が最も高いバンド
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP、{0:00} UTC、SSN {1:0}：パスの MUF 中央値（ほとんどの場合 F 層）
+{0:00} UTC: foEs del luogo	{0:00} UTC：その地点の foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC：パスの Es MUF、最大 3 ホップ
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC：Es 層で 50 MHz が開く確率
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	別の時刻：リアルタイムデータ（KC2G、イオノゾンデ、オーロラ）は非表示
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ：スキマーネットワーク付きクラスター（dxmaps.com:7300）、選択できるクラスターの 1 つ
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	選択できる 58 の DX クラスターの一覧、YA-CONTEST (IC8TEM) より：dxcluster.info、Reverse Beacon Network、DXLab Wiki、NG3K から作成
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	イオノゾンデのデータ：Global Ionospheric Radio Observatory (GIRO)、Lowell GIRO Data Center、ライセンス CC BY-NC-SA 4.0（非商用のみ）。Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0)：イオノゾンデからその日の実効黒点数を求めるという着想のみ。コードは一切コピーしていません
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	太陽指数：prop.kc2g.com の eSSN、ない場合は GIRO イオノゾンデから算出。予測 SSN と惑星 Kp は NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	YA-GT、YA-NEC（実地形）、E-LAYER ANALYZER（GIRO イオノゾンデ）、LIVETROPOVHF、LoTW Grid Map v2 から流用したコード、すべて IC8TEM 作
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO（KC2G 経由）：{1} 局中 {0} 局のイオノゾンデが更新済み
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO：{1} 局中 {0} 局のイオノゾンデが更新済み
+Nord Africa e Medio Oriente	北アフリカ・中東
+Asia centrale e Siberia	中央アジア・シベリア
+Asia del sud	南アジア
+Estremo Oriente	極東
+Sud-est asiatico	東南アジア
+Nord America est	北米東部
+Nord America ovest	北米西部
+Centro America e Caraibi	中米・カリブ
+Sud America	南米
+S Asia	南ア
+SE Asia	東南ア
+NA est	北米東
+NA ovest	北米西
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	自局から {0} km 以内の局と世界各地との FT8、{1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	まだスポットがありません：PSKReporter、DM4X、RBN、または FT8 スポットのあるクラスターが必要です（左のチェックボックス）。
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	収集を始めたばかりです：傾向は 30 分後から信頼できます。
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	数字 = 直近 15 分間に受信された局のペア数、矢印 = その前の 15 分間との比較。
+nessuno spot nell'ultima ora	直近 1 時間のスポットなし
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	直近 15 分間に {0} ペア、その前の 15 分間に {1}、直近 1 時間に {2}。最遠 {3:N0} km
+; migliore {0} dB ({1})	。最良 {0} dB（{1}）
+Probabilità dell'Es prevista: {0}%	Es の予測確率：{0}%
+Affidabilità prevista per te in FT8: {0}%	FT8 での自局の予測信頼度：{0}%
+Si sente anche se il modello la dava chiusa.	モデルは閉じているとしていましたが、聞こえています。
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	色 = 自局の FT8（-21 dB）について、その地域の最良点に対する現在時刻の VOACAP 予測信頼度。6 m は Es の確率。
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	オレンジ枠 = モデルは閉じているとしたが、バンドは開いている。棒 = 直近 1 時間、5 分刻み。
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	空欄はバンドが閉じているという意味ではありません：送信局や受信局がいないだけかもしれません。
+Indirizzo mio {0}	マイアドレス {0}
+indirizzo non scritto	アドレス未入力
+già collegato con la casella Reverse Beacon Network	Reverse Beacon Network のチェックボックスですでに接続済み
+Lobi di YA-NEC	YA-NEC のローブ
+lobi di YA-NEC ({0})	YA-NEC のローブ（{0}）
+Qualità della propagazione	伝搬状況
+Dove arrivo io	自分の電波が届く範囲
+ore {0:00} UTC	{0:00} 時 UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}、{1:0.#} W、{2}：自分の局。左のパネルで変更できます
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	月間中央値の日に 100 W と等方性アンテナで届く範囲：自分のアンテナには依存しません
+calcolo in corso…	計算中…
+strato Es, probabilità	Es 層、確率
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	50 MHz は VOACAP では計算されません：Es 層で開く確率を表示します。
+Clic: mappa grande di questa banda	クリック：このバンドの大きな地図
+6m: probabilità dello strato Es	6m：Es 層の確率
+Qualità della propagazione, per banda	伝搬状況、バンド別
+SNR della banda	バンドの SNR
+Affidabilità della banda	バンドの信頼度
+MUF che raggiungo, per zona	自分が届く MUF、地域別
+MUF dello strato Es	Es 層の MUF
+Es a 50 MHz: probabilità	50 MHz の Es：確率
+scarsa: solo FT8	弱い：FT8 のみ
+discreta: anche CW	まずまず：CW も可
+buona: anche SSB	良好：SSB も可
+ottima: SSB forte	最高：SSB が強力
+difficile (10-30%)	難しい（10-30%）
+possibile (30-70%)	可能性あり（30-70%）
+probabile (oltre 70%)	有望（70% 超）
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	地形を計算中…（初回は周辺の Copernicus 標高データをダウンロードします）
+quota {0:0} m	標高 {0:0} m
+(a mano; Copernicus {0:0} m)	（手動。Copernicus は {0:0} m）
+Profilo verso {0:0}°, {1}	{0:0}° 方向の断面、{1}
+orizzonte {0:0.0}°	水平線 {0:0.0}°
+sul terreno vero	実地形上
+sul suolo piatto	平地上
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	{0} への 24 時間の到来角（VOACAP）
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	必要な角度での利得：地形上 {0:0.0} dBi、平地上 {1:0.0} dBi：{2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	到来角を見るには、宛先を選んで方位をそちらに向けてください。
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	3 ホップを超える場合（またはロングパス）、Es 層は考慮しません。
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC、Es 層 {1} ホップ：最も弱い地点の foEs {2:0.0} MHz、MUF {3:0.0} MHz。10 m が開く確率 {4:0}%、6 m は {5:0}%。
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	スキャッター、オーロラ、TEP、グレイラインでの向上は予測しません。その時々の磁気嵐やフレアも考慮しません。枠 = その時刻の最適バンド。
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es は別扱い：foEs の月間マップによる確率で、現在前後の時間は GIRO イオノゾンデで補正。層がその周波数を支えるかどうかを示し、信号の強さは示しません。
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	YA-NEC のファイルではありません（実地形、「CSV エクスポート」）。
+Nella prima riga manca la frequenza.	1 行目に周波数がありません。
+Il diagramma nel file è incompleto.	ファイル内のパターンが不完全です。
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz は 160～10 m のバンドに入っていません。
+nessun lobo di YA-NEC importato	YA-NEC のローブは未インポート
+Indirizzi miei	マイアドレス
+  (host:porta)	  （ホスト:ポート）
+comandi dopo il collegamento, separati da ;	接続後のコマンド（; で区切る）
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	接続には自分のコールサインを使います。コマンドには、ノードのソフトに応じて set/skimmer や set/ft8 などを書けます。
+Indirizzo non valido: {0}	無効なアドレス：{0}
+Elenco IOTA	IOTA 一覧
+Elenco caricato: {0} gruppi	一覧を読み込みました：{0} グループ
+Nessun elenco caricato	一覧は読み込まれていません
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	公式の一覧は iota-world.org のもので、個人の非商用利用に限られるため、プログラムには含まれていません。ページからグループのファイル（groups.json）をダウンロードし、保存した場所をここで選んでください。
+Apri la pagina	ページを開く
+Scegli groups.json…	groups.json を選択…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC で：実地形、計算、「CSV エクスポート」。ファイルはバンドごとに 1 つ。固定アンテナでは、必要な方向ごとに 1 ファイル用意するのがよいでしょう。ファイルの方位ではローブをそのまま使い、ほかの方位では、実地形がオンなら自由空間のローブから地形計算をやり直します。
+Polarizzazione dei file da importare	インポートするファイルの偏波
+Importa CSV…	CSV をインポート…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC からエクスポートしたローブ（実地形、「CSV エクスポート」）
+Terreno e lobi	地形とローブ
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	アンテナのある地点の標高（海抜、メートル）：Copernicus が正しくない場合（屋上、崖の縁）に入力します。空欄 = Copernicus の値。すべての計算に適用されます。
+Azimut (°)	方位 (°)
+Verso la destinazione	宛先の方向へ
+Quota del sito (m)	設置場所の標高 (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	ドラッグでオプション欄の幅を変更。ダブルクリック：標準の幅
+Attività FT8	FT8 アクティビティ
+Mappe per banda	バンド別地図
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	自分のアンテナ。ファイル、VOACAP のアンテナ、バンド別アンテナ、地面、方向、地形は「伝搬」タブで選びます。
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	バンドごとに異なるアンテナが設定されています：それらのバンドのアンテナと高さは「伝搬」タブの「バンド別…」で変更します。
+La mia stazione	自分の局
+Anima 24 ore	24 時間再生
+Quadrati WWL (locatori)	WWL グリッド（ロケーター）
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	メイデンヘッドグリッド：フィールド、拡大するとスクエアも表示
+Paesi DXCC	DXCC エンティティ
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	cty.dat による各 DXCC エンティティのプリフィックス。拡大すると名前も表示
+Call area	コールエリア
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	数字が地域を示す国のコールエリア（W6、JA8、I8…）：地図を拡大すると表示されます
+Isole IOTA	IOTA の島
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	地図を拡大すると各 IOTA グループの番号を表示。下の行には、マウス位置の地点を含む可能性のあるグループを表示
+Elenco IOTA…	IOTA 一覧…
+Mappa della previsione	予報マップ
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	「伝搬状況」：上で選んだバンドで、100 W と等方性アンテナならどこまで届くか。「自分の電波が届く範囲」：下に入力したアンテナ、高さ、出力、モードで自分の局がどこまで届くか。バンドを選んでいないときは 20 m を表示。6 m では Es 層の確率を表示。
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	地図の UTC 時刻：予報は 1 日のどの時刻でも有効です。別の時刻にするとグレイラインも追従し、リアルタイムデータは非表示になります。
+Ionosonde GIRO (foEs, foF2)	GIRO イオノゾンデ (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO ネットワークの局（lgdc.uml.edu）、15 分ごとに更新：foEs の色の三角形、ツールチップに foF2 と MUF(3000)。予測 foEs を補正し、KC2G がない場合は実効 SSN を提供します。
+Spot: correzione e attività FT8	スポット：補正と FT8 アクティビティ
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	スポットは地図に表示されません：直近 1 時間に自分を受信した局・自分が受信した局と予報を比較し、周辺の FT8 アクティビティを数えるために使います。
+Attività FT8 delle stazioni vicine	近隣局の FT8 アクティビティ
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	近隣局と世界各地との FT8 スポットを数え、「FT8 アクティビティ」タブに表示します。地図には何も描きません。PSKReporter では通信量が増え、半径が大きいほど多くなります。
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	両局のロケーター付き PSKReporter スポットのクラスター。クラスターはコールサインごとに 1 接続しか受け付けません：YA-GT も開いている場合はオフのままにしてください。
+Cluster DX, a scelta:	DX クラスター（選択）：
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	YA-CONTEST 用に再確認した 58 のノード、DXMAPS、マイアドレス 2 件。ノードは一度に 1 つ：スポットは補正と FT8 アクティビティに使います。
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	選んだクラスターの自動スポットを、そのソフト（DX Spider、CC Cluster、AR-Cluster）のコマンドでオン/オフします
+Indirizzi miei…	マイアドレス…
+Automatico (eSSN KC2G o GIRO)	自動（eSSN KC2G または GIRO）
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	実際の位置からの打ち上げ角：YA-NEC の地形計算（HFTA 方式）を相手局方向の Copernicus GLO-30 断面で実施。すべての既製アンテナと YA-NEC のローブが対象
+Terreno e lobi…	地形とローブ…
+Lobi di YA-NEC…	YA-NEC のローブ…
+Europa	ヨーロッパ
+Africa	アフリカ
+Oceania	オセアニア
+Siberia	シベリア
+Caraibi	カリブ
+Legenda	凡例
+Verticale	垂直
+Orizzontale	水平
+Togli	削除
+Calcola	計算
+Antenna	アンテナ
+Ferma	停止
+Adesso	現在
+Raggio	半径
+chiusa	閉
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	各国のコールエリア：どのエリアがどの地域に当たるかは Tim Makins EI8IC のサイトによる。テキストと座標は YA-PROP のもの
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA グループ：Islands On The Air (IOTA) Ltd の一覧、個人利用のためユーザーがダウンロード。プログラムには含まれていません
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP 受信（WSJT-X、JTDX、MSHV）
+Clic sulla mappa: destinazione, traiettoria SP e LP	地図をクリック：宛先、SP と LP の経路
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	地図上の地点をクリック（または上にロケーターかコールサインを入力）すると、その地点への予報が出ます。
+Clicca un punto della mappa per scegliere la destinazione	地図上の地点をクリックして宛先を選択
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	ロケーターは予報の起点で、正距方位地図の中心です。
+Indici e destinazione (in alto a destra)	指数と宛先（右上）
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	宛先のロケーターまたはコールサイン。地図上の地点をクリックしてもかまいません
+Locatore o nominativo non trovato: {0}	ロケーターまたはコールサインが見つかりません：{0}
+Per quanto tempo le decodifiche restano sulla mappa	デコードを地図に残す時間
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF 伝搬：VOACAP 予報、MUF、グレイライン、オーロラをレイヤー地図に表示
+locatore o nominativo	ロケーターまたはコールサイン
+{0} spot dell'ultima ora per la correzione	補正用の直近1時間のスポット {0} 件

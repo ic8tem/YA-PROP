@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	הפענוחים שלי (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	פענוחי WSJT-X/JTDX/MSHV שהתקבלו ב-UDP: ענן סגלגל
 Nominativo nei fumetti	אות הקריאה בבועות
 Percorsi (cerchio massimo)	מסלולים (מעגל גדול)
-Griglia Maidenhead	רשת Maidenhead
 Greyline (giorno/notte)	Greyline (יום/לילה)
 Propagazione KC2G	התפשטות KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: עקומות MUF(3000) או foF2 וערכי היונוסונדות
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net יציאות 7000 (CW/RTTY) ו-7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (אשכול telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, דיווחי PSKReporter בצורת אשכול
-DXMAPS (2° cluster)	DXMAPS (אשכול שני)
 Rete skimmer	רשת skimmer
-Invia set/skimmer (o set/noskimmer) al secondo cluster	שולח set/skimmer (או set/noskimmer) לאשכול השני
 Decodifiche UDP (WSJT-X/MSHV)	פענוחי UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	יציאת UDP והעברה בהגדרות
 Tema	ערכת נושא
@@ -186,7 +183,6 @@ tutte 80-10 m	כל 80-10 m
 non ancora controllato	עדיין לא נבדק
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: זרם MQTT (mqtt.pskreporter.info) וממשק HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	אשכול DM4X (dm4x.ddns.net:8500): דיווחי PSKReporter בצורת אשכול
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: אשכול שני עם רשת skimmer (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: מפות התפשטות MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: מודל OVATION Prime של אליפסת הזוהר
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): דוח ADIF של האישורים
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: חיפוש לוקטורים לפי אות קריאה (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): קידומות ומדינות DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: קווי חוף וגבולות (נחלת הכלל)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	קוד שנלקח מ-LIVETROPOVHF ומ-LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: הקובץ לא נמצא
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	חסר מנהל ההתקן של Microsoft Access ‏(Access Database Engine) לגרסה זו של Windows
 i database Access si leggono solo su Windows	מסדי נתונים של Access נקראים רק ב-Windows
@@ -331,7 +326,6 @@ Spot 60 min	ספוטים 60 דק'
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} ספוטים בשעה האחרונה ({2} עם SNR של WSJT), {3} במסלולים שהמודל חשב לסגורים (אמינות מתחת ל-10%). נשמע פחות חזוי: {4} dB; תיקון לשעה הנוכחית: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	מנוע VOACAP (הסבה של DVOACAP ל-C#, VE3NEA): חציון חודשי של החודש הנוכחי, עם ה-SSN המוצג. צבע = אמינות, מספר = SNR חציוני.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	אינו חוזה Es, פיזור, זוהר, TEP או שיפור ב-greyline; אינו רואה סערות והתפרצויות של הרגע. מסגרת = הרצועה הטובה של השעה.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	הספוטים של השעה האחרונה (מי שומע אותי, את מי אני שומע) מתקנים את השעות סביב עכשיו: נקודה כחולה/אדומה = תיקון למעלה/למטה. "!" = ספוטים במסלולים שנחשבו סגורים.
 file d'antenna troppo corto	קובץ האנטנה קצר מדי
 tabella d'antenna incompleta	טבלת האנטנה חלקית
@@ -343,7 +337,6 @@ Via corta (SP)	מסלול קצר (SP)
 Via lunga (LP)	מסלול ארוך (LP)
 SNR richiesto (dB)	SNR נדרש (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR ב-2500 Hz, כמו ב-WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	אוטומטי (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ידני (משמש גם כשהמדדים ברשת אינם זמינים)
 Correggi con gli spot	תיקון לפי ספוטים
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	משווה את התחזית לספוטים של השעה האחרונה ומתקן את השעות סביב עכשיו
@@ -403,13 +396,11 @@ file VOACAP	קובץ VOACAP
 {0} a terra	{0} על הקרקע
 {0} a {1:0} m	{0} בגובה {1:0} מ'
 sul terreno vero (HFTA, Copernicus GLO-30)	על פני השטח האמיתיים (HFTA, Copernicus GLO-30)
-le verticali	האנכיות
 su {0}	על {0}
 Primo lobo della mia antenna verso la stazione: {0}	האונה הראשונה של האנטנה שלי לכיוון התחנה: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	גובה מעל הקרקע: של המרכז (דיפול, Yagi, Moxon, לולאה), של הקודקוד (V הפוך) או של הבסיס (אנכיות, 0 = על הקרקע עם רדיאלים)
 Per banda…	לפי תחום…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	לאנטנות כיווניות: כשכבוי, חל הכיוון הקבוע שרשום לידו
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	זוויות שיגור מהמיקום האמיתי: חישוב פני השטח של YA-NEC (בסגנון HFTA) על פרופיל Copernicus GLO-30 לכיוון התחנה, לאנטנות אופקיות
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	העתק את {0} (האנטנה שלי לכיוון תחנה זו, סוג 14) אל itshfbc/antennas/user.
 nessun file scelto	לא נבחר קובץ
 antenne per banda	אנטנות לפי תחום
@@ -432,7 +423,6 @@ Suolo medio	קרקע בינונית
 Suolo scarso	קרקע דלה
 ultimo dato {0}	נתונים אחרונים {0}
 Copertura VOACAP: calcolo in corso…	כיסוי VOACAP: מחשב…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	כיסוי VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR צפוי היכן שמגיעים ל-{5} dB
 antenna di VOACAP	אנטנת VOACAP
 antenna di VOACAP non scelta	לא נבחרה אנטנת VOACAP
 Previsti aperti	צפויים פתוחים
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	הבדיקה נכשלה: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub לא עונה ({0}): ניסיון חוזר ב-{1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	פותח מחדש מיד את החיבורים ל-PSKReporter, ל-RBN ולאשכולות (הם גם מנסים לבד כל 5 שניות)
-Copertura VOACAP (banda in alto, ora attuale)	כיסוי VOACAP (הפס למעלה, השעה הנוכחית)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR ש-VOACAP חוזה מהתחנה שלי לכל העולם (או אליי, אם בלשונית התפשטות אני הקולט), עם הגדרות לשונית התפשטות: אופן, הספק, אנטנה, רעש. צבעים כמו הבועות; בלי צבע היכן שלא מגיעים ל-SNR הנדרש. פס: זה שנבחר למעלה (20 מ' אם כולם).
 Antenne di VOACAP…	אנטנות VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	האנטנות שמגיעות עם VOACAP (תיקיות default ו-samples ב-itshfbc/antennas): וילונות CCIR, מעוינים, לוג-פריודיות, אנכיות, דיפולים, יאגי… מחושבות בשגרות של voacapl לכל MHz מ-2 עד 30
 scegli l'antenna di VOACAP	בחר את אנטנת VOACAP
 Antenna di VOACAP	אנטנת VOACAP
 Riconnetti	התחבר מחדש
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	זו אינה רשימת קבוצות IOTA: נדרש הקובץ groups.json של iota-world.org.
+non ci si arriva	מחוץ לטווח
+Banda migliore	התחום הטוב ביותר
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, הסתברות 10 מ' {2:0}%, 6 מ' {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 ברדיוס {0} ק"מ, 15 דק': {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	MUF חציוני של המסלול, {0:00} UTC: מ-{1:0.0} עד {2:0.0} MHz לפי הנקודה
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	תדר עבודה מיטבי (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	יונוסונדה GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (חציון חודשי {4}), foF2 {5} MHz (חציון חודשי {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	נתון ישן, לא בשימוש
+mediana del mese corretta con {0} ionosonde	חציון חודשי מתוקן לפי {0} יונוסונדות
+mediana del mese, senza ionosonde	חציון חודשי, בלי יונוסונדות
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	כיסוי VOACAP {0}, {1:00} UTC, {2}: SNR חזוי במקומות שבהם מגיעים ל-{3} dB
+Qualità della propagazione in {0}	איכות ההתפשטות ב-{0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: מה עובר עם 100 W ואנטנה איזוטרופית ביום החציוני של החודש
+Da dove mi arrivano in {0}	מאיפה מגיעים אליי ב-{0}
+Dove arrivo in {0}	לאן אני מגיע ב-{0}
+Affidabilità	אמינות
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: ימים בחודש שבהם מגיעים ל-{3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: התחום בעל האמינות הגבוהה ביותר
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: MUF חציוני של המסלול (כמעט תמיד שכבת F)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs במקום
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es של המסלול, עד 3 דילוגים
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: הסתברות ששכבת Es תפתח את 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	שעה אחרת: הנתונים החיים (KC2G, יונוסונדות, זוהר קוטבי) מוסתרים
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: אשכול עם רשת skimmer (dxmaps.com:7300), אחד האשכולות לבחירה
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	רשימת 58 אשכולות DX לבחירה, מתוך YA-CONTEST (IC8TEM): נאספה מ-dxcluster.info, Reverse Beacon Network, DXLab Wiki ו-NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	נתוני היונוסונדות: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, רישיון CC BY-NC-SA 4.0 (שימוש לא מסחרי בלבד). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): רק הרעיון להפיק מהיונוסונדות את מספר כתמי השמש האפקטיבי של היום, לא הועתק קוד
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	מדדי שמש: eSSN של prop.kc2g.com או, אם חסר, מחושב מיונוסונדות GIRO; SSN חזוי ו-Kp פלנטרי של NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	קוד שנלקח מ-YA-GT, YA-NEC (פני שטח אמיתיים), E-LAYER ANALYZER (יונוסונדות GIRO), LIVETROPOVHF ו-LoTW Grid Map v2, כולם של IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (דרך KC2G): {0} יונוסונדות מעודכנות מתוך {1}
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} יונוסונדות מעודכנות מתוך {1}
+Nord Africa e Medio Oriente	צפון אפריקה והמזרח התיכון
+Asia centrale e Siberia	מרכז אסיה וסיביר
+Asia del sud	דרום אסיה
+Estremo Oriente	המזרח הרחוק
+Sud-est asiatico	דרום-מזרח אסיה
+Nord America est	צפון אמריקה, מזרח
+Nord America ovest	צפון אמריקה, מערב
+Centro America e Caraibi	מרכז אמריקה והקריביים
+Sud America	דרום אמריקה
+S Asia	ד' אסיה
+SE Asia	דמ"ז אסיה
+NA est	NA מזרח
+NA ovest	NA מערב
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 בין התחנות ברדיוס {0} ק"מ ממך לשאר העולם, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	אין עדיין ספוטים: נדרשים PSKReporter, DM4X, RBN או אשכול עם ספוטים של FT8 (תיבות הסימון משמאל).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	האיסוף רק התחיל: המגמה אמינה אחרי חצי שעה.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	מספר = זוגות תחנות שנשמעו ב-15 הדקות האחרונות; חץ = השוואה ל-15 הדקות שלפניהן.
+nessuno spot nell'ultima ora	אין ספוטים בשעה האחרונה
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} זוגות ב-15 הדקות האחרונות, {1} ב-15 שלפניהן, {2} בשעה האחרונה; הרחוק ביותר {3:N0} ק"מ
+; migliore {0} dB ({1})	; הטוב ביותר {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	הסתברות Es חזויה: {0}%
+Affidabilità prevista per te in FT8: {0}%	אמינות חזויה עבורך ב-FT8: {0}%
+Si sente anche se il modello la dava chiusa.	נשמע אף שהמודל חשב שהתחום סגור.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	צבע = האמינות ש-VOACAP חוזה לתחנה שלך ב-FT8 (-21 dB) אל הנקודה הטובה ביותר באזור, בשעה הנוכחית; ב-6 מ' זו הסתברות ה-Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	מסגרת כתומה = התחום פתוח אף שהמודל חשב אותו לסגור. עמודות = השעה האחרונה, במקטעים של 5 דקות.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	תא ריק אינו אומר שהתחום סגור: ייתכן שאיש אינו משדר או מאזין.
+Indirizzo mio {0}	הכתובת שלי {0}
+indirizzo non scritto	לא הוזנה כתובת
+già collegato con la casella Reverse Beacon Network	כבר מחובר דרך התיבה Reverse Beacon Network
+Lobi di YA-NEC	אונות של YA-NEC
+lobi di YA-NEC ({0})	אונות של YA-NEC ({0})
+Qualità della propagazione	איכות ההתפשטות
+Dove arrivo io	לאן אני מגיע
+ore {0:00} UTC	שעה {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: התחנה שלי, משנים בחלונית משמאל
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	מה עובר עם 100 W ואנטנה איזוטרופית, ביום החציוני של החודש: לא תלוי באנטנה שלי
+calcolo in corso…	מחשב…
+strato Es, probabilità	שכבת Es, הסתברות
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP אינו מחשב את 50 MHz: מוצגת ההסתברות ששכבת Es תפתח אותם.
+Clic: mappa grande di questa banda	לחיצה: מפה גדולה של תחום זה
+6m: probabilità dello strato Es	6m: הסתברות שכבת Es
+Qualità della propagazione, per banda	איכות ההתפשטות, לפי תחום
+SNR della banda	SNR של התחום
+Affidabilità della banda	אמינות התחום
+MUF che raggiungo, per zona	MUF שאליו אני מגיע, לפי אזור
+MUF dello strato Es	MUF של שכבת Es
+Es a 50 MHz: probabilità	Es ב-50 MHz: הסתברות
+scarsa: solo FT8	דלה: רק FT8
+discreta: anche CW	סבירה: גם CW
+buona: anche SSB	טובה: גם SSB
+ottima: SSB forte	מצוינת: SSB חזק
+difficile (10-30%)	קשה (10-30%)
+possibile (30-70%)	אפשרי (30-70%)
+probabile (oltre 70%)	סביר (מעל 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	מחשב פני שטח… (בפעם הראשונה מורידים את גובהי Copernicus של האזור)
+quota {0:0} m	גובה {0:0} מ' מעל פני הים
+(a mano; Copernicus {0:0} m)	(ידני; Copernicus {0:0} מ')
+Profilo verso {0:0}°, {1}	פרופיל לכיוון {0:0}°, {1}
+orizzonte {0:0.0}°	אופק {0:0.0}°
+sul terreno vero	על פני השטח האמיתיים
+sul suolo piatto	על קרקע שטוחה
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	זוויות הגעה מכיוון {0} לאורך 24 שעות (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	בזוויות הדרושות: {0:0.0} dBi על פני השטח, {1:0.0} dBi על קרקע שטוחה: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	בחר יעד וכוון אליו את האזימוט כדי לראות את זוויות ההגעה.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	מעל שלושה דילוגים (או במסלול הארוך) שכבת Es אינה נלקחת בחשבון.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, שכבת Es, מספר דילוגים {1}: foEs {2:0.0} MHz בנקודה החלשה ביותר, MUF {3:0.0} MHz; הסתברות לפתיחת 10 מ' {4:0}%, 6 מ' {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	אינו חוזה פיזור (scatter), זוהר קוטבי, TEP או שיפור ב-greyline; אינו רואה סופות והתפרצויות של הרגע. מסגרת = התחום הטוב ביותר בשעה.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es בנפרד: הסתברות ממפות foEs חודשיות, מתוקנות לפי יונוסונדות GIRO בשעות סביב עכשיו. אומר אם השכבה מחזירה את התדר, לא כמה חזק האות.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	זה אינו קובץ של YA-NEC (פני שטח אמיתיים, "ייצוא CSV").
+Nella prima riga manca la frequenza.	בשורה הראשונה חסר התדר.
+Il diagramma nel file è incompleto.	התרשים בקובץ אינו שלם.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz אינו באף תחום בין 160 ל-10 מ'.
+nessun lobo di YA-NEC importato	לא יובאו אונות של YA-NEC
+Indirizzi miei	הכתובות שלי
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	פקודות לאחר החיבור, מופרדות ב- ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	החיבור משתמש באות הקריאה שלך. בפקודות אפשר לכתוב למשל set/skimmer או set/ft8, לפי התוכנה של הצומת.
+Indirizzo non valido: {0}	כתובת לא תקינה: {0}
+Elenco IOTA	רשימת IOTA
+Elenco caricato: {0} gruppi	הרשימה נטענה: {0} קבוצות
+Nessun elenco caricato	לא נטענה רשימה
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	הרשימה הרשמית שייכת ל-iota-world.org ומיועדת לשימוש אישי לא מסחרי: לכן אינה כלולה בתוכנה. הורד מהדף את קובץ הקבוצות (groups.json) ובחר כאן היכן שמרת אותו.
+Apri la pagina	פתח את הדף
+Scegli groups.json…	בחר groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	ב-YA-NEC: פני שטח אמיתיים, חשב, "ייצוא CSV". קובץ אחד לכל תחום; לאנטנה קבועה כדאי קובץ לכל כיוון שמעניין אותך. באזימוט של הקובץ האונה משמשת כמות שהיא; באזימוטים אחרים, כשפני השטח האמיתיים מופעלים, חישוב פני השטח נעשה מחדש מהאונה במרחב חופשי.
+Polarizzazione dei file da importare	קיטוב הקבצים לייבוא
+Importa CSV…	ייבוא CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	אונות שיוצאו מ-YA-NEC (פני שטח אמיתיים, "ייצוא CSV")
+Terreno e lobi	פני שטח ואונות
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	גובה הנקודה שבה עומדת האנטנה, במטרים מעל פני הים: יש להזין אם Copernicus טועה (גג, שפת מצוק). ריק = הגובה של Copernicus. חל על כל החישובים.
+Azimut (°)	אזימוט (°)
+Verso la destinazione	לכיוון היעד
+Quota del sito (m)	גובה האתר (מ')
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	גרור כדי להרחיב או לצמצם את האפשרויות; לחיצה כפולה: רוחב ברירת מחדל
+Attività FT8	פעילות FT8
+Mappe per banda	מפות לפי תחום
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	האנטנה שלי. קובץ, אנטנות VOACAP, אנטנות לפי תחום, קרקע, כיוון ופני שטח נבחרים בלשונית התפשטות.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	יש אנטנות שונות לפי תחום: בתחומים אלה משנים את האנטנה והגובה בלשונית התפשטות, "לפי תחום…".
+La mia stazione	התחנה שלי
+Anima 24 ore	הנפש 24 שעות
+Quadrati WWL (locatori)	ריבועי WWL (לוקייטורים)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	רשת Maidenhead: שדות, ובהגדלה גם ריבועים
+Paesi DXCC	מדינות DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	הקידומת של כל מדינת DXCC, מתוך cty.dat; בהגדלה מופיע גם השם
+Call area	אזורי קריאה
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	אזורי הקריאה של מדינות שבהן הספרה מציינת את האזור (W6, JA8, I8…): מוצגים בהגדלת המפה
+Isole IOTA	איי IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	מספר הייחוס של כל קבוצת IOTA בהגדלת המפה; בשורה התחתונה, הקבוצות שעשויות לכלול את הנקודה שמתחת לעכבר
+Elenco IOTA…	רשימת IOTA…
+Mappa della previsione	מפת התחזית
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"איכות ההתפשטות": מה עובר בתחום שנבחר למעלה עם 100 W ואנטנה איזוטרופית. "לאן אני מגיע": עד לאן מספיקה התחנה שלי, עם האנטנה, הגובה, ההספק והאופן הרשומים כאן למטה. בלי תחום נבחר מוצג 20 מ'; ב-6 מ', הסתברות שכבת Es.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	שעת ה-UTC של המפה: התחזית תקפה לכל שעה ביממה. בשעה אחרת ה-greyline עוקב אחריה והנתונים החיים מוסתרים.
+Ionosonde GIRO (foEs, foF2)	יונוסונדות GIRO (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	תחנות רשת GIRO (lgdc.uml.edu), מתעדכנות כל 15 דקות: משולש בצבע ה-foEs, עם foF2 ו-MUF(3000) בחלונית המידע. הן מתקנות את ה-foEs החזוי ואם KC2G חסר, נותנות את ה-SSN האפקטיבי.
+Spot: correzione e attività FT8	ספוטים: תיקון ופעילות FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	הספוטים אינם מוצגים במפה: הם משמשים להשוואת התחזית עם מי ששמע אותך ומי ששמעת בשעה האחרונה, ולספירת פעילות ה-FT8 בסביבה.
+Attività FT8 delle stazioni vicine	פעילות FT8 של תחנות קרובות
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	סופר את ספוטי ה-FT8 בין התחנות הקרובות לשאר העולם, בלשונית "פעילות FT8". במפה לא מצויר דבר. עם PSKReporter נצרכת יותר תעבורת רשת, ככל שהרדיוס גדול יותר.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	אשכול ספוטים של PSKReporter, עם הלוקייטורים של שני הצדדים. אשכול מקבל חיבור אחד בלבד לכל אות קריאה: אם גם YA-GT פתוח, השאר כבוי.
+Cluster DX, a scelta:	אשכול DX, לבחירה:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	58 הצמתים שנבדקו מחדש עבור YA-CONTEST, DXMAPS ושתי כתובות שלי. צומת אחד בכל פעם: הספוטים משמשים לתיקון ולפעילות FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	מפעיל או מכבה את הספוטים האוטומטיים של האשכול שנבחר, בפקודות של התוכנה שלו (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	הכתובות שלי…
+Automatico (eSSN KC2G o GIRO)	אוטומטי (eSSN של KC2G או GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	זוויות יציאה מהמיקום האמיתי: חישוב פני השטח של YA-NEC (בסגנון HFTA) על פרופיל Copernicus GLO-30 לכיוון התחנה, לכל האנטנות המוכנות ולאונות של YA-NEC
+Terreno e lobi…	פני שטח ואונות…
+Lobi di YA-NEC…	אונות של YA-NEC…
+Europa	אירופה
+Africa	אפריקה
+Oceania	אוקיאניה
+Siberia	סיביר
+Caraibi	הקריביים
+Legenda	מקרא
+Verticale	אנכי
+Orizzontale	אופקי
+Togli	הסר
+Calcola	חשב
+Antenna	אנטנה
+Ferma	עצור
+Adesso	עכשיו
+Raggio	רדיוס
+chiusa	סגור
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	אזורי הקריאה של המדינות: איזה אזור מכסה איזה חבל ארץ נלקח מהאתר של Tim Makins EI8IC; הטקסטים והקואורדינטות הם של YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	קבוצות IOTA: רשימה של Islands On The Air (IOTA) Ltd, שהמשתמש מוריד לשימוש אישי; אינה כלולה בתוכנה
+Ascolto UDP (WSJT-X, JTDX, MSHV)	האזנת UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	לחיצה על המפה: יעד, מסלול SP ו-LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	לחץ על נקודה במפה (או הקלד למעלה לוקייטור או אות קריאה) לתחזית אל אותה נקודה.
+Clicca un punto della mappa per scegliere la destinazione	לחץ על נקודה במפה כדי לבחור את היעד
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	הלוקייטור הוא נקודת המוצא של התחזיות ומרכז המפה האזימוטלית.
+Indici e destinazione (in alto a destra)	מדדים ויעד (למעלה מימין)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	לוקייטור או אות קריאה של היעד; אפשר גם ללחוץ על נקודה במפה
+Locatore o nominativo non trovato: {0}	לוקייטור או אות קריאה לא נמצאו: {0}
+Per quanto tempo le decodifiche restano sulla mappa	כמה זמן הפענוחים נשארים על המפה
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	התפשטות HF: תחזית VOACAP, MUF, greyline וזוהר קוטבי על מפה בשכבות
+locatore o nominativo	לוקייטור או אות קריאה
+{0} spot dell'ultima ora per la correzione	{0} ספוטים מהשעה האחרונה לתיקון

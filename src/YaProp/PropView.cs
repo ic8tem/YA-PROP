@@ -12,7 +12,8 @@ namespace YaProp.Core.Gui;
 /// <summary>Tabella della previsione disegnata da PropRenderer, con i suggerimenti al passaggio del mouse.</summary>
 public sealed class PropControl : Control
 {
-    public readonly PropRenderer Renderer = new PropRenderer();
+    /// <summary>Che cosa si disegna: la tabella della previsione o l'attività FT8.</summary>
+    public IPageRenderer Page = new PropRenderer();
     public AppState State;
     public Theme Th = YaProp.Core.Theme.Get("chiaro");
     string _hover = "";
@@ -23,8 +24,16 @@ public sealed class PropControl : Control
     {
         base.Render(context);
         if (State == null) return;
-        try { Renderer.Render(new AvaloniaCanvas(context), State.PropResult, State.PropBusy, Th, Bounds.Width, Bounds.Height, DateTime.UtcNow); }
+        try { Page.Draw(new AvaloniaCanvas(context), State, Th, Bounds.Width, Bounds.Height); }
         catch (Exception ex) { ErrorLog.Write("disegno della previsione", ex); }
+    }
+
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        var pt = e.GetPosition(this);
+        for (int i = Page.Hits.Count - 1; i >= 0; i--)
+            if (Page.Hits[i].Click != null && Page.Hits[i].Contains(pt.X, pt.Y)) { Page.Hits[i].Click(); InvalidateVisual(); return; }
     }
 
     protected override void OnPointerMoved(PointerEventArgs e)
@@ -32,8 +41,8 @@ public sealed class PropControl : Control
         base.OnPointerMoved(e);
         var pt = e.GetPosition(this);
         string text = "";
-        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
-            if (Renderer.Hits[i].Contains(pt.X, pt.Y)) { text = Renderer.Hits[i].Text; break; }
+        for (int i = Page.Hits.Count - 1; i >= 0; i--)
+            if (Page.Hits[i].Contains(pt.X, pt.Y)) { text = Page.Hits[i].Text; break; }
         if (text == _hover) return;
         _hover = text;
         ToolTip.SetTip(this, text.Length > 0 ? text : null);
@@ -59,7 +68,7 @@ public sealed class PropView : DockPanel
         _st = st;
         var p = st.Prop;
         _table = new PropControl { State = st, Th = th };
-        void Changed() { st.SaveSettings(); st.RequestProp(true); _table.InvalidateVisual(); }
+        void Changed() { st.StationEdited(); _table.InvalidateVisual(); }
         TextBox Box(string text, double w, Action<string> set)
         {
             var b = new TextBox { Text = text, Width = w, FontSize = 12, Margin = new Thickness(2), VerticalAlignment = VerticalAlignment.Center };
@@ -90,7 +99,8 @@ public sealed class PropView : DockPanel
         bar.Children.Add(Ui.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 120));
         bar.Children.Add(Lb("Modo"));
         _req = Box(p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture), 46, v => { p.ReqSnr = Num(v, p.ReqSnr); Changed(); });
-        bar.Children.Add(Ui.Combo(PropSettings.Modes, p.Mode, i => { p.Mode = i; p.ReqSnr = PropSettings.ModeSnr[i]; _req.Text = p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture); Changed(); }, 75));
+        var mode = Ui.Combo(PropSettings.Modes, p.Mode, i => { if (i == p.Mode) return; p.Mode = i; p.ReqSnr = PropSettings.ModeSnr[i]; _req.Text = p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture); Changed(); }, 75);
+        bar.Children.Add(mode);
         bar.Children.Add(Lb("SNR richiesto (dB)"));
         ToolTip.SetTip(_req, "SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3");
         bar.Children.Add(_req);
@@ -100,7 +110,7 @@ public sealed class PropView : DockPanel
         bar.Children.Add(Lb("Rumore"));
         bar.Children.Add(Ui.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 120));
         bar.Children.Add(Lb("SSN"));
-        bar.Children.Add(Ui.Combo(new[] { "Automatico (eSSN KC2G)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 190));
+        bar.Children.Add(Ui.Combo(new[] { "Automatico (eSSN KC2G o GIRO)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 190));
         _ssn = Box(p.SsnManual.ToString("0", CultureInfo.InvariantCulture), 46, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); });
         ToolTip.SetTip(_ssn, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)");
         bar.Children.Add(_ssn);
@@ -110,8 +120,10 @@ public sealed class PropView : DockPanel
         bar2.Children.Add(Lb("Mia antenna"));
         var model = Ui.Combo(YaProp.Core.Prop.AntModels.Names, p.AntModel, i =>
         {
+            if (i == p.AntModel) return;
             p.AntModel = i;
             if (i == YaProp.Core.Prop.AntModels.File && string.IsNullOrWhiteSpace(p.AntFile)) _ = PickAntenna();
+            if (i == YaProp.Core.Prop.AntModels.Nec && YaProp.Core.Prop.NecLobes.All.Count == 0) NecDialog();
             _ant.Text = AntText(); Changed();
         }, 140);
         ToolTip.SetTip(model, "Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.");
@@ -139,6 +151,13 @@ public sealed class PropView : DockPanel
             ToolTip.SetTip(libCombo, "Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30");
             bar2.Children.Add(libCombo);
         }
+        // antenna, altezza, potenza e modo si cambiano anche accanto alla mappa
+        st.StationChanged += () => Dispatcher.UIThread.Post(() =>
+        {
+            mode.SelectedIndex = p.Mode; model.SelectedIndex = p.AntModel;
+            _req.Text = p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture); _power.Text = p.PowerW.ToString("0.#", CultureInfo.InvariantCulture); hb.Text = p.AntHeight.ToString("0.#", CultureInfo.InvariantCulture);
+            _ant.Text = AntText();
+        });
         _ant = Ui.Label(AntText(), 12, false, Ui.Th.Muted);
         _ant.TextWrapping = TextWrapping.Wrap;
         _ant.MaxWidth = 420;
@@ -150,12 +169,17 @@ public sealed class PropView : DockPanel
         bar2.Children.Add(_bearing);
         var bar3 = new WrapPanel { Orientation = Orientation.Horizontal };
         bar3.Children.Add(Ui.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); },
-            "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali"));
+            "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC"));
         bar3.Children.Add(Lb("locatore preciso dell'antenna"));
         var tl = Box(p.TerrainLoc, 110, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); });
         tl.Watermark = st.MyLoc;
         ToolTip.SetTip(tl, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione");
         bar3.Children.Add(tl);
+        bar3.Children.Add(Ui.Button("Terreno e lobi…", () =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window o) new TerrainWindow(st, _table.Th, Changed).Show(o);
+        }));
+        bar3.Children.Add(Ui.Button("Lobi di YA-NEC…", NecDialog));
         bar3.Children.Add(Ui.Button("Esporta per voacapl…", async () => await Export()));
         bar2.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));
 
@@ -172,6 +196,12 @@ public sealed class PropView : DockPanel
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         _timer.Tick += (_, _) => { if (Active) { st.RequestProp(); _table.InvalidateVisual(); } };
         _timer.Start();
+    }
+
+    void NecDialog()
+    {
+        if (TopLevel.GetTopLevel(this) is Window o)
+            new NecWindow(() => { _ant.Text = AntText(); _st.StationEdited(); _table.InvalidateVisual(); }).ShowDialog(o);
     }
 
     async Task Export()
@@ -211,6 +241,7 @@ public sealed class PropView : DockPanel
         var parts = new List<string>();
         if (p.AntModel == YaProp.Core.Prop.AntModels.File) parts.Add(string.IsNullOrWhiteSpace(p.AntFile) ? L.T("nessun file scelto") : Path.GetFileName(p.AntFile));
         if (p.AntModel == YaProp.Core.Prop.AntModels.VoaLib) parts.Add(YaProp.Core.Prop.VoaLibrary.Find(p.VoaLibName)?.Name ?? L.T("scegli l'antenna di VOACAP"));
+        if (p.AntModel == YaProp.Core.Prop.AntModels.Nec) parts.Add(YaProp.Core.Prop.NecLobes.All.Count == 0 ? L.T("nessun lobo di YA-NEC importato") : YaProp.Core.Prop.NecLobes.Bands);
         if (p.PerBand) parts.Add(L.T("antenne per banda"));
         return string.Join(" · ", parts);
     }
@@ -255,7 +286,7 @@ public sealed class PropView : DockPanel
             }
             w.Close();
             _ant.Text = AntText();
-            _st.SaveSettings(); _st.RequestProp(true); _table.InvalidateVisual();
+            _st.StationEdited(); _table.InvalidateVisual();
         }, true);
         var all = Ui.Button("Tutte come la mia antenna", () => { foreach (var c in combos) c.SelectedIndex = 0; });
         var cancel = Ui.Button("Annulla", () => w.Close());
@@ -286,7 +317,6 @@ public sealed class PropView : DockPanel
         _st.Prop.AntFile = path;
         _st.Prop.AntModel = YaProp.Core.Prop.AntModels.File;
         _ant.Text = AntText();
-        _st.SaveSettings();
-        _st.RequestProp(true);
+        _st.StationEdited();
     }
 }

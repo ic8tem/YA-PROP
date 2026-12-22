@@ -11,22 +11,20 @@ namespace YaProp.Core.Prop;
 
 public static class AntModels
 {
-    public const int Iso = 0, Dipole = 1, InvV = 2, Vert14 = 3, Vert58 = 4, Yagi2 = 5, Yagi6 = 9, Moxon = 10, Quad = 11, Delta = 12, File = 13, VoaLib = 14;
+    public const int Iso = 0, Dipole = 1, InvV = 2, Vert14 = 3, Vert58 = 4, Yagi2 = 5, Yagi6 = 9, Moxon = 10, Quad = 11, Delta = 12, File = 13, VoaLib = 14, Nec = 15;
     public static readonly string[] Names =
     {
         "Isotropa", "Dipolo", "V invertita", "Verticale λ/4", "Verticale 5/8 λ", "Yagi 2 el.", "Yagi 3 el.", "Yagi 4 el.",
-        "Yagi 5 el.", "Yagi 6 el.", "Moxon", "Quad (1 el.)", "Delta loop", "File VOACAP", "Antenna di VOACAP",
+        "Yagi 5 el.", "Yagi 6 el.", "Moxon", "Quad (1 el.)", "Delta loop", "File VOACAP", "Antenna di VOACAP", "Lobi di YA-NEC",
     };
     public static readonly string[] GroundNames = { "Mare", "Suolo buono", "Suolo medio", "Suolo scarso" };
     public static readonly double[] GroundEps = { 81, 20, 13, 5 };
     public static readonly double[] GroundSigma = { 5, 0.03, 0.005, 0.001 };
     /// <summary>Perdite nel suolo della verticale a terra con i radiali (dB), per tipo di suolo.</summary>
-    static readonly double[] VertLossDb = { 0, 0.5, 1, 2 };
+    public static readonly double[] VertLossDb = { 0, 0.5, 1, 2 };
 
     public static bool IsVertical(int m) => m == Vert14 || m == Vert58;
-    /// <summary>Antenna a polarizzazione orizzontale (vale per il calcolo del terreno reale).</summary>
-    public static bool IsHorizontal(int m) => m >= Dipole && m <= Delta && !IsVertical(m);
-    public static bool IsModel(int m) => m >= Dipole && m <= Delta;
+        public static bool IsModel(int m) => m >= Dipole && m <= Delta;
 
     const double K = 2 * Math.PI;
 
@@ -263,7 +261,7 @@ public static class AntModels
     }
 
     /// <summary>
-    /// Campo orizzontale (φ) in spazio libero, normalizzato al guadagno, nel piano verticale che passa per l'azimut off (gradi);
+    /// Campo in spazio libero (φ per le orizzontali, θ per le verticali), normalizzato al guadagno, nel piano verticale che passa per l'azimut off (gradi);
     /// el in gradi da -180 a 180 (oltre 90 = all'indietro). La fase è riferita al centro dell'antenna: per il calcolo del terreno.
     /// </summary>
     public static Func<double, Complex> FreeField(int m, double fMHz, double heightM, double offDeg)
@@ -272,15 +270,18 @@ public static class AntModels
         var src = Geometry(m, hL);
         double z0 = Math.Max(0.005, hL);
         var segs = src.Select(s => { var q = s; q.Z -= z0; return q; }).ToArray();
-        double norm = Math.Sqrt(Norm(m, hL, false));
+        // la potenza si conta con l'immagine, come in GainDb: su un terreno piano il calcolo del terreno e quello sul piatto coincidono anche
+        // con l'antenna bassa (con la sola potenza in spazio libero un'orizzontale a meno di 0,3 λ risultava fino a 3 dB più debole)
+        bool vert = IsVertical(m);
+        double norm = Math.Sqrt(Norm(m, hL, true));
         // tabella a passi di 0,25 gradi da -180 a 180
         var tab = new Complex[1441];
         double az = offDeg * Math.PI / 180;
         for (int i = 0; i < tab.Length; i++)
         {
             double el = (-180 + i * 0.25) * Math.PI / 180;
-            Far(segs, el, az, out _, out var p);
-            tab[i] = p / norm;
+            Far(segs, el, az, out var t, out var p);
+            tab[i] = (vert ? t : p) / norm;
         }
         return elDeg =>
         {
@@ -299,6 +300,7 @@ public static class AntModels
         if (m == Iso) return L.T("isotropa (0 dBi)");
         if (m == File) return L.T("file VOACAP");
         if (m == VoaLib) return L.T("antenna di VOACAP");
+        if (m == Nec) return L.F("lobi di YA-NEC ({0})", NecLobes.Bands);
         return IsVertical(m) && heightM <= 1 ? L.F("{0} a terra", L.T(Names[m])) : L.F("{0} a {1:0} m", L.T(Names[m]), heightM);
     }
 }

@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Mano dekodavimai (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekodavimai per UDP: ovalus debesėlis
 Nominativo nei fumetti	Šaukinys burbuluose
 Percorsi (cerchio massimo)	Trasos (didysis apskritimas)
-Griglia Maidenhead	Maidenhead tinklelis
 Greyline (giorno/notte)	Greyline (diena/naktis)
 Propagazione KC2G	KC2G sklidimas
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) arba foF2 kreivės ir jonozondų vertės
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net prievadai 7000 (CW/RTTY) ir 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnet klasteris)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter spotai klasterio pavidalu
-DXMAPS (2° cluster)	DXMAPS (2-as klasteris)
 Rete skimmer	Skimerių tinklas
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Siunčia set/skimmer (arba set/noskimmer) antrajam klasteriui
 Decodifiche UDP (WSJT-X/MSHV)	UDP dekodavimai (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP prievadas ir persiuntimas Nustatymuose
 Tema	Tema
@@ -186,7 +183,6 @@ tutte 80-10 m	visos 80-10 m
 non ancora controllato	dar netikrinta
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT srautas (mqtt.pskreporter.info) ir HTTP sąsaja
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klasteris DM4X (dm4x.ddns.net:8500): PSKReporter spotai klasterio pavidalu
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: antrasis klasteris su skimerių tinklu (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 sklidimo žemėlapiai (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: pašvaistės ovalo modelis OVATION Prime
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): patvirtinimų ADIF ataskaita
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: lokatorių paieška pagal šaukinį (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC prefiksai ir šalys
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: pakrantės ir sienos (viešoji nuosavybė)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kodas paimtas iš LIVETROPOVHF ir LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: failas nerastas
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	šiai Windows versijai trūksta Microsoft Access tvarkyklės (Access Database Engine)
 i database Access si leggono solo su Windows	Access duomenų bazes galima skaityti tik Windows sistemoje
@@ -331,7 +326,6 @@ Spot 60 min	Spotai 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotai per paskutinę valandą ({2} su WSJT SNR), {3} keliuose, kuriuos modelis laikė uždarais (patikimumas mažiau nei 10%). Išgirsta minus prognozuota: {4} dB; pataisa dabartinei valandai: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP variklis (DVOACAP C# versija, VE3NEA): einamojo mėnesio mediana su nurodytu SSN. Spalva = patikimumas, skaičius = SNR mediana.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozuoja Es, sklaidos, pašvaistės, TEP ir greyline sustiprėjimo; nemato dabartinių audrų ir žybsnių. Rėmelis = geriausia valandos juosta.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Paskutinės valandos spotai (kas mane girdi, ką aš girdžiu) taiso valandas apie dabartį: mėlynas/raudonas taškas = pataisyta aukštyn/žemyn. "!" = spotai keliuose, laikytuose uždarais.
 file d'antenna troppo corto	antenos failas per trumpas
 tabella d'antenna incompleta	antenos lentelė nepilna
@@ -343,7 +337,6 @@ Via corta (SP)	Trumpasis kelias (SP)
 Via lunga (LP)	Ilgasis kelias (LP)
 SNR richiesto (dB)	Reikiamas SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz juostoje, kaip WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Automatiškai (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Rankinis SSN (naudojamas ir tada, kai internetiniai indeksai nepasiekiami)
 Correggi con gli spot	Taisyti pagal spotus
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Palygina prognozę su paskutinės valandos spotais ir taiso valandas apie dabartį
@@ -403,13 +396,11 @@ file VOACAP	VOACAP failas
 {0} a terra	{0} ant žemės
 {0} a {1:0} m	{0} {1:0} m aukštyje
 sul terreno vero (HFTA, Copernicus GLO-30)	ant tikrojo reljefo (HFTA, Copernicus GLO-30)
-le verticali	vertikalės
 su {0}	ant {0}
 Primo lobo della mia antenna verso la stazione: {0}	Mano antenos pirmasis lapelis stoties kryptimi: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Aukštis virš žemės: centro (dipolis, Yagi, Moxon, kilpa), viršūnės (apversta V) arba pagrindo (vertikalės, 0 = ant žemės su radialais)
 Per banda…	Pagal juostas…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Kryptinėms antenoms: išjungus galioja šalia įrašyta fiksuota kryptis
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Spinduliavimo kampai iš tikrosios vietos: YA-NEC reljefo skaičiavimas (kaip HFTA) pagal Copernicus GLO-30 profilį stoties kryptimi, horizontalioms antenoms
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Nukopijuokite {0} (mano antena į šią stotį, tipas 14) į itshfbc/antennas/user.
 nessun file scelto	failas nepasirinktas
 antenne per banda	antenos pagal juostas
@@ -432,7 +423,6 @@ Suolo medio	Vidutinis gruntas
 Suolo scarso	Prastas gruntas
 ultimo dato {0}	paskutiniai duomenys {0}
 Copertura VOACAP: calcolo in corso…	VOACAP aprėptis: skaičiuojama…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP aprėptis {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: prognozuojamas SNR ten, kur pasiekiama {5} dB
 antenna di VOACAP	VOACAP antena
 antenna di VOACAP non scelta	VOACAP antena nepasirinkta
 Previsti aperti	Prognozuoti atviri
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	tikrinimas nepavyko: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub neatsako ({0}): bandysiu {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Iš karto iš naujo atveria ryšius su PSKReporter, RBN ir klasteriais (jie patys bando kas 5 sekundes)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP aprėptis (viršuje pasirinkta juosta, dabartinė valanda)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP prognozuojamas SNR iš mano stoties į visą pasaulį (arba į mane, jei skirtuke Sklidimas priimu aš), su skirtuko Sklidimas nustatymais: režimas, galia, antena, triukšmas. Spalvos kaip burbulų; be spalvos ten, kur reikiamas SNR nepasiekiamas. Juosta: pasirinkta viršuje (20 m, jei visos).
 Antenne di VOACAP…	VOACAP antenos…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antenos, pateikiamos su VOACAP (itshfbc/antennas aplankai default ir samples): CCIR užuolaidos, rombai, log-periodinės, vertikalės, dipoliai, Yagi… apskaičiuotos voacapl procedūromis kiekvienam MHz nuo 2 iki 30
 scegli l'antenna di VOACAP	pasirinkite VOACAP anteną
 Antenna di VOACAP	VOACAP antena
 Riconnetti	Prisijungti iš naujo
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Tai ne IOTA grupių sąrašas: reikia failo groups.json iš iota-world.org.
+non ci si arriva	nepasiekiama
+Banda migliore	Geriausia juosta
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, tikimybė 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 {0} km spinduliu, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Kelio MUF mediana, {0:00} UTC: nuo {1:0.0} iki {2:0.0} MHz, priklausomai nuo taško
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Optimalus darbo dažnis (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO jonozondas {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mėnesio mediana {4}), foF2 {5} MHz (mėnesio mediana {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	senas matavimas, nenaudojamas
+mediana del mese corretta con {0} ionosonde	mėnesio mediana, pataisyta pagal jonozondus ({0})
+mediana del mese, senza ionosonde	mėnesio mediana, be jonozondų
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP aprėptis {0}, {1:00} UTC, {2}: prognozuojamas SNR ten, kur pasiekiama {3} dB
+Qualità della propagazione in {0}	Sklidimo kokybė, {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: kas praeina su 100 W ir izotropine antena mėnesio medianinę dieną
+Da dove mi arrivano in {0}	Iš kur mane pasiekia, {0}
+Dove arrivo in {0}	Kur aš pasiekiu, {0}
+Affidabilità	Patikimumas
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: mėnesio dienos, kai pasiekiama {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: juosta su didžiausiu patikimumu
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: kelio MUF mediana (beveik visada F sluoksnis)
+{0:00} UTC: foEs del luogo	{0:00} UTC: vietos foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: kelio Es MUF, iki 3 šuolių
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: tikimybė, kad Es sluoksnis atvers 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	kita valanda: tiesioginiai duomenys (KC2G, jonozondai, pašvaistė) paslėpti
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: klasteris su skimerių tinklu (dxmaps.com:7300), vienas iš pasirenkamų
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	58 pasirenkamų DX klasterių sąrašas iš YA-CONTEST (IC8TEM): sudarytas pagal dxcluster.info, Reverse Beacon Network, DXLab Wiki ir NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Jonozondų duomenys: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licencija CC BY-NC-SA 4.0 (tik nekomerciniam naudojimui). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): tik idėja dienos efektyvųjį Saulės dėmių skaičių nustatyti pagal jonozondus, kodas nekopijuotas
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Saulės indeksai: eSSN iš prop.kc2g.com arba, jei jo nėra, nustatytas pagal GIRO jonozondus; prognozuojamas SSN ir planetinis Kp iš NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kodas perimtas iš YA-GT, YA-NEC (tikrasis reljefas), E-LAYER ANALYZER (GIRO jonozondai), LIVETROPOVHF ir LoTW Grid Map v2, visų autorius IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (per KC2G): atnaujinta jonozondų {0} iš {1}
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: atnaujinta jonozondų {0} iš {1}
+Nord Africa e Medio Oriente	Šiaurės Afrika ir Artimieji Rytai
+Asia centrale e Siberia	Vidurinė Azija ir Sibiras
+Asia del sud	Pietų Azija
+Estremo Oriente	Tolimieji Rytai
+Sud-est asiatico	Pietryčių Azija
+Nord America est	Šiaurės Amerikos rytai
+Nord America ovest	Šiaurės Amerikos vakarai
+Centro America e Caraibi	Centrinė Amerika ir Karibai
+Sud America	Pietų Amerika
+S Asia	P. Azija
+SE Asia	PR Azija
+NA est	Š. Am. R
+NA ovest	Š. Am. V
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 tarp stočių {0} km spinduliu nuo jūsų ir likusio pasaulio, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Spotų dar nėra: reikia PSKReporter, DM4X, RBN arba klasterio su FT8 spotais (langeliai kairėje).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Rinkimas ką tik prasidėjo: tendencija patikima po pusvalandžio.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Skaičius = per paskutines 15 minučių išgirstos stočių poros; rodyklė = palyginimas su ankstesnėmis 15 minučių.
+nessuno spot nell'ultima ora	per paskutinę valandą spotų nėra
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	porų: {0} per paskutines 15 minučių, {1} per ankstesnes 15, {2} per paskutinę valandą; tolimiausia {3:N0} km
+; migliore {0} dB ({1})	; geriausias {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Prognozuojama Es tikimybė: {0}%
+Affidabilità prevista per te in FT8: {0}%	Prognozuojamas patikimumas jums FT8 režimu: {0}%
+Si sente anche se il modello la dava chiusa.	Girdima, nors modelis juostą laikė uždara.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Spalva = VOACAP prognozuojamas jūsų stoties patikimumas FT8 režimu (-21 dB) į geriausią zonos tašką dabartinę valandą; 6 m juostai tai Es tikimybė.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Oranžinis kraštas = juosta atvira, nors modelis ją laikė uždara. Stulpeliai = paskutinė valanda kas 5 minutes.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Tuščias langelis nereiškia, kad juosta uždara: galbūt niekas nesiunčia arba nesiklauso.
+Indirizzo mio {0}	Mano adresas {0}
+indirizzo non scritto	adresas neįrašytas
+già collegato con la casella Reverse Beacon Network	jau prijungta langeliu Reverse Beacon Network
+Lobi di YA-NEC	YA-NEC lapeliai
+lobi di YA-NEC ({0})	YA-NEC lapeliai ({0})
+Qualità della propagazione	Sklidimo kokybė
+Dove arrivo io	Kur aš pasiekiu
+ore {0:00} UTC	{0:00} val. UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: mano stotis, keičiama skydelyje kairėje
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Kas praeina su 100 W ir izotropine antena mėnesio medianinę dieną: nepriklauso nuo mano antenos
+calcolo in corso…	skaičiuojama…
+strato Es, probabilità	Es sluoksnis, tikimybė
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP neskaičiuoja 50 MHz: rodoma tikimybė, kad juostą atvers Es sluoksnis.
+Clic: mappa grande di questa banda	Spustelėjimas: didelis šios juostos žemėlapis
+6m: probabilità dello strato Es	6m: Es sluoksnio tikimybė
+Qualità della propagazione, per banda	Sklidimo kokybė pagal juostas
+SNR della banda	Juostos SNR
+Affidabilità della banda	Juostos patikimumas
+MUF che raggiungo, per zona	Mano MUF pagal zonas
+MUF dello strato Es	Es sluoksnio MUF
+Es a 50 MHz: probabilità	Es 50 MHz juostoje: tikimybė
+scarsa: solo FT8	prasta: tik FT8
+discreta: anche CW	vidutinė: ir CW
+buona: anche SSB	gera: ir SSB
+ottima: SSB forte	puiki: stiprus SSB
+difficile (10-30%)	sunku (10-30%)
+possibile (30-70%)	įmanoma (30-70%)
+probabile (oltre 70%)	tikėtina (daugiau nei 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Skaičiuojamas reljefas… (pirmą kartą atsisiunčiami vietovės Copernicus aukščiai)
+quota {0:0} m	aukštis {0:0} m
+(a mano; Copernicus {0:0} m)	(rankiniu būdu; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profilis kryptimi {0:0}°, {1}
+orizzonte {0:0.0}°	horizontas {0:0.0}°
+sul terreno vero	virš tikrojo reljefo
+sul suolo piatto	virš lygios žemės
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	atėjimo kampai į {0} per 24 valandas (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Reikiamais kampais: {0:0.0} dBi virš reljefo, {1:0.0} dBi virš lygios žemės: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Pasirinkite tikslą ir nukreipkite azimutą į jį, kad matytumėte atėjimo kampus.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Daugiau nei per tris šuolius (arba ilguoju keliu) Es sluoksnis nevertinamas.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es sluoksnis, šuolių: {1}; foEs {2:0.0} MHz silpniausiame taške, MUF {3:0.0} MHz; atsivėrimo tikimybė 10 m {4:0}%, 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozuoja sklaidos, pašvaistės, TEP ir greyline pagerėjimo; nemato esamų audrų ir Saulės žybsnių. Kraštas = geriausia valandos juosta.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es atskirai: tikimybė iš mėnesinių foEs žemėlapių, valandomis apie dabartį pataisyta pagal GIRO jonozondus. Rodo, ar sluoksnis išlaiko dažnį, o ne koks stiprus signalas.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Tai ne YA-NEC failas (Tikrasis reljefas, „Eksportuoti CSV“).
+Nella prima riga manca la frequenza.	Pirmoje eilutėje trūksta dažnio.
+Il diagramma nel file è incompleto.	Diagrama faile neišsami.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nėra jokioje juostoje nuo 160 iki 10 m.
+nessun lobo di YA-NEC importato	neimportuota jokių YA-NEC lapelių
+Indirizzi miei	Mano adresai
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	komandos prisijungus, atskirtos ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Ryšiui naudojamas jūsų šaukinys. Komandose galite rašyti, pavyzdžiui, set/skimmer arba set/ft8, priklausomai nuo mazgo programos.
+Indirizzo non valido: {0}	Netinkamas adresas: {0}
+Elenco IOTA	IOTA sąrašas
+Elenco caricato: {0} gruppi	Sąrašas įkeltas, grupių: {0}
+Nessun elenco caricato	Sąrašas neįkeltas
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Oficialus sąrašas priklauso iota-world.org ir skirtas asmeniniam nekomerciniam naudojimui, todėl jis neįtrauktas į programą. Atsisiųskite iš puslapio grupių failą (groups.json) ir čia nurodykite, kur jį įrašėte.
+Apri la pagina	Atverti puslapį
+Scegli groups.json…	Pasirinkti groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC programoje: Tikrasis reljefas, Skaičiuoti, „Eksportuoti CSV“. Vienas failas juostai; fiksuotai antenai geriau atskiras failas kiekvienai rūpimai krypčiai. Failo azimutu lapelis naudojamas toks, koks yra; kitais azimutais, įjungus tikrąjį reljefą, reljefas perskaičiuojamas pagal lapelį laisvojoje erdvėje.
+Polarizzazione dei file da importare	Importuojamų failų poliarizacija
+Importa CSV…	Importuoti CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Iš YA-NEC eksportuoti lapeliai (Tikrasis reljefas, „Eksportuoti CSV“)
+Terreno e lobi	Reljefas ir lapeliai
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Antenos vietos aukštis metrais virš jūros lygio: įrašykite, jei Copernicus klysta (stogas, uolos kraštas). Tuščia = Copernicus aukštis. Galioja visiems skaičiavimams.
+Azimut (°)	Azimutas (°)
+Verso la destinazione	Tikslo kryptimi
+Quota del sito (m)	Vietos aukštis (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Vilkite, kad praplatintumėte ar susiaurintumėte parinktis; dvigubas spustelėjimas: standartinis plotis
+Attività FT8	FT8 aktyvumas
+Mappe per banda	Žemėlapiai pagal juostas
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Mano antena. Failas, VOACAP antenos, antenos pagal juostas, gruntas, kryptis ir reljefas pasirenkami skirtuke Sklidimas.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Juostoms priskirtos skirtingos antenos: tų juostų antena ir aukštis keičiami skirtuke Sklidimas, „Pagal juostas…“.
+La mia stazione	Mano stotis
+Anima 24 ore	Animuoti 24 val.
+Quadrati WWL (locatori)	WWL kvadratai (lokatoriai)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead tinklelis: laukai, o priartinus ir kvadratai
+Paesi DXCC	DXCC šalys
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Kiekvienos DXCC šalies prefiksas iš cty.dat; priartinus rodomas ir pavadinimas
+Call area	Šaukinių rajonai
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Šalių, kuriose skaitmuo nurodo rajoną (W6, JA8, I8…), šaukinių rajonai: matomi priartinus žemėlapį
+Isole IOTA	IOTA salos
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Kiekvienos IOTA grupės žymuo priartinus žemėlapį; apatinėje eilutėje grupės, kurioms gali priklausyti taškas po pele
+Elenco IOTA…	IOTA sąrašas…
+Mappa della previsione	Prognozės žemėlapis
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Sklidimo kokybė“: kas viršuje pasirinktoje juostoje praeina su 100 W ir izotropine antena. „Kur aš pasiekiu“: kaip toli pasiekia mano stotis su žemiau nurodyta antena, aukščiu, galia ir režimu. Nepasirinkus juostos rodoma 20 m; pasirinkus 6 m – Es sluoksnio tikimybė.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Žemėlapio UTC valanda: prognozė galioja kiekvienai paros valandai. Pasirinkus kitą valandą greyline ją seka, o tiesioginiai duomenys paslepiami.
+Ionosonde GIRO (foEs, foF2)	GIRO jonozondai (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO tinklo stotys (lgdc.uml.edu), atnaujinamos kas 15 minučių: foEs spalvos trikampis, patarime foF2 ir MUF(3000). Jos pataiso prognozuojamą foEs ir, jei nėra KC2G, pateikia efektyvųjį SSN.
+Spot: correzione e attività FT8	Spotai: pataisa ir FT8 aktyvumas
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotai žemėlapyje nerodomi: jie skirti palyginti prognozę su tuo, kas jus girdėjo ir ką girdėjote jūs per paskutinę valandą, bei skaičiuoti apylinkių FT8 aktyvumą.
+Attività FT8 delle stazioni vicine	Netoliese esančių stočių FT8 aktyvumas
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Skaičiuoja FT8 spotus tarp netoliese esančių stočių ir likusio pasaulio, skirtuke „FT8 aktyvumas“. Žemėlapyje nieko nepiešiama. Su PSKReporter naudojama daugiau tinklo srauto – kuo didesnis spindulys, tuo daugiau.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter spotų klasteris su abiejų galų lokatoriais. Klasteris priima tik vieną ryšį vienam šaukiniui: jei atverta ir YA-GT, palikite jį išjungtą.
+Cluster DX, a scelta:	Pasirenkamas DX klasteris:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	58 mazgai, patikrinti programai YA-CONTEST, DXMAPS ir du savi adresai. Po vieną mazgą vienu metu: spotai naudojami pataisai ir FT8 aktyvumui.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Įjungia arba išjungia pasirinkto klasterio automatinius spotus jo programos komandomis (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Mano adresai…
+Automatico (eSSN KC2G o GIRO)	Automatinis (KC2G arba GIRO eSSN)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Spinduliavimo kampai iš tikrosios vietos: YA-NEC reljefo skaičiavimas (kaip HFTA) Copernicus GLO-30 profilyje stoties kryptimi, visoms paruoštoms antenoms ir YA-NEC lapeliams
+Terreno e lobi…	Reljefas ir lapeliai…
+Lobi di YA-NEC…	YA-NEC lapeliai…
+Europa	Europa
+Africa	Afrika
+Oceania	Okeanija
+Siberia	Sibiras
+Caraibi	Karibai
+Legenda	Legenda
+Verticale	Vertikali
+Orizzontale	Horizontali
+Togli	Pašalinti
+Calcola	Skaičiuoti
+Antenna	Antena
+Ferma	Stabdyti
+Adesso	Dabar
+Raggio	Spindulys
+chiusa	uždara
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Šalių šaukinių rajonai: kuris rajonas apima kurį regioną, paimta iš Tim Makins EI8IC svetainės; tekstai ir koordinatės – YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA grupės: Islands On The Air (IOTA) Ltd sąrašas, naudotojo atsisiųstas asmeniniam naudojimui; į programą neįtrauktas
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP klausymas (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Spustelėjimas žemėlapyje: tikslas, kelias SP ir LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Spustelėkite tašką žemėlapyje (arba įrašykite viršuje lokatorių ar šaukinį), kad gautumėte prognozę iki to taško.
+Clicca un punto della mappa per scegliere la destinazione	Spustelėkite tašką žemėlapyje, kad pasirinktumėte tikslą
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokatorius yra prognozių pradžios taškas ir azimutinio žemėlapio centras.
+Indici e destinazione (in alto a destra)	Indeksai ir tikslas (viršuje dešinėje)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Tikslo lokatorius arba šaukinys; taip pat galima spustelėti tašką žemėlapyje
+Locatore o nominativo non trovato: {0}	Lokatorius arba šaukinys nerastas: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Kiek laiko dekodavimai lieka žemėlapyje
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF sklidimas: VOACAP prognozė, MUF, greyline ir pašvaistė sluoksniuotame žemėlapyje
+locatore o nominativo	lokatorius arba šaukinys
+{0} spot dell'ultima ora per la correzione	{0} paskutinės valandos spotai pataisai

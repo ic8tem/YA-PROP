@@ -33,9 +33,11 @@ public sealed class PropSettings
     public bool AntRotating = true;
     public double AntBearing;
     public bool Nowcast = true;
-    /// <summary>La mia antenna sul terreno vero (calcolo alla HFTA di YA-NEC su Copernicus GLO-30) per le antenne orizzontali.</summary>
+    /// <summary>La mia antenna sul terreno vero (calcolo alla HFTA di YA-NEC su Copernicus GLO-30).</summary>
     public bool Terrain;
     public string TerrainLoc = "";       // locatore preciso dell'antenna (vuoto = quello della stazione)
+    /// <summary>Quota del sito in metri scritta a mano; NaN = quella di Copernicus.</summary>
+    public double TerrainSite = double.NaN;
     /// <summary>Mia antenna: indice di AntModels.Names (isotropa, antenne pronte o file VOACAP).</summary>
     public int AntModel;
     public double AntHeight = 10;        // m sul suolo (base per le verticali: 0 = a terra)
@@ -60,6 +62,9 @@ public sealed class PropSettings
         return (AntModel, AntHeight);
     }
 
+    /// <summary>L'antenna della banda in parole ("dipolo a 10 m").</summary>
+    public string AntText(int b) { var (m, h) = BandAnt(b); return AntModels.Describe(m, h); }
+
     public bool PerBand => BandAnts.Any(v => !string.IsNullOrWhiteSpace(v));
 
     public void Load(Settings s)
@@ -79,6 +84,7 @@ public sealed class PropSettings
         Nowcast = s.GetBool("prop_nowcast", true);
         Terrain = s.GetBool("prop_terrain", false);
         TerrainLoc = s.Get("prop_terrain_loc", "");
+        TerrainSite = double.TryParse(s.Get("prop_terrain_site", ""), NumberStyles.Float, CultureInfo.InvariantCulture, out var ts) ? ts : double.NaN;
         VoaLibName = s.Get("prop_voa_ant", "");
         AntModel = Math.Max(0, Math.Min(AntModels.Names.Length - 1, s.GetInt("prop_ant_model", 0)));
         AntHeight = s.GetDouble("prop_ant_h", 10);
@@ -97,6 +103,7 @@ public sealed class PropSettings
         s.Set("prop_ant", AntFile); s.SetBool("prop_ant_rot", AntRotating); s.SetDouble("prop_ant_bearing", AntBearing);
         s.SetBool("prop_nowcast", Nowcast);
         s.SetBool("prop_terrain", Terrain); s.Set("prop_terrain_loc", TerrainLoc);
+        s.Set("prop_terrain_site", double.IsNaN(TerrainSite) ? "" : TerrainSite.ToString("0.#", CultureInfo.InvariantCulture));
         s.Set("prop_voa_ant", VoaLibName ?? "");
         s.SetInt("prop_ant_model", AntModel); s.SetDouble("prop_ant_h", AntHeight); s.SetInt("prop_ground", Ground);
         s.Set("prop_band_ant", string.Join("|", BandAnts.Select(v => v ?? "")));
@@ -116,6 +123,8 @@ public sealed class SpaceWeather
     public double? Ssn;
     public string SsnSource = "";
     public DateTime SsnTime;
+    /// <summary>Vero se l'SSN viene da KC2G (già ricavato dalle ionosonde); falso se è la previsione mensile del NOAA.</summary>
+    public bool FromKc2g;
     public double? Kp;
     public DateTime KpTime;
     public DateTime Loaded = DateTime.MinValue;
@@ -148,7 +157,7 @@ public sealed class SpaceWeather
             if (ParseKp(js, out var v, out var t)) { kp = v; kpt = t; }
         }
         catch (Exception ex) { errs.Add("Kp: " + ex.Message); }
-        if (ssn != null) { Ssn = ssn; SsnSource = src; SsnTime = when; }
+        if (ssn != null) { Ssn = ssn; SsnSource = src; SsnTime = when; FromKc2g = src == "eSSN KC2G"; }
         if (kp != null) { Kp = kp; KpTime = kpt; }
         Loaded = DateTime.UtcNow;
         Status = string.Join(" · ", errs);
@@ -266,88 +275,6 @@ public sealed class BandCheck
 }
 
 /// <summary>
-/// Mappa di copertura VOACAP: SNR previsto (in 2500 Hz) e affidabilità dalla mia stazione (o verso di essa) a tutto il mondo,
-/// su una griglia di 4 gradi, per una banda e un'ora UTC. Si disegna sulla mappa come livello.
-/// </summary>
-public sealed class PropCoverage
-{
-    public const double Step = 4;
-    public const int NLat = 45, NLon = 90;   // centri da -88 a +88 e da -178 a +178
-    public float[] Snr = new float[NLat * NLon], Rel = new float[NLat * NLon];
-    public string Band = "";
-    public int Hour;
-    public double ReqSnr, Ssn, Corr;
-    public string Mode = "";
-    public double PowerW;
-    public bool Reverse;
-    public int Version;
-    public DateTime Computed;
-
-    static double LatOf(int i) => -88 + i * Step;
-    static double LonOf(int j) => -178 + j * Step;
-
-    /// <summary>Valore interpolato (SNR, affidabilità) nel punto; NaN fuori griglia o dove non calcolato.</summary>
-    public (double Snr, double Rel) At(double lat, double lon)
-    {
-        double fi = (lat + 88) / Step, fj = (lon + 178) / Step;
-        if (fi < 0) fi = 0; if (fi > NLat - 1) fi = NLat - 1;
-        while (fj < 0) fj += NLon; while (fj >= NLon) fj -= NLon;
-        int i0 = (int)Math.Floor(fi), j0 = (int)Math.Floor(fj);
-        int i1 = Math.Min(NLat - 1, i0 + 1), j1 = (j0 + 1) % NLon;
-        double ti = fi - i0, tj = fj - j0;
-        double S(float[] a, int i, int j) => a[i * NLon + j];
-        double Bil(float[] a)
-        {
-            double v00 = S(a, i0, j0), v01 = S(a, i0, j1), v10 = S(a, i1, j0), v11 = S(a, i1, j1);
-            if (double.IsNaN(v00) || double.IsNaN(v01) || double.IsNaN(v10) || double.IsNaN(v11))
-                return S(a, ti < 0.5 ? i0 : i1, tj < 0.5 ? j0 : j1);
-            return (v00 * (1 - tj) + v01 * tj) * (1 - ti) + (v10 * (1 - tj) + v11 * tj) * ti;
-        }
-        return (Bil(Snr), Bil(Rel));
-    }
-
-    /// <summary>Calcola la griglia (in parallelo, circa un secondo). corr = correzione con gli spot della banda per l'ora attuale.</summary>
-    public static PropCoverage Compute(LatLon home, PropSettings s, double ssn, DateTime utc, int band, double corr, CancellationToken ct)
-    {
-        var c = new PropCoverage
-        {
-            Band = PropTable.BandNames[band], Hour = utc.Hour, ReqSnr = s.ReqSnr, Ssn = ssn, Corr = corr, Computed = DateTime.UtcNow,
-            Mode = PropSettings.Modes[Math.Max(0, Math.Min(PropSettings.Modes.Length - 1, s.Mode))], PowerW = s.PowerW, Reverse = s.Reverse,
-        };
-        for (int k = 0; k < c.Snr.Length; k++) { c.Snr[k] = float.NaN; c.Rel[k] = float.NaN; }
-        var ant = PropForecast.MyAntenna(s, home, 10, out _);
-        bool myTx = !s.Reverse;
-        double f = PropTable.BandMHz[band];
-        Parallel.For(0, NLat, new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) }, i =>
-        {
-            var e = PropForecast.Engine(s, ssn, utc.Month, ant, myTx);
-            e.Pm.LongPath = false;
-            for (int j = 0; j < NLon; j++)
-            {
-                var p = new LatLon(LatOf(i), LonOf(j));
-                if (Geo.DistKm(home, p) < 150) continue;
-                var a = myTx ? home : p;
-                var b = myTx ? p : home;
-                try
-                {
-                    e.Pm.TxLoc = GeoPoint.FromDeg(a.Lat, a.Lon);
-                    e.RxLoc = GeoPoint.FromDeg(b.Lat, b.Lon);
-                    e.UtcTime = utc.Hour / 24.0;
-                    e.Freqs = new[] { f };
-                    e.Predict();
-                    var cell = PropForecast.Cell(e, e.Results[0], myTx);
-                    double snr = cell.Snr + corr;
-                    c.Snr[i * NLon + j] = (float)snr;
-                    c.Rel[i * NLon + j] = (float)(Math.Abs(corr) > 0.01 ? PropForecast.RelWith(cell, corr, s.ReqSnr) : cell.Rel);
-                }
-                catch { }
-            }
-        });
-        return c;
-    }
-}
-
-/// <summary>
 /// Registro della verifica della previsione (Dati/verifica-previsione.csv): una riga per banda e per ora UTC con quanti spot
 /// dell'ultima ora il modello dava aperti e lo scarto fra SNR ascoltato e previsto. Serve a tarare la correzione con gli spot.
 /// </summary>
@@ -405,6 +332,12 @@ public sealed class PropTable
     public readonly PropCell[,] Cells = new PropCell[24, BandMHz.Length];
     public readonly double[] Muf = new double[24];
     public readonly double[] MaxMagLat = new double[24];
+    /// <summary>Strato Es, ora per ora: foEs nel punto più debole del percorso, MUF Es, probabilità che l'Es porti i 10 e i 6 m (NaN oltre tre salti).</summary>
+    public static readonly string[] EsBandNames = { "10m", "6m" };
+    public static readonly double[] EsBandMHz = { 28.074, 50.313 };
+    public readonly double[] EsFo = new double[24], EsMuf = new double[24];
+    public readonly double[,] EsProb = new double[24, 2];
+    public int EsHops, EsStations;
     public Dictionary<string, BandCheck> Checks = new Dictionary<string, BandCheck>();
     public DateTime Computed;
     public string Error = "";
@@ -456,17 +389,37 @@ public static class PropForecast
     public static TerrainAntenna Terrain(PropSettings s, LatLon home, int model, double heightM, double stepDeg = 2)
     {
         var pos = TerrainPos(s, home);
-        string key = string.Join("|", pos, model, heightM.ToString(CultureInfo.InvariantCulture), s.Ground, s.AntRotating, s.AntBearing.ToString(CultureInfo.InvariantCulture),
+        string key = string.Join("|", pos, s.TerrainSite, model, heightM.ToString(CultureInfo.InvariantCulture), s.Ground, s.AntRotating, s.AntBearing.ToString(CultureInfo.InvariantCulture),
                                  stepDeg.ToString(CultureInfo.InvariantCulture));
         lock (_terr)
         {
             if (!_terr.TryGetValue(key, out var a))
             {
                 if (_terr.Count > 40) _terr.Clear();
-                a = new TerrainAntenna(az => TerrainProfile.Sample(pos, az, 5000, 20), model, heightM, s.Ground, s.AntRotating, s.AntBearing, stepDeg);
+                a = new TerrainAntenna(az => TerrainProfile.Sample(pos, az, 5000, 20, s.TerrainSite), model, heightM, s.Ground, s.AntRotating, s.AntBearing, stepDeg);
                 _terr[key] = a;
             }
             return a;
+        }
+    }
+
+    static NecAntenna _nec; static string _necKey = "";
+
+    /// <summary>I lobi importati da YA-NEC; null se non ce n'è nessuno.</summary>
+    static NecAntenna Nec(PropSettings s, LatLon home, double stepDeg)
+    {
+        if (NecLobes.All.Count == 0) return null;
+        var pos = TerrainPos(s, home);
+        string key = string.Join("|", NecLobes.Version, s.Terrain, pos, s.TerrainSite, s.Ground, stepDeg);
+        lock (_models)
+        {
+            if (key != _necKey)
+            {
+                double site = s.TerrainSite;
+                _nec = new NecAntenna(NecLobes.All, s.Terrain ? az => TerrainProfile.Sample(pos, az, 5000, 20, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg);
+                _necKey = key;
+            }
+            return _nec;
         }
     }
 
@@ -503,8 +456,9 @@ public static class PropForecast
                 if (a == null) { fileErr = L.T("antenna di VOACAP non scelta"); return null; }
                 return new VoaLibUse(a) { Rotating = s.AntRotating, BearingDeg = s.AntBearing };
             }
+            if (m == AntModels.Nec) { var n = Nec(s, home, stepDeg); if (n == null) fileErr = L.T("nessun lobo di YA-NEC importato"); return n; }
             if (!AntModels.IsModel(m)) return null;
-            if (s.Terrain && AntModels.IsHorizontal(m)) return Terrain(s, home, m, h, stepDeg);
+            if (s.Terrain) return Terrain(s, home, m, h, stepDeg);
             return Model(s, m, h);
         }
         string Desc(int m, double h)
@@ -523,7 +477,7 @@ public static class PropForecast
         }
         string tail = "";
         bool anyModel = false, anyTerr = false, anyFlat = false;
-        void Note(int m) { if (!AntModels.IsModel(m)) return; anyModel = true; if (s.Terrain && AntModels.IsHorizontal(m)) anyTerr = true; else anyFlat = true; }
+        void Note(int m) { if (!AntModels.IsModel(m)) return; anyModel = true; if (s.Terrain) anyTerr = true; else anyFlat = true; }
         IVoaAntenna res;
         if (!s.PerBand)
         {
@@ -552,7 +506,7 @@ public static class PropForecast
             name = string.Join(", ", parts);
         }
         if (anyTerr) tail += " " + L.T("sul terreno vero (HFTA, Copernicus GLO-30)");
-        if (anyFlat) tail += (anyTerr ? "; " + L.T("le verticali") + " " : " ") + L.F("su {0}", L.T(AntModels.GroundNames[s.Ground]).ToLowerInvariant());
+        if (anyFlat) tail += " " + L.F("su {0}", L.T(AntModels.GroundNames[s.Ground]).ToLowerInvariant());
         if (anyModel) name += tail;
         if (fileErr != "" && !name.Contains("⚠")) name += " ⚠ " + fileErr;
         return res;
@@ -599,7 +553,7 @@ public static class PropForecast
     }
 
     public static PropTable Compute(LatLon home, LatLon other, string call, PropSettings s, double ssn, string ssnSource, double? kp,
-                                    DateTime nowUtc, IEnumerable<SpotItem> spots)
+                                    DateTime nowUtc, IEnumerable<SpotItem> spots, List<EsObs> esObs = null)
     {
         var t = new PropTable
         {
@@ -637,11 +591,16 @@ public static class PropForecast
                     var (el, g) = ma.FirstLobe(PropTable.BandMHz[b], az * Math.PI / 180);
                     t.TerrainLobeEl[b] = el; t.TerrainLobeGain[b] = g;
                 }
+                else if (a is NecAntenna na && na.Pattern(PropTable.BandMHz[b], az) is double[] pat)
+                {
+                    var (el, g) = NecAntenna.FirstLobe(pat);
+                    t.TerrainLobeEl[b] = el; t.TerrainLobeGain[b] = g;
+                }
             }
             if (terr)
             {
                 t.TerrainHorizon = hor;
-                t.TerrainBase = TerrainProfile.Sample(tp, az, 100, 20).BaseHeight;
+                t.TerrainBase = TerrainProfile.Sample(tp, az, 100, 20, s.TerrainSite).BaseHeight;
             }
         }
         var e = Engine(s, ssn, t.Month, ant, !s.Reverse);
@@ -657,6 +616,16 @@ public static class PropForecast
             for (int b = 0; b < PropTable.BandMHz.Length; b++) t.Cells[h, b] = Cell(e, e.Results[b], !s.Reverse);
             t.Muf[h] = e.MufCalc.Muf;
             t.MaxMagLat[h] = e.ControlPoints.Max(c => Math.Abs(c.MagLat)) * V.DinR;
+        }
+        // strato Es (solo via corta: per la via lunga i salti sarebbero troppi)
+        t.EsStations = esObs?.Count ?? 0;
+        for (int h = 0; h < 24; h++)
+        {
+            int dh = Math.Abs(h - nowUtc.Hour); dh = Math.Min(dh, 24 - dh);
+            var es = new EsModel(t.Month, ssn, h, esObs, dh);
+            var r = s.LongPath ? new EsPath { Muf = double.NaN, Fo = double.NaN } : es.Path(home, other);
+            t.EsFo[h] = r.Fo; t.EsMuf[h] = r.Muf; t.EsHops = r.Hops;
+            for (int b = 0; b < PropTable.EsBandMHz.Length; b++) t.EsProb[h, b] = r.Hops == 0 ? double.NaN : es.Probability(home, other, PropTable.EsBandMHz[b]);
         }
         if (s.Nowcast && spots != null)
         {

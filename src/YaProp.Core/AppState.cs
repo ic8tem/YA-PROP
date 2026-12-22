@@ -112,25 +112,94 @@ public sealed class AppState
     public event Action PropUpdated;
     string _propKey = "";
     bool _propAgain;
+    int _propGiro = -1;
 
-    // --- mappa di copertura VOACAP (livello)
+    // --- mappe della previsione (livello): grandezza e ora a scelta, animazione delle 24 ore
     public PropCoverage Coverage;
     public volatile bool CoverageBusy;
-    string _covKey = "";
+    /// <summary>Grandezza disegnata (CoverageKind).</summary>
+    public string CoverageKindSel = CoverageKind.Quality;
+    /// <summary>Ora UTC scelta con il cursore; -1 = adesso.</summary>
+    public int CoverageHourSel = -1;
+    public bool CoveragePlay { get; private set; }
+    /// <summary>Ore già calcolate (per l'animazione).</summary>
+    public int CoverageReady { get { lock (_covHours) return _covHours.Count; } }
+    readonly Dictionary<int, CoverageHour> _covHours = new Dictionary<int, CoverageHour>();
+    readonly Dictionary<int, EsHour> _esHours = new Dictionary<int, EsHour>();
+    string _covBase = "", _esBase = "", _covView = "";
+    bool _covAllHours;
+    Timer _playTimer;
 
-    /// <summary>Banda della copertura: quella scelta in alto se è una banda HF della tabella, altrimenti 20 m.</summary>
+    /// <summary>Ora UTC della mappa: quella scelta, o l'attuale.</summary>
+    public int CoverageHourNow => CoverageHourSel >= 0 ? CoverageHourSel : DateTime.UtcNow.Hour;
+    /// <summary>La mappa mostra un'altra ora: greyline a quell'ora, e i livelli in diretta (KC2G, aurora, ionosonde) si nascondono.</summary>
+    public bool MapOtherHour => LayerCoverage && CoverageHourSel >= 0 && CoverageHourSel != DateTime.UtcNow.Hour;
+    public DateTime MapUtc(DateTime now) => MapOtherHour ? now.Date.AddHours(CoverageHourSel) : now;
+
+    /// <summary>Banda della copertura: quella scelta in alto (-1 = 6 m, solo Es), altrimenti 20 m.</summary>
     public int CoverageBand
     {
         get
         {
+            if (BandFilter == "6m") return -1;
             int b = Array.IndexOf(PropTable.BandNames, BandFilter ?? "");
             return b >= 0 ? b : Array.IndexOf(PropTable.BandNames, "20m");
         }
     }
 
+    // --- mappe per banda: tutte insieme, alla stessa ora della mappa grande
+    /// <summary>Quality o Reach.</summary>
+    public string AtlasKind = CoverageKind.Quality;
+    /// <summary>Le mappe delle bande (l'ultima è quella dei 6 m); null finché non sono calcolate o se la linguetta è chiusa.</summary>
+    public PropCoverage[] Atlas { get; private set; }
+    public int AtlasVersion { get; private set; }
+    bool _atlasOn;
+    public void SetAtlas(bool on) { _atlasOn = on; if (on) RequestCoverage(); }
+    public void SetAtlasKind(string kind) { AtlasKind = kind; SaveSettings(); RequestCoverage(); Updated?.Invoke(); }
+    bool NeedReference => LayerCoverage && CoverageKindSel == CoverageKind.Quality || _atlasOn && AtlasKind == CoverageKind.Quality;
+    /// <summary>Ore calcolate con la stazione di riferimento, per la qualità.</summary>
+    readonly Dictionary<int, CoverageHour> _refHours = new Dictionary<int, CoverageHour>();
+    string _refBase = "", _atlasKey = "";
+
+    /// <summary>Antenna della mia stazione in parole; con le antenne per banda si dice solo questo.</summary>
+    public string StationAnt => Prop.PerBand ? L.T("antenne per banda") : AntModels.Describe(Prop.AntModel, Prop.AntHeight);
+
+    /// <summary>Cambiati antenna, altezza, potenza o modo: li mostrano sia il riquadro della mappa sia la linguetta Propagazione.</summary>
+    public event Action StationChanged;
+    public void StationEdited() { SaveSettings(); RequestCoverage(); RequestProp(true); StationChanged?.Invoke(); }
+
+    public void SetCoverageHour(int hour) { CoverageHourSel = hour < 0 ? -1 : hour % 24; RequestCoverage(); Updated?.Invoke(); }
+
+    /// <summary>Animazione: un'ora ogni 0,8 secondi; se la successiva non è ancora calcolata si aspetta.</summary>
+    public void SetCoveragePlay(bool on)
+    {
+        CoveragePlay = on;
+        if (on)
+        {
+            _covAllHours = true;
+            if (CoverageHourSel < 0) CoverageHourSel = DateTime.UtcNow.Hour;
+            RequestCoverage();
+        }
+        if (_playTimer == null) _playTimer = new Timer(_ => PlayStep(), null, Timeout.Infinite, Timeout.Infinite);
+        _playTimer.Change(on ? 800 : Timeout.Infinite, on ? 800 : Timeout.Infinite);
+        Updated?.Invoke();
+    }
+
+    void PlayStep()
+    {
+        try
+        {
+            if (!CoveragePlay || !LayerCoverage && !_atlasOn) return;
+            int next = (CoverageHourNow + 1) % 24;
+            lock (_covHours) if (!_covHours.ContainsKey(next) || !_esHours.ContainsKey(next) || NeedReference && !_refHours.ContainsKey(next)) return;
+            SetCoverageHour(next);
+        }
+        catch (Exception ex) { ErrorLog.Write("animazione", ex); }
+    }
+
     /// <summary>Le impostazioni della previsione che cambiano il calcolo, in una riga (per sapere quando rifarlo).</summary>
     static string PropKey(PropSettings s) => string.Join("|", s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.SsnMode, s.SsnManual, s.AntFile, s.AntRotating, s.AntBearing,
-        s.Terrain, s.TerrainLoc, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts), s.VoaLibName);
+        s.Terrain, s.TerrainLoc, s.TerrainSite, NecLobes.Version, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts), s.VoaLibName);
 
     readonly SemaphoreSlim _wxGate = new SemaphoreSlim(1, 1), _terrGate = new SemaphoreSlim(1, 1);
 
@@ -150,6 +219,8 @@ public sealed class AppState
     /// <summary>SSN da usare e da dove viene.</summary>
     public double CurrentSsn(PropSettings s, out string src)
     {
+        // l'eSSN del giorno (KC2G, o in sua mancanza calcolato qui dalle ionosonde) vale più della previsione mensile del NOAA
+        if (s.SsnMode != "manual" && _giroSsnOk && !(SpaceWx.Ssn.HasValue && SpaceWx.FromKc2g)) { src = "eSSN GIRO"; return _giroSsn; }
         if (s.SsnMode != "manual" && SpaceWx.Ssn.HasValue) { src = SpaceWx.SsnSource; return SpaceWx.Ssn.Value; }
         src = s.SsnMode == "manual" ? L.T("manuale") : L.T("manuale, indici in rete non raggiungibili");
         return s.SsnManual;
@@ -220,20 +291,36 @@ public sealed class AppState
         });
     }
 
-    /// <summary>Ricalcola la copertura se il livello è acceso ed è cambiata la banda, l'ora o un'impostazione (si chiama ogni secondo).</summary>
+    /// <summary>
+    /// Tiene pronta la mappa della previsione (si chiama ogni secondo): calcola l'ora che serve, e le altre in sottofondo quando si usa
+    /// il cursore dell'ora o l'animazione; poi applica grandezza, banda e correzioni. L'ora attuale si calcola anche a livello spento,
+    /// perché serve alla linguetta dell'attività FT8.
+    /// </summary>
     public void RequestCoverage()
     {
-        if (!LayerCoverage || CoverageBusy || !Locator.TryToLatLon(MyLoc, out var home)) return;
+        if (!Locator.TryToLatLon(MyLoc, out var home)) return;
         var s = Prop.Clone();
         RequestChecks(Prop.Clone(), home);
+        if (CoverageHourSel >= 0) _covAllHours = true;
         var now = DateTime.UtcNow;
-        int band = CoverageBand;
-        double corr = 0;
-        var checks = _checks;
-        if (s.Nowcast && checks != null && checks.TryGetValue(PropTable.BandNames[band], out var bc) && bc.WithSnr > 0) corr = bc.Corr;
-        string Key() => string.Join("|", home.ToString(), band, now.ToString("yyyyMMddHH"), PropKey(s), s.Reverse, Math.Round(corr), SpaceWx.Ssn);
-        if (Key() == _covKey) return;
-        _covKey = Key();
+        double ssn = CurrentSsn(s, out _);
+        string bk = string.Join("|", home, now.ToString("yyyyMM"), PropKey(s), s.Reverse, ssn.ToString("0.0", CultureInfo.InvariantCulture));
+        string ek = string.Join("|", home, now.ToString("yyyyMMddHH"), ssn.ToString("0.0", CultureInfo.InvariantCulture), GiroNet.Version);
+        // la qualità non dipende da antenna, potenza, terreno e modo: cambiandoli non si rifà
+        string rk = string.Join("|", home, now.ToString("yyyyMM"), s.Noise, s.MinAngleDeg, ssn.ToString("0.0", CultureInfo.InvariantCulture));
+        bool needRef = NeedReference;
+        List<int> todo;
+        lock (_covHours)
+        {
+            if (bk != _covBase) { _covBase = bk; _covHours.Clear(); }
+            if (ek != _esBase) { _esBase = ek; _esHours.Clear(); }
+            if (rk != _refBase) { _refBase = rk; _refHours.Clear(); }
+            bool map = LayerCoverage || _atlasOn;
+            todo = new[] { map ? CoverageHourNow : now.Hour, now.Hour }
+                .Concat(map && _covAllHours ? Enumerable.Range(1, 23).Select(i => (CoverageHourNow + i) % 24) : new int[0]).Distinct().Where(h => !_covHours.ContainsKey(h) || !_esHours.ContainsKey(h) || needRef && !_refHours.ContainsKey(h)).ToList();
+        }
+        UpdateView(s, ssn, now);
+        if (todo.Count == 0 || CoverageBusy) return;
         CoverageBusy = true;
         Updated?.Invoke();
         Task.Run(async () =>
@@ -241,12 +328,30 @@ public sealed class AppState
             try
             {
                 await LoadIndices();
-                _covKey = Key();   // con l'SSN appena letto
+                if (CurrentSsn(s, out _) != ssn) return;   // l'SSN è appena arrivato: si riparte con quello
                 await PrepareTerrain(s, home);
-                var c = PropCoverage.Compute(home, s, CurrentSsn(s, out _), now, band, corr, CancellationToken.None);
-                c.Version = (Coverage?.Version ?? 0) + 1;
-                Coverage = c;
+                var ant = PropForecast.MyAntenna(s, home, 10, out _);
+                var obs = EsModel.Observations(GiroNet, ssn, now);
+                bool Same(string b, string k) { lock (_covHours) return b == _covBase && k == _esBase && rk == _refBase; }
+                while (todo.Count > 0 && Same(bk, ek))
+                {
+                    int want = CoverageHourNow, h = todo.Contains(want) ? want : todo[0];   // intanto il cursore può essersi spostato
+                    todo.Remove(h);
+                    CoverageHour f, q; EsHour e;
+                    lock (_covHours) { _covHours.TryGetValue(h, out f); _esHours.TryGetValue(h, out e); _refHours.TryGetValue(h, out q); }
+                    if (f == null) f = CoverageHour.Compute(home, s, ssn, now.Month, h, ant, _cts.Token);
+                    if (e == null) e = EsHour.Compute(home, now.Month, ssn, h, obs, PropCoverage.DecayFrom(h, now.Hour), _cts.Token);
+                    if (q == null && needRef) q = CoverageHour.Compute(home, CoverageKind.Reference(s), ssn, now.Month, h, null, _cts.Token);
+                    lock (_covHours)
+                    {
+                        if (bk != _covBase || ek != _esBase || rk != _refBase) break;
+                        _covHours[h] = f; _esHours[h] = e; if (q != null) _refHours[h] = q;
+                    }
+                    if (h == CoverageHourNow) UpdateView(s, ssn, now);
+                    Updated?.Invoke();
+                }
             }
+            catch (OperationCanceledException) { }
             catch (Exception ex) { ErrorLog.Write("mappa di copertura", ex); }
             finally
             {
@@ -254,6 +359,156 @@ public sealed class AppState
                 Updated?.Invoke();
             }
         });
+    }
+
+    void UpdateView(PropSettings s, double ssn, DateTime now)
+    {
+        int h = CoverageHourNow, band = CoverageBand;
+        var corr = new double[PropTable.BandNames.Length];
+        var checks = _checks;
+        if (s.Nowcast && checks != null)
+            for (int b = 0; b < corr.Length; b++) if (checks.TryGetValue(PropTable.BandNames[b], out var bc) && bc.WithSnr > 0) corr[b] = Math.Round(bc.Corr);
+        lock (_covHours)
+        {
+            if (!_covHours.TryGetValue(h, out var f) || !_esHours.TryGetValue(h, out var e)) return;
+            _refHours.TryGetValue(h, out var q);
+            string bas = string.Join("|", _covBase, _esBase, _refBase, h, now.Hour, string.Join(",", corr));
+            // le mappe piccole, solo con la loro linguetta aperta
+            string akey = bas + "|" + AtlasKind;
+            bool quality = AtlasKind == CoverageKind.Quality, fresh = false;
+            if (_atlasOn && akey != _atlasKey && (!quality || q != null))
+            {
+                _atlasKey = akey; fresh = true;
+                Atlas = Enumerable.Range(0, PropTable.BandNames.Length + 1).Select(b => PropCoverage.View(quality ? q : f, e, AtlasKind, b == PropTable.BandNames.Length ? -1 : b, quality ? new double[corr.Length] : corr, s, ssn, now.Hour)).ToArray();
+                AtlasVersion++;
+            }
+            string key = bas + "|" + CoverageKindSel + "|" + band;
+            quality = CoverageKindSel == CoverageKind.Quality;
+            if (key != _covView && (!quality || q != null))
+            {
+                _covView = key; fresh = true;
+                var c = PropCoverage.View(quality ? q : f, e, CoverageKindSel, band, quality ? new double[corr.Length] : corr, s, ssn, now.Hour);
+                c.Version = (Coverage?.Version ?? 0) + 1;
+                Coverage = c;
+            }
+            if (!fresh) return;
+        }
+        Updated?.Invoke();
+    }
+
+    // --- attività FT8 dei dintorni
+    public readonly ActivityStore Activity = new ActivityStore();
+    public bool ActivityOn = true;
+    public int ActivityKm = 300;
+    public static readonly int[] ActivityKmChoices = { 150, 300, 500 };
+
+    public void SetActivity(bool on, int km)
+    {
+        bool change = on != ActivityOn || km != ActivityKm;
+        ActivityOn = on; ActivityKm = km;
+        SaveSettings();
+        if (!change) return;
+        Activity.Clear();
+        Mqtt.NearSquares = ActivityOn ? ActivityStore.Squares(Home, ActivityKm) : new List<string>();
+        Mqtt.Reconnect();
+        Updated?.Invoke();
+    }
+
+    /// <summary>Posizione senza chiedere niente in rete: locatore ricevuto, CALL3.TXT, paese.</summary>
+    bool Locate(string call, string grid, out LatLon pos, out bool approx)
+    {
+        approx = false;
+        if (grid.Length >= 4 && Locator.TryToLatLon(grid, out pos)) return true;
+        var db = CallDb.Lookup(call); if (db == "") db = CallDb.Lookup(ClusterParser.SkimmerBase(call));
+        if (db.Length >= 4 && Locator.TryToLatLon(db, out pos)) return true;
+        approx = true;
+        return Cty.TryLookup(call, out pos, out _);
+    }
+
+    /// <summary>Spot FT8 di chiunque: conta se un capo è entro il raggio scelto, nella zona del mondo dell'altro capo.</summary>
+    void OnActivity(SpotItem s)
+    {
+        if (!ActivityOn || s.Mode != "FT8" || !Bands.InScope(s.Band)) return;
+        if (!Locate(s.Tx, s.TxGrid, out var a, out var aa) || !Locate(s.Rx, s.RxGrid, out var b, out var ba)) return;
+        bool na = !aa && Geo.DistKm(Home, a) <= ActivityKm, nb = !ba && Geo.DistKm(Home, b) <= ActivityKm;
+        if (na == nb) return;   // nessuno dei due è vicino, o lo sono entrambi (onda di terra e NVIS: non dice niente sulle zone)
+        Activity.Add(s.Time, s.Band, WorldZones.Of(na ? b : a), s.Tx, s.Rx, s.Snr, Geo.DistKm(a, b));
+    }
+
+    /// <summary>Previsione per l'ora attuale [banda, zona], FT8 a -21 dB, nel punto migliore di ogni zona; null finché non è calcolata.</summary>
+    public double[,] ZoneForecast()
+    {
+        CoverageHour f; EsHour e; int h = DateTime.UtcNow.Hour;
+        lock (_covHours) if (!_covHours.TryGetValue(h, out f) || !_esHours.TryGetValue(h, out e)) return null;
+        int nb = PropTable.BandNames.Length;
+        var r = new double[nb + 1, WorldZones.Names.Length];
+        var chk = Prop.Nowcast ? _checks : null;
+        var s = new PropSettings { ReqSnr = -21 };
+        for (int b = 0; b <= nb; b++)
+        {
+            var corr = new double[nb];
+            if (b < nb && chk != null && chk.TryGetValue(PropTable.BandNames[b], out var bc) && bc.WithSnr > 0) corr[b] = bc.Corr;
+            var v = PropCoverage.View(f, e, CoverageKind.Rel, b == nb ? -1 : b, corr, s, 0, h);
+            for (int z = 0; z < WorldZones.Names.Length; z++)
+                r[b, z] = WorldZones.Points[z].Select(p => v.At(p.Lat, p.Lon).Val).Select(x => double.IsNaN(x) ? 0 : x).Max();
+        }
+        return r;
+    }
+
+    // --- secondo cluster: DXMAPS, uno dei nodi di YA-CONTEST o un indirizzo proprio
+    public string ClusterId = ClusterCatalog.Dxmaps.Id;
+    /// <summary>I due indirizzi propri: "host:porta" e comandi separati da punto e virgola.</summary>
+    public readonly string[] OwnAddress = { "", "" }, OwnCommands = { "", "" };
+
+    /// <summary>I nodi del menu: DXMAPS, i 58 di YA-CONTEST e i due indirizzi propri.</summary>
+    public List<ClusterNode> ClusterNodes()
+    {
+        var l = ClusterCatalog.List.ToList();
+        for (int i = 0; i < 2; i++)
+        {
+            bool ok = ClusterCatalog.SplitAddress(OwnAddress[i], out var h, out var p) && OwnAddress[i] != "";
+            l.Add(new ClusterNode { Id = "own" + (i + 1), Name = L.F("Indirizzo mio {0}", i + 1) + (ok ? ": " + OwnAddress[i] : ""), Host = ok ? h : "", Port = ok ? p : 0, Extra = OwnCommands[i] });
+        }
+        return l;
+    }
+
+    public ClusterNode Cluster { get { var l = ClusterNodes(); return l.FirstOrDefault(n => n.Id == ClusterId) ?? l[0]; } }
+
+    /// <summary>Cambia il nodo del secondo cluster (o ne rilegge l'indirizzo) e, se era acceso, si ricollega.</summary>
+    public void SetCluster(string id)
+    {
+        ClusterId = id;
+        ConfigureCluster();
+        SaveSettings();
+        ApplySources();
+    }
+
+    void ConfigureCluster()
+    {
+        var n = Cluster; var f = Feeds["cl2"];
+        if (f.Wanted && (f.Host != n.Host || f.Port != n.Port)) f.Disconnect();
+        f.Host = n.Host; f.Port = n.Port; f.Cmds = n.Commands(Cl2Skimmer);
+        // il servizio RBN è già la fonte "RBN": niente secondo collegamento allo stesso indirizzo
+        f.Blocked = n.Host == "" ? L.T("indirizzo non scritto") : n.IsRbn && SrcRbn ? L.T("già collegato con la casella Reverse Beacon Network") : "";
+    }
+
+    // --- ionosonde GIRO
+    public readonly Giro GiroNet = new Giro();
+    double _giroSsn; bool _giroSsnOk;
+
+    /// <summary>Ionosonde ogni 15 minuti (62 stazioni, solo i dati nuovi) e SSN effettivo ricavato dalle loro foF2.</summary>
+    async Task LoadGiro(CancellationToken ct, bool manual)
+    {
+        double min = (DateTime.UtcNow - GiroNet.Loaded).TotalMinutes;
+        if (min < (manual ? 5 : 15)) return;
+        try
+        {
+            await GiroNet.LoadAsync(Http, ct);
+            _giroSsnOk = EsModel.EffectiveSsn(GiroNet, DateTime.UtcNow, out _giroSsn, out _);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) { ErrorLog.Write("ionosonde GIRO", ex); }
+        Updated?.Invoke();
     }
 
     /// <summary>
@@ -270,10 +525,10 @@ public sealed class AppState
         var pos = DestPos.Value; var call = DestName;
         var s = Prop.Clone();
         string key = string.Join("|", pos.ToString(), call, PropKey(s), s.Reverse, s.LongPath, s.Nowcast, MyLoc);
-        bool stale = PropResult == null || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
+        bool stale = PropResult == null || _propGiro != GiroNet.Version || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
         if (!force && key == _propKey && !stale) return;
         if (PropBusy) { if (force || key != _propKey) _propAgain = true; return; }
-        _propKey = key;
+        _propKey = key; _propGiro = GiroNet.Version;
         PropBusy = true;
         PropUpdated?.Invoke();
         Task.Run(async () =>
@@ -284,7 +539,7 @@ public sealed class AppState
                 double ssn = CurrentSsn(s, out var src);
                 string terrErr = await PrepareTerrain(s, Home);
                 var now = DateTime.UtcNow;
-                var res = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, SpotsForCheck(now));
+                var res = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, SpotsForCheck(now), EsModel.Observations(GiroNet, ssn, now));
                 if (s.Nowcast) { _checks = res.Checks; _checksAt = now; _checksKey = ChecksKey(s, Home); }
                 PropVerifyLog.Write(res.Checks, now, MyCall);
                 if (terrErr != "") res.AntName = L.F("⚠ terreno non disponibile ({0})", terrErr) + (res.AntName != "" ? " · " + res.AntName : "");
@@ -341,11 +596,16 @@ public sealed class AppState
     // --- livelli (tutti attivabili a scelta)
     public bool LayerCoverage;
     public int CoverageAlpha = 60;
-    public bool LayerStats, LayerGrid, LayerGreyline, LayerKc2g, LayerAurora, LayerDecodes, LayerLotw, LayerQLog, LayerPaths;
+    /// <summary>Etichette dei paesi DXCC, delle call area e dei gruppi IOTA.</summary>
+    public bool LayerDxcc, LayerAreas, LayerIota;
+    public readonly IotaDb Iota = new IotaDb();
+    /// <summary>Larghezza del fascione delle opzioni, a sinistra (0 = quella di serie).</summary>
+    public int PanelWidth;
+    public bool LayerGiro, LayerStats, LayerGrid, LayerGreyline, LayerKc2g, LayerAurora, LayerDecodes, LayerLotw, LayerQLog, LayerPaths;
     public string Kc2gMetric = "mufd";
     public int Kc2gAlpha = 85, AuroraAlpha = 70;   // percento
     public string LotwTag = "BAND";   // BAND = la banda scelta in alto
-    public bool LotwOnlyConfirmed, LotwOnlyEme;
+    public bool LotwOnlyConfirmed;
     public bool BubbleCalls = true;
     /// <summary>Grandezza dell'interfaccia in percento (80-150), come in YA-NEC; carattere Inter a 8 punti al 100%.</summary>
     public int UiScale = 100;
@@ -424,11 +684,18 @@ public sealed class AppState
         MyCall = S.Get("call", "").ToUpperInvariant();
         MyLoc = S.Get("loc", "");
         Locator.TryToLatLon(MyLoc, out Home);
-        LayerGrid = S.GetBool("layer_grid", true);
+        LayerGrid = S.GetBool("layer_grid", false);
+        LayerDxcc = S.GetBool("layer_dxcc", true); LayerAreas = S.GetBool("layer_areas", true); LayerIota = S.GetBool("layer_iota", false);
+        PanelWidth = Math.Max(0, Math.Min(700, S.GetInt("panel_width", 0)));
+        Iota.Load();
         LayerGreyline = S.GetBool("layer_greyline", true);
         LayerKc2g = S.GetBool("layer_kc2g", true);
         LayerAurora = S.GetBool("layer_aurora", false);
         LayerCoverage = S.GetBool("layer_coverage", true);
+        LayerGiro = S.GetBool("layer_giro", true);
+        CoverageKindSel = S.Get("coverage_kind", CoverageKind.Quality);
+        if (Array.IndexOf(CoverageKind.All, CoverageKindSel) < 0) CoverageKindSel = CoverageKind.Quality;
+        AtlasKind = S.Get("atlas_kind", CoverageKind.Quality) == CoverageKind.Reach ? CoverageKind.Reach : CoverageKind.Quality;
         CoverageAlpha = Math.Max(10, Math.Min(100, S.GetInt("coverage_alpha", 60)));
         LayerDecodes = S.GetBool("layer_decodes", false);
         LayerLotw = S.GetBool("layer_lotw", false);
@@ -441,7 +708,6 @@ public sealed class AppState
         LotwTag = S.Get("lotw_tag", "BAND");   // "BAND" = i quadrati seguono la banda scelta in alto
         LayerStats = S.GetBool("layer_stats", true);
         LotwOnlyConfirmed = S.GetBool("lotw_only_confirmed", false);
-        LotwOnlyEme = S.GetBool("lotw_only_eme", false);
         BubbleCalls = S.GetBool("bubble_calls", true);
         // di serie solo PSKReporter: YA-PROP può stare aperto insieme a YA-GT senza contendergli né i cluster (che tengono un solo
         // collegamento per nominativo) né la porta UDP 2237
@@ -450,6 +716,11 @@ public sealed class AppState
         SrcDm4x = S.GetBool("src_dm4x", false);
         SrcCl2 = S.GetBool("src_cl2", false);
         Cl2Skimmer = S.GetBool("cl2_skimmer", true);
+        ClusterId = S.Get("cl2_node", ClusterCatalog.Dxmaps.Id);
+        for (int i = 0; i < 2; i++) { OwnAddress[i] = S.Get("cl2_own" + (i + 1), ""); OwnCommands[i] = S.Get("cl2_own" + (i + 1) + "_cmd", ""); }
+        ActivityOn = S.GetBool("activity", true);
+        ActivityKm = S.GetInt("activity_km", 300);
+        if (Array.IndexOf(ActivityKmChoices, ActivityKm) < 0) ActivityKm = 300;
         UdpEnabled = S.GetBool("udp", false);
         Udp.ListenAddress = S.Get("udp_addr", "127.0.0.1");
         Udp.ListenPort = S.GetInt("udp_port", 2237);
@@ -458,6 +729,8 @@ public sealed class AppState
         Udp.ForwardPort = S.GetInt("udp_forward_port", 2238);
         Udp.ForwardTo = S.Get("udp_forward_to", "");
         BandFilter = S.Get("band", "");
+        if (BandFilter != "" && Array.IndexOf(Bands.SpotFilter, BandFilter) < 0) BandFilter = "";   // il programma si ferma ai 50 MHz
+        if (LotwTag == "G:2" || LotwTag == "G:3" || LotwTag.StartsWith("B:") && !Bands.InScope(LotwTag.Substring(2))) LotwTag = "BAND";
         AgeMin = S.GetInt("age_min", 30);
         RefreshMin = S.GetInt("refresh_min", 3);
         if (Array.IndexOf(RefreshChoices, RefreshMin) < 0) RefreshMin = 3;
@@ -490,13 +763,16 @@ public sealed class AppState
         S.Set("dest", DestPos.HasValue ? string.Join("|", DestName.Replace("|", ""), DestPos.Value.Lat.ToString("0.#####", CultureInfo.InvariantCulture),
                                                      DestPos.Value.Lon.ToString("0.#####", CultureInfo.InvariantCulture), DestApprox ? "1" : "0") : "");
         S.Set("call", MyCall); S.Set("loc", MyLoc);
-        S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
+        S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_dxcc", LayerDxcc); S.SetBool("layer_areas", LayerAreas); S.SetBool("layer_iota", LayerIota); S.SetInt("panel_width", PanelWidth); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
         S.SetBool("layer_aurora", LayerAurora); S.SetBool("layer_coverage", LayerCoverage); S.SetInt("coverage_alpha", CoverageAlpha);
+        S.SetBool("layer_giro", LayerGiro); S.Set("coverage_kind", CoverageKindSel); S.Set("atlas_kind", AtlasKind);
         S.SetBool("layer_decodes", LayerDecodes); S.SetBool("layer_lotw", LayerLotw); S.SetBool("layer_qlog", LayerQLog); S.SetBool("layer_paths", LayerPaths); S.SetBool("click_paths", ClickPaths);
         S.Set("kc2g_metric", Kc2gMetric); S.SetInt("kc2g_alpha", Kc2gAlpha); S.SetInt("aurora_alpha", AuroraAlpha);
-        S.Set("lotw_tag", LotwTag); S.SetBool("layer_stats", LayerStats); S.SetBool("lotw_only_confirmed", LotwOnlyConfirmed); S.SetBool("lotw_only_eme", LotwOnlyEme);
+        S.Set("lotw_tag", LotwTag); S.SetBool("layer_stats", LayerStats); S.SetBool("lotw_only_confirmed", LotwOnlyConfirmed);
         S.SetBool("bubble_calls", BubbleCalls);
         S.SetBool("src_psk", SrcPsk); S.SetBool("src_rbn", SrcRbn); S.SetBool("src_dm4x", SrcDm4x); S.SetBool("src_cl2", SrcCl2); S.SetBool("cl2_skimmer", Cl2Skimmer);
+        S.Set("cl2_node", ClusterId); S.SetBool("activity", ActivityOn); S.SetInt("activity_km", ActivityKm);
+        for (int i = 0; i < 2; i++) { S.Set("cl2_own" + (i + 1), OwnAddress[i]); S.Set("cl2_own" + (i + 1) + "_cmd", OwnCommands[i]); }
         S.SetBool("udp", UdpEnabled); S.Set("udp_addr", Udp.ListenAddress); S.SetInt("udp_port", Udp.ListenPort);
         S.SetBool("udp_forward", Udp.Forward); S.Set("udp_forward_host", Udp.ForwardHost); S.SetInt("udp_forward_port", Udp.ForwardPort); S.Set("udp_forward_to", Udp.ForwardTo);
         S.Set("band", BandFilter); S.SetInt("age_min", AgeMin); S.SetInt("refresh_min", RefreshMin);
@@ -538,8 +814,12 @@ public sealed class AppState
             if (UdpCheckAtStart && UdpEnabled && Environment.GetEnvironmentVariable("YAPROP_SKIPSTART") != "1")
                 try { var r = CheckUdp(); if (r.Any(x => !x.Ok)) UdpProblems?.Invoke(r); } catch (Exception ex) { ErrorLog.Write("verifica UDP", ex); }
         });
+        GiroNet.Init(Settings.DataDir);
+        _giroSsnOk = EsModel.EffectiveSsn(GiroNet, DateTime.UtcNow, out _giroSsn, out _);
         Mqtt.MyCall = MyCall;
         Mqtt.Spot += OnSpot;
+        Mqtt.AnySpot += s => { try { OnActivity(s); } catch { } };
+        Mqtt.NearSquares = ActivityOn ? ActivityStore.Squares(Home, ActivityKm) : new List<string>();
         Mqtt.StateChanged += () => ConnectionsChanged?.Invoke();
         Udp.Decoded += d => { Decodes.Add(d); };
         Udp.QsoLogged += q => { lock (_live) _live.Add(q); };
@@ -548,7 +828,7 @@ public sealed class AppState
         AddFeed("rbn", "RBN", "telnet.reversebeacon.net", 7000, "");
         AddFeed("rbn2", "RBN", "telnet.reversebeacon.net", 7001, "");
         AddFeed("dm4x", "DM4X", "dm4x.ddns.net", 8500, "");
-        AddFeed("cl2", "CL2", "dxmaps.com", 7300, Cl2Skimmer ? "set/skimmer" : "set/noskimmer");
+        AddFeed("cl2", "CL2", "", 0, "");   // indirizzo e comandi: ConfigureCluster
         if (Environment.GetEnvironmentVariable("YAPROP_DEMO") == "1") InjectDemo();
         ApplySources();
         ScheduleTimer();
@@ -569,7 +849,8 @@ public sealed class AppState
     {
         if (SrcPsk && !string.IsNullOrEmpty(MyCall)) Mqtt.Connect(); else if (Mqtt.Wanted) Mqtt.Disconnect();
         void F(string id, bool on) { var f = Feeds[id]; if (on && !string.IsNullOrEmpty(MyCall)) f.Connect(MyCall); else if (f.Wanted) f.Disconnect(); }
-        F("rbn", SrcRbn); F("rbn2", SrcRbn); F("dm4x", SrcDm4x); F("cl2", SrcCl2);
+        ConfigureCluster();
+        F("rbn", SrcRbn); F("rbn2", SrcRbn); F("dm4x", SrcDm4x); F("cl2", SrcCl2 && Feeds["cl2"].Blocked == "");
         if (UdpEnabled) { if (!Udp.Running) Udp.Start(); } else Udp.Stop();
         ConnectionsChanged?.Invoke();
     }
@@ -578,8 +859,8 @@ public sealed class AppState
     {
         Cl2Skimmer = on;
         var f = Feeds["cl2"];
-        f.Cmds = on ? "set/skimmer" : "set/noskimmer";
-        if (f.Connected) f.Send(f.Cmds);
+        f.Cmds = Cluster.Commands(on);
+        if (f.Connected && !Cluster.Id.StartsWith("own")) foreach (var c in f.Cmds.Split(';')) if (c.Trim() != "") f.Send(c.Trim());
         SaveSettings();
     }
 
@@ -589,7 +870,10 @@ public sealed class AppState
     {
         try
         {
-            var s = ClusterParser.Parse(line, src, MyCall, DateTime.UtcNow);
+            var s = ClusterParser.ParseAny(line, src, DateTime.UtcNow);
+            if (s == null) return;
+            OnActivity(s);
+            s = ClusterParser.Mine(s, MyCall);
             if (s == null) return;
             // DM4X/RBN: il locatore di chi spotta, a 6 caratteri, è dichiarato dalla stazione stessa → correzione in CALL3.TXT
             if (s.RxGrid.Length == 6 && (src == "DM4X" || src == "RBN")) CallDb.SetCluster(ClusterParser.SkimmerBase(s.Rx), s.RxGrid);
@@ -641,6 +925,7 @@ public sealed class AppState
                 if (LayerAurora && (DateTime.UtcNow - Aurora.Loaded).TotalMinutes >= (manual ? 1 : 5)) jobs.Add(Aurora.LoadAsync(Http, ct));
                 // gli indici per conto loro: un servizio lento non deve fermare le decodifiche
                 _ = Task.Run(async () => { await LoadIndices(); Updated?.Invoke(); });
+                _ = Task.Run(() => LoadGiro(ct, manual));
                 if (LayerQLog || LayerLotw) jobs.Add(Task.Run(() => QLog.Load(QLogPath)));
                 if (LayerQLog || LayerLotw) jobs.Add(Task.Run(() => Logs.LoadAsync(LogSources, Http, ct)));
                 try { await Task.WhenAll(jobs); } catch { }
@@ -701,7 +986,7 @@ public sealed class AppState
         f.CheckSpots = Prop.Nowcast ? SpotsForCheck(now).Count(s => s.HasPos && !s.PosApprox && Array.IndexOf(PropTable.BandNames, s.Band) >= 0) : 0;
         foreach (var d in Decodes.Snapshot(now, AgeMin))
         {
-            if (BandFilter != "" && d.Band != BandFilter) continue;
+            if (BandFilter != "" ? d.Band != BandFilter : !Bands.InScope(d.Band)) continue;
             if (Resolve(d.Call, d.Grid, out var p, out var approx, out _)) { d.Pos = p; d.HasPos = true; d.PosApprox = approx; d.Km = Geo.DistKm(Home, p); d.Az = Geo.Azimuth(Home, p); f.Decodes.Add(d); }
         }
         if (LayerLotw)
@@ -709,15 +994,15 @@ public sealed class AppState
             var tag = EffectiveLotwTag;
             // i quadrati si colorano con LoTW/ADIF e, se c'è, anche con il log di QLog
             var logQ = LogQsos();
-            f.Squares = Lotw.BuildSquares(tag, LotwOnlyConfirmed, LotwOnlyEme, logQ.Count > 0 ? logQ : null);
+            f.Squares = Lotw.BuildSquares(tag, LotwOnlyConfirmed, logQ.Count > 0 ? logQ : null);
             f.SquaresGrey = LotwLog.GreyTab(tag);
-            f.SquaresTitle = tag == "ALL" ? L.T("tutte le bande") : tag == "G:1" ? "HF 80-10 m" : tag == "G:2" ? "VHF" : tag == "G:3" ? L.T("UHF e oltre") : tag.Substring(2);
+            f.SquaresTitle = tag == "ALL" ? L.T("tutte le bande") : tag == "G:1" ? "HF 80-10 m" : tag.Substring(2);
         }
         f.Stats = ComputeStats(f);
         if (LayerQLog)
         {
             var qs = LogQsos();
-            if (BandFilter != "") qs = qs.Where(q => q.Band == BandFilter).ToList();
+            qs = qs.Where(q => BandFilter != "" ? q.Band == BandFilter : Bands.InScope(q.Band)).ToList();
             foreach (var g in qs.GroupBy(q => q.Call))
             {
                 var grid = g.Select(q => q.Grid).OrderByDescending(x => x.Length).FirstOrDefault() ?? "";
@@ -803,6 +1088,7 @@ public sealed class AppState
         if (CallDb.Ready) parts.Add($"CALL3.TXT {CallDb.Count:N0}");
         if (LayerKc2g && Kc2g.Status != "") parts.Add(Kc2g.Status);
         if (LayerAurora && Aurora.Status != "") parts.Add(Aurora.Status);
+        if (GiroNet.Status != "") parts.Add(GiroNet.Status);
         if (LayerQLog && QLog.Status != "") parts.Add(QLog.Status);
         if ((LayerQLog || LayerLotw) && Logs.Status != "") parts.Add(Logs.Status);
         if (LayerLotw && Lotw.Status != "") parts.Add(Lotw.Status);
@@ -831,7 +1117,8 @@ public sealed class AppState
             On(Mqtt.Wanted, Mqtt.Connected, "PSKReporter", Mqtt.LastData, Mqtt.LastError),
             On(Feeds["rbn"].Wanted, Feeds["rbn"].Connected || Feeds["rbn2"].Connected, "RBN", new[] { Feeds["rbn"].LastData, Feeds["rbn2"].LastData }.Max(), rbn.LastError),
             On(Feeds["dm4x"].Wanted, Feeds["dm4x"].Connected, "DM4X", Feeds["dm4x"].LastData, Feeds["dm4x"].LastError),
-            On(Feeds["cl2"].Wanted, Feeds["cl2"].Connected, "DXMAPS" + (Cl2Skimmer ? "+skimmer" : ""), Feeds["cl2"].LastData, Feeds["cl2"].LastError),
+            On(Feeds["cl2"].Wanted, Feeds["cl2"].Connected, Cluster.Name + (Cl2Skimmer && Cluster.Skimmer != "" ? "+skimmer" : ""), Feeds["cl2"].LastData, Feeds["cl2"].LastError),
+            SrcCl2 && Feeds["cl2"].Blocked != "" ? Cluster.Name + " ○ " + Feeds["cl2"].Blocked : "",
             UdpEnabled ? (Udp.Running ? $"UDP {Udp.ListenPort} ●" + (Udp.Forward ? L.F(" ⇄ {0} inoltro {1}/{2}", Udp.ForwardPort, Udp.Forwarded, Udp.Returned) : "") + (Udp.Logged > 0 ? $" · QSO {Udp.Logged}" : "") + (Udp.LastError != "" ? " ⚠ " + Udp.LastError : "") : "UDP ○ " + Udp.LastError) : "",
         };
         return string.Join("   ", l.Where(x => x != ""));
@@ -915,6 +1202,24 @@ public sealed class AppState
             Spots.Add(new SpotItem { Time = now.AddMinutes(-i++), Source = "PSK", Dir = SpotDir.HeardMe, Tx = MyCall, Rx = h.Item1, RxGrid = h.Item2, Snr = h.Item3, Band = h.Item4, Mode = "FT8", FreqKHz = 14074 });
         foreach (var h in new[] { ("VE3NEA", "FN03ai", -14), ("4X1MK", "KM72jb", -9), ("RA3AUU", "KO85ts", -1), ("5B4AHJ", "KM64lr", -19) })
             Spots.Add(new SpotItem { Time = now.AddMinutes(-i++), Source = "PSK", Dir = SpotDir.IHeard, Tx = h.Item1, Rx = MyCall, TxGrid = h.Item2, Snr = h.Item3, Band = "20m", Mode = "FT8", FreqKHz = 14074 });
+        // attività FT8 di esempio
+        var rnd = new Random(7);
+        foreach (var (b, z, n) in new[] { ("20m", 0, 26), ("20m", 8, 9), ("20m", 3, 6), ("40m", 0, 34), ("40m", 1, 5), ("40m", 5, 3), ("15m", 2, 7), ("15m", 11, 5), ("10m", 11, 4), ("80m", 0, 18), ("6m", 0, 3), ("30m", 0, 12), ("30m", 8, 4) })
+            for (int m = 0; m < 60; m++)
+                for (int k = 0; k < n; k++)
+                    if (rnd.NextDouble() < 0.02 + 0.12 * (z % 2 == 0 ? 60 - m : m) / 60.0)
+                        Activity.Add(now.AddMinutes(-m), b, z, "DX" + k + "A", "I" + k % 8 + "B", -20 + rnd.Next(25), Geo.DistKm(Home, WorldZones.Points[z][k % 3]));
+        // ionosonde di esempio: la mediana del mese con uno scarto
+        if (GiroNet.Stations.All(x => x.Last == null))
+        {
+            for (int hh = 0; hh < 24; hh++)
+            {
+                var t = now.AddHours(-hh).AddMinutes(-9); var m = new EsModel(t.Month, 110, t.Hour + 0.5);
+                foreach (var st in GiroNet.Stations)
+                    lock (st.Recs) st.Recs.Insert(0, new GiroRec { Utc = t, Cs = 90, FoF2 = m.FoF2(st.Pos) * (0.93 + 0.14 * rnd.NextDouble()), Muf = m.FoF2(st.Pos) * 3, FoEs = rnd.NextDouble() < 0.7 ? m.Median(st.Pos).Fo * (0.9 + 0.8 * rnd.NextDouble()) : double.NaN, HEs = 105 });
+            }
+            _giroSsnOk = EsModel.EffectiveSsn(GiroNet, now, out _giroSsn, out _);
+        }
         // qualche QSO di esempio per i quadrati colorati (lavorato / LoTW / QSL)
         lock (Lotw.Lock)
         {
@@ -933,6 +1238,7 @@ public sealed class AppState
     {
         try { _cts.Cancel(); } catch { }
         try { _timer?.Dispose(); } catch { }
+        try { _playTimer?.Dispose(); } catch { }
         try { Mqtt.Disconnect(); } catch { }
         foreach (var f in Feeds.Values) try { f.Disconnect(); } catch { }
         try { Udp.Stop(); } catch { }

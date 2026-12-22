@@ -196,8 +196,11 @@ public static class Bands
     /// <summary>Bande da confermare tutte perché un quadrato diventi grigio (80-10 m, esclusi i 60 m).</summary>
     public static readonly string[] GreyBands = { "80m", "40m", "30m", "20m", "17m", "15m", "12m", "10m" };
 
-    /// <summary>Bande proposte nel filtro degli spot.</summary>
-    public static readonly string[] SpotFilter = { "160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "4m", "2m", "70cm", "23cm" };
+    /// <summary>Bande proposte nel menu in alto: HF e, come limite, i 6 m.</summary>
+    public static readonly string[] SpotFilter = { "160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m" };
+
+    /// <summary>YA-PROP serve per l'HF e al massimo i 50 MHz: le bande sopra i 6 m non si trattano.</summary>
+    public static bool InScope(string name) { int i = Order(name); return i == 999 || All[i].Lo < 54; }
 
     public static bool IsGreyBand(string name) => Array.IndexOf(GreyBands, name) >= 0;
 

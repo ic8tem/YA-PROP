@@ -7,9 +7,10 @@ namespace YaProp.Core;
 /// l'affidabilità (colore) e l'SNR in 2500 Hz (numero), la MUF del circuito, la banda migliore ora per ora,
 /// il confronto con gli spot dell'ultima ora e le avvertenze sul modello.
 /// </summary>
-public sealed class PropRenderer
+public sealed class PropRenderer : IPageRenderer
 {
-    public readonly List<HitArea> Hits = new List<HitArea>();
+    public List<HitArea> Hits { get; } = new List<HitArea>();
+    public void Draw(ICanvas g, AppState st, Theme th, double w, double h) => Render(g, st.PropResult, st.PropBusy, th, w, h, DateTime.UtcNow);
 
     static readonly CultureInfo Ci = CultureInfo.InvariantCulture;
 
@@ -82,11 +83,13 @@ public sealed class PropRenderer
         }
 
         int nb = PropTable.BandMHz.Length;
-        double footer = 3 * 16 + 4 * 15 + 10 + 15;
+        double footer = 3 * 16 + 5 * 15 + 10 + 15;
         if (t.TerrainLobeEl != null) footer += 4;
         double rowH = Math.Max(13, Math.Min(22, (h - y - footer - 20) / 24.0));
         double hourW = 44, mufW = 50, bestW = 64;
-        double colW = Math.Max(40, Math.Min(84, (w - x0 * 2 - hourW - mufW - bestW) / nb));
+        double[] esW = { 46, 54, 48, 48 };
+        double esTot = esW.Sum() + 8;
+        double colW = Math.Max(40, Math.Min(84, (w - x0 * 2 - hourW - mufW - bestW - esTot) / nb));
         double fs = rowH >= 17 ? 11 : 10;
         double tx = x0 + hourW;
 
@@ -100,13 +103,16 @@ public sealed class PropRenderer
         }
         g.DrawText("MUF", tx + nb * colW + 8, y + 2, 11, th.Muted, true);
         g.DrawText(L.T("Migliore"), tx + nb * colW + mufW + 6, y + 2, 11, th.Muted, true);
+        double ex = tx + nb * colW + mufW + bestW + 8;
+        string[] esHead = { "foEs", "MUF Es", PropTable.EsBandNames[0] + " Es", PropTable.EsBandNames[1] + " Es" };
+        for (int i = 0; i < 4; i++) { var sz = g.MeasureText(esHead[i], 11, true); g.DrawText(esHead[i], ex + esW.Take(i).Sum() + (esW[i] - sz.X) / 2, y + 2, 11, i < 2 ? th.Muted : th.Text, true); }
         y += 18;
         double tableTop = y;
 
         for (int hr = 0; hr < 24; hr++)
         {
             double ry = y + hr * rowH;
-            if (hr % 2 == 1) g.FillRect(x0, ry, hourW + nb * colW + mufW + bestW, rowH, th.Dark ? 0xFF0F192B : 0xFFF7F8FB);
+            if (hr % 2 == 1) g.FillRect(x0, ry, hourW + nb * colW + mufW + bestW + esTot, rowH, th.Dark ? 0xFF0F192B : 0xFFF7F8FB);
             g.DrawText(hr.ToString("00", Ci), x0 + 8, ry + (rowH - fs) / 2 - 1, fs, th.Text, hr == nowUtc.Hour);
             int best = t.Best(hr);
             for (int b = 0; b < nb; b++)
@@ -134,9 +140,26 @@ public sealed class PropRenderer
             g.DrawText(t.Muf[hr].ToString("0.0", Ci), tx + nb * colW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Muted);
             if (best >= 0) g.DrawText(PropTable.BandNames[best], tx + nb * colW + mufW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Text, true);
             else g.DrawText("—", tx + nb * colW + mufW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Muted);
+            // strato Es: a parte, perché VOACAP non lo mette nel segnale
+            for (int i = 0; i < 4; i++)
+            {
+                double cx = ex + esW.Take(i).Sum(), pr = i < 2 ? 0 : t.EsProb[hr, i - 2];
+                bool none = t.EsHops == 0;
+                if (!none && i >= 2 && RelColor(pr, th.Dark) is uint pc && pc != 0) g.FillRect(cx + 1, ry + 1, esW[i] - 2, rowH - 2, pc);
+                string txt = none ? "—" : i == 0 ? t.EsFo[hr].ToString("0.0", Ci) : i == 1 ? t.EsMuf[hr].ToString("0.0", Ci) : pr < 0.005 ? "0%" : (pr * 100).ToString("0", Ci) + "%";
+                var sz = g.MeasureText(txt, fs);
+                g.DrawText(txt, cx + (esW[i] - sz.X) / 2, ry + (rowH - fs) / 2 - 1, fs, i < 2 || pr < 0.1 ? th.Muted : th.Dark ? 0xFFF0F4F8 : 0xFF111827);
+            }
+            Hits.Add(new HitArea
+            {
+                X = ex, Y = ry, W = esTot - 8, H = rowH,
+                Text = t.EsHops == 0 ? L.T("Oltre tre salti (o per la via lunga) lo strato Es non si considera.")
+                    : L.F("{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.", hr, t.EsHops, t.EsFo[hr], t.EsMuf[hr], t.EsProb[hr, 0] * 100, t.EsProb[hr, 1] * 100)
+                      + " " + (t.EsStations > 0 ? L.F("mediana del mese corretta con {0} ionosonde", t.EsStations) : L.T("mediana del mese, senza ionosonde")),
+            });
         }
         // riga dell'ora attuale
-        g.StrokeRoundRect(x0, tableTop + nowUtc.Hour * rowH, hourW + nb * colW + mufW + bestW, rowH, 3, th.Accent, 2);
+        g.StrokeRoundRect(x0, tableTop + nowUtc.Hour * rowH, hourW + nb * colW + mufW + bestW + esTot, rowH, 3, th.Accent, 2);
         y = tableTop + 24 * rowH + 6;
 
         // previsto contro ascoltato
@@ -175,7 +198,8 @@ public sealed class PropRenderer
         string[] notes =
         {
             L.T("Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano."),
-            L.T("Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora."),
+            L.T("Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora."),
+            L.T("Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale."),
             L.T("Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. \"!\" = spot su percorsi dati per chiusi."),
         };
         foreach (var n in notes) { g.DrawText(n, x0, y, 10, th.Muted); y += 15; }

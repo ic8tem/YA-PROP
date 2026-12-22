@@ -1,0 +1,543 @@
+# YA-PROP - aree di chiamata (call area) per paese, per le etichette della mappa
+# Fonte dei fatti (quale area copre quale regione): sito di Tim Makins EI8IC, consultato il 2026-12-22.
+#   https://www.mapability.com/ei8ic/maps/prefix/index.php (mappe dei prefissi, viste dall'archivio maps/prefix/maps.zip)
+#   https://www.mapability.com/ei8ic/maps/prefix/russia.php
+#   https://www.mapability.com/ei8ic/maps/prefix/china.php
+#   https://www.mapability.com/ei8ic/maps/usa_call_areas.php
+#   https://www.mapability.com/ei8ic/contest/bypre.php
+#   https://www.mapability.com/ei8ic/contest/japref.php
+#   https://www.mapability.com/ei8ic/contest/itprov.php
+#   https://www.mapability.com/ei8ic/contest/states.php
+# Nessuna immagine, tabella o tracciato del sito e' riprodotto qui: la riformulazione, i nomi in italiano
+# e le coordinate (punto rappresentativo su terra, approssimato) sono nostri.
+# Le mappe consultate sono in gran parte del 2004: dove le regioni sono cambiate dopo, i nomi sono indicativi.
+# label: prefisso+cifra; dove l'area e' data dalla prima lettera del suffisso: prefisso-lettera (es. UR-L, LU-H).
+# 6a colonna facoltativa (nota): "non su EI8IC" = da conoscenza generale, non trovato sul sito.
+dxcc_prefix;label;name;lat;lon;nota
+K;W1;Nuova Inghilterra;44;-71.6
+K;W2;New York, New Jersey;42.9;-75.3
+K;W3;Pennsylvania, Maryland, Delaware, DC;40.9;-77.6
+K;W4;Sud-Est (AL FL GA KY NC SC TN VA);34.6;-83.6
+K;W5;Texas, Oklahoma, Louisiana, Arkansas, Mississippi, New Mexico;32.4;-97.8
+K;W6;California;36.9;-119.8
+K;W7;Nord-Ovest e Montagne (AZ ID MT NV OR UT WA WY);42.6;-114.2
+K;W8;Michigan, Ohio, West Virginia;40.4;-82.8
+K;W9;Illinois, Indiana, Wisconsin;40.8;-88.9
+K;W0;Pianure (CO IA KS MN MO ND NE SD);42.4;-98.6
+VE;VE1;Nuova Scozia;45.1;-63.4
+VE;VE2;Quebec;51.6;-72.6
+VE;VE3;Ontario;50.3;-86.6
+VE;VE4;Manitoba;54.9;-97.6
+VE;VE5;Saskatchewan;54.4;-105.9
+VE;VE6;Alberta;54.9;-114.6
+VE;VE7;Columbia Britannica;54.6;-124.7
+VE;VE8;Territori del Nord-Ovest;64.6;-119.2
+VE;VE9;Nuovo Brunswick;46.6;-66.4
+VE;VO1;Terranova;48.7;-56.2
+VE;VO2;Labrador;53.8;-61.8
+VE;VY0;Nunavut;65.4;-97.2
+VE;VY1;Yukon;63.4;-135.6
+VE;VY2;Isola del Principe Edoardo;46.35;-63.35
+JA;JA1;Kanto (Tokyo);36.3;139.5
+JA;JA2;Tokai (Nagoya);35;137.4
+JA;JA3;Kinki (Osaka, Kyoto);34.8;135.5
+JA;JA4;Chugoku (Hiroshima);34.8;132.9
+JA;JA5;Shikoku;33.75;133.5
+JA;JA6;Kyushu;32.6;130.9
+JA;JR6;Okinawa;26.55;127.95
+JA;JA7;Tohoku;39.3;140.7
+JA;JA8;Hokkaido;43.4;142.8
+JA;JA9;Hokuriku (Toyama, Ishikawa, Fukui);36.4;136.7
+JA;JA0;Shin'etsu (Niigata, Nagano);36.8;138.3
+VK;VK1;Canberra (ACT);-35.4;149.05
+VK;VK2;Nuovo Galles del Sud;-32;146.6
+VK;VK3;Victoria;-36.9;144.4
+VK;VK4;Queensland;-22.6;144.6
+VK;VK5;Australia Meridionale;-29.9;135.2
+VK;VK6;Australia Occidentale;-25.6;122.2
+VK;VK7;Tasmania;-42.1;146.6
+VK;VK8;Territorio del Nord;-19.6;133.4
+ZL;ZL1;Nord dell'Isola del Nord (Auckland);-38;175.7
+ZL;ZL2;Sud dell'Isola del Nord (Wellington);-39.8;175.9
+ZL;ZL3;Nord e centro dell'Isola del Sud (Christchurch);-43.1;172
+ZL;ZL4;Sud dell'Isola del Sud (Dunedin);-45.4;169.3
+I;I1;Piemonte, Liguria;44.8;8.2
+I;IX1;Valle d'Aosta;45.73;7.4
+I;I2;Lombardia;45.6;9.8
+I;I3;Veneto;45.6;11.8
+I;IN3;Trentino-Alto Adige;46.45;11.3
+I;IV3;Friuli-Venezia Giulia;46.15;13.1
+I;I4;Emilia-Romagna;44.55;11
+I;I5;Toscana;43.4;11.2
+I;I6;Marche, Abruzzo;42.75;13.6
+I;I7;Puglia, Matera;40.9;16.8
+I;I8;Campania, Molise, Calabria, Potenza;40.7;15.3
+I;IT9;Sicilia;37.55;14.2
+I;I0;Lazio, Umbria;42.4;12.5
+EA;EA1;Galizia, Asturie, Cantabria, Castiglia e Leon, La Rioja;42.2;-5.3
+EA;EA2;Paesi Baschi, Navarra, Aragona;41.9;-1.2
+EA;EA3;Catalogna;41.8;1.6
+EA;EA4;Madrid, Estremadura, Castiglia-La Mancia;39.6;-4.4
+EA;EA5;Valencia, Murcia, Albacete;38.9;-1.2
+EA;EA7;Andalusia;37.4;-4.7
+PY;PY1;Rio de Janeiro;-22.3;-42.7
+PY;PP1;Espirito Santo;-19.6;-40.7
+PY;PY2;San Paolo;-22.2;-48.8
+PY;PP2;Goias;-16;-50
+PY;PT2;Distretto Federale (Brasilia);-15.8;-47.8
+PY;PQ2;Tocantins;-10.3;-48.2
+PY;PY3;Rio Grande do Sul;-29.7;-53.5
+PY;PY4;Minas Gerais;-18.6;-44.6
+PY;PY5;Parana;-24.6;-51.6
+PY;PP5;Santa Catarina;-27.2;-50.5
+PY;PY6;Bahia;-12.5;-41.7
+PY;PP6;Sergipe;-10.6;-37.4
+PY;PY7;Pernambuco;-8.4;-37.7
+PY;PP7;Alagoas;-9.6;-36.6
+PY;PR7;Paraiba;-7.15;-36.8
+PY;PS7;Rio Grande do Norte;-5.8;-36.6
+PY;PT7;Ceara;-5.2;-39.5
+PY;PY8;Para;-4.2;-52.9
+PY;PP8;Amazonas;-4.2;-64.6
+PY;PQ8;Amapa;1.4;-51.9
+PY;PR8;Maranhao;-5.1;-45.3
+PY;PS8;Piaui;-7.6;-42.6
+PY;PT8;Acre;-9.2;-70.4
+PY;PV8;Roraima;2.1;-61.4
+PY;PW8;Rondonia;-10.9;-62.8
+PY;PY9;Mato Grosso;-12.9;-55.8
+PY;PT9;Mato Grosso do Sul;-20.4;-54.7
+LU;LU-A;Citta di Buenos Aires (suffissi A, B, C);-34.62;-58.45
+LU;LU-D;Provincia di Buenos Aires (suffissi D, E);-36.8;-60.2
+LU;LU-F;Santa Fe;-30.8;-60.9
+LU;LU-GA;Chaco (suffissi GA-GO);-26.4;-60.6
+LU;LU-GP;Formosa (suffissi GP-GZ);-24.8;-60
+LU;LU-H;Cordoba;-32.1;-63.9
+LU;LU-I;Misiones;-26.9;-54.6
+LU;LU-J;Entre Rios;-32;-59.2
+LU;LU-K;Tucuman;-26.95;-65.4
+LU;LU-L;Corrientes;-28.7;-57.8
+LU;LU-M;Mendoza;-34.6;-68.6
+LU;LU-N;Santiago del Estero;-27.8;-63.3
+LU;LU-O;Salta;-25.1;-64.5
+LU;LU-P;San Juan;-30.9;-68.9
+LU;LU-Q;San Luis;-33.8;-66
+LU;LU-R;Catamarca;-27.3;-67
+LU;LU-S;La Rioja;-29.7;-67.2
+LU;LU-T;Jujuy;-23.2;-65.8
+LU;LU-U;La Pampa;-37.1;-65.5
+LU;LU-V;Rio Negro;-40.2;-67.2
+LU;LU-W;Chubut;-43.8;-68.5
+LU;LU-XA;Santa Cruz (suffissi XA-XO);-48.7;-70
+LU;LU-XP;Terra del Fuoco (suffissi XP-XZ);-54.3;-67.6
+LU;LU-Y;Neuquen;-38.6;-70.1
+CE;CE1;Nord (Arica, Tarapaca, Antofagasta, Atacama);-23.8;-69.3
+CE;CE2;Coquimbo, Valparaiso;-31;-70.9
+CE;CE3;Santiago;-33.55;-70.7
+CE;CE4;O'Higgins, Maule;-35.3;-71.4
+CE;CE5;Biobio, Nuble;-37;-72.3
+CE;CE6;Araucania, Los Rios, Los Lagos;-39.8;-72.5
+CE;CE7;Chiloe, Aysen;-46.3;-72.6
+CE;CE8;Magellano;-52.3;-71
+CX;CX-A;Montevideo (suffissi A, B, C);-34.82;-56.2
+CX;CX-D;Canelones;-34.55;-55.95
+CX;CX-E;San Jose;-34.3;-56.75
+CX;CX-F;Colonia;-34.15;-57.6
+CX;CX-G;Soriano;-33.5;-57.8
+CX;CX-H;Rio Negro;-32.8;-57.4
+CX;CX-I;Paysandu;-32.05;-57.3
+CX;CX-J;Salto;-31.4;-57.1
+CX;CX-K;Artigas;-30.6;-57
+CX;CX-L;Florida;-33.8;-55.9
+CX;CX-M;Flores;-33.6;-56.85
+CX;CX-N;Durazno;-33;-56
+CX;CX-O;Tacuarembo;-32.1;-55.7
+CX;CX-P;Rivera;-31.45;-55.2
+CX;CX-R;Maldonado;-34.65;-54.9
+CX;CX-S;Lavalleja;-33.95;-55
+CX;CX-T;Rocha;-34;-54.05
+CX;CX-U;Treinta y Tres;-33.05;-54.3
+CX;CX-V;Cerro Largo;-32.4;-54.3
+ZP;ZP1;Chaco occidentale;-21.6;-60.9
+ZP;ZP2;Chaco orientale;-22.8;-59
+ZP;ZP3;Amambay, Concepcion;-22.8;-56.8
+ZP;ZP4;San Pedro, Canindeyu;-24.1;-56.2
+ZP;ZP5;Asuncion;-25.28;-57.55
+ZP;ZP6;Centro-ovest (Cordillera, Paraguari);-25.75;-57.1
+ZP;ZP7;Centro (Caaguazu, Guaira);-25.4;-56.1
+ZP;ZP8;Neembucu, Misiones;-26.9;-57.3
+ZP;ZP9;Alto Parana, Itapua;-25.9;-55.1
+CP;CP1;La Paz;-15.4;-68.1
+CP;CP2;Chuquisaca;-19.9;-64.4
+CP;CP3;Oruro;-18.6;-67.7
+CP;CP4;Potosi;-20.8;-66.8
+CP;CP5;Cochabamba;-17.4;-65.8
+CP;CP6;Santa Cruz;-17.4;-61.6
+CP;CP7;Tarija;-21.6;-63.9
+CP;CP8;Beni;-14;-65.2
+CP;CP9;Pando;-11.2;-67.4
+OA;OA1;Tumbes, Piura, Lambayeque;-5.4;-80.2
+OA;OA2;Cajamarca, La Libertad;-7.3;-78.4
+OA;OA3;Ancash, Huanuco;-9.4;-77
+OA;OA4;Lima, Pasco, Junin;-11.4;-75.9
+OA;OA5;Ica, Huancavelica, Ayacucho;-13.9;-74.7
+OA;OA6;Arequipa, Moquegua, Tacna;-16.2;-71.9
+OA;OA7;Cusco, Puno, Madre de Dios;-13.3;-71.2
+OA;OA8;Loreto, Ucayali;-4.6;-74.6
+OA;OA9;Amazonas, San Martin;-6.4;-77.2
+HC;HC1;Pichincha, Imbabura, Carchi;0.15;-78.5
+HC;HC2;Guayas, Los Rios;-1.8;-79.7
+HC;HC3;El Oro, Loja;-3.95;-79.5
+HC;HC4;Manabi, Esmeraldas;0.3;-79.6
+HC;HC5;Azuay, Canar;-2.85;-79
+HC;HC6;Cotopaxi, Tungurahua, Chimborazo;-1.35;-78.7
+HC;HC7;Oriente (Amazzonia);-1.2;-76.6
+HK;HK1;Costa caraibica occidentale (Atlantico, Bolivar, Cordoba);9;-75.1
+HK;HK2;Costa caraibica orientale (Magdalena, Cesar, La Guajira);10.1;-73.7
+HK;HK3;Centro-est (Cundinamarca, Meta, Vichada);4.6;-71.4
+HK;HK4;Antioquia, Choco;6.7;-76.1
+HK;HK5;Valle del Cauca, Cauca;3.4;-76.5
+HK;HK6;Tolima e regione del caffe;4.5;-75.2
+HK;HK7;Nord-est (Santander, Arauca);6.8;-73.2
+HK;HK8;Sud (Narino, Huila, Caqueta, Putumayo);1.6;-75.6
+HK;HK9;Sud-est (Guaviare, Vaupes, Guainia, Amazonas);1.6;-71.2
+YV;YV1;Zulia, Falcon;9.9;-72.4
+YV;YV2;Ande (Tachira, Merida, Trujillo) e Barinas;8.3;-70.7
+YV;YV3;Lara, Yaracuy, Portuguesa;9.9;-69.5
+YV;YV4;Aragua, Carabobo, Cojedes;9.9;-68
+YV;YV5;Caracas, Miranda, Guarico;9;-66.6
+YV;YV6;Bolivar;6.6;-63.6
+YV;YV7;Nueva Esparta (Margarita) e isole;11;-63.92
+YV;YV8;Sucre, Monagas, Delta Amacuro;9.4;-63
+YV;YV9;Apure, Amazonas;7.1;-69
+8R;8R1;Demerara e centro;6;-58.2
+8R;8R2;Berbice (est);5.6;-57.5
+8R;8R3;Essequibo (ovest);6.6;-59.9
+PZ;PZ1;Paramaribo;5.82;-55.2
+PZ;PZ2;Nickerie;5.7;-56.9
+PZ;PZ3;Coronie;5.75;-56.3
+PZ;PZ4;Saramacca;5.7;-55.7
+PZ;PZ6;Para;5.4;-55.25
+PZ;PZ7;Brokopondo;4.7;-55.1
+PZ;PZ8;Commewijne;5.7;-54.9
+PZ;PZ9;Marowijne;5.6;-54.3
+XE;XE1;Messico centrale;20.4;-101.2
+XE;XE2;Messico settentrionale;26.4;-103.4
+XE;XE3;Messico meridionale e Yucatan;17;-94.6
+CM;CO1;Pinar del Rio;22.45;-83.6
+CM;CO2;L'Avana;23.08;-82.37
+CM;CO3;Provincia dell'Avana (Artemisa, Mayabeque);22.9;-82.1
+CM;CO4;Isola della Gioventu;21.7;-82.85
+CM;CO5;Matanzas;22.7;-81.3
+CM;CO6;Villa Clara, Cienfuegos, Sancti Spiritus;22.3;-79.8
+CM;CO7;Ciego de Avila, Camaguey;21.4;-78
+CM;CO8;Oriente (Las Tunas, Holguin, Granma, Santiago, Guantanamo);20.6;-76.1
+HI;HI3;Cibao;19.2;-70.6
+HI;HI4;Nord-Ovest;19.6;-71.4
+HI;HI5;Sud-Ovest (Barahona);18.2;-71.3
+HI;HI6;San Juan;18.85;-71.3
+HI;HI7;Est;18.7;-68.8
+HI;HI8;Santo Domingo e sud;18.55;-70
+HI;HI9;Nord-Est (Samana);19.25;-69.9
+TG;TG4;Costa e altopiano sud-occidentale;14.4;-91.1
+TG;TG5;Huehuetenango, Quiche;15.5;-91.3
+TG;TG6;Oriente (Zacapa, Chiquimula);14.85;-89.6
+TG;TG7;Peten e nord-est;16.8;-90
+TG;TG8;San Marcos, Quetzaltenango;14.85;-91.85
+TG;TG9;Citta del Guatemala;14.65;-90.5
+HR;HR1;Francisco Morazan, Comayagua;14.4;-87.3
+HR;HR2;Cortes, Yoro;15.3;-87.8
+HR;HR3;Olancho, costa caraibica, Mosquitia;14.9;-85.8
+HR;HR4;Choluteca, Valle;13.4;-87.2
+HR;HR5;Occidente (Copan, Santa Barbara, Lempira);14.7;-88.6
+HR;HR6;Isole della Baia;16.38;-86.46
+YS;YS1;San Salvador;13.75;-89.17
+YS;YS2;Santa Ana;14.1;-89.55
+YS;YS3;San Miguel;13.45;-88.2
+YS;YS4;La Libertad;13.65;-89.38
+YS;YS5;Chalatenango;14.05;-89
+YS;YS6;La Paz;13.5;-88.95
+YS;YS7;Sonsonate, Ahuachapan;13.75;-89.8
+YS;YS8;Oriente (Usulutan, Morazan, La Union);13.4;-88.5
+YN;YN1;Managua;12.05;-86.25
+YN;YN2;Granada;11.88;-86
+YN;YN3;Leon;12.6;-86.65
+YN;YN4;Boaco, Chontales, Rio San Juan;11.9;-85
+YN;YN5;Rivas;11.42;-85.85
+YN;YN6;Chinandega;12.8;-87.1
+YN;YN7;Masaya, Carazo;11.83;-86.25
+YN;YN8;Nord-ovest (Esteli, Madriz, Nueva Segovia);13.4;-86.4
+YN;YN9;Matagalpa, Jinotega;13.2;-85.8
+TI;TI2;San Jose;9.6;-84
+TI;TI3;Cartago;9.8;-83.7
+TI;TI4;Heredia;10.5;-84
+TI;TI5;Alajuela;10.6;-84.6
+TI;TI6;Limon;10;-83.2
+TI;TI7;Guanacaste;10.4;-85.4
+TI;TI8;Puntarenas;8.9;-83.2
+HP;HP1;Panama;9.1;-79.3
+HP;HP2;Colon;9.15;-80.1
+HP;HP3;Chiriqui;8.5;-82.3
+HP;HP4;Bocas del Toro;9.1;-82.3
+HP;HP5;Herrera;7.9;-80.7
+HP;HP6;Veraguas;8.3;-81.1
+HP;HP7;Darien;8.1;-77.8
+HP;HP8;Cocle;8.6;-80.4
+HP;HP9;Los Santos;7.6;-80.4
+UA;UA1;Nord-Ovest (San Pietroburgo, Arcangelo, Murmansk);61.5;39.5
+UA;UA3;Centro (Mosca);54.9;38.4
+UA;UA4;Volga;53.4;48.8
+UA;UA6;Sud e Caucaso settentrionale;45.9;42.3
+UA9;UA9;Urali e Siberia occidentale;59.2;69.5
+UA9;UA0;Siberia orientale ed Estremo Oriente;61.5;116
+UR;UR-A;Sumy;51;34.1
+UR;UR-B;Ternopil;49.4;25.6
+UR;UR-C;Cherkasy;49.2;31.2
+UR;UR-D;Transcarpazia;48.4;23.2
+UR;UR-E;Dnipropetrovsk;48.4;34.9
+UR;UR-F;Odessa;46.9;30.2
+UR;UR-G;Cherson;46.6;33.8
+UR;UR-H;Poltava;49.6;33.9
+UR;UR-I;Donetsk;48;37.7
+UR;UR-J;Crimea;45.3;34.3
+UR;UR-K;Rivne;51;26.5
+UR;UR-L;Charkiv;49.6;36.4
+UR;UR-M;Luhansk;48.9;38.9
+UR;UR-N;Vinnycja;48.9;28.6
+UR;UR-P;Volinia;51.2;25
+UR;UR-Q;Zaporizzja;47.3;35.7
+UR;UR-R;Cernihiv;51.4;32
+UR;UR-S;Ivano-Frankivsk;48.7;24.6
+UR;UR-T;Chmelnyckyj;49.5;27
+UR;UR-U;Kiev;50.2;30.5
+UR;UR-V;Kirovohrad;48.5;32
+UR;UR-W;Leopoli;49.7;23.9
+UR;UR-X;Zytomyr;50.6;28.5
+UR;UR-Y;Cernivci;48.25;25.9
+UR;UR-Z;Mykolaiv;47.5;31.8
+SP;SP1;Pomerania Occidentale;53.7;15.6
+SP;SP2;Pomerania, Cuiavia;53.6;18
+SP;SP3;Grande Polonia, Lubusz;52.2;16.7
+SP;SP4;Varmia-Masuria, Podlachia;53.6;22
+SP;SP5;Masovia (Varsavia);52.3;20.9
+SP;SP6;Bassa Slesia, Opole;51;16.9
+SP;SP7;Lodz, Santacroce;51.3;19.9
+SP;SP8;Lublino, Subcarpazia;50.6;22.6
+SP;SP9;Slesia, Piccola Polonia;50;19.6
+SM;SM0;Stoccolma;59.45;18
+SM;SM1;Gotland;57.45;18.5
+SM;SM2;Vasterbotten, Norrbotten;65.6;19
+SM;SM3;Gavleborg, Vasternorrland, Jamtland;62.8;15.6
+SM;SM4;Dalarna, Varmland, Orebro;60.4;14.3
+SM;SM5;Ostergotland, Sodermanland, Uppsala, Vastmanland;58.9;16.3
+SM;SM6;Vastra Gotaland, Halland;57.9;12.9
+SM;SM7;Scania, Smaland, Blekinge;56.8;14.8
+OH;OH1;Sud-Ovest (Turku, Pori);61.1;22.4
+OH;OH2;Helsinki, Uusimaa;60.4;24.6
+OH;OH3;Hame (Tampere, Lahti);61.3;24.4
+OH;OH4;Mikkeli;61.9;27.4
+OH;OH5;Kymi;60.9;27.3
+OH;OH6;Vaasa, Finlandia Centrale;62.8;23.7
+OH;OH7;Kuopio, Carelia Settentrionale;63;29.2
+OH;OH8;Oulu;64.8;27
+OH;OH9;Lapponia;67.4;26.6
+OK;OK1;Boemia;49.9;14.6
+OK;OK2;Moravia, Slesia;49.35;17
+OM;OM5;Slovacchia occidentale (cifre 4, 5);48.3;18
+OM;OM7;Slovacchia centrale (cifre 6, 7);48.75;19.4
+OM;OM8;Slovacchia orientale (cifre 8, 0);48.9;21.4
+HA;HA1;Ovest (Gyor, Vas, Zala);47.2;17
+HA;HA2;Veszprem, Komarom;47.3;17.9
+HA;HA3;Baranya, Somogy, Tolna;46.4;18.1
+HA;HA4;Fejer;47.15;18.55
+HA;HA5;Budapest;47.5;19.1
+HA;HA6;Nograd, Heves;47.9;19.8
+HA;HA7;Pest, Szolnok;47.2;19.9
+HA;HA8;Bacs-Kiskun, Csongrad, Bekes;46.55;20.1
+HA;HA9;Borsod;48.2;20.9
+HA;HA0;Hajdu-Bihar, Szabolcs;47.7;21.7
+YO;YO2;Banato, Arad, Hunedoara;45.6;21.9
+YO;YO3;Bucarest;44.43;26.1
+YO;YO4;Sud-Est (Costanza, Galati);44.9;27.9
+YO;YO5;Nord-Ovest (Cluj, Bihor, Maramures);47.1;23.2
+YO;YO6;Centro (Brasov, Sibiu, Mures);46.1;25.2
+YO;YO7;Oltenia, Arges;44.6;23.9
+YO;YO8;Moldavia (Iasi, Suceava, Bacau);47;26.7
+YO;YO9;Muntenia (Prahova, Buzau);45;26.2
+LZ;LZ1;Sud (anche 3, 5, 7);42.2;25
+LZ;LZ2;Nord (anche 4, 6);43.3;25.6
+SV;SV1;Attica, Grecia centrale;38.45;23.2
+SV;SV2;Macedonia centrale e occidentale;40.5;22.2
+SV;SV3;Peloponneso;37.5;22.2
+SV;SV4;Tessaglia;39.5;22.2
+SV;SV6;Epiro;39.6;20.8
+SV;SV7;Macedonia orientale, Tracia;41.2;24.8
+SV;SV8;Isole ionie ed egee;37.05;25.5
+TA;TA1;Tracia, Istanbul;41.3;27.3
+TA;TA2;Nord-Ovest interno (Ankara, Bolu);40.3;31.7
+TA;TA3;Marmara sud, Egeo (Bursa, Smirne);39.4;28.3
+TA;TA4;Sud-Ovest (Antalya);37.5;30.3
+TA;TA5;Centro-Sud (Konya, Adana);37.5;33.8
+TA;TA6;Mar Nero centrale, nord Anatolia;40.6;35
+TA;TA7;Nord-Est (Trebisonda, Sivas);39.9;38.2
+TA;TA8;Sud-Est;37.9;38.9
+TA;TA9;Est (Erzurum, Van);39.5;42.4
+TA;TA0;Isole turche (Gokceada, Marmara);40.17;25.86
+EU;EU1;Minsk citta;53.9;27.55
+EU;EU2;Regione di Minsk;53.4;27.9
+EU;EU3;Brest;52.5;25.4
+EU;EU4;Hrodna;53.7;25
+EU;EU6;Vicebsk;55.2;28.6
+EU;EU7;Mahileu;53.8;30.4
+EU;EU8;Homel;52.4;29.6
+OE;OE1;Vienna;48.2;16.37
+OE;OE2;Salisburghese;47.4;13.2
+OE;OE3;Bassa Austria;48.3;15.6
+OE;OE4;Burgenland;47.45;16.35
+OE;OE5;Alta Austria;48.15;13.9
+OE;OE6;Stiria;47.25;15
+OE;OE7;Tirolo;47.2;11.5
+OE;OE8;Carinzia;46.75;13.9
+OE;OE9;Vorarlberg;47.25;9.9
+UN;UN-A;Mangystau;43.7;53.5
+UN;UN-B;Akmola;51.4;69.8
+UN;UN-C;Kazakistan Settentrionale;54.4;68.2
+UN;UN-D;Semej;49.3;79.3
+UN;UN-E;Kokshetau;53.2;69.4
+UN;UN-F;Pavlodar;52.2;76.4
+UN;UN-G;Astana;51.15;71.45
+UN;UN-I;Aktobe;48.8;58.4
+UN;UN-J;Kazakistan Orientale;49;83.6
+UN;UN-K;Kyzylorda;44.9;64.6
+UN;UN-L;Kostanaj;52.4;63.6
+UN;UN-M;Kazakistan Occidentale;50;50.4
+UN;UN-N;Kazakistan Meridionale;43.4;68.6
+UN;UN-O;Atyrau;47.6;52
+UN;UN-P;Karaganda;49.2;74
+UN;UN-Q;Almaty (regione);44.3;76.4
+UN;UN-R;Zhezkazgan;47.4;70.6
+UN;UN-S;Bajkonur;45.65;63.3
+UN;UN-T;Zhambyl;44.3;72.2
+UN;UN-V;Taldykorgan;45.3;79
+UN;UN-Y;Torgaj;50.2;66.4
+UK;UK-A;Tashkent citta;41.3;69.25
+UK;UK-B;Tashkent (regione);41;69.8
+UK;UK-C;Kashkadarya;38.8;66
+UK;UK-D;Syrdarya;40.45;68.6
+UK;UK-F;Andijan;40.75;72.3
+UK;UK-G;Fergana;40.4;71.3
+UK;UK-I;Samarcanda;39.9;66.4
+UK;UK-L;Bukhara;40.1;63.8
+UK;UK-O;Namangan;41.05;71.3
+UK;UK-Q;Navoi;42;64.4
+UK;UK-T;Surkhandarya;38;67.4
+UK;UK-U;Khorezm;41.4;60.8
+UK;UK-V;Jizzakh;40.4;67.6
+UK;UK-Z;Karakalpakstan;43.7;58.6
+EX;EX-M;Bishkek, Chuy;42.7;74.6
+EX;EX-N;Osh;40.1;73.2
+EX;EX-P;Naryn;41.4;75.6
+EX;EX-Q;Issyk-Kul;41.9;78
+EX;EX-T;Talas;42.4;72
+EY;EY4;Gorno-Badakhshan;38.3;73
+EY;EY5;Kulob;38;69.9
+EY;EY6;Bokhtar (Qurghonteppa);37.6;68.6
+EY;EY7;Sughd;39.5;69
+EY;EY8;Dushanbe;38.55;68.78
+EY;EY9;Distretti centrali;38.95;70
+EZ;EZ3;Ahal;38.7;59.3
+EZ;EZ4;Balkan;39.4;55.2
+EZ;EZ5;Mary;36.8;62.3
+EZ;EZ6;Dashoguz;41.4;58.4
+EZ;EZ7;Lebap;39;63.3
+4J;4J2;Nakhchivan;39.3;45.45
+JT;JT1;Ulan Bator;47.92;106.9
+JT;JT2;Est (Dornod, Suhbaatar);47.4;114.6
+JT;JT3;Hentij, Dornogovi;46.4;110.7
+JT;JT4;Sud (Dundgovi, Omnogovi);44.6;105.6
+JT;JT5;Centro-nord (Tov, Selenge);49;106.2
+JT;JT6;Arhangaj, Ovorhangaj;47;102.3
+JT;JT7;Hovsgol, Bulgan;49.8;101.2
+JT;JT8;Bajanhongor, Govi-Altaj;45.6;98.4
+JT;JT9;Uvs, Zavhan;49;95.2
+JT;JT0;Hovd, Bajan-Olgij;47.6;91.6
+BY;BY1;Pechino;40.1;116.5
+BY;BY2;Heilongjiang, Jilin, Liaoning;45.2;126.5
+BY;BY3;Tianjin, Hebei, Shanxi, Mongolia Interna;41.8;112.2
+BY;BY4;Shanghai, Shandong, Jiangsu;34.9;118.4
+BY;BY5;Zhejiang, Jiangxi, Fujian;27.5;117.6
+BY;BY6;Anhui, Henan, Hubei;32;113.8
+BY;BY7;Hunan, Guangdong, Guangxi, Hainan;24.7;111
+BY;BY8;Sichuan, Chongqing, Guizhou, Yunnan;28.4;103.8
+BY;BY9;Shaanxi, Gansu, Ningxia, Qinghai;35.8;101.6
+BY;BY0;Xinjiang, Tibet;37;86
+HL;HL1;Seul;37.56;126.99
+HL;HL2;Gyeonggi, Gangwon;37.7;128
+HL;HL3;Chungcheong;36.6;127.1
+HL;HL4;Jeolla, Jeju;35.3;127
+HL;HL5;Gyeongsang (Busan, Daegu);36;128.6
+YB;YB0;Giacarta;-6.2;106.83
+YB;YB1;Giava occidentale;-6.9;107.4
+YB;YB2;Giava centrale;-7.3;110.1
+YB;YB3;Giava orientale;-7.8;112.5
+YB;YB4;Sumatra meridionale (Jambi, Bengkulu, Lampung);-3.2;103.9
+YB;YB5;Sumatra occidentale, Riau;0.2;101.4
+YB;YB6;Sumatra settentrionale, Aceh;3;98.4
+YB;YB7;Kalimantan;-0.7;113.8
+YB;YB8;Sulawesi, Molucche;-2.2;120.4
+YB;YB9;Bali, Isole della Sonda, Papua;-3.9;138.2
+DU;DU1;Luzon meridionale (Manila), Mindoro, Palawan;14.2;121.3
+DU;DU2;Luzon settentrionale;17.4;121.3
+DU;DU3;Luzon centrale;15.5;120.7
+DU;DU4;Bicol, Masbate;13.5;123.35
+DU;DU5;Visayas orientali (Samar, Leyte);11.8;125.1
+DU;DU6;Visayas occidentali (Panay);11.1;122.5
+DU;DU7;Visayas centrali (Cebu, Bohol);9.85;124.2
+DU;DU8;Mindanao occidentale, Sulu;7.9;122.5
+DU;DU9;Mindanao orientale;8;125.4
+HS;HS1;Centro (Bangkok);14.2;100.5
+HS;HS2;Est;13.3;101.8
+HS;HS3;Nord-Est inferiore;15.1;102.9
+HS;HS4;Nord-Est superiore;17;103.3
+HS;HS5;Nord superiore (Chiang Mai);18.8;99.2
+HS;HS6;Nord inferiore;16.6;99.9
+HS;HS7;Ovest;14.2;99.2
+HS;HS8;Sud superiore;8.9;99
+HS;HS9;Sud inferiore;6.7;100.6
+ZS;ZS1;Capo Occidentale;-32.6;20.4
+ZS;ZS2;Capo Orientale;-32.2;26.1
+ZS;ZS3;Capo Settentrionale;-29.2;22
+ZS;ZS4;Stato Libero;-28.6;27
+ZS;ZS5;KwaZulu-Natal;-28.8;30.7
+ZS;ZS6;Ex Transvaal (Gauteng, Limpopo, Mpumalanga);-25.1;28.8
+9Q;9Q1;Kinshasa;-4.4;15.6
+9Q;9Q2;Bas-Congo;-5.3;14.2
+9Q;9Q3;Bandundu;-4.6;18.3
+9Q;9Q4;Equatore;1.2;20.4
+9Q;9Q5;Provincia Orientale;1.8;26.3
+9Q;9Q6;Kivu, Maniema;-2.4;26.8
+9Q;9Q7;Katanga;-9;26
+9Q;9Q8;Kasai Occidentale;-5.6;21.4
+9Q;9Q9;Kasai Orientale;-4.8;23.9
+5H;5H0;Centro (Dodoma, Singida);-5.9;35.2
+5H;5H1;Zanzibar;-6.13;39.35
+5H;5H2;Nord-Est (Arusha, Kilimangiaro);-4.4;37.2
+5H;5H3;Costa (Dar es Salaam);-7.6;38.7
+5H;5H4;Centro-Sud (Morogoro, Iringa);-8.6;36.3
+5H;5H5;Sud-Est (Lindi, Mtwara, Ruvuma);-10.3;37.8
+5H;5H6;Altipiani meridionali;-9.4;34.7
+5H;5H7;Sud-Ovest (Mbeya);-8.4;33.2
+5H;5H8;Ovest (Tabora, Kigoma);-5.6;31.8
+5H;5H9;Nord-Ovest (Mwanza, Mara);-2.6;33.9
+5N;5N0;Abuja (e Lagos);8.9;7.3
+5N;5N1;Sud-Ovest (Ibadan);7.6;3.8
+5N;5N2;Ovest (Kwara, Niger);9.4;5.3
+5N;5N3;Edo, Delta;6.3;6
+5N;5N4;Delta del Niger (Rivers);4.95;6.8
+5N;5N5;Sud-Est (Benue, Cross River);6.6;8.6
+5N;5N6;Centro-Est (Bauchi, Plateau);9.5;10.2
+5N;5N7;Nord-Est (Borno, Yobe);11.6;12.7
+5N;5N8;Nord (Kano, Jigawa);12;8.8
+5N;5N9;Nord-Ovest (Sokoto, Kebbi);12.3;5.3
+9M6;9M6;Sabah;5.4;117;non su EI8IC
+9M6;9M8;Sarawak;2.6;113.4;non su EI8IC

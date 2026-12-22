@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Mine dekodinger (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekodinger fra WSJT-X/JTDX/MSHV via UDP: oval sky
 Nominativo nei fumetti	Kallesignal i boblene
 Percorsi (cerchio massimo)	Baner (storsirkel)
-Griglia Maidenhead	Maidenhead-rutenett
 Greyline (giorno/notte)	Greyline (dag/natt)
 Propagazione KC2G	KC2G-utbredelse
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: kurver for MUF(3000) eller foF2 og ionosondenes verdier
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net portene 7000 (CW/RTTY) og 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnetkluster)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter-spotter i klusterform
-DXMAPS (2° cluster)	DXMAPS (2. kluster)
 Rete skimmer	Skimmernett
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Sender set/skimmer (eller set/noskimmer) til det andre klusteret
 Decodifiche UDP (WSJT-X/MSHV)	UDP-dekodinger (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP-port og videresending i Innstillinger
 Tema	Tema
@@ -186,7 +183,6 @@ tutte 80-10 m	alle 80-10 m
 non ancora controllato	ikke sjekket ennå
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT-strøm (mqtt.pskreporter.info) og HTTP-grensesnitt
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klusteret DM4X (dm4x.ddns.net:8500): PSKReporter-spotter i klusterform
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: andre kluster med skimmernett (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: utbredelseskart MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: OVATION Prime-modellen av nordlysovalen
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): ADIF-rapport over bekreftelsene
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: oppslag av lokatorer etter kallesignal (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC-prefikser og land
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: kyster og grenser (offentlig eiendom)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kode hentet fra LIVETROPOVHF og LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: fant ikke filen
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	driveren for Microsoft Access (Access Database Engine) for denne Windows-versjonen mangler
 i database Access si leggono solo su Windows	Access-databaser kan bare leses i Windows
@@ -331,7 +326,6 @@ Spot 60 min	Spotter 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotter siste time ({2} med WSJT-SNR), {3} på veier modellen ga som stengt (pålitelighet under 10%). Hørt minus prognose: {4} dB; korreksjon for nåværende time: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-motor (C#-port av DVOACAP, VE3NEA): månedsmedian for inneværende måned, med oppgitt SSN. Farge = pålitelighet, tall = median-SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Forutsier ikke Es, scatter, nordlys, TEP eller greyline-forsterkning; ser ikke aktuelle stormer og utbrudd. Ramme = timens beste bånd.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spotter fra siste time (hvem som hører meg, hvem jeg hører) korrigerer timene rundt nå: blå/rød prikk = korrigert opp/ned. "!" = spotter på veier som ble gitt stengt.
 file d'antenna troppo corto	antennefilen er for kort
 tabella d'antenna incompleta	antennetabellen er ufullstendig
@@ -343,7 +337,6 @@ Via corta (SP)	Kort vei (SP)
 Via lunga (LP)	Lang vei (LP)
 SNR richiesto (dB)	Krevd SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR i 2500 Hz, som i WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Automatisk (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manuell SSN (brukes også når nettindeksene ikke kan nås)
 Correggi con gli spot	Korriger med spotter
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Sammenligner prognosen med spottene fra siste time og korrigerer timene rundt nå
@@ -403,13 +396,11 @@ file VOACAP	VOACAP-fil
 {0} a terra	{0} på bakken
 {0} a {1:0} m	{0} i {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	på det virkelige terrenget (HFTA, Copernicus GLO-30)
-le verticali	vertikalene
 su {0}	på {0}
 Primo lobo della mia antenna verso la stazione: {0}	Første lobe for antennen min mot stasjonen: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Høyde over bakken: for midten (dipol, Yagi, Moxon, loop), for toppen (inverted V) eller for foten (vertikaler, 0 = på bakken med radialer)
 Per banda…	Per bånd…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	For retningsantenner: når av, gjelder den faste retningen ved siden av
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Utstrålingsvinkler fra den virkelige posisjonen: YA-NECs terrengberegning (som HFTA) på Copernicus GLO-30-profilen mot stasjonen, for horisontale antenner
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopier {0} (antennen min mot denne stasjonen, type 14) til itshfbc/antennas/user.
 nessun file scelto	ingen fil valgt
 antenne per banda	antenner per bånd
@@ -432,7 +423,6 @@ Suolo medio	Middels bakke
 Suolo scarso	Dårlig bakke
 ultimo dato {0}	siste data {0}
 Copertura VOACAP: calcolo in corso…	VOACAP-dekning: beregnes…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP-dekning {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: forventet SNR der {5} dB nås
 antenna di VOACAP	VOACAP-antenne
 antenna di VOACAP non scelta	VOACAP-antenne ikke valgt
 Previsti aperti	Forventet åpne
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	sjekken mislyktes: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub svarer ikke ({0}): prøver igjen kl. {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Åpner forbindelsene til PSKReporter, RBN og klyngene på nytt med en gang (de prøver også selv hvert 5. sekund)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP-dekning (båndet øverst, nåværende time)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR forventet av VOACAP fra stasjonen min til hele verden (eller mot meg, hvis jeg tar imot i fanen Utbredelse), med innstillingene i fanen Utbredelse: modus, effekt, antenne, støy. Farger som boblene; ingen farge der nødvendig SNR ikke nås. Bånd: det som er valgt øverst (20 m hvis alle).
 Antenne di VOACAP…	VOACAP-antenner…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antennene som følger med VOACAP (mappene default og samples i itshfbc/antennas): CCIR-gardiner, romber, log-periodiske, vertikaler, dipoler, Yagi… beregnet med rutinene i voacapl for hver MHz fra 2 til 30
 scegli l'antenna di VOACAP	velg VOACAP-antennen
 Antenna di VOACAP	VOACAP-antenne
 Riconnetti	Koble til igjen
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Dette er ikke listen over IOTA-grupper: filen groups.json fra iota-world.org trengs.
+non ci si arriva	kan ikke nås
+Banda migliore	Beste bånd
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, sannsynlighet 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 innenfor {0} km, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Median-MUF for veien, {0:00} UTC: fra {1:0.0} til {2:0.0} MHz avhengig av punktet
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Optimal arbeidsfrekvens (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO-ionosonde {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (månedsmedian {4}), foF2 {5} MHz (månedsmedian {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	gammel måling, ikke brukt
+mediana del mese corretta con {0} ionosonde	månedsmedian korrigert med {0} ionosonder
+mediana del mese, senza ionosonde	månedsmedian, uten ionosonder
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP-dekning {0}, {1:00} UTC, {2}: forventet SNR der {3} dB nås
+Qualità della propagazione in {0}	Utbredelseskvalitet på {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: hva som går gjennom med 100 W og en isotrop antenne på månedens mediandag
+Da dove mi arrivano in {0}	Hvor jeg nås fra på {0}
+Dove arrivo in {0}	Hvor jeg når på {0}
+Affidabilità	Pålitelighet
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: dager i måneden da {3} dB nås
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: båndet med høyest pålitelighet
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: median-MUF for veien (nesten alltid F-laget)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs på stedet
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: Es-MUF for veien, opptil 3 hopp
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: sannsynlighet for at Es-laget åpner 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	annen time: livedata (KC2G, ionosonder, nordlys) er skjult
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: klynge med skimmernettverk (dxmaps.com:7300), en av de valgbare
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Liste over de 58 valgbare DX-klyngene, fra YA-CONTEST (IC8TEM): basert på dxcluster.info, Reverse Beacon Network, DXLab Wiki og NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Ionosondedata: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, lisens CC BY-NC-SA 4.0 (kun ikke-kommersiell bruk). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): bare ideen om dagens effektive solflekktall utledet fra ionosondene, ingen kode kopiert
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Solindekser: eSSN fra prop.kc2g.com eller, hvis det mangler, utledet fra GIRO-ionosondene; forventet SSN og planetarisk Kp fra NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kode gjenbrukt fra YA-GT, YA-NEC (virkelig terreng), E-LAYER ANALYZER (GIRO-ionosonder), LIVETROPOVHF og LoTW Grid Map v2, alle av IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (via KC2G): {0} av {1} ionosonder oppdatert
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} av {1} ionosonder oppdatert
+Nord Africa e Medio Oriente	Nord-Afrika og Midtøsten
+Asia centrale e Siberia	Sentral-Asia og Sibir
+Asia del sud	Sør-Asia
+Estremo Oriente	Det fjerne østen
+Sud-est asiatico	Sørøst-Asia
+Nord America est	Nord-Amerika øst
+Nord America ovest	Nord-Amerika vest
+Centro America e Caraibi	Mellom-Amerika og Karibia
+Sud America	Sør-Amerika
+S Asia	S-Asia
+SE Asia	SØ-Asia
+NA est	NA øst
+NA ovest	NA vest
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 mellom stasjonene innenfor {0} km fra deg og resten av verden, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Ingen spotter ennå: du trenger PSKReporter, DM4X, RBN eller en klynge med FT8-spotter (avkryssingsboksene til venstre).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Innsamlingen har nettopp begynt: trenden er pålitelig etter en halvtime.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Tall = stasjonspar hørt de siste 15 minuttene; pil = sammenligning med de 15 minuttene før.
+nessuno spot nell'ultima ora	ingen spotter siste time
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} par de siste 15 minuttene, {1} i de 15 før, {2} siste time; lengst unna {3:N0} km
+; migliore {0} dB ({1})	; best {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Forventet sannsynlighet for Es: {0}%
+Affidabilità prevista per te in FT8: {0}%	Forventet pålitelighet for deg på FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Høres selv om modellen ga båndet som stengt.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Farge = pålitelighet som VOACAP forventer for stasjonen din på FT8 (-21 dB) mot det beste punktet i området i nåværende time; for 6 m er det sannsynligheten for Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Oransje kant = båndet er åpent selv om modellen ga det som stengt. Søyler = siste time i trinn på 5 minutter.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	En tom rute betyr ikke at båndet er stengt: det er kanskje ingen som sender eller lytter.
+Indirizzo mio {0}	Min adresse {0}
+indirizzo non scritto	adresse ikke angitt
+già collegato con la casella Reverse Beacon Network	allerede tilkoblet via boksen Reverse Beacon Network
+Lobi di YA-NEC	YA-NEC-lober
+lobi di YA-NEC ({0})	YA-NEC-lober ({0})
+Qualità della propagazione	Utbredelseskvalitet
+Dove arrivo io	Hvor jeg når
+ore {0:00} UTC	kl. {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: stasjonen min, endres i feltet til venstre
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Hva som går gjennom med 100 W og en isotrop antenne på månedens mediandag: avhenger ikke av antennen min
+calcolo in corso…	beregnes…
+strato Es, probabilità	Es-lag, sannsynlighet
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP beregner ikke 50 MHz: her vises sannsynligheten for at Es-laget åpner båndet.
+Clic: mappa grande di questa banda	Klikk: stort kart for dette båndet
+6m: probabilità dello strato Es	6m: sannsynlighet for Es-lag
+Qualità della propagazione, per banda	Utbredelseskvalitet, per bånd
+SNR della banda	SNR for båndet
+Affidabilità della banda	Båndets pålitelighet
+MUF che raggiungo, per zona	Min MUF, per område
+MUF dello strato Es	Es-lagets MUF
+Es a 50 MHz: probabilità	Es på 50 MHz: sannsynlighet
+scarsa: solo FT8	dårlig: bare FT8
+discreta: anche CW	brukbar: også CW
+buona: anche SSB	god: også SSB
+ottima: SSB forte	utmerket: sterk SSB
+difficile (10-30%)	vanskelig (10-30%)
+possibile (30-70%)	mulig (30-70%)
+probabile (oltre 70%)	sannsynlig (over 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Beregner terrenget… (første gang lastes Copernicus-høydene for området ned)
+quota {0:0} m	høyde {0:0} m
+(a mano; Copernicus {0:0} m)	(manuelt; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profil mot {0:0}°, {1}
+orizzonte {0:0.0}°	horisont {0:0.0}°
+sul terreno vero	over virkelig terreng
+sul suolo piatto	over flat bakke
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	innfallsvinkler mot {0} gjennom døgnet (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Ved vinklene som trengs: {0:0.0} dBi over terrenget, {1:0.0} dBi over flat bakke: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Velg et mål og rett asimuten mot det for å se innfallsvinklene.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Utover tre hopp (eller den lange veien) regnes ikke Es-laget med.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-lag med {1} hopp: foEs {2:0.0} MHz i det svakeste punktet, MUF {3:0.0} MHz; sannsynlighet for åpning på 10 m {4:0}%, på 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Forutsier ikke scatter, nordlys, TEP eller greyline-forbedring; ser ikke aktuelle stormer og solutbrudd. Kant = timens beste bånd.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es for seg: sannsynlighet fra de månedlige foEs-kartene, korrigert med GIRO-ionosondene i timene rundt nå. Sier om laget bærer frekvensen, ikke hvor sterkt signalet er.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Dette er ikke en YA-NEC-fil (Virkelig terreng, «Eksporter CSV»).
+Nella prima riga manca la frequenza.	Frekvensen mangler i første linje.
+Il diagramma nel file è incompleto.	Diagrammet i filen er ufullstendig.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz ligger ikke i et bånd mellom 160 og 10 m.
+nessun lobo di YA-NEC importato	ingen YA-NEC-lober importert
+Indirizzi miei	Mine adresser
+  (host:porta)	  (vert:port)
+comandi dopo il collegamento, separati da ;	kommandoer etter tilkobling, atskilt med ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Tilkoblingen bruker kallesignalet ditt. I kommandoene kan du for eksempel skrive set/skimmer eller set/ft8, avhengig av nodens program.
+Indirizzo non valido: {0}	Ugyldig adresse: {0}
+Elenco IOTA	IOTA-liste
+Elenco caricato: {0} gruppi	Liste lastet inn: {0} grupper
+Nessun elenco caricato	Ingen liste lastet inn
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Den offisielle listen tilhører iota-world.org og er til personlig, ikke-kommersiell bruk: derfor følger den ikke med programmet. Last ned filen med gruppene (groups.json) fra siden og velg her hvor du har lagret den.
+Apri la pagina	Åpne siden
+Scegli groups.json…	Velg groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	I YA-NEC: Virkelig terreng, Beregn, «Eksporter CSV». Én fil per bånd; for en fast antenne lønner det seg med én fil for hver retning av interesse. Ved filens asimut brukes loben som den er; ved andre asimuter, med virkelig terreng på, beregnes terrenget på nytt ut fra loben i fritt rom.
+Polarizzazione dei file da importare	Polarisasjon for filene som skal importeres
+Importa CSV…	Importer CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lober eksportert fra YA-NEC (Virkelig terreng, «Eksporter CSV»)
+Terreno e lobi	Terreng og lober
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Høyden på stedet der antennen står, i meter over havet: skriv den inn hvis Copernicus tar feil (tak, kanten av et stup). Tom = høyden fra Copernicus. Gjelder for alle beregninger.
+Azimut (°)	Asimut (°)
+Verso la destinazione	Mot målet
+Quota del sito (m)	Stedets høyde (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Dra for å gjøre valgene bredere eller smalere; dobbeltklikk: standardbredde
+Attività FT8	FT8-aktivitet
+Mappe per banda	Kart per bånd
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Min antenne. Fil, VOACAP-antenner, antenner per bånd, bakke, retning og terreng velges i fanen Utbredelse.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Det er ulike antenner per bånd: for de båndene endres antenne og høyde i fanen Utbredelse, «Per bånd…».
+La mia stazione	Min stasjon
+Anima 24 ore	Animer 24 t
+Quadrati WWL (locatori)	WWL-ruter (lokatorer)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead-rutenett: felt, og ruter når du zoomer inn
+Paesi DXCC	DXCC-land
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Prefiks for hvert DXCC-land, fra cty.dat; når du zoomer inn, vises også navnet
+Call area	Kallesignalområder
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Kallesignalområder i land der sifferet angir området (W6, JA8, I8…): vises når du zoomer inn på kartet
+Isole IOTA	IOTA-øyer
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Referanse for hver IOTA-gruppe når du zoomer inn på kartet; i linjen nederst gruppene som kan omfatte punktet under musen
+Elenco IOTA…	IOTA-liste…
+Mappa della previsione	Prognosekart
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«Utbredelseskvalitet»: hva som går gjennom på båndet valgt øverst med 100 W og en isotrop antenne. «Hvor jeg når»: hvor langt stasjonen min rekker med antenne, høyde, effekt og modus angitt nedenfor. Uten valgt bånd vises 20 m; med 6 m sannsynligheten for Es-laget.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Kartets UTC-time: prognosen gjelder for hver time i døgnet. Ved en annen time følger greyline med, og livedata skjules.
+Ionosonde GIRO (foEs, foF2)	GIRO-ionosonder (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stasjoner i GIRO-nettverket (lgdc.uml.edu), oppdatert hvert 15. minutt: trekant i foEs-fargen, med foF2 og MUF(3000) i verktøytipset. De korrigerer forventet foEs og gir effektivt SSN hvis KC2G mangler.
+Spot: correzione e attività FT8	Spotter: korreksjon og FT8-aktivitet
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spottene vises ikke på kartet: de brukes til å sammenligne prognosen med hvem som har hørt deg og hvem du har hørt den siste timen, og til å telle FT8-aktiviteten i nærheten.
+Attività FT8 delle stazioni vicine	FT8-aktivitet for stasjoner i nærheten
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Teller FT8-spotter mellom stasjonene i nærheten og resten av verden, i fanen «FT8-aktivitet». Ingenting tegnes på kartet. Med PSKReporter brukes mer nettverkstrafikk, jo større radius, desto mer.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Klynge med PSKReporter-spotter, med lokatorene for begge ender. En klynge godtar bare én tilkobling per kallesignal: hvis YA-GT også er åpen, la den være av.
+Cluster DX, a scelta:	Valgfri DX-klynge:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	De 58 nodene som er kontrollert for YA-CONTEST, DXMAPS og to egne adresser. Én node om gangen: spottene brukes til korreksjonen og FT8-aktiviteten.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Slår de automatiske spottene fra den valgte klyngen på eller av med kommandoene i programmet dens (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Mine adresser…
+Automatico (eSSN KC2G o GIRO)	Automatisk (eSSN fra KC2G eller GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Utstrålingsvinkler fra den virkelige plasseringen: terrengberegningen til YA-NEC (som HFTA) på Copernicus GLO-30-profilen mot stasjonen, for alle ferdige antenner og for YA-NEC-lobene
+Terreno e lobi…	Terreng og lober…
+Lobi di YA-NEC…	YA-NEC-lober…
+Europa	Europa
+Africa	Afrika
+Oceania	Oseania
+Siberia	Sibir
+Caraibi	Karibia
+Legenda	Tegnforklaring
+Verticale	Vertikal
+Orizzontale	Horisontal
+Togli	Fjern
+Calcola	Beregn
+Antenna	Antenne
+Ferma	Stopp
+Adesso	Nå
+Raggio	Radius
+chiusa	stengt
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Landenes kallesignalområder: hvilket område som dekker hvilken region, er hentet fra nettstedet til Tim Makins EI8IC; tekster og koordinater er YA-PROPs egne
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA-grupper: liste fra Islands On The Air (IOTA) Ltd, lastet ned av brukeren til personlig bruk; følger ikke med programmet
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP-lytting (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Klikk på kartet: mål, vei SP og LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Klikk på et punkt på kartet (eller skriv en lokator eller et kallesignal over) for prognosen mot det punktet.
+Clicca un punto della mappa per scegliere la destinazione	Klikk på et punkt på kartet for å velge målet
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokatoren er utgangspunktet for prognosene og sentrum i det asimutale kartet.
+Indici e destinazione (in alto a destra)	Indekser og mål (øverst til høyre)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Målets lokator eller kallesignal; du kan også klikke på et punkt på kartet
+Locatore o nominativo non trovato: {0}	Lokator eller kallesignal ikke funnet: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Hvor lenge dekodingene blir værende på kartet
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-utbredelse: VOACAP-prognose, MUF, greyline og nordlys på et kart med lag
+locatore o nominativo	lokator eller kallesignal
+{0} spot dell'ultima ora per la correzione	{0} spotter fra siste time til korreksjonen

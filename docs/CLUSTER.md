@@ -1,22 +1,47 @@
-> Copiato da YA-CONTEST (ramo `claude/ya-contest-v0-1`, 8a03d52). In YA-PROP il file dati è `src/YaProp.Core/Assets/cluster.csv` e non è ancora collegato al programma; il menu di cui si parla sotto è quello di YA-CONTEST.
-
 # Cluster DX con skimmer (CW / RTTY / FT8)
 
-File dati: `data/clusters.csv` (UTF-8, separatore `;`, prima riga commento `#`).
+> Elenco e ricerca vengono da YA-CONTEST (ramo `claude/ya-contest-v0-1`, 8a03d52).
+
+## Come si usa in YA-PROP
+
+Gli spot non si vedono sulla mappa: servono a correggere la previsione con l'ultima ora e a contare l'attività FT8 dei dintorni (vedi [PROPAGAZIONE.md](PROPAGAZIONE.md)).
+
+Nel riquadro a sinistra, sotto «Spot: correzione e attività FT8», la casella **«Cluster DX, a scelta:»** apre il collegamento con il nodo scelto nel menu. Di serie è spenta. Nel menu ci sono:
+
+- DXMAPS (`dxmaps.com:7300`), che è la scelta iniziale;
+- i 58 nodi dell'elenco;
+- due indirizzi propri, da scrivere con «Indirizzi miei…» come `host:porta` (senza la porta vale 7300), con i comandi da mandare dopo il collegamento separati da `;`.
+
+Si usa un nodo alla volta e il collegamento usa il proprio nominativo. DM4X (`dm4x.ddns.net:8500`) e la Reverse Beacon Network hanno caselle loro. Se la casella RBN è accesa, i due indirizzi `telnet.reversebeacon.net` del menu non si collegano una seconda volta.
+
+La casella **«Rete skimmer»** accende o spegne gli spot automatici, con i comandi del programma del nodo:
+
+| Programma del nodo | Accesa | Spenta |
+|---|---|---|
+| DX Spider | `set/skimmer` | `unset/skimmer` |
+| CC Cluster | `set/skimmer`, `set/ft8`, `set/ft4` | `set/noskimmer`, `set/noft8`, `set/noft4` |
+| AR-Cluster | `set dx filter` | `set dx filter not skimmer` |
+| DXMAPS | `set/skimmer` | `set/noskimmer` |
+| RBN e Skimmer Server | nessun comando: portano solo spot automatici | nessun comando |
+| Indirizzi propri | i comandi scritti dall'utente | i comandi scritti dall'utente |
+
+I nodi non sono stati provati uno per uno con un collegamento telnet: lo stato viene dal controllo di dxcluster.info del 20/12/2026.
+
+## File dati
+
+`src/YaProp.Core/Assets/cluster.csv`, incorporato nel programma e letto da `src/YaProp.Core/ClusterCatalog.cs` (UTF-8, separatore `;`, prima riga commento `#`).
 
 ```
 nome;indirizzo;software;skimmer;zona;note
 ```
 
 - `indirizzo` = `host:porta` (telnet in chiaro)
-- `skimmer` = `cw+rtty`, `cw`, `rtty`, `ft8`, `no`: il tipo di spot skimmer che il nodo
-  trasporta. Quando il gestore non lo dichiara, il valore è **dedotto** e la colonna
-  `note` lo dice.
+- `software`: dall'inizio di questo nome il programma ricava i comandi della tabella qui sopra
+- `skimmer`: il tipo di spot skimmer che il nodo trasporta. Nell'elenco attuale compaiono `cw+rtty`, `cw`, `ft8`; `no` vorrebbe dire nessuno. Quando il gestore non lo dichiara, il valore è **dedotto** e la colonna `note` lo dice.
 - `zona` = `WW` (mondiale), oppure continente/paese (`I`, `EU/DL`, `NA/W`, `AS/JA` …)
 - Ordine: prima i server RBN, poi i nodi italiani, poi quelli europei, infine il resto del mondo.
 
-La lista contiene 58 voci. Il programma le propone in un menu a tendina.
-Accanto alla lista servono due indirizzi liberi scritti dall'utente.
+DXMAPS non è nel file: è aggiunto dal codice.
 
 ## Come è stata costruita (2026-12-20)
 
@@ -42,6 +67,8 @@ la colonna `note` lo segnala (W3LPL, W4MYA, porte di AE5E e WD4IXD).
 
 ## Quale scegliere
 
+Per YA-PROP conta soprattutto la riga FT8/FT4; le righe sui contest vengono da YA-CONTEST.
+
 | Attività | Scelta consigliata |
 |---|---|
 | Contest **CW** | Un nodo con skimmer CW: un nodo italiano o europeo vicino (es. IQ8DO-6, S50CLX, DA0BCC-7, OE9XFP). Il feed RBN puro va bene solo con un buon filtro lato programma. |
@@ -53,6 +80,8 @@ In contest il flusso RBN è enorme, centinaia di spot al minuto. Meglio usare un
 vicino, con filtri lato server per banda, modo e continente degli skimmer.
 
 ## Comandi tipici
+
+Comandi dei tre programmi, utili per gli indirizzi propri. Quelli che YA-PROP manda da sé sono nella tabella in cima.
 
 ### CC Cluster (VE7CC)
 | Comando | Effetto |

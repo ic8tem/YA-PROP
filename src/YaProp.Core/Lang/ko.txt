@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	내 디코드(UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP로 받은 WSJT-X/JTDX/MSHV 디코드: 타원 구름
 Nominativo nei fumetti	말풍선에 호출부호
 Percorsi (cerchio massimo)	경로(대권)
-Griglia Maidenhead	메이든헤드 그리드
 Greyline (giorno/notte)	그레이라인(낮/밤)
 Propagazione KC2G	KC2G 전파
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) 또는 foF2 등치선과 이오노존데 값
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 포트 7000(CW/RTTY)과 7001(FT8/FT4)
 DM4X (cluster telnet)	DM4X(telnet 클러스터)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, 클러스터 형식의 PSKReporter 스팟
-DXMAPS (2° cluster)	DXMAPS(두 번째 클러스터)
 Rete skimmer	스키머 네트워크
-Invia set/skimmer (o set/noskimmer) al secondo cluster	두 번째 클러스터에 set/skimmer(또는 set/noskimmer)를 보냄
 Decodifiche UDP (WSJT-X/MSHV)	UDP 디코드(WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP 포트와 전달은 설정에서
 Tema	테마
@@ -186,7 +183,6 @@ tutte 80-10 m	모두 80-10 m
 non ancora controllato	아직 확인 안 함
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT 피드(mqtt.pskreporter.info)와 HTTP 인터페이스
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X 클러스터(dm4x.ddns.net:8500): 클러스터 형식의 PSKReporter 스팟
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: 스키머 네트워크가 있는 두 번째 클러스터(dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 전파 지도(GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: 오로라 타원의 OVATION Prime 모델
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): 확인 ADIF 보고서
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: 호출부호로 로케이터 찾기(api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC 접두어와 나라
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: 해안선과 국경(퍼블릭 도메인)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF와 LoTW Grid Map v2에서 가져온 코드(IC8TEM)
 : file non trovato	: 파일을 찾을 수 없음
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	이 Windows 버전용 Microsoft Access 드라이버(Access Database Engine)가 없습니다
 i database Access si leggono solo su Windows	Access 데이터베이스는 Windows에서만 읽을 수 있습니다
@@ -331,7 +326,6 @@ Spot 60 min	스팟 60분
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: 최근 1시간 스팟 {1}개 (WSJT SNR 포함 {2}개), 그중 {3}개는 모델이 닫혔다고 본 경로 (신뢰도 10% 미만). 수신값 빼기 예보: {4} dB; 현재 시각에 적용한 보정: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP 엔진 (DVOACAP의 C# 이식, VE3NEA): 이번 달의 월간 중앙값, 표시된 SSN 사용. 색 = 신뢰도, 숫자 = SNR 중앙값.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es, 산란, 오로라, TEP, 그레이라인 향상은 예보하지 않으며 현재의 폭풍과 플레어도 보지 못합니다. 테두리 = 그 시간의 최적 밴드.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	최근 1시간 스팟(나를 들은 국, 내가 들은 국)이 현재 전후 시간을 보정합니다: 파랑/빨강 점 = 위/아래로 보정. "!" = 닫혔다고 본 경로의 스팟.
 file d'antenna troppo corto	안테나 파일이 너무 짧습니다
 tabella d'antenna incompleta	안테나 표가 불완전합니다
@@ -343,7 +337,6 @@ Via corta (SP)	쇼트 패스 (SP)
 Via lunga (LP)	롱 패스 (LP)
 SNR richiesto (dB)	필요 SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 기준 SNR, WSJT-X와 같음: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	자동 (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	수동 SSN (온라인 지수에 연결할 수 없을 때도 사용)
 Correggi con gli spot	스팟으로 보정
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	예보를 최근 1시간 스팟과 비교해 현재 전후 시간을 보정합니다
@@ -403,13 +396,11 @@ file VOACAP	VOACAP 파일
 {0} a terra	{0} (지면 설치)
 {0} a {1:0} m	{0} (높이 {1:0} m)
 sul terreno vero (HFTA, Copernicus GLO-30)	실제 지형 위 (HFTA, Copernicus GLO-30)
-le verticali	수직 안테나
 su {0}	{0} 위
 Primo lobo della mia antenna verso la stazione: {0}	국 방향 내 안테나의 첫 로브: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	지상 높이: 중심(다이폴, Yagi, Moxon, 루프), 꼭짓점(역 V) 또는 바닥(수직, 0 = 래디얼과 함께 지면)의 높이
 Per banda…	밴드별…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	지향성 안테나: 끄면 옆에 적은 고정 방향이 적용됩니다
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	실제 위치에서의 발사각: 국 방향 Copernicus GLO-30 단면에 대한 YA-NEC의 지형 계산(HFTA 방식), 수평 안테나용
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0}(이 국을 향한 내 안테나, 유형 14)을 itshfbc/antennas/user에 복사하세요.
 nessun file scelto	선택된 파일 없음
 antenne per banda	밴드별 안테나
@@ -432,7 +423,6 @@ Suolo medio	보통 지면
 Suolo scarso	나쁜 지면
 ultimo dato {0}	마지막 데이터 {0}
 Copertura VOACAP: calcolo in corso…	VOACAP 커버리지: 계산 중…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP 커버리지 {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: {5} dB에 도달하는 곳의 예측 SNR
 antenna di VOACAP	VOACAP 안테나
 antenna di VOACAP non scelta	VOACAP 안테나 선택 안 됨
 Previsti aperti	예측 개통
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	확인 실패: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub 응답 없음 ({0}): {1}에 재시도
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN, 클러스터 연결을 즉시 다시 엽니다 (5초마다 스스로도 재시도)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP 커버리지 (위쪽 밴드, 현재 시간)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP이 예측한 내 국에서 전 세계로의 (전파 탭에서 내가 수신하면 나에게로의) SNR, 전파 탭 설정 사용: 모드, 출력, 안테나, 잡음. 색은 말풍선과 같음; 필요한 SNR에 못 미치는 곳은 색 없음. 밴드: 위에서 선택한 것 (전체면 20 m).
 Antenne di VOACAP…	VOACAP 안테나…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP과 함께 제공되는 안테나 (itshfbc/antennas의 default 및 samples 폴더): CCIR 커튼, 롬빅, 로그 주기, 버티컬, 다이폴, Yagi… voacapl 루틴으로 2~30 MHz 각 MHz에 대해 계산
 scegli l'antenna di VOACAP	VOACAP 안테나를 선택하세요
 Antenna di VOACAP	VOACAP 안테나
 Riconnetti	다시 연결
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	IOTA 그룹 목록이 아닙니다: iota-world.org의 groups.json 파일이 필요합니다.
+non ci si arriva	도달하지 않음
+Banda migliore	최적 밴드
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, 확률 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	{0} km 이내 FT8, 15분: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	경로 MUF 중앙값, {0:00} UTC: 지점에 따라 {1:0.0}~{2:0.0} MHz
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	최적 운용 주파수(85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO 이오노존데 {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (월간 중앙값 {4}), foF2 {5} MHz (월간 중앙값 {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	오래된 데이터, 사용 안 함
+mediana del mese corretta con {0} ionosonde	이오노존데 {0}곳으로 보정한 월간 중앙값
+mediana del mese, senza ionosonde	월간 중앙값, 이오노존데 없음
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP 커버리지 {0}, {1:00} UTC, {2}: {3} dB에 도달하는 곳의 예측 SNR
+Qualità della propagazione in {0}	{0} 전파 상태
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: 월간 중앙값의 날에 100 W와 등방성 안테나로 통하는 곳
+Da dove mi arrivano in {0}	{0}에서 나에게 들어오는 곳
+Dove arrivo in {0}	{0}에서 내가 도달하는 곳
+Affidabilità	신뢰도
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: 한 달 중 {3} dB에 도달하는 날
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: 신뢰도가 가장 높은 밴드
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: 경로 MUF 중앙값 (거의 항상 F층)
+{0:00} UTC: foEs del luogo	{0:00} UTC: 해당 지점의 foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: 경로의 Es MUF, 최대 3홉
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: Es층이 50 MHz를 열 확률
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	다른 시각: 실시간 데이터(KC2G, 이오노존데, 오로라)는 숨김
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: 스키머 네트워크가 있는 클러스터(dxmaps.com:7300), 선택할 수 있는 클러스터 중 하나
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	선택할 수 있는 DX 클러스터 58개 목록, YA-CONTEST (IC8TEM)에서 가져옴: dxcluster.info, Reverse Beacon Network, DXLab Wiki, NG3K를 바탕으로 작성
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	이오노존데 데이터: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, 라이선스 CC BY-NC-SA 4.0 (비상업적 용도만). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): 이오노존데에서 그날의 유효 흑점수를 구하는 아이디어만 참고, 복사한 코드 없음
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	태양 지수: prop.kc2g.com의 eSSN, 없으면 GIRO 이오노존데에서 산출; 예측 SSN과 행성 Kp는 NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	YA-GT, YA-NEC(실제 지형), E-LAYER ANALYZER(GIRO 이오노존데), LIVETROPOVHF, LoTW Grid Map v2에서 가져온 코드, 모두 IC8TEM 제작
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (KC2G 경유): 이오노존데 {1}곳 중 {0}곳 갱신됨
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: 이오노존데 {1}곳 중 {0}곳 갱신됨
+Nord Africa e Medio Oriente	북아프리카·중동
+Asia centrale e Siberia	중앙아시아·시베리아
+Asia del sud	남아시아
+Estremo Oriente	극동
+Sud-est asiatico	동남아시아
+Nord America est	북미 동부
+Nord America ovest	북미 서부
+Centro America e Caraibi	중미·카리브
+Sud America	남미
+S Asia	남아
+SE Asia	동남아
+NA est	북미 동
+NA ovest	북미 서
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	내 위치에서 {0} km 이내의 국과 전 세계 사이의 FT8, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	아직 스팟이 없습니다: PSKReporter, DM4X, RBN 또는 FT8 스팟이 있는 클러스터가 필요합니다(왼쪽 체크박스).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	수집을 막 시작했습니다: 추세는 30분 뒤부터 믿을 만합니다.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	숫자 = 최근 15분 동안 수신된 국 쌍의 수; 화살표 = 그 앞 15분과의 비교.
+nessuno spot nell'ultima ora	최근 1시간 스팟 없음
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	최근 15분 {0}쌍, 그 앞 15분 {1}쌍, 최근 1시간 {2}쌍; 가장 먼 곳 {3:N0} km
+; migliore {0} dB ({1})	; 최고 {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	예측 Es 확률: {0}%
+Affidabilità prevista per te in FT8: {0}%	FT8에서 내 국의 예측 신뢰도: {0}%
+Si sente anche se il modello la dava chiusa.	모델은 닫혔다고 보았지만 들립니다.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	색 = 현재 시각에 내 국이 FT8(-21 dB)로 해당 지역의 가장 좋은 지점까지 도달할 VOACAP 예측 신뢰도; 6 m는 Es 확률.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	주황 테두리 = 모델은 닫혔다고 보았지만 밴드가 열려 있음. 막대 = 최근 1시간, 5분 단위.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	빈칸이 밴드가 닫혔다는 뜻은 아닙니다: 송신하거나 듣는 국이 없을 수도 있습니다.
+Indirizzo mio {0}	내 주소 {0}
+indirizzo non scritto	주소 미입력
+già collegato con la casella Reverse Beacon Network	Reverse Beacon Network 체크박스로 이미 연결됨
+Lobi di YA-NEC	YA-NEC 로브
+lobi di YA-NEC ({0})	YA-NEC 로브 ({0})
+Qualità della propagazione	전파 상태
+Dove arrivo io	내가 도달하는 곳
+ore {0:00} UTC	{0:00}시 UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: 내 국, 왼쪽 패널에서 변경
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	월간 중앙값의 날에 100 W와 등방성 안테나로 통하는 곳: 내 안테나와는 무관
+calcolo in corso…	계산 중…
+strato Es, probabilità	Es층, 확률
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	50 MHz는 VOACAP으로 계산하지 않습니다: Es층이 열어 줄 확률을 표시합니다.
+Clic: mappa grande di questa banda	클릭: 이 밴드의 큰 지도
+6m: probabilità dello strato Es	6m: Es층 확률
+Qualità della propagazione, per banda	전파 상태, 밴드별
+SNR della banda	밴드 SNR
+Affidabilità della banda	밴드 신뢰도
+MUF che raggiungo, per zona	내가 도달하는 MUF, 지역별
+MUF dello strato Es	Es층 MUF
+Es a 50 MHz: probabilità	50 MHz Es: 확률
+scarsa: solo FT8	약함: FT8만
+discreta: anche CW	보통: CW도 가능
+buona: anche SSB	좋음: SSB도 가능
+ottima: SSB forte	최상: 강한 SSB
+difficile (10-30%)	어려움 (10-30%)
+possibile (30-70%)	가능 (30-70%)
+probabile (oltre 70%)	유력 (70% 초과)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	지형 계산 중… (처음에는 해당 지역의 Copernicus 고도 자료를 다운로드합니다)
+quota {0:0} m	해발 {0:0} m
+(a mano; Copernicus {0:0} m)	(수동; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	{0:0}° 방향 단면, {1}
+orizzonte {0:0.0}°	수평선 {0:0.0}°
+sul terreno vero	실제 지형 위
+sul suolo piatto	평지 위
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	{0} 방향 24시간 도래각 (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	필요한 각도에서: 지형 위 {0:0.0} dBi, 평지 위 {1:0.0} dBi: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	도래각을 보려면 대상을 선택하고 방위각을 그쪽으로 맞추세요.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	3홉을 넘으면(또는 롱 패스이면) Es층은 고려하지 않습니다.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es층 {1}홉: 가장 약한 지점의 foEs {2:0.0} MHz, MUF {3:0.0} MHz; 10 m가 열릴 확률 {4:0}%, 6 m는 {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	스캐터, 오로라, TEP, 그레이라인 향상은 예측하지 않으며, 그 순간의 자기 폭풍과 플레어도 보지 못합니다. 테두리 = 해당 시각의 최적 밴드.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es는 별도: foEs 월간 지도에서 구한 확률이며, 현재 전후 시간은 GIRO 이오노존데로 보정합니다. 층이 그 주파수를 지지하는지를 알려 줄 뿐, 신호가 얼마나 강한지는 알려 주지 않습니다.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	YA-NEC 파일이 아닙니다 (실제 지형, "CSV 내보내기").
+Nella prima riga manca la frequenza.	첫 줄에 주파수가 없습니다.
+Il diagramma nel file è incompleto.	파일의 패턴이 불완전합니다.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz는 160~10 m 밴드에 속하지 않습니다.
+nessun lobo di YA-NEC importato	가져온 YA-NEC 로브 없음
+Indirizzi miei	내 주소
+  (host:porta)	  (호스트:포트)
+comandi dopo il collegamento, separati da ;	연결 후 보낼 명령, ;로 구분
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	연결에는 내 호출부호를 사용합니다. 명령에는 노드의 프로그램에 따라 예를 들어 set/skimmer 또는 set/ft8을 쓸 수 있습니다.
+Indirizzo non valido: {0}	올바르지 않은 주소: {0}
+Elenco IOTA	IOTA 목록
+Elenco caricato: {0} gruppi	목록 불러옴: {0}개 그룹
+Nessun elenco caricato	불러온 목록 없음
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	공식 목록은 iota-world.org의 것으로 개인적·비상업적 용도로만 쓸 수 있어 프로그램에 포함되어 있지 않습니다. 페이지에서 그룹 파일(groups.json)을 다운로드한 뒤 저장한 위치를 여기서 선택하세요.
+Apri la pagina	페이지 열기
+Scegli groups.json…	groups.json 선택…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC에서: 실제 지형, 계산, "CSV 내보내기". 밴드마다 파일 하나; 고정 안테나는 필요한 방향마다 파일을 하나씩 만드는 것이 좋습니다. 파일의 방위각에서는 로브를 그대로 쓰고, 다른 방위각에서는 실제 지형이 켜져 있으면 자유 공간 로브에서 지형 계산을 다시 합니다.
+Polarizzazione dei file da importare	가져올 파일의 편파
+Importa CSV…	CSV 가져오기…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC에서 내보낸 로브 (실제 지형, "CSV 내보내기")
+Terreno e lobi	지형과 로브
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	안테나가 있는 지점의 해발 고도(미터): Copernicus가 틀릴 때(옥상, 절벽 가장자리) 입력하세요. 비우면 = Copernicus 값. 모든 계산에 적용됩니다.
+Azimut (°)	방위각 (°)
+Verso la destinazione	대상 방향으로
+Quota del sito (m)	설치 장소 고도 (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	끌어서 옵션 영역을 넓히거나 좁힘; 더블클릭: 기본 너비
+Attività FT8	FT8 활동
+Mappe per banda	밴드별 지도
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	내 안테나. 파일, VOACAP 안테나, 밴드별 안테나, 지면, 방향, 지형은 전파 탭에서 선택합니다.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	밴드마다 다른 안테나가 있습니다: 그 밴드의 안테나와 높이는 전파 탭의 "밴드별…"에서 바꿉니다.
+La mia stazione	내 국
+Anima 24 ore	24시간 재생
+Quadrati WWL (locatori)	WWL 그리드(로케이터)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	메이든헤드 그리드: 필드, 확대하면 스퀘어도 표시
+Paesi DXCC	DXCC 나라
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	cty.dat에 따른 각 DXCC 나라의 접두어; 확대하면 이름도 표시
+Call area	콜 에어리어
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	숫자가 지역을 나타내는 나라의 콜 에어리어(W6, JA8, I8…): 지도를 확대하면 보입니다
+Isole IOTA	IOTA 섬
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	지도를 확대하면 각 IOTA 그룹의 번호 표시; 아래 줄에는 마우스 위치의 지점을 포함할 수 있는 그룹 표시
+Elenco IOTA…	IOTA 목록…
+Mappa della previsione	예보 지도
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"전파 상태": 위에서 선택한 밴드에서 100 W와 등방성 안테나로 통하는 곳. "내가 도달하는 곳": 아래에 적은 안테나, 높이, 출력, 모드로 내 국이 닿는 범위. 밴드를 선택하지 않으면 20 m를 표시; 6 m에서는 Es층 확률을 표시.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	지도의 UTC 시각: 예보는 하루 중 모든 시각에 유효합니다. 다른 시각을 고르면 그레이라인도 따라가고 실시간 데이터는 숨겨집니다.
+Ionosonde GIRO (foEs, foF2)	GIRO 이오노존데 (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO 네트워크 관측소(lgdc.uml.edu), 15분마다 갱신: foEs 색의 삼각형, 툴팁에 foF2와 MUF(3000). 예측 foEs를 보정하고, KC2G가 없으면 유효 SSN을 제공합니다.
+Spot: correzione e attività FT8	스팟: 보정과 FT8 활동
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	스팟은 지도에 표시되지 않습니다: 최근 1시간 동안 나를 들은 국, 내가 들은 국과 예보를 비교하고 주변의 FT8 활동을 세는 데 쓰입니다.
+Attività FT8 delle stazioni vicine	주변 국의 FT8 활동
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	주변 국과 전 세계 사이의 FT8 스팟을 세어 "FT8 활동" 탭에 표시합니다. 지도에는 아무것도 그리지 않습니다. PSKReporter를 쓰면 네트워크 트래픽이 늘어나며, 반경이 클수록 더 많아집니다.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	양쪽 국의 로케이터가 있는 PSKReporter 스팟 클러스터. 클러스터는 호출부호당 하나의 연결만 받습니다: YA-GT도 열려 있으면 꺼 두세요.
+Cluster DX, a scelta:	DX 클러스터 선택:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	YA-CONTEST용으로 다시 확인한 노드 58개, DXMAPS, 내 주소 2개. 한 번에 노드 하나: 스팟은 보정과 FT8 활동에 쓰입니다.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	선택한 클러스터의 자동 스팟을 해당 프로그램(DX Spider, CC Cluster, AR-Cluster)의 명령으로 켜거나 끕니다
+Indirizzi miei…	내 주소…
+Automatico (eSSN KC2G o GIRO)	자동 (eSSN KC2G 또는 GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	실제 위치에서의 발사각: YA-NEC의 지형 계산(HFTA 방식)을 상대국 방향 Copernicus GLO-30 단면에 적용; 모든 기본 제공 안테나와 YA-NEC 로브에 해당
+Terreno e lobi…	지형과 로브…
+Lobi di YA-NEC…	YA-NEC 로브…
+Europa	유럽
+Africa	아프리카
+Oceania	오세아니아
+Siberia	시베리아
+Caraibi	카리브
+Legenda	범례
+Verticale	수직
+Orizzontale	수평
+Togli	제거
+Calcola	계산
+Antenna	안테나
+Ferma	정지
+Adesso	지금
+Raggio	반경
+chiusa	닫힘
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	나라별 콜 에어리어: 어느 에어리어가 어느 지역을 맡는지는 Tim Makins EI8IC의 사이트에서 가져옴; 텍스트와 좌표는 YA-PROP의 것
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA 그룹: Islands On The Air (IOTA) Ltd의 목록, 사용자가 개인 용도로 다운로드; 프로그램에 포함되지 않음
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP 수신 (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	지도 클릭: 대상, SP와 LP 경로
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	지도의 한 지점을 클릭(또는 위에 로케이터나 호출부호 입력)하면 그 지점으로의 예보가 나옵니다.
+Clicca un punto della mappa per scegliere la destinazione	지도의 한 지점을 클릭하여 대상을 선택하세요
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	로케이터는 예보의 출발점이자 방위 지도의 중심입니다.
+Indici e destinazione (in alto a destra)	지수와 대상 (오른쪽 위)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	대상의 로케이터 또는 호출부호; 지도의 한 지점을 클릭해도 됩니다
+Locatore o nominativo non trovato: {0}	로케이터 또는 호출부호를 찾을 수 없음: {0}
+Per quanto tempo le decodifiche restano sulla mappa	디코드를 지도에 유지하는 시간
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF 전파: VOACAP 예보, MUF, 그레이라인, 오로라를 레이어 지도에 표시
+locatore o nominativo	로케이터 또는 호출부호
+{0} spot dell'ultima ora per la correzione	보정에 쓰는 최근 1시간 스팟 {0}개

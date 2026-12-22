@@ -17,8 +17,6 @@ public sealed class AvaloniaCanvas : ICanvas
     static readonly Typeface Regular = new Typeface(new FontFamily("fonts:Inter#Inter"), FontStyle.Normal, FontWeight.Normal);
     static readonly Typeface Bold = new Typeface(new FontFamily("fonts:Inter#Inter"), FontStyle.Normal, FontWeight.Bold);
     static readonly ImmutableDashStyle Dash = new ImmutableDashStyle(new double[] { 4, 3 }, 0);
-    static WriteableBitmap _bmp;
-    static uint[] _bmpSrc;
 
     public AvaloniaCanvas(DrawingContext g) { _g = g; }
 
@@ -92,14 +90,16 @@ public sealed class AvaloniaCanvas : ICanvas
         return new P2(t.Width, t.Height);
     }
 
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<uint[], WriteableBitmap> _images = new();
+
     public void DrawImage(uint[] argb, int w, int h, double x, double y, double dw, double dh)
     {
         if (argb == null || w <= 0 || h <= 0) return;
-        if (_bmp == null || _bmp.PixelSize.Width != w || _bmp.PixelSize.Height != h || !ReferenceEquals(_bmpSrc, argb))
+        // un'immagine per ogni matrice: Avalonia disegna dopo, e con una sola bitmap riusata si vedrebbe dappertutto l'ultima
+        if (!_images.TryGetValue(argb, out var bmp))
         {
-            if (_bmp == null || _bmp.PixelSize.Width != w || _bmp.PixelSize.Height != h)
-                _bmp = new WriteableBitmap(new PixelSize(w, h), new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Unpremul);
-            using (var fb = _bmp.Lock())
+            bmp = new WriteableBitmap(new PixelSize(w, h), new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Unpremul);
+            using (var fb = bmp.Lock())
             {
                 var row = new int[w];
                 for (int yy = 0; yy < h; yy++)
@@ -108,10 +108,10 @@ public sealed class AvaloniaCanvas : ICanvas
                     Marshal.Copy(row, 0, fb.Address + yy * fb.RowBytes, w);
                 }
             }
-            _bmpSrc = argb;
+            _images.Add(argb, bmp);
         }
         using (_g.PushRenderOptions(new RenderOptions { BitmapInterpolationMode = BitmapInterpolationMode.HighQuality }))
-            _g.DrawImage(_bmp, new Rect(0, 0, w, h), new Rect(x, y, dw, dh));
+            _g.DrawImage(bmp, new Rect(0, 0, w, h), new Rect(x, y, dw, dh));
     }
 
     public void PushClipEllipse(double cx, double cy, double rx, double ry) =>

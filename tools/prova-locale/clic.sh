@@ -1,5 +1,5 @@
 #!/bin/bash
-# avvia il programma e poi esegue comandi: "t:foto nome" | "t:clic x y" | "t:doppio x y" | "t:tasti testo" | "t:tasto Return" | "t:muovi x y"
+# avvia il programma e poi esegue comandi: "t:foto nome" | "t:clic x y" | "t:doppio x y" | "t:tasti testo" | "t:tasto Return" | "t:muovi x y" | "t:giu x y n" | "t:su x y n" (rotella)
 D="$1"; X="$2"; OUT="$3"; shift 3
 mkdir -p "$OUT"
 pgrep -f "Xvfb :99" >/dev/null || (Xvfb :99 -screen 0 1366x768x24 >/dev/null 2>&1 & sleep 2)
@@ -19,6 +19,7 @@ for s in "$@"; do
     tutto) xdotool key ctrl+a;;
     tasto) xdotool key "$2";;
     giu) for i in $(seq 1 "$4"); do xdotool mousemove "$2" "$3" click 5; done;;
+    su) for i in $(seq 1 "$4"); do xdotool mousemove "$2" "$3" click 4; done;;
   esac
 done
 if kill -0 $PID 2>/dev/null; then echo "vivo"; kill $PID; else echo "CHIUSO"; fi

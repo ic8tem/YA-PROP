@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Mani dekodējumi (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekodējumi caur UDP: ovāls mākonis
 Nominativo nei fumetti	Izsaukuma signāls burbuļos
 Percorsi (cerchio massimo)	Ceļi (lielais loks)
-Griglia Maidenhead	Maidenhead režģis
 Greyline (giorno/notte)	Greyline (diena/nakts)
 Propagazione KC2G	KC2G izplatīšanās
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) vai foF2 līknes un jonozonžu vērtības
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net porti 7000 (CW/RTTY) un 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnet klasteris)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter spoti klastera formā
-DXMAPS (2° cluster)	DXMAPS (2. klasteris)
 Rete skimmer	Skimmeru tīkls
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Sūta set/skimmer (vai set/noskimmer) otrajam klasterim
 Decodifiche UDP (WSJT-X/MSHV)	UDP dekodējumi (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP ports un pārsūtīšana Iestatījumos
 Tema	Tēma
@@ -186,7 +183,6 @@ tutte 80-10 m	visas 80-10 m
 non ancora controllato	vēl nav pārbaudīts
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT plūsma (mqtt.pskreporter.info) un HTTP saskarne
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klasteris DM4X (dm4x.ddns.net:8500): PSKReporter spoti klastera formā
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: otrais klasteris ar skimmeru tīklu (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 izplatīšanās kartes (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: polārblāzmas ovāla modelis OVATION Prime
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): apstiprinājumu ADIF pārskats
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: lokatoru meklēšana pēc izsaukuma signāla (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC prefiksi un valstis
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: krasta līnijas un robežas (publiskais īpašums)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kods ņemts no LIVETROPOVHF un LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: fails nav atrasts
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	šai Windows versijai trūkst Microsoft Access draivera (Access Database Engine)
 i database Access si leggono solo su Windows	Access datubāzes var lasīt tikai Windows vidē
@@ -331,7 +326,6 @@ Spot 60 min	Spoti 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spoti pēdējā stundā ({2} ar WSJT SNR), {3} ceļos, kurus modelis uzskatīja par slēgtiem (uzticamība zem 10%). Dzirdēts mīnus prognozēts: {4} dB; korekcija pašreizējai stundai: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP dzinējs (DVOACAP C# ports, VE3NEA): pašreizējā mēneša mediāna ar norādīto SSN. Krāsa = uzticamība, skaitlis = SNR mediāna.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozē Es, izkliedi, polārblāzmu, TEP vai greyline pastiprinājumu; neredz pašreizējās vētras un uzliesmojumus. Rāmis = stundas labākā josla.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Pēdējās stundas spoti (kas mani dzird, ko es dzirdu) koriģē stundas ap tagadni: zils/sarkans punkts = koriģēts uz augšu/leju. "!" = spoti ceļos, kas uzskatīti par slēgtiem.
 file d'antenna troppo corto	antenas fails ir pārāk īss
 tabella d'antenna incompleta	antenas tabula ir nepilnīga
@@ -343,7 +337,6 @@ Via corta (SP)	Īsais ceļš (SP)
 Via lunga (LP)	Garais ceļš (LP)
 SNR richiesto (dB)	Vajadzīgais SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz joslā, kā WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Automātiski (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manuāls SSN (izmanto arī tad, ja tiešsaistes indeksi nav pieejami)
 Correggi con gli spot	Koriģēt ar spotiem
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Salīdzina prognozi ar pēdējās stundas spotiem un koriģē stundas ap tagadni
@@ -403,13 +396,11 @@ file VOACAP	VOACAP fails
 {0} a terra	{0} uz zemes
 {0} a {1:0} m	{0} {1:0} m augstumā
 sul terreno vero (HFTA, Copernicus GLO-30)	uz reālā reljefa (HFTA, Copernicus GLO-30)
-le verticali	vertikālās
 su {0}	uz {0}
 Primo lobo della mia antenna verso la stazione: {0}	Manas antenas pirmā vēzīte stacijas virzienā: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Augstums virs zemes: centram (dipols, Yagi, Moxon, cilpa), virsotnei (apgrieztā V) vai pamatam (vertikālās, 0 = uz zemes ar radiāļiem)
 Per banda…	Pa joslām…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Virziena antenām: ja izslēgts, ir spēkā blakus ierakstītais fiksētais virziens
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Starojuma leņķi no reālās atrašanās vietas: YA-NEC reljefa aprēķins (HFTA stilā) pēc Copernicus GLO-30 profila stacijas virzienā, horizontālajām antenām
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopējiet {0} (mana antena uz šo staciju, tips 14) uz itshfbc/antennas/user.
 nessun file scelto	nav izvēlēts fails
 antenne per banda	antenas pa joslām
@@ -432,7 +423,6 @@ Suolo medio	Vidēja grunts
 Suolo scarso	Slikta grunts
 ultimo dato {0}	pēdējie dati {0}
 Copertura VOACAP: calcolo in corso…	VOACAP pārklājums: aprēķina…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP pārklājums {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: prognozētais SNR, kur sasniedz {5} dB
 antenna di VOACAP	VOACAP antena
 antenna di VOACAP non scelta	VOACAP antena nav izvēlēta
 Previsti aperti	Prognozēti atvērti
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	pārbaude neizdevās: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub neatbild ({0}): mēģinu vēlreiz {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Uzreiz atver no jauna savienojumus ar PSKReporter, RBN un klasteriem (tie paši mēģina ik pēc 5 sekundēm)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP pārklājums (augšā izvēlētā josla, pašreizējā stunda)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP prognozētais SNR no manas stacijas uz visu pasauli (vai uz mani, ja cilnē Izplatīšanās uztveru es), ar cilnes Izplatīšanās iestatījumiem: režīms, jauda, antena, troksnis. Krāsas kā burbuļiem; bez krāsas, kur nepieciešamo SNR nesasniedz. Josla: augšā izvēlētā (20 m, ja visas).
 Antenne di VOACAP…	VOACAP antenas…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antenas, kas nāk ar VOACAP (itshfbc/antennas mapes default un samples): CCIR aizkari, rombi, log-periodiskās, vertikālās, dipoli, Yagi… aprēķinātas ar voacapl rutīnām katram MHz no 2 līdz 30
 scegli l'antenna di VOACAP	izvēlieties VOACAP antenu
 Antenna di VOACAP	VOACAP antena
 Riconnetti	Savienot vēlreiz
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Tas nav IOTA grupu saraksts: vajadzīgs fails groups.json no iota-world.org.
+non ci si arriva	nav sasniedzams
+Banda migliore	Labākā josla
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, varbūtība 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 {0} km rādiusā, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Ceļa MUF mediāna, {0:00} UTC: no {1:0.0} līdz {2:0.0} MHz atkarībā no punkta
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Optimālā darba frekvence (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO jonozonde {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mēneša mediāna {4}), foF2 {5} MHz (mēneša mediāna {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	vecs mērījums, netiek izmantots
+mediana del mese corretta con {0} ionosonde	mēneša mediāna, koriģēta ar {0} jonozondēm
+mediana del mese, senza ionosonde	mēneša mediāna, bez jonozondēm
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP pārklājums {0}, {1:00} UTC, {2}: prognozētais SNR tur, kur tiek sasniegti {3} dB
+Qualità della propagazione in {0}	Izplatīšanās kvalitāte, {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: kas iziet cauri ar 100 W un izotropu antenu mēneša mediānas dienā
+Da dove mi arrivano in {0}	No kurienes mani sasniedz, {0}
+Dove arrivo in {0}	Cik tālu tieku, {0}
+Affidabilità	Uzticamība
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: mēneša dienas, kad tiek sasniegti {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: josla ar augstāko uzticamību
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: ceļa MUF mediāna (gandrīz vienmēr F slānis)
+{0:00} UTC: foEs del luogo	{0:00} UTC: vietas foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: ceļa Es MUF, līdz 3 lēcieniem
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: varbūtība, ka Es slānis atver 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	cita stunda: tiešraides dati (KC2G, jonozondes, polārblāzma) ir paslēpti
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: klasteris ar skimmeru tīklu (dxmaps.com:7300), viens no izvēlei pieejamajiem
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	58 izvēlei pieejamo DX klasteru saraksts no YA-CONTEST (IC8TEM): veidots no dxcluster.info, Reverse Beacon Network, DXLab Wiki un NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Jonozonžu dati: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licence CC BY-NC-SA 4.0 (tikai nekomerciālai lietošanai). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): tikai ideja par dienas efektīvo Saules plankumu skaitli, kas iegūts no jonozondēm; kods nav kopēts
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Saules indeksi: eSSN no prop.kc2g.com vai, ja tā nav, iegūts no GIRO jonozondēm; prognozētais SSN un planetārais Kp no NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kods pārņemts no YA-GT, YA-NEC (reālais reljefs), E-LAYER ANALYZER (GIRO jonozondes), LIVETROPOVHF un LoTW Grid Map v2, visu autors IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (caur KC2G): atjauninātas {0} no {1} jonozondēm
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: atjauninātas {0} no {1} jonozondēm
+Nord Africa e Medio Oriente	Ziemeļāfrika un Tuvie Austrumi
+Asia centrale e Siberia	Centrālāzija un Sibīrija
+Asia del sud	Dienvidāzija
+Estremo Oriente	Tālie Austrumi
+Sud-est asiatico	Dienvidaustrumāzija
+Nord America est	Ziemeļamerikas austrumi
+Nord America ovest	Ziemeļamerikas rietumi
+Centro America e Caraibi	Centrālamerika un Karību reģions
+Sud America	Dienvidamerika
+S Asia	D Āzija
+SE Asia	DA Āzija
+NA est	Z-Am. A
+NA ovest	Z-Am. R
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 starp stacijām {0} km rādiusā ap tevi un pārējo pasauli, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Spotu vēl nav: vajadzīgs PSKReporter, DM4X, RBN vai klasteris ar FT8 spotiem (izvēles rūtiņas pa kreisi).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Vākšana tikko sākta: tendence ir uzticama pēc pusstundas.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Skaitlis = pēdējās 15 minūtēs dzirdētie staciju pāri; bultiņa = salīdzinājums ar iepriekšējām 15 minūtēm.
+nessuno spot nell'ultima ora	pēdējā stundā nav spotu
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} pāri pēdējās 15 minūtēs, {1} iepriekšējās 15, {2} pēdējā stundā; tālākais {3:N0} km
+; migliore {0} dB ({1})	; labākais {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Prognozētā Es varbūtība: {0}%
+Affidabilità prevista per te in FT8: {0}%	Prognozētā uzticamība tev FT8 režīmā: {0}%
+Si sente anche se il modello la dava chiusa.	Dzirdams, lai gan modelis joslu uzskatīja par slēgtu.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Krāsa = VOACAP prognozētā uzticamība tavai stacijai FT8 režīmā (-21 dB) uz apgabala labāko punktu pašreizējā stundā; 6 m joslai tā ir Es varbūtība.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Oranža mala = josla ir atvērta, lai gan modelis to uzskatīja par slēgtu. Stabiņi = pēdējā stunda pa 5 minūtēm.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Tukša rūtiņa nenozīmē, ka josla ir slēgta: varbūt neviens neraida vai neklausās.
+Indirizzo mio {0}	Mana adrese {0}
+indirizzo non scritto	adrese nav ierakstīta
+già collegato con la casella Reverse Beacon Network	jau savienots ar rūtiņu Reverse Beacon Network
+Lobi di YA-NEC	YA-NEC daivas
+lobi di YA-NEC ({0})	YA-NEC daivas ({0})
+Qualità della propagazione	Izplatīšanās kvalitāte
+Dove arrivo io	Cik tālu tieku
+ore {0:00} UTC	plkst. {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: mana stacija, maināma panelī pa kreisi
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Kas iziet cauri ar 100 W un izotropu antenu mēneša mediānas dienā: nav atkarīgs no manas antenas
+calcolo in corso…	aprēķina…
+strato Es, probabilità	Es slānis, varbūtība
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP neaprēķina 50 MHz: tiek rādīta varbūtība, ka joslu atver Es slānis.
+Clic: mappa grande di questa banda	Klikšķis: šīs joslas lielā karte
+6m: probabilità dello strato Es	6m: Es slāņa varbūtība
+Qualità della propagazione, per banda	Izplatīšanās kvalitāte pa joslām
+SNR della banda	Joslas SNR
+Affidabilità della banda	Joslas uzticamība
+MUF che raggiungo, per zona	Mana MUF pa apgabaliem
+MUF dello strato Es	Es slāņa MUF
+Es a 50 MHz: probabilità	Es 50 MHz joslā: varbūtība
+scarsa: solo FT8	vāja: tikai FT8
+discreta: anche CW	pieņemama: arī CW
+buona: anche SSB	laba: arī SSB
+ottima: SSB forte	lieliska: spēcīgs SSB
+difficile (10-30%)	grūti (10-30%)
+possibile (30-70%)	iespējams (30-70%)
+probabile (oltre 70%)	ticams (virs 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Aprēķina reljefu… (pirmajā reizē tiek lejupielādēti apgabala Copernicus augstumi)
+quota {0:0} m	augstums {0:0} m
+(a mano; Copernicus {0:0} m)	(manuāli; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profils virzienā {0:0}°, {1}
+orizzonte {0:0.0}°	horizonts {0:0.0}°
+sul terreno vero	virs reālā reljefa
+sul suolo piatto	virs līdzenas zemes
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	pienākšanas leņķi uz {0} 24 stundās (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Vajadzīgajos leņķos: {0:0.0} dBi virs reljefa, {1:0.0} dBi virs līdzenas zemes: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Izvēlies galamērķi un pavērs azimutu uz to, lai redzētu pienākšanas leņķus.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Vairāk nekā trim lēcieniem (vai garajā ceļā) Es slāni neņem vērā.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es slānis, lēcieni: {1}; foEs {2:0.0} MHz vājākajā punktā, MUF {3:0.0} MHz; atvēršanās varbūtība 10 m {4:0}%, 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozē izkliedi, polārblāzmu, TEP un greyline uzlabojumu; neredz pašreizējās vētras un Saules uzliesmojumus. Mala = stundas labākā josla.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es atsevišķi: varbūtība no foEs mēneša kartēm, stundās ap tagadni koriģēta ar GIRO jonozondēm. Rāda, vai slānis notur frekvenci, nevis cik stiprs ir signāls.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Tas nav YA-NEC fails (Reālais reljefs, „Eksportēt CSV”).
+Nella prima riga manca la frequenza.	Pirmajā rindā trūkst frekvences.
+Il diagramma nel file è incompleto.	Diagramma failā ir nepilnīga.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nav nevienā joslā no 160 līdz 10 m.
+nessun lobo di YA-NEC importato	nav importētu YA-NEC daivu
+Indirizzi miei	Manas adreses
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	komandas pēc savienošanās, atdalītas ar ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Savienojums izmanto tavu izsaukuma signālu. Komandās vari rakstīt, piemēram, set/skimmer vai set/ft8, atkarībā no mezgla programmas.
+Indirizzo non valido: {0}	Nederīga adrese: {0}
+Elenco IOTA	IOTA saraksts
+Elenco caricato: {0} gruppi	Saraksts ielādēts, grupas: {0}
+Nessun elenco caricato	Saraksts nav ielādēts
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Oficiālais saraksts pieder iota-world.org un ir paredzēts personiskai, nekomerciālai lietošanai, tāpēc tas nav iekļauts programmā. Lejupielādē no lapas grupu failu (groups.json) un norādi šeit, kur to saglabāji.
+Apri la pagina	Atvērt lapu
+Scegli groups.json…	Izvēlēties groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC programmā: Reālais reljefs, Aprēķināt, „Eksportēt CSV”. Viens fails katrai joslai; fiksētai antenai ieteicams fails katram vajadzīgajam virzienam. Faila azimutā daivu izmanto tādu, kāda tā ir; citos azimutos, ja ieslēgts reālais reljefs, reljefu aprēķina no jauna, sākot no daivas brīvā telpā.
+Polarizzazione dei file da importare	Importējamo failu polarizācija
+Importa CSV…	Importēt CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	No YA-NEC eksportētās daivas (Reālais reljefs, „Eksportēt CSV”)
+Terreno e lobi	Reljefs un daivas
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Antenas atrašanās vietas augstums metros virs jūras līmeņa: ieraksti, ja Copernicus kļūdās (jumts, klints mala). Tukšs = Copernicus augstums. Attiecas uz visiem aprēķiniem.
+Azimut (°)	Azimuts (°)
+Verso la destinazione	Galamērķa virzienā
+Quota del sito (m)	Vietas augstums (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Velc, lai paplašinātu vai sašaurinātu opcijas; dubultklikšķis: standarta platums
+Attività FT8	FT8 aktivitāte
+Mappe per banda	Kartes pa joslām
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Mana antena. Failu, VOACAP antenas, antenas pa joslām, grunti, virzienu un reljefu izvēlas cilnē Izplatīšanās.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Joslām ir dažādas antenas: šīm joslām antenu un augstumu maina cilnē Izplatīšanās, „Pa joslām…”.
+La mia stazione	Mana stacija
+Anima 24 ore	Animēt 24 h
+Quadrati WWL (locatori)	WWL kvadrāti (lokatori)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead režģis: lauki, pietuvinot arī kvadrāti
+Paesi DXCC	DXCC valstis
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Katras DXCC valsts prefikss no cty.dat; pietuvinot parādās arī nosaukums
+Call area	Izsaukuma apgabali
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Izsaukuma apgabali valstīs, kur cipars norāda apgabalu (W6, JA8, I8…): redzami, pietuvinot karti
+Isole IOTA	IOTA salas
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Katras IOTA grupas apzīmējums, pietuvinot karti; apakšējā rindā grupas, kurās var ietilpt punkts zem peles
+Elenco IOTA…	IOTA saraksts…
+Mappa della previsione	Prognozes karte
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Izplatīšanās kvalitāte”: kas augšā izvēlētajā joslā iziet cauri ar 100 W un izotropu antenu. „Cik tālu tieku”: cik tālu sniedz mana stacija ar zemāk norādīto antenu, augstumu, jaudu un režīmu. Ja josla nav izvēlēta, rāda 20 m; ar 6 m – Es slāņa varbūtību.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Kartes UTC stunda: prognoze ir pieejama katrai diennakts stundai. Izvēloties citu stundu, greyline tai seko un tiešraides dati tiek paslēpti.
+Ionosonde GIRO (foEs, foF2)	GIRO jonozondes (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO tīkla stacijas (lgdc.uml.edu), atjauninātas ik pēc 15 minūtēm: trīsstūris foEs krāsā, padomā foF2 un MUF(3000). Tās koriģē prognozēto foEs un, ja nav KC2G, dod efektīvo SSN.
+Spot: correzione e attività FT8	Spoti: korekcija un FT8 aktivitāte
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotus kartē nerāda: tie kalpo, lai salīdzinātu prognozi ar to, kas tevi dzirdēja un ko tu dzirdēji pēdējā stundā, un lai skaitītu FT8 aktivitāti apkārtnē.
+Attività FT8 delle stazioni vicine	Tuvējo staciju FT8 aktivitāte
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Skaita FT8 spotus starp tuvējām stacijām un pārējo pasauli, cilnē „FT8 aktivitāte”. Kartē nekas netiek zīmēts. Ar PSKReporter patērē vairāk tīkla datplūsmas – jo lielāks rādiuss, jo vairāk.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter spotu klasteris ar abu galu lokatoriem. Klasteris pieļauj tikai vienu savienojumu vienam izsaukuma signālam: ja atvērts arī YA-GT, atstāj to izslēgtu.
+Cluster DX, a scelta:	DX klasteris pēc izvēles:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	58 mezgli, kas pārbaudīti YA-CONTEST vajadzībām, DXMAPS un divas savas adreses. Pa vienam mezglam: spotus izmanto korekcijai un FT8 aktivitātei.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Ieslēdz vai izslēdz izvēlētā klastera automātiskos spotus ar tā programmas komandām (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Manas adreses…
+Automatico (eSSN KC2G o GIRO)	Automātiski (KC2G vai GIRO eSSN)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Starojuma leņķi no reālās atrašanās vietas: YA-NEC reljefa aprēķins (kā HFTA) uz Copernicus GLO-30 profila stacijas virzienā, visām gatavajām antenām un YA-NEC daivām
+Terreno e lobi…	Reljefs un daivas…
+Lobi di YA-NEC…	YA-NEC daivas…
+Europa	Eiropa
+Africa	Āfrika
+Oceania	Okeānija
+Siberia	Sibīrija
+Caraibi	Karību reģ.
+Legenda	Leģenda
+Verticale	Vertikāla
+Orizzontale	Horizontāla
+Togli	Noņemt
+Calcola	Aprēķināt
+Antenna	Antena
+Ferma	Apturēt
+Adesso	Tagad
+Raggio	Rādiuss
+chiusa	slēgta
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Valstu izsaukuma apgabali: kurš apgabals aptver kuru reģionu, ņemts no Tim Makins EI8IC vietnes; teksti un koordinātas ir YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA grupas: Islands On The Air (IOTA) Ltd saraksts, ko lietotājs lejupielādē personiskai lietošanai; nav iekļauts programmā
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP klausīšanās (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Klikšķis kartē: galamērķis, ceļš SP un LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Noklikšķini uz punkta kartē (vai ieraksti augšā lokatoru vai izsaukuma signālu), lai iegūtu prognozi līdz šim punktam.
+Clicca un punto della mappa per scegliere la destinazione	Noklikšķini uz punkta kartē, lai izvēlētos galamērķi
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokators ir prognožu sākumpunkts un azimutālās kartes centrs.
+Indici e destinazione (in alto a destra)	Indeksi un galamērķis (augšā pa labi)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Galamērķa lokators vai izsaukuma signāls; var arī noklikšķināt uz punkta kartē
+Locatore o nominativo non trovato: {0}	Lokators vai izsaukuma signāls nav atrasts: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Cik ilgi dekodējumi paliek kartē
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF izplatīšanās: VOACAP prognoze, MUF, greyline un polārblāzma kartē ar slāņiem
+locatore o nominativo	lokators vai izsaukuma signāls
+{0} spot dell'ultima ora per la correzione	{0} pēdējās stundas spoti korekcijai

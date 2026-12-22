@@ -116,6 +116,17 @@ public static class W
         return l;
     }
 
+    /// <summary>Finestra piccola di misura automatica, al centro di quella principale.</summary>
+    public static void Dialog(Form f, string title)
+    {
+        f.Text = title; f.Icon = AppIcon(); f.Font = Ui; f.BackColor = C(Th.Page);
+        f.FormBorderStyle = FormBorderStyle.FixedDialog; f.MaximizeBox = false; f.MinimizeBox = false; f.ShowInTaskbar = false;
+        f.StartPosition = FormStartPosition.CenterParent; f.AutoSize = true; f.AutoSizeMode = AutoSizeMode.GrowAndShrink; f.Padding = new Padding(12);
+    }
+
+    /// <summary>Spiegazione in grigio, a capo alla larghezza data.</summary>
+    public static Label Note(string t, int width) => new Label { Text = t, AutoSize = true, MaximumSize = new Size(width, 0), Font = Ui, ForeColor = C(Th.Muted), Margin = new Padding(3, 4, 3, 6) };
+
     public static Button Button(string t, Action click, bool accent = false)
     {
         var b = new Button { Text = t, AutoSize = true, Font = Ui, FlatStyle = FlatStyle.Flat, BackColor = C(accent ? Th.Accent : 0xFFFFFFFF), ForeColor = C(accent ? Th.AccentFg : Th.Text), Margin = new Padding(3, 2, 3, 2), Padding = new Padding(6, 1, 6, 1) };

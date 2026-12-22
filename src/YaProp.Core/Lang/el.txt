@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Οι αποκωδικοποιήσεις μου (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Αποκωδικοποιήσεις WSJT-X/JTDX/MSHV μέσω UDP: οβάλ σύννεφο
 Nominativo nei fumetti	Διακριτικό στα συννεφάκια
 Percorsi (cerchio massimo)	Διαδρομές (μέγιστος κύκλος)
-Griglia Maidenhead	Πλέγμα Maidenhead
 Greyline (giorno/notte)	Greyline (μέρα/νύχτα)
 Propagazione KC2G	Διάδοση KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: καμπύλες MUF(3000) ή foF2 και τιμές των ιονοσοντών
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net θύρες 7000 (CW/RTTY) και 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (cluster telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spot του PSKReporter σε μορφή cluster
-DXMAPS (2° cluster)	DXMAPS (2ο cluster)
 Rete skimmer	Δίκτυο skimmer
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Στέλνει set/skimmer (ή set/noskimmer) στο δεύτερο cluster
 Decodifiche UDP (WSJT-X/MSHV)	Αποκωδικοποιήσεις UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	Θύρα UDP και αναμετάδοση στις Ρυθμίσεις
 Tema	Θέμα
@@ -186,7 +183,6 @@ tutte 80-10 m	όλες 80-10 m
 non ancora controllato	δεν ελέγχθηκε ακόμα
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: ροή MQTT (mqtt.pskreporter.info) και διεπαφή HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): spot του PSKReporter σε μορφή cluster
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: δεύτερο cluster με δίκτυο skimmer (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: χάρτες διάδοσης MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: μοντέλο OVATION Prime του σελαϊκού οβάλ
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): αναφορά ADIF των επιβεβαιώσεων
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: αναζήτηση locator κατά διακριτικό (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): προθέματα και χώρες DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: ακτογραμμές και σύνορα (δημόσιος τομέας)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Κώδικας από το LIVETROPOVHF και το LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: το αρχείο δεν βρέθηκε
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	λείπει το πρόγραμμα οδήγησης Microsoft Access (Access Database Engine) για αυτή την έκδοση των Windows
 i database Access si leggono solo su Windows	οι βάσεις Access διαβάζονται μόνο στα Windows
@@ -331,7 +326,6 @@ Spot 60 min	Spot 60 λεπτά
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot την τελευταία ώρα ({2} με SNR WSJT), {3} σε διαδρομές που το μοντέλο έδινε κλειστές (αξιοπιστία κάτω από 10%). Ακούστηκε μείον πρόγνωση: {4} dB· διόρθωση στην τρέχουσα ώρα: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Μηχανή VOACAP (μεταφορά του DVOACAP σε C#, VE3NEA): μηνιαία διάμεσος του τρέχοντος μήνα, με το SSN που φαίνεται. Χρώμα = αξιοπιστία, αριθμός = διάμεσο SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Δεν προβλέπει Es, σκέδαση, σέλας, TEP ούτε την ενίσχυση στη greyline· δεν βλέπει τις τρέχουσες καταιγίδες και εκλάμψεις. Πλαίσιο = καλύτερη μπάντα της ώρας.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Τα spot της τελευταίας ώρας (ποιος με ακούει, ποιον ακούω) διορθώνουν τις ώρες γύρω από το τώρα: μπλε/κόκκινη τελεία = διόρθωση προς τα πάνω/κάτω. "!" = spot σε διαδρομές που δίνονταν κλειστές.
 file d'antenna troppo corto	το αρχείο κεραίας είναι πολύ μικρό
 tabella d'antenna incompleta	ο πίνακας κεραίας είναι ελλιπής
@@ -343,7 +337,6 @@ Via corta (SP)	Σύντομος δρόμος (SP)
 Via lunga (LP)	Μακρύς δρόμος (LP)
 SNR richiesto (dB)	Απαιτούμενο SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR σε 2500 Hz, όπως στο WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Αυτόματο (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Χειροκίνητο SSN (χρησιμοποιείται και όταν οι δείκτες στο διαδίκτυο δεν είναι προσβάσιμοι)
 Correggi con gli spot	Διόρθωση με τα spot
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Συγκρίνει την πρόγνωση με τα spot της τελευταίας ώρας και διορθώνει τις ώρες γύρω από το τώρα
@@ -403,13 +396,11 @@ file VOACAP	αρχείο VOACAP
 {0} a terra	{0} στο έδαφος
 {0} a {1:0} m	{0} στα {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	πάνω στο πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
-le verticali	οι κατακόρυφες
 su {0}	σε {0}
 Primo lobo della mia antenna verso la stazione: {0}	Πρώτος λοβός της κεραίας μου προς τον σταθμό: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Ύψος από το έδαφος: του κέντρου (δίπολο, Yagi, Moxon, βρόχος), της κορυφής (ανεστραμμένο V) ή της βάσης (κατακόρυφες, 0 = στο έδαφος με ακτινικά)
 Per banda…	Ανά μπάντα…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Για κατευθυντικές κεραίες: όταν είναι κλειστό, ισχύει η σταθερή κατεύθυνση που γράφεται δίπλα
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Γωνίες εκπομπής από την πραγματική θέση: ο υπολογισμός ανάγλυφου του YA-NEC (όπως το HFTA) στο προφίλ Copernicus GLO-30 προς τον σταθμό, για οριζόντιες κεραίες
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Αντιγράψτε το {0} (η κεραία μου προς αυτόν τον σταθμό, τύπος 14) στο itshfbc/antennas/user.
 nessun file scelto	δεν επιλέχθηκε αρχείο
 antenne per banda	κεραίες ανά μπάντα
@@ -432,7 +423,6 @@ Suolo medio	Μέτριο έδαφος
 Suolo scarso	Φτωχό έδαφος
 ultimo dato {0}	τελευταία δεδομένα {0}
 Copertura VOACAP: calcolo in corso…	Κάλυψη VOACAP: υπολογίζεται…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Κάλυψη VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: προβλεπόμενο SNR όπου φτάνει τα {5} dB
 antenna di VOACAP	κεραία VOACAP
 antenna di VOACAP non scelta	δεν επιλέχθηκε κεραία VOACAP
 Previsti aperti	Προβλεπόμενα ανοιχτά
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	ο έλεγχος απέτυχε: {0}
 GitHub non risponde ({0}): riprovo alle {1}	Το GitHub δεν απαντά ({0}): νέα προσπάθεια στις {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Ανοίγει ξανά αμέσως τις συνδέσεις με PSKReporter, RBN και τα cluster (ξαναδοκιμάζουν και μόνες τους κάθε 5 δευτερόλεπτα)
-Copertura VOACAP (banda in alto, ora attuale)	Κάλυψη VOACAP (μπάντα επάνω, τρέχουσα ώρα)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR που προβλέπει το VOACAP από τον σταθμό μου προς όλο τον κόσμο (ή προς εμένα, αν στην καρτέλα Διάδοση λαμβάνω εγώ), με τις ρυθμίσεις της καρτέλας Διάδοση: τρόπος, ισχύς, κεραία, θόρυβος. Χρώματα όπως οι φούσκες· χωρίς χρώμα όπου δεν φτάνει το απαιτούμενο SNR. Μπάντα: αυτή που επιλέχθηκε επάνω (20 m αν όλες).
 Antenne di VOACAP…	Κεραίες VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Οι κεραίες που έρχονται με το VOACAP (φάκελοι default και samples του itshfbc/antennas): κουρτίνες CCIR, ρόμβοι, log-periodic, κατακόρυφες, δίπολα, Yagi… υπολογισμένες με τις ρουτίνες του voacapl για κάθε MHz από 2 έως 30
 scegli l'antenna di VOACAP	επιλέξτε την κεραία VOACAP
 Antenna di VOACAP	Κεραία VOACAP
 Riconnetti	Επανασύνδεση
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Δεν είναι ο κατάλογος των ομάδων IOTA: χρειάζεται το αρχείο groups.json του iota-world.org.
+non ci si arriva	εκτός εμβέλειας
+Banda migliore	Καλύτερη μπάντα
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, πιθανότητα 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 σε ακτίνα {0} km, 15 λεπτά: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Διάμεση MUF της διαδρομής, {0:00} UTC: από {1:0.0} έως {2:0.0} MHz ανάλογα με το σημείο
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Βέλτιστη συχνότητα εργασίας (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	Ιονοσόντα GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (μηνιαία διάμεσος {4}), foF2 {5} MHz (μηνιαία διάμεσος {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	παλιό δεδομένο, δεν χρησιμοποιείται
+mediana del mese corretta con {0} ionosonde	μηνιαία διάμεσος διορθωμένη με {0} ιονοσόντες
+mediana del mese, senza ionosonde	μηνιαία διάμεσος, χωρίς ιονοσόντες
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	Κάλυψη VOACAP {0}, {1:00} UTC, {2}: προβλεπόμενο SNR όπου επιτυγχάνονται {3} dB
+Qualità della propagazione in {0}	Ποιότητα διάδοσης στα {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: τι περνά με 100 W και ισοτροπική κεραία στη διάμεση ημέρα του μήνα
+Da dove mi arrivano in {0}	Από πού φτάνουν σε μένα στα {0}
+Dove arrivo in {0}	Πού φτάνω στα {0}
+Affidabilità	Αξιοπιστία
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: ημέρες του μήνα όπου επιτυγχάνονται {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: μπάντα με την υψηλότερη αξιοπιστία
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: διάμεση MUF της διαδρομής (σχεδόν πάντα στρώμα F)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs του τόπου
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es της διαδρομής, έως 3 άλματα
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: πιθανότητα να ανοίξει το στρώμα Es τα 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	άλλη ώρα: τα ζωντανά δεδομένα (KC2G, ιονοσόντες, σέλας) είναι κρυμμένα
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: cluster με δίκτυο skimmer (dxmaps.com:7300), ένα από τα cluster προς επιλογή
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Κατάλογος των 58 DX cluster προς επιλογή, από το YA-CONTEST (IC8TEM): από τα dxcluster.info, Reverse Beacon Network, DXLab Wiki και NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Δεδομένα ιονοσοντών: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, άδεια CC BY-NC-SA 4.0 (μόνο μη εμπορική χρήση). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): μόνο η ιδέα του ενεργού αριθμού ηλιακών κηλίδων της ημέρας από τις ιονοσόντες, δεν αντιγράφηκε κώδικας
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Ηλιακοί δείκτες: eSSN του prop.kc2g.com ή, αν λείπει, υπολογισμένο από τις ιονοσόντες GIRO· προβλεπόμενο SSN και πλανητικός Kp του NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Κώδικας από τα YA-GT, YA-NEC (πραγματικό ανάγλυφο), E-LAYER ANALYZER (ιονοσόντες GIRO), LIVETROPOVHF και LoTW Grid Map v2, όλα του IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (μέσω KC2G): {0} ενημερωμένες ιονοσόντες από {1}
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} ενημερωμένες ιονοσόντες από {1}
+Nord Africa e Medio Oriente	Βόρεια Αφρική και Μέση Ανατολή
+Asia centrale e Siberia	Κεντρική Ασία και Σιβηρία
+Asia del sud	Νότια Ασία
+Estremo Oriente	Άπω Ανατολή
+Sud-est asiatico	Νοτιοανατολική Ασία
+Nord America est	Βόρεια Αμερική, ανατολικά
+Nord America ovest	Βόρεια Αμερική, δυτικά
+Centro America e Caraibi	Κεντρική Αμερική και Καραϊβική
+Sud America	Νότια Αμερική
+S Asia	Ν Ασία
+SE Asia	ΝΑ Ασία
+NA est	NA ανατ.
+NA ovest	NA δυτ.
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 ανάμεσα στους σταθμούς σε ακτίνα {0} km από σένα και τον υπόλοιπο κόσμο, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Κανένα spot ακόμα: χρειάζονται PSKReporter, DM4X, RBN ή ένα cluster με spot FT8 (τετραγωνίδια αριστερά).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Η συλλογή μόλις ξεκίνησε: η τάση είναι αξιόπιστη μετά από μισή ώρα.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Αριθμός = ζεύγη σταθμών που ακούστηκαν τα τελευταία 15 λεπτά· βέλος = σύγκριση με τα προηγούμενα 15 λεπτά.
+nessuno spot nell'ultima ora	κανένα spot την τελευταία ώρα
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} ζεύγη τα τελευταία 15 λεπτά, {1} τα προηγούμενα 15, {2} την τελευταία ώρα· πιο μακρινό {3:N0} km
+; migliore {0} dB ({1})	· καλύτερο {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Προβλεπόμενη πιθανότητα Es: {0}%
+Affidabilità prevista per te in FT8: {0}%	Προβλεπόμενη αξιοπιστία για σένα σε FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Ακούγεται, αν και το μοντέλο την έδινε κλειστή.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Χρώμα = αξιοπιστία που προβλέπει το VOACAP για τον σταθμό σου σε FT8 (-21 dB) προς το καλύτερο σημείο της ζώνης, την τρέχουσα ώρα· για τα 6 m είναι η πιθανότητα Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Πορτοκαλί περίγραμμα = η μπάντα είναι ανοιχτή αν και το μοντέλο την έδινε κλειστή. Ράβδοι = η τελευταία ώρα, ανά 5 λεπτά.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Ένα κενό κελί δεν σημαίνει κλειστή μπάντα: μπορεί να μην εκπέμπει ή να μην ακούει κανείς.
+Indirizzo mio {0}	Διεύθυνσή μου {0}
+indirizzo non scritto	δεν γράφτηκε διεύθυνση
+già collegato con la casella Reverse Beacon Network	ήδη συνδεδεμένο με το τετραγωνίδιο Reverse Beacon Network
+Lobi di YA-NEC	Λοβοί του YA-NEC
+lobi di YA-NEC ({0})	λοβοί του YA-NEC ({0})
+Qualità della propagazione	Ποιότητα διάδοσης
+Dove arrivo io	Πού φτάνω
+ore {0:00} UTC	ώρα {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: ο σταθμός μου, αλλάζει στο πλαίσιο αριστερά
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Τι περνά με 100 W και ισοτροπική κεραία, στη διάμεση ημέρα του μήνα: δεν εξαρτάται από την κεραία μου
+calcolo in corso…	υπολογίζεται…
+strato Es, probabilità	στρώμα Es, πιθανότητα
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	Το VOACAP δεν υπολογίζει τα 50 MHz: φαίνεται η πιθανότητα να τα ανοίξει το στρώμα Es.
+Clic: mappa grande di questa banda	Κλικ: μεγάλος χάρτης αυτής της μπάντας
+6m: probabilità dello strato Es	6m: πιθανότητα στρώματος Es
+Qualità della propagazione, per banda	Ποιότητα διάδοσης, ανά μπάντα
+SNR della banda	SNR της μπάντας
+Affidabilità della banda	Αξιοπιστία της μπάντας
+MUF che raggiungo, per zona	MUF που φτάνω, ανά ζώνη
+MUF dello strato Es	MUF του στρώματος Es
+Es a 50 MHz: probabilità	Es στα 50 MHz: πιθανότητα
+scarsa: solo FT8	φτωχή: μόνο FT8
+discreta: anche CW	μέτρια: και CW
+buona: anche SSB	καλή: και SSB
+ottima: SSB forte	άριστη: ισχυρό SSB
+difficile (10-30%)	δύσκολο (10-30%)
+possibile (30-70%)	δυνατό (30-70%)
+probabile (oltre 70%)	πιθανό (πάνω από 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Υπολογισμός αναγλύφου… (την πρώτη φορά κατεβαίνουν τα υψόμετρα Copernicus της περιοχής)
+quota {0:0} m	υψόμετρο {0:0} m
+(a mano; Copernicus {0:0} m)	(με το χέρι· Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Προφίλ προς {0:0}°, {1}
+orizzonte {0:0.0}°	ορίζοντας {0:0.0}°
+sul terreno vero	πάνω στο πραγματικό ανάγλυφο
+sul suolo piatto	πάνω σε επίπεδο έδαφος
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	γωνίες άφιξης προς {0} στο 24ωρο (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Στις γωνίες που χρειάζονται: {0:0.0} dBi στο ανάγλυφο, {1:0.0} dBi στο επίπεδο: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Διάλεξε έναν προορισμό και στρέψε το αζιμούθιο προς αυτόν για να δεις τις γωνίες άφιξης.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Πάνω από τρία άλματα (ή από τη μακριά διαδρομή) το στρώμα Es δεν λαμβάνεται υπόψη.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, στρώμα Es, άλματα: {1}: foEs {2:0.0} MHz στο πιο αδύναμο σημείο, MUF {3:0.0} MHz· πιθανότητα να ανοίξει τα 10 m {4:0}%, τα 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Δεν προβλέπει scatter, σέλας, TEP ούτε τη βελτίωση στο greyline· δεν βλέπει τις τρέχουσες καταιγίδες και εκλάμψεις. Περίγραμμα = καλύτερη μπάντα της ώρας.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es χωριστά: πιθανότητα από τους μηνιαίους χάρτες foEs, διορθωμένους με τις ιονοσόντες GIRO στις ώρες γύρω από το τώρα. Δείχνει αν το στρώμα αντέχει τη συχνότητα, όχι πόσο ισχυρό είναι το σήμα.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Δεν είναι αρχείο του YA-NEC (Πραγματικό ανάγλυφο, «Εξαγωγή CSV»).
+Nella prima riga manca la frequenza.	Στην πρώτη γραμμή λείπει η συχνότητα.
+Il diagramma nel file è incompleto.	Το διάγραμμα στο αρχείο είναι ελλιπές.
+{0} MHz non è in una banda fra i 160 e i 10 m.	Τα {0} MHz δεν ανήκουν σε μπάντα από 160 έως 10 m.
+nessun lobo di YA-NEC importato	δεν έχει εισαχθεί λοβός του YA-NEC
+Indirizzi miei	Διευθύνσεις μου
+  (host:porta)	  (host:θύρα)
+comandi dopo il collegamento, separati da ;	εντολές μετά τη σύνδεση, χωρισμένες με ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Η σύνδεση χρησιμοποιεί το διακριτικό σου. Στις εντολές μπορείς να γράψεις για παράδειγμα set/skimmer ή set/ft8, ανάλογα με το πρόγραμμα του κόμβου.
+Indirizzo non valido: {0}	Μη έγκυρη διεύθυνση: {0}
+Elenco IOTA	Κατάλογος IOTA
+Elenco caricato: {0} gruppi	Ο κατάλογος φορτώθηκε: {0} ομάδες
+Nessun elenco caricato	Δεν φορτώθηκε κατάλογος
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Ο επίσημος κατάλογος ανήκει στο iota-world.org, για προσωπική μη εμπορική χρήση: γι' αυτό δεν περιλαμβάνεται στο πρόγραμμα. Κατέβασε από τη σελίδα το αρχείο των ομάδων (groups.json) και διάλεξε εδώ πού το αποθήκευσες.
+Apri la pagina	Άνοιγμα σελίδας
+Scegli groups.json…	Επιλογή groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	Στο YA-NEC: Πραγματικό ανάγλυφο, Υπολογισμός, «Εξαγωγή CSV». Ένα αρχείο ανά μπάντα· για σταθερή κεραία συμφέρει ένα αρχείο για κάθε κατεύθυνση που ενδιαφέρει. Στο αζιμούθιο του αρχείου ο λοβός χρησιμοποιείται όπως είναι· στα άλλα αζιμούθια, με ενεργό το πραγματικό ανάγλυφο, ο υπολογισμός του εδάφους ξαναγίνεται από τον λοβό στον ελεύθερο χώρο.
+Polarizzazione dei file da importare	Πόλωση των αρχείων προς εισαγωγή
+Importa CSV…	Εισαγωγή CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Λοβοί από εξαγωγή του YA-NEC (Πραγματικό ανάγλυφο, «Εξαγωγή CSV»)
+Terreno e lobi	Ανάγλυφο και λοβοί
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Υψόμετρο του σημείου όπου βρίσκεται η κεραία, σε μέτρα από τη θάλασσα: γράψε το αν το Copernicus κάνει λάθος (ταράτσα, χείλος γκρεμού). Κενό = του Copernicus. Ισχύει για όλους τους υπολογισμούς.
+Azimut (°)	Αζιμούθιο (°)
+Verso la destinazione	Προς τον προορισμό
+Quota del sito (m)	Υψόμετρο θέσης (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Σύρε για να φαρδύνεις ή να στενέψεις τις επιλογές· διπλό κλικ: αρχικό πλάτος
+Attività FT8	Δραστηριότητα FT8
+Mappe per banda	Χάρτες ανά μπάντα
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Η κεραία μου. Αρχείο, κεραίες VOACAP, κεραίες ανά μπάντα, έδαφος, κατεύθυνση και ανάγλυφο επιλέγονται στην καρτέλα Διάδοση.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Υπάρχουν διαφορετικές κεραίες ανά μπάντα: για αυτές τις μπάντες η κεραία και το ύψος αλλάζουν στην καρτέλα Διάδοση, «Ανά μπάντα…».
+La mia stazione	Ο σταθμός μου
+Anima 24 ore	Κίνηση 24 ωρών
+Quadrati WWL (locatori)	Τετράγωνα WWL (locator)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Πλέγμα Maidenhead: πεδία, και τετράγωνα στη μεγέθυνση
+Paesi DXCC	Χώρες DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Πρόθεμα κάθε χώρας DXCC, από το cty.dat· στη μεγέθυνση εμφανίζεται και το όνομα
+Call area	Περιοχές κλήσης
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Οι περιοχές κλήσης των χωρών όπου το ψηφίο δηλώνει την περιοχή (W6, JA8, I8…): φαίνονται όταν μεγεθύνεις τον χάρτη
+Isole IOTA	Νησιά IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Αριθμός αναφοράς κάθε ομάδας IOTA στη μεγέθυνση του χάρτη· στην κάτω γραμμή, οι ομάδες που μπορεί να περιλαμβάνουν το σημείο κάτω από το ποντίκι
+Elenco IOTA…	Κατάλογος IOTA…
+Mappa della previsione	Χάρτης πρόγνωσης
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«Ποιότητα διάδοσης»: τι περνά στη μπάντα που επιλέχθηκε επάνω με 100 W και ισοτροπική κεραία. «Πού φτάνω»: μέχρι πού αρκεί ο σταθμός μου, με κεραία, ύψος, ισχύ και τρόπο που γράφονται εδώ κάτω. Χωρίς επιλεγμένη μπάντα φαίνονται τα 20 m· με τα 6 m, η πιθανότητα του στρώματος Es.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Ώρα UTC του χάρτη: η πρόγνωση ισχύει για κάθε ώρα της ημέρας. Με άλλη ώρα το greyline την ακολουθεί και τα ζωντανά δεδομένα κρύβονται.
+Ionosonde GIRO (foEs, foF2)	Ιονοσόντες GIRO (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Σταθμοί του δικτύου GIRO (lgdc.uml.edu), με ενημέρωση κάθε 15 λεπτά: τρίγωνο στο χρώμα της foEs, με foF2 και MUF(3000) στην επεξήγηση. Διορθώνουν την προβλεπόμενη foEs και, αν λείπει το KC2G, δίνουν το ενεργό SSN.
+Spot: correzione e attività FT8	Spot: διόρθωση και δραστηριότητα FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Τα spot δεν φαίνονται στον χάρτη: χρησιμεύουν για τη σύγκριση της πρόγνωσης με όσους σε άκουσαν και όσους άκουσες την τελευταία ώρα, και για τη μέτρηση της δραστηριότητας FT8 στα γύρω μέρη.
+Attività FT8 delle stazioni vicine	Δραστηριότητα FT8 των κοντινών σταθμών
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Μετρά τα spot FT8 ανάμεσα στους κοντινούς σταθμούς και τον υπόλοιπο κόσμο, στην καρτέλα «Δραστηριότητα FT8». Στον χάρτη δεν σχεδιάζεται τίποτα. Με το PSKReporter χρησιμοποιεί περισσότερα δεδομένα δικτύου, τόσο περισσότερα όσο μεγαλύτερη είναι η ακτίνα.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster με spot του PSKReporter, με τους λοκάτορες των δύο άκρων. Ένα cluster δέχεται μόνο μία σύνδεση ανά διακριτικό: αν είναι ανοιχτό και το YA-GT, άφησέ το κλειστό.
+Cluster DX, a scelta:	DX cluster, προς επιλογή:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	Οι 58 κόμβοι που ελέγχθηκαν ξανά για το YA-CONTEST, το DXMAPS και δύο διευθύνσεις μου. Ένας κόμβος τη φορά: τα spot χρησιμεύουν για τη διόρθωση και τη δραστηριότητα FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Ανοίγει ή κλείνει τα αυτόματα spot του επιλεγμένου cluster, με τις εντολές του προγράμματός του (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Διευθύνσεις μου…
+Automatico (eSSN KC2G o GIRO)	Αυτόματο (eSSN KC2G ή GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Γωνίες αναχώρησης από την πραγματική θέση: ο υπολογισμός εδάφους του YA-NEC (όπως το HFTA) στο προφίλ Copernicus GLO-30 προς τον σταθμό, για όλες τις έτοιμες κεραίες και για τους λοβούς του YA-NEC
+Terreno e lobi…	Ανάγλυφο και λοβοί…
+Lobi di YA-NEC…	Λοβοί του YA-NEC…
+Europa	Ευρώπη
+Africa	Αφρική
+Oceania	Ωκεανία
+Siberia	Σιβηρία
+Caraibi	Καραϊβική
+Legenda	Υπόμνημα
+Verticale	Κατακόρυφη
+Orizzontale	Οριζόντια
+Togli	Αφαίρεση
+Calcola	Υπολογισμός
+Antenna	Κεραία
+Ferma	Διακοπή
+Adesso	Τώρα
+Raggio	Ακτίνα
+chiusa	κλειστή
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Περιοχές κλήσης των χωρών: ποια περιοχή καλύπτει ποια περιφέρεια προέρχεται από τον ιστότοπο του Tim Makins EI8IC· κείμενα και συντεταγμένες είναι του YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	Ομάδες IOTA: κατάλογος της Islands On The Air (IOTA) Ltd, που κατεβάζει ο χρήστης για προσωπική χρήση· δεν περιλαμβάνεται στο πρόγραμμα
+Ascolto UDP (WSJT-X, JTDX, MSHV)	Ακρόαση UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Κλικ στον χάρτη: προορισμός, διαδρομή SP και LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Κάνε κλικ σε ένα σημείο του χάρτη (ή γράψε επάνω έναν λοκάτορα ή ένα διακριτικό) για την πρόγνωση προς αυτό το σημείο.
+Clicca un punto della mappa per scegliere la destinazione	Κάνε κλικ σε ένα σημείο του χάρτη για να διαλέξεις τον προορισμό
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Ο λοκάτορας είναι η αφετηρία των προγνώσεων και το κέντρο του αζιμουθιακού χάρτη.
+Indici e destinazione (in alto a destra)	Δείκτες και προορισμός (επάνω δεξιά)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Λοκάτορας ή διακριτικό του προορισμού· μπορείς και να κάνεις κλικ σε ένα σημείο του χάρτη
+Locatore o nominativo non trovato: {0}	Δεν βρέθηκε λοκάτορας ή διακριτικό: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Πόση ώρα μένουν οι αποκωδικοποιήσεις στον χάρτη
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Διάδοση HF: πρόγνωση VOACAP, MUF, greyline και σέλας σε χάρτη με επίπεδα
+locatore o nominativo	λοκάτορας ή διακριτικό
+{0} spot dell'ultima ora per la correzione	{0} spot της τελευταίας ώρας για τη διόρθωση

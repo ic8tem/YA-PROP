@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Çözümlemelerim (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP ile alınan WSJT-X/JTDX/MSHV çözümlemeleri: oval bulut
 Nominativo nei fumetti	Balonlarda çağrı işareti
 Percorsi (cerchio massimo)	Yollar (büyük daire)
-Griglia Maidenhead	Maidenhead ızgarası
 Greyline (giorno/notte)	Greyline (gündüz/gece)
 Propagazione KC2G	KC2G yayılımı
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) veya foF2 eğrileri ve iyonosond değerleri
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 7000 (CW/RTTY) ve 7001 (FT8/FT4) bağlantı noktaları
 DM4X (cluster telnet)	DM4X (telnet kümesi)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, küme biçiminde PSKReporter spotları
-DXMAPS (2° cluster)	DXMAPS (2. küme)
 Rete skimmer	Skimmer ağı
-Invia set/skimmer (o set/noskimmer) al secondo cluster	İkinci kümeye set/skimmer (veya set/noskimmer) gönderir
 Decodifiche UDP (WSJT-X/MSHV)	UDP çözümlemeleri (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP bağlantı noktası ve yönlendirme Ayarlar'da
 Tema	Tema
@@ -186,7 +183,6 @@ tutte 80-10 m	tümü 80-10 m
 non ancora controllato	henüz denetlenmedi
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT akışı (mqtt.pskreporter.info) ve HTTP arayüzü
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X kümesi (dm4x.ddns.net:8500): küme biçiminde PSKReporter spotları
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: skimmer ağlı ikinci küme (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 yayılım haritaları (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: kutup ışığı ovalinin OVATION Prime modeli
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): onayların ADIF raporu
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: çağrı işaretine göre lokatör arama (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC önekleri ve ülkeleri
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: kıyı şeritleri ve sınırlar (kamu malı)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF ve LoTW Grid Map v2'den alınan kod (IC8TEM)
 : file non trovato	: dosya bulunamadı
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	bu Windows sürümü için Microsoft Access sürücüsü (Access Database Engine) eksik
 i database Access si leggono solo su Windows	Access veritabanları yalnızca Windows'ta okunabilir
@@ -331,7 +326,6 @@ Spot 60 min	Spot 60 dk
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: son saatte {1} spot ({2} tanesi WSJT SNR'li), {3} tanesi modelin kapalı saydığı yollarda (güvenilirlik %10'un altında). Duyulan eksi tahmin: {4} dB; şimdiki saate uygulanan düzeltme: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP motoru (DVOACAP'ın C# uyarlaması, VE3NEA): bu ayın aylık medyanı, gösterilen SSN ile. Renk = güvenilirlik, sayı = medyan SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es, saçılma, kutup ışığı, TEP ve greyline iyileşmesini öngörmez; anlık fırtına ve patlamaları görmez. Çerçeve = saatin en iyi bandı.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Son saatin spotları (beni kim duyuyor, ben kimi duyuyorum) şimdiye yakın saatleri düzeltir: mavi/kırmızı nokta = yukarı/aşağı düzeltildi. "!" = kapalı sayılan yollardaki spotlar.
 file d'antenna troppo corto	anten dosyası çok kısa
 tabella d'antenna incompleta	anten tablosu eksik
@@ -343,7 +337,6 @@ Via corta (SP)	Kısa yol (SP)
 Via lunga (LP)	Uzun yol (LP)
 SNR richiesto (dB)	Gereken SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	WSJT-X'teki gibi 2500 Hz'de SNR: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Otomatik (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Elle SSN (çevrim içi endeksler erişilemezse de kullanılır)
 Correggi con gli spot	Spotlarla düzelt
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Tahmini son saatin spotlarıyla karşılaştırır ve şimdiye yakın saatleri düzeltir
@@ -403,13 +396,11 @@ file VOACAP	VOACAP dosyası
 {0} a terra	{0} yerde
 {0} a {1:0} m	{0}, {1:0} m'de
 sul terreno vero (HFTA, Copernicus GLO-30)	gerçek arazide (HFTA, Copernicus GLO-30)
-le verticali	dikey antenler
 su {0}	{0} üzerinde
 Primo lobo della mia antenna verso la stazione: {0}	Antenimin istasyona doğru ilk lobu: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Yerden yükseklik: merkezin (dipol, Yagi, Moxon, loop), tepenin (ters V) veya tabanın (dikeyler, 0 = radyallerle yerde)
 Per banda…	Bant başına…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Yönlü antenler için: kapalıyken yanına yazılan sabit yön geçerlidir
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Gerçek konumdan kalkış açıları: YA-NEC'in arazi hesabı (HFTA gibi) istasyona doğru Copernicus GLO-30 profili üzerinde, yatay antenler için
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} dosyasını (bu istasyona doğru antenim, tip 14) itshfbc/antennas/user klasörüne kopyalayın.
 nessun file scelto	dosya seçilmedi
 antenne per banda	bant başına antenler
@@ -432,7 +423,6 @@ Suolo medio	Orta zemin
 Suolo scarso	Zayıf zemin
 ultimo dato {0}	son veri {0}
 Copertura VOACAP: calcolo in corso…	VOACAP kapsama: hesaplanıyor…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP kapsama {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: {5} dB'ye ulaşılan yerde öngörülen SNR
 antenna di VOACAP	VOACAP anteni
 antenna di VOACAP non scelta	VOACAP anteni seçilmedi
 Previsti aperti	Açık öngörülen
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	denetim başarısız: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub yanıt vermiyor ({0}): {1} saatinde yeniden denenecek
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN ve kümelerle bağlantıları hemen yeniden açar (kendileri de her 5 saniyede bir dener)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP kapsama (üstteki bant, şimdiki saat)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP'ın istasyonumdan tüm dünyaya (ya da Yayılım sekmesinde alan bensem bana doğru) öngördüğü SNR, Yayılım sekmesinin ayarlarıyla: mod, güç, anten, gürültü. Renkler baloncuklardaki gibi; gerekli SNR'ye ulaşılmayan yerde renk yok. Bant: üstte seçilen (hepsi seçiliyse 20 m).
 Antenne di VOACAP…	VOACAP antenleri…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP ile gelen antenler (itshfbc/antennas içindeki default ve samples klasörleri): CCIR perdeleri, eşkenar dörtgenler, log-periyodikler, dikeyler, dipoller, Yagi'ler… voacapl yordamlarıyla 2'den 30'a her MHz için hesaplanmış
 scegli l'antenna di VOACAP	VOACAP antenini seçin
 Antenna di VOACAP	VOACAP anteni
 Riconnetti	Yeniden bağlan
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Bu, IOTA gruplarının listesi değil: iota-world.org'un groups.json dosyası gerekir.
+non ci si arriva	ulaşılamıyor
+Banda migliore	En iyi bant
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, olasılık 10 m %{2:0}, 6 m %{3:0}
+FT8 entro {0} km, 15 min: {1}	{0} km içinde FT8, 15 dk: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Yolun medyan MUF'si, {0:00} UTC: noktaya göre {1:0.0} ile {2:0.0} MHz arası
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	En uygun çalışma frekansı (%85): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO iyonosondu {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (aylık medyan {4}), foF2 {5} MHz (aylık medyan {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	eski veri, kullanılmadı
+mediana del mese corretta con {0} ionosonde	{0} iyonosondla düzeltilmiş aylık medyan
+mediana del mese, senza ionosonde	aylık medyan, iyonosondsuz
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP kapsama {0}, {1:00} UTC, {2}: {3} dB'ye ulaşılan yerlerde öngörülen SNR
+Qualità della propagazione in {0}	{0} bandında yayılım kalitesi
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: ayın medyan gününde 100 W ve izotropik antenle neler geçer
+Da dove mi arrivano in {0}	{0} bandında bana nereden ulaşılıyor
+Dove arrivo in {0}	{0} bandında nereye ulaşıyorum
+Affidabilità	Güvenilirlik
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: ayın {3} dB'ye ulaşılan günleri
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: güvenilirliği en yüksek bant
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: yolun medyan MUF'si (neredeyse her zaman F katmanı)
+{0:00} UTC: foEs del luogo	{0:00} UTC: yerin foEs değeri
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: yolun Es MUF'si, en çok 3 sıçrama
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: Es katmanının 50 MHz'i açma olasılığı
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	başka saat: canlı veriler (KC2G, iyonosondlar, kutup ışığı) gizlendi
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: skimmer ağı olan küme (dxmaps.com:7300), seçilebilen kümelerden biri
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Seçilebilen 58 DX kümesinin listesi, YA-CONTEST'ten (IC8TEM): dxcluster.info, Reverse Beacon Network, DXLab Wiki ve NG3K'den derlendi
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	İyonosond verileri: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, CC BY-NC-SA 4.0 lisansı (yalnızca ticari olmayan kullanım). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): yalnızca günün etkin güneş lekesi sayısını iyonosondlardan elde etme fikri, kod kopyalanmadı
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Güneş göstergeleri: prop.kc2g.com'dan eSSN ya da yoksa GIRO iyonosondlarından hesaplanan; NOAA SWPC'den öngörülen SSN ve gezegensel Kp
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	YA-GT, YA-NEC (gerçek arazi), E-LAYER ANALYZER (GIRO iyonosondları), LIVETROPOVHF ve LoTW Grid Map v2'den alınan kod, hepsi IC8TEM'e ait
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (KC2G üzerinden): {1} iyonosondun {0} tanesi güncel
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {1} iyonosondun {0} tanesi güncel
+Nord Africa e Medio Oriente	Kuzey Afrika ve Orta Doğu
+Asia centrale e Siberia	Orta Asya ve Sibirya
+Asia del sud	Güney Asya
+Estremo Oriente	Uzak Doğu
+Sud-est asiatico	Güneydoğu Asya
+Nord America est	Kuzey Amerika doğu
+Nord America ovest	Kuzey Amerika batı
+Centro America e Caraibi	Orta Amerika ve Karayipler
+Sud America	Güney Amerika
+S Asia	G Asya
+SE Asia	GD Asya
+NA est	NA doğu
+NA ovest	NA batı
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	Size {0} km içindeki istasyonlar ile dünyanın geri kalanı arasında FT8, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Henüz spot yok: PSKReporter, DM4X, RBN veya FT8 spotları olan bir küme gerekir (soldaki onay kutuları).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Toplama yeni başladı: eğilim yarım saat sonra güvenilir olur.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Sayı = son 15 dakikada duyulan istasyon çiftleri; ok = önceki 15 dakikayla karşılaştırma.
+nessuno spot nell'ultima ora	son saatte spot yok
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	Son 15 dakikada {0} çift, önceki 15 dakikada {1}, son saatte {2}; en uzak {3:N0} km
+; migliore {0} dB ({1})	; en iyi {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Öngörülen Es olasılığı: %{0}
+Affidabilità prevista per te in FT8: {0}%	FT8'de sizin için öngörülen güvenilirlik: %{0}
+Si sente anche se il modello la dava chiusa.	Model kapalı saysa da duyuluyor.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Renk = VOACAP'ın istasyonunuz için FT8'de (-21 dB), bölgenin en iyi noktasına doğru, şimdiki saatte öngördüğü güvenilirlik; 6 m için Es olasılığıdır.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Turuncu kenar = model kapalı saysa da bant açık. Çubuklar = son saat, 5 dakikalık dilimlerle.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Boş bir hücre bandın kapalı olduğu anlamına gelmez: yayında veya dinlemede kimse olmayabilir.
+Indirizzo mio {0}	Adresim {0}
+indirizzo non scritto	adres yazılmadı
+già collegato con la casella Reverse Beacon Network	Reverse Beacon Network kutusuyla zaten bağlı
+Lobi di YA-NEC	YA-NEC lobları
+lobi di YA-NEC ({0})	YA-NEC lobları ({0})
+Qualità della propagazione	Yayılım kalitesi
+Dove arrivo io	Nereye ulaşıyorum
+ore {0:00} UTC	saat {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: istasyonum, soldaki panelden değiştirilir
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Ayın medyan gününde 100 W ve izotropik antenle neler geçer: antenime bağlı değildir
+calcolo in corso…	hesaplanıyor…
+strato Es, probabilità	Es katmanı, olasılık
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP 50 MHz'i hesaplamaz: Es katmanının onu açma olasılığı gösterilir.
+Clic: mappa grande di questa banda	Tıklama: bu bandın büyük haritası
+6m: probabilità dello strato Es	6m: Es katmanı olasılığı
+Qualità della propagazione, per banda	Bant başına yayılım kalitesi
+SNR della banda	Bandın SNR'si
+Affidabilità della banda	Bandın güvenilirliği
+MUF che raggiungo, per zona	Ulaştığım MUF, bölgelere göre
+MUF dello strato Es	Es katmanının MUF'si
+Es a 50 MHz: probabilità	50 MHz'de Es: olasılık
+scarsa: solo FT8	zayıf: yalnızca FT8
+discreta: anche CW	orta: CW de
+buona: anche SSB	iyi: SSB de
+ottima: SSB forte	çok iyi: güçlü SSB
+difficile (10-30%)	zor (%10-30)
+possibile (30-70%)	mümkün (%30-70)
+probabile (oltre 70%)	olası (%70 üzeri)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Arazi hesaplanıyor… (ilk seferde bölgenin Copernicus yükseklikleri indirilir)
+quota {0:0} m	rakım {0:0} m
+(a mano; Copernicus {0:0} m)	(elle; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	{0:0}° yönünde profil, {1}
+orizzonte {0:0.0}°	ufuk {0:0.0}°
+sul terreno vero	gerçek arazide
+sul suolo piatto	düz zeminde
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	24 saat boyunca {0} yönünden varış açıları (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Gereken açılarda: arazide {0:0.0} dBi, düz zeminde {1:0.0} dBi: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Varış açılarını görmek için bir hedef seçin ve azimutu ona çevirin.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Üç sıçramadan fazlasında (veya uzun yolda) Es katmanı dikkate alınmaz.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, {1} sıçramalı Es katmanı: en zayıf noktada foEs {2:0.0} MHz, MUF {3:0.0} MHz; 10 m'yi açma olasılığı %{4:0}, 6 m'yi %{5:0}.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Scatter, kutup ışığı, TEP ve greyline iyileşmesini öngörmez; o anki fırtına ve parlamaları görmez. Kenar = saatin en iyi bandı.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es ayrıca: şimdiye yakın saatlerde GIRO iyonosondlarıyla düzeltilen aylık foEs haritalarından olasılık. Katmanın frekansı yansıtıp yansıtmadığını söyler, sinyalin ne kadar güçlü olduğunu değil.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Bu bir YA-NEC dosyası değil (Gerçek arazi, "CSV dışa aktar").
+Nella prima riga manca la frequenza.	İlk satırda frekans eksik.
+Il diagramma nel file è incompleto.	Dosyadaki diyagram eksik.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz, 160 ile 10 m arasındaki bir bantta değil.
+nessun lobo di YA-NEC importato	içe aktarılmış YA-NEC lobu yok
+Indirizzi miei	Adreslerim
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	bağlantıdan sonraki komutlar, ; ile ayrılmış
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Bağlantı çağrı işaretinizi kullanır. Komutlara, düğümün programına göre örneğin set/skimmer veya set/ft8 yazabilirsiniz.
+Indirizzo non valido: {0}	Geçersiz adres: {0}
+Elenco IOTA	IOTA listesi
+Elenco caricato: {0} gruppi	Liste yüklendi: {0} grup
+Nessun elenco caricato	Yüklü liste yok
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Resmî liste iota-world.org'a aittir ve kişisel, ticari olmayan kullanım içindir: bu yüzden programın içinde değildir. Sayfadan grup dosyasını (groups.json) indirin ve nereye kaydettiğinizi burada seçin.
+Apri la pagina	Sayfayı aç
+Scegli groups.json…	groups.json seç…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC'te: Gerçek arazi, Hesapla, "CSV dışa aktar". Bant başına bir dosya; sabit antende ilgilendiğiniz her yön için ayrı dosya daha iyidir. Dosyanın azimutunda lob olduğu gibi kullanılır; diğer azimutlarda, gerçek arazi açıkken, arazi hesabı serbest uzay lobundan yeniden yapılır.
+Polarizzazione dei file da importare	İçe aktarılacak dosyaların polarizasyonu
+Importa CSV…	CSV içe aktar…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC'ten dışa aktarılan loblar (Gerçek arazi, "CSV dışa aktar")
+Terreno e lobi	Arazi ve loblar
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Antenin bulunduğu noktanın deniz seviyesinden metre olarak yüksekliği: Copernicus yanılıyorsa yazın (çatı, uçurum kenarı). Boş = Copernicus'unki. Tüm hesaplar için geçerlidir.
+Azimut (°)	Azimut (°)
+Verso la destinazione	Hedefe doğru
+Quota del sito (m)	Konumun rakımı (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Seçenekleri genişletmek veya daraltmak için sürükleyin; çift tıklama: varsayılan genişlik
+Attività FT8	FT8 etkinliği
+Mappe per banda	Bant başına haritalar
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Antenim. Dosya, VOACAP antenleri, bant başına antenler, zemin, yön ve arazi Yayılım sekmesinde seçilir.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Bantlara göre farklı antenler var: o bantlarda anten ve yükseklik Yayılım sekmesinde, "Bant başına…" ile değiştirilir.
+La mia stazione	İstasyonum
+Anima 24 ore	24 saat oynat
+Quadrati WWL (locatori)	WWL kareleri (lokatörler)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead ızgarası: alanlar, yakınlaştırınca kareler
+Paesi DXCC	DXCC ülkeleri
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Her DXCC ülkesinin öneki, cty.dat'tan; yakınlaştırınca adı da görünür
+Call area	Çağrı bölgeleri
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Rakamın bölgeyi belirttiği ülkelerin çağrı bölgeleri (W6, JA8, I8…): harita yakınlaştırılınca görünür
+Isole IOTA	IOTA adaları
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Harita yakınlaştırılınca her IOTA grubunun referansı; alt satırda, farenin altındaki noktayı içerebilecek gruplar
+Elenco IOTA…	IOTA listesi…
+Mappa della previsione	Tahmin haritası
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Yayılım kalitesi": üstte seçilen bantta 100 W ve izotropik antenle neler geçer. "Nereye ulaşıyorum": aşağıda yazılı anten, yükseklik, güç ve modla istasyonumun nereye kadar yettiği. Bant seçilmemişse 20 m gösterilir; 6 m'de Es katmanı olasılığı.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Haritanın UTC saati: tahmin günün her saati için geçerlidir. Başka bir saatte greyline onu izler ve canlı veriler gizlenir.
+Ionosonde GIRO (foEs, foF2)	GIRO iyonosondları (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO ağının istasyonları (lgdc.uml.edu), 15 dakikada bir güncellenir: foEs renginde üçgen, ipucunda foF2 ve MUF(3000). Öngörülen foEs'i düzeltir ve KC2G yoksa etkin SSN'yi verir.
+Spot: correzione e attività FT8	Spotlar: düzeltme ve FT8 etkinliği
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotlar haritada görünmez: tahmini, son saatte sizi duyanlar ve sizin duyduklarınızla karşılaştırmaya ve çevredeki FT8 etkinliğini saymaya yarar.
+Attività FT8 delle stazioni vicine	Yakındaki istasyonların FT8 etkinliği
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Yakındaki istasyonlar ile dünyanın geri kalanı arasındaki FT8 spotlarını "FT8 etkinliği" sekmesinde sayar. Haritaya hiçbir şey çizilmez. PSKReporter ile daha çok ağ trafiği kullanır; yarıçap büyüdükçe artar.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter spot kümesi, iki ucun lokatörleriyle. Bir küme çağrı işareti başına tek bağlantı kabul eder: YA-GT de açıksa kapalı bırakın.
+Cluster DX, a scelta:	DX kümesi, seçmeli:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	YA-CONTEST için yeniden denetlenen 58 düğüm, DXMAPS ve iki adresim. Aynı anda tek düğüm: spotlar düzeltmeye ve FT8 etkinliğine yarar.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Seçilen kümenin otomatik spotlarını, programının komutlarıyla (DX Spider, CC Cluster, AR-Cluster) açar veya kapatır
+Indirizzi miei…	Adreslerim…
+Automatico (eSSN KC2G o GIRO)	Otomatik (eSSN KC2G veya GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Gerçek konumdan kalkış açıları: YA-NEC'in arazi hesabı (HFTA gibi), istasyona doğru Copernicus GLO-30 profili üzerinde, tüm hazır antenler ve YA-NEC lobları için
+Terreno e lobi…	Arazi ve loblar…
+Lobi di YA-NEC…	YA-NEC lobları…
+Europa	Avrupa
+Africa	Afrika
+Oceania	Okyanusya
+Siberia	Sibirya
+Caraibi	Karayipler
+Legenda	Açıklama
+Verticale	Dikey
+Orizzontale	Yatay
+Togli	Kaldır
+Calcola	Hesapla
+Antenna	Anten
+Ferma	Durdur
+Adesso	Şimdi
+Raggio	Yarıçap
+chiusa	kapalı
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Ülkelerin çağrı bölgeleri: hangi bölgenin nereyi kapsadığı Tim Makins EI8IC'nin sitesinden alındı; metinler ve koordinatlar YA-PROP'a aittir
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA grupları: Islands On The Air (IOTA) Ltd listesi, kullanıcı tarafından kişisel kullanım için indirilir; programa dahil değildir
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP dinleme (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Haritaya tıklama: hedef, SP ve LP yolu
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Bir noktaya tahmin için haritada o noktaya tıklayın (veya yukarıya bir lokatör ya da çağrı işareti yazın).
+Clicca un punto della mappa per scegliere la destinazione	Hedefi seçmek için haritada bir noktaya tıklayın
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokatör, tahminlerin başlangıç noktası ve azimutal haritanın merkezidir.
+Indici e destinazione (in alto a destra)	Göstergeler ve hedef (sağ üstte)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Hedefin lokatörü veya çağrı işareti; haritada bir noktaya da tıklanabilir
+Locatore o nominativo non trovato: {0}	Lokatör veya çağrı işareti bulunamadı: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Çözümlemelerin haritada ne kadar süre kalacağı
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF yayılımı: katmanlı bir haritada VOACAP tahmini, MUF, greyline ve kutup ışığı
+locatore o nominativo	lokatör veya çağrı işareti
+{0} spot dell'ultima ora per la correzione	düzeltme için son saatin {0} spotu

@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	我的解码 (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	通过 UDP 收到的 WSJT-X/JTDX/MSHV 解码：椭圆云
 Nominativo nei fumetti	气泡中显示呼号
 Percorsi (cerchio massimo)	路径（大圆）
-Griglia Maidenhead	Maidenhead 网格
 Greyline (giorno/notte)	晨昏线（昼/夜）
 Propagazione KC2G	KC2G 传播
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com：MUF(3000) 或 foF2 等值线及电离层探测站数值
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net 端口 7000 (CW/RTTY) 和 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X（telnet 集群）
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500，集群形式的 PSKReporter 报告
-DXMAPS (2° cluster)	DXMAPS（第二集群）
 Rete skimmer	Skimmer 网络
-Invia set/skimmer (o set/noskimmer) al secondo cluster	向第二个集群发送 set/skimmer（或 set/noskimmer）
 Decodifiche UDP (WSJT-X/MSHV)	UDP 解码 (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP 端口和转发在设置中
 Tema	主题
@@ -186,7 +183,6 @@ tutte 80-10 m	全部 80-10 m
 non ancora controllato	尚未检查
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ：MQTT 数据流 (mqtt.pskreporter.info) 和 HTTP 接口
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X 集群 (dm4x.ddns.net:8500)：集群形式的 PSKReporter 报告
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ：带 skimmer 网络的第二集群 (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G：MUF/foF2 传播图 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center：极光椭圆的 OVATION Prime 模型
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW)：确认的 ADIF 报告
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD：按呼号查询网格定位 (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com)：DXCC 前缀和国家
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth：海岸线和国界（公有领域）
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	取自 LIVETROPOVHF 和 LoTW Grid Map v2 的代码 (IC8TEM)
 : file non trovato	: 未找到文件
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	缺少此 Windows 版本的 Microsoft Access 驱动程序 (Access Database Engine)
 i database Access si leggono solo su Windows	Access 数据库只能在 Windows 上读取
@@ -331,7 +326,6 @@ Spot 60 min	报告 60 分钟
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}：最近一小时 {1} 条报告（{2} 条带 WSJT SNR），{3} 条位于模型判定为关闭的路径上（可靠度低于 10%）。实收减预报：{4} dB；当前小时的修正：{5} dB。
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP 引擎（DVOACAP 的 C# 移植，VE3NEA）：当月的月中值，使用所示的 SSN。颜色 = 可靠度，数字 = SNR 中值。
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	不预报 Es、散射、极光、TEP 及灰线增强；看不到当前的磁暴和耀斑。边框 = 该小时的最佳波段。
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	最近一小时的报告（谁听到我、我听到谁）修正当前前后的小时：蓝/红点 = 向上/向下修正。"!" = 位于被判定为关闭的路径上的报告。
 file d'antenna troppo corto	天线文件太短
 tabella d'antenna incompleta	天线表不完整
@@ -343,7 +337,6 @@ Via corta (SP)	短路径 (SP)
 Via lunga (LP)	长路径 (LP)
 SNR richiesto (dB)	所需 SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 带宽的 SNR，与 WSJT-X 相同：FT8 -21、FT4 -17、CW -15、SSB +3
-Automatico (eSSN KC2G)	自动（eSSN KC2G）
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	手动 SSN（在线指数无法获取时也使用此值）
 Correggi con gli spot	用报告修正
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	将预报与最近一小时的报告比较，并修正当前前后的小时
@@ -403,13 +396,11 @@ file VOACAP	VOACAP 文件
 {0} a terra	{0}（贴地）
 {0} a {1:0} m	{0}，高 {1:0} 米
 sul terreno vero (HFTA, Copernicus GLO-30)	在真实地形上（HFTA，Copernicus GLO-30）
-le verticali	垂直天线
 su {0}	在{0}上
 Primo lobo della mia antenna verso la stazione: {0}	我的天线朝向电台的第一波瓣：{0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	离地高度：中心（偶极、Yagi、Moxon、环）、顶点（倒 V）或底座（垂直天线，0 = 贴地带地网）的高度
 Per banda…	按波段…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	定向天线：关闭时使用旁边填写的固定方向
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	从真实位置出发的仰角：YA-NEC 的地形计算（类似 HFTA），沿朝向电台的 Copernicus GLO-30 剖面，适用于水平天线
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	请将 {0}（朝向该电台的我的天线，类型 14）复制到 itshfbc/antennas/user。
 nessun file scelto	未选择文件
 antenne per banda	按波段的天线
@@ -432,7 +423,6 @@ Suolo medio	一般地面
 Suolo scarso	较差地面
 ultimo dato {0}	最后数据 {0}
 Copertura VOACAP: calcolo in corso…	VOACAP 覆盖：计算中…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP 覆盖 {0}，{1:00} UTC，{2} {3:0} W，SSN {4:0}：在达到 {5} dB 处的预测 SNR
 antenna di VOACAP	VOACAP 天线
 antenna di VOACAP non scelta	未选择 VOACAP 天线
 Previsti aperti	预测开通
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	检查失败：{0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub 无响应（{0}）：将于 {1} 重试
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	立即重新打开与 PSKReporter、RBN 和集群的连接（它们也会每 5 秒自行重试）
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP 覆盖（上方波段，当前小时）
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP 预测的从我的电台到全世界（若在传播选项卡中由我接收，则为到我）的 SNR，使用传播选项卡的设置：模式、功率、天线、噪声。颜色同气泡；达不到所需 SNR 处不着色。波段：上方所选（全部时为 20 m）。
 Antenne di VOACAP…	VOACAP 天线…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP 自带的天线（itshfbc/antennas 中的 default 和 samples 文件夹）：CCIR 幕帘、菱形、对数周期、垂直、偶极、Yagi…用 voacapl 的例程按 2 至 30 每个 MHz 计算
 scegli l'antenna di VOACAP	选择 VOACAP 天线
 Antenna di VOACAP	VOACAP 天线
 Riconnetti	重新连接
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	这不是 IOTA 组列表：需要 iota-world.org 的 groups.json 文件。
+non ci si arriva	无法到达
+Banda migliore	最佳波段
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es：foEs {0:0.0} MHz，MUF {1:0.0} MHz，概率 10 m {2:0}%，6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	{0} km 内的 FT8，15 分钟：{1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	路径 MUF 中值，{0:00} UTC：因地点而异，{1:0.0} 至 {2:0.0} MHz
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	最佳工作频率（85%）：{0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO 电离层探测站 {0}（{1}），{2:HH:mm} UTC：foEs {3} MHz（月中值 {4}），foF2 {5} MHz（月中值 {6}），MUF(3000) {7} MHz
+dato vecchio, non usato	数据过旧，未使用
+mediana del mese corretta con {0} ionosonde	月中值，已用 {0} 个电离层探测站修正
+mediana del mese, senza ionosonde	月中值，无电离层探测站数据
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP 覆盖 {0}，{1:00} UTC，{2}：可达到 {3} dB 处的预测 SNR
+Qualità della propagazione in {0}	{0} 传播质量
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC，SSN {1:0}：在月中值日用 100 W 和各向同性天线能通到哪里
+Da dove mi arrivano in {0}	{0} 上哪里能传到我这里
+Dove arrivo in {0}	{0} 上我能到达哪里
+Affidabilità	可靠度
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}，{1:00} UTC，{2}：当月能达到 {3} dB 的天数比例
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP，{0:00} UTC，{1}：可靠度最高的波段
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP，{0:00} UTC，SSN {1:0}：路径 MUF 中值（几乎总是 F 层）
+{0:00} UTC: foEs del luogo	{0:00} UTC：当地 foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC：路径的 Es MUF，最多 3 跳
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC：Es 层打开 50 MHz 的概率
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	其他时间：实时数据（KC2G、电离层探测站、极光）已隐藏
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ：带 Skimmer 网络的集群 (dxmaps.com:7300)，可选集群之一
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	58 个可选 DX 集群的列表，来自 YA-CONTEST (IC8TEM)：整理自 dxcluster.info、Reverse Beacon Network、DXLab Wiki 和 NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	电离层探测站数据：Global Ionospheric Radio Observatory (GIRO)，Lowell GIRO Data Center，许可证 CC BY-NC-SA 4.0（仅限非商业用途）。Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0)：仅借鉴由电离层探测站推算当日有效太阳黑子数的思路，未复制任何代码
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	太阳指数：prop.kc2g.com 的 eSSN，若没有则由 GIRO 电离层探测站推算；预测 SSN 和行星 Kp 来自 NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	代码取自 YA-GT、YA-NEC（真实地形）、E-LAYER ANALYZER（GIRO 电离层探测站）、LIVETROPOVHF 和 LoTW Grid Map v2，均为 IC8TEM 所作
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO（经由 KC2G）：{1} 个电离层探测站中 {0} 个已更新
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO：{1} 个电离层探测站中 {0} 个已更新
+Nord Africa e Medio Oriente	北非和中东
+Asia centrale e Siberia	中亚和西伯利亚
+Asia del sud	南亚
+Estremo Oriente	远东
+Sud-est asiatico	东南亚
+Nord America est	北美东部
+Nord America ovest	北美西部
+Centro America e Caraibi	中美洲和加勒比
+Sud America	南美洲
+S Asia	南亚
+SE Asia	东南亚
+NA est	北美东
+NA ovest	北美西
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	你周围 {0} km 内的电台与世界其他地区之间的 FT8，{1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	还没有报告：需要 PSKReporter、DM4X、RBN 或带 FT8 报告的集群（左侧复选框）。
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	刚开始收集：半小时后趋势才可靠。
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	数字 = 最近 15 分钟内听到的电台对数；箭头 = 与之前 15 分钟的比较。
+nessuno spot nell'ultima ora	最近一小时无报告
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	最近 15 分钟 {0} 对，之前 15 分钟 {1} 对，最近一小时 {2} 对；最远 {3:N0} km
+; migliore {0} dB ({1})	；最佳 {0} dB（{1}）
+Probabilità dell'Es prevista: {0}%	预测 Es 概率：{0}%
+Affidabilità prevista per te in FT8: {0}%	你的 FT8 预测可靠度：{0}%
+Si sente anche se il modello la dava chiusa.	模型判定为关闭，但仍能听到。
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	颜色 = VOACAP 预测的你的电台当前小时以 FT8（-21 dB）到该区域最佳点的可靠度；6 m 则为 Es 概率。
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	橙色边框 = 模型判定为关闭，但波段实际开通。小柱 = 最近一小时，每 5 分钟一格。
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	空格不表示波段关闭：可能只是没有人发射或收听。
+Indirizzo mio {0}	我的地址 {0}
+indirizzo non scritto	未填写地址
+già collegato con la casella Reverse Beacon Network	已通过 Reverse Beacon Network 复选框连接
+Lobi di YA-NEC	YA-NEC 波瓣
+lobi di YA-NEC ({0})	YA-NEC 波瓣（{0}）
+Qualità della propagazione	传播质量
+Dove arrivo io	我能到达哪里
+ore {0:00} UTC	{0:00} 时 UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}，{1:0.#} W，{2}：我的电台，可在左侧面板中更改
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	在月中值日用 100 W 和各向同性天线能通到哪里：与我的天线无关
+calcolo in corso…	计算中…
+strato Es, probabilità	Es 层，概率
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP 不计算 50 MHz：此处显示 Es 层将其打开的概率。
+Clic: mappa grande di questa banda	点击：该波段的大地图
+6m: probabilità dello strato Es	6m：Es 层概率
+Qualità della propagazione, per banda	传播质量，按波段
+SNR della banda	波段 SNR
+Affidabilità della banda	波段可靠度
+MUF che raggiungo, per zona	我能到达的 MUF，按区域
+MUF dello strato Es	Es 层 MUF
+Es a 50 MHz: probabilità	50 MHz Es：概率
+scarsa: solo FT8	较差：仅 FT8
+discreta: anche CW	尚可：CW 也行
+buona: anche SSB	良好：SSB 也行
+ottima: SSB forte	极佳：SSB 信号强
+difficile (10-30%)	困难（10-30%）
+possibile (30-70%)	有可能（30-70%）
+probabile (oltre 70%)	很可能（超过 70%）
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	正在计算地形…（首次需下载该地区的 Copernicus 高程）
+quota {0:0} m	海拔 {0:0} 米
+(a mano; Copernicus {0:0} m)	（手动；Copernicus 为 {0:0} 米）
+Profilo verso {0:0}°, {1}	{0:0}° 方向剖面，{1}
+orizzonte {0:0.0}°	地平线 {0:0.0}°
+sul terreno vero	在真实地形上
+sul suolo piatto	在平坦地面上
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	24 小时内到 {0} 的到达角（VOACAP）
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	在所需角度：地形上 {0:0.0} dBi，平地上 {1:0.0} dBi：{2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	选择一个目标并将方位角指向它，即可查看到达角。
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	超过三跳（或走长路径）时不考虑 Es 层。
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC，Es 层 {1} 跳：最弱点 foEs {2:0.0} MHz，MUF {3:0.0} MHz；打开 10 m 的概率 {4:0}%，6 m 的概率 {5:0}%。
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	不预测散射、极光、TEP，也不预测晨昏线增强；看不到当时的磁暴和耀斑。边框 = 该小时的最佳波段。
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es 单独处理：概率来自 foEs 月度图，当前前后的小时用 GIRO 电离层探测站修正。它表示该层能否支持该频率，而不表示信号有多强。
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	不是 YA-NEC 文件（真实地形，“导出 CSV”）。
+Nella prima riga manca la frequenza.	第一行缺少频率。
+Il diagramma nel file è incompleto.	文件中的方向图不完整。
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz 不在 160 至 10 m 的任何波段内。
+nessun lobo di YA-NEC importato	未导入 YA-NEC 波瓣
+Indirizzi miei	我的地址
+  (host:porta)	  （主机:端口）
+comandi dopo il collegamento, separati da ;	连接后发送的命令，用 ; 分隔
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	连接时使用你的呼号。命令中可以写例如 set/skimmer 或 set/ft8，取决于节点所用的程序。
+Indirizzo non valido: {0}	地址无效：{0}
+Elenco IOTA	IOTA 列表
+Elenco caricato: {0} gruppi	列表已加载：{0} 个组
+Nessun elenco caricato	未加载列表
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	官方列表来自 iota-world.org，仅供个人非商业使用，因此未包含在程序中。请从该页面下载组文件 (groups.json)，然后在此选择保存位置。
+Apri la pagina	打开页面
+Scegli groups.json…	选择 groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	在 YA-NEC 中：真实地形、计算、“导出 CSV”。每个波段一个文件；固定天线最好为每个关心的方向各导出一个文件。在文件的方位角上直接使用该波瓣；在其他方位角上，若开启真实地形，则从自由空间波瓣重新进行地形计算。
+Polarizzazione dei file da importare	待导入文件的极化
+Importa CSV…	导入 CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	从 YA-NEC 导出的波瓣（真实地形，“导出 CSV”）
+Terreno e lobi	地形和波瓣
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	天线所在点的海拔高度（米）：当 Copernicus 有误时（屋顶、悬崖边）填写。留空 = 使用 Copernicus 的值。对所有计算有效。
+Azimut (°)	方位角 (°)
+Verso la destinazione	朝向目标
+Quota del sito (m)	站址海拔 (米)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	拖动可加宽或缩窄选项栏；双击：默认宽度
+Attività FT8	FT8 活动
+Mappe per banda	按波段的地图
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	我的天线。文件、VOACAP 天线、按波段的天线、地面、方向和地形在“传播”选项卡中选择。
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	各波段设有不同的天线：这些波段的天线和高度请在“传播”选项卡的“按波段…”中更改。
+La mia stazione	我的电台
+Anima 24 ore	24 小时动画
+Quadrati WWL (locatori)	WWL 网格（定位）
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead 网格：显示大场，放大后显示方格
+Paesi DXCC	DXCC 国家
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	每个 DXCC 国家的前缀，来自 cty.dat；放大后还显示名称
+Call area	呼号分区
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	数字表示地区的国家的呼号分区（W6、JA8、I8…）：放大地图后可见
+Isole IOTA	IOTA 岛屿
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	放大地图后显示每个 IOTA 组的编号；底部一行显示可能包含鼠标所指位置的组
+Elenco IOTA…	IOTA 列表…
+Mappa della previsione	预报地图
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	“传播质量”：在顶部所选波段上，用 100 W 和各向同性天线能通到哪里。“我能到达哪里”：以下方填写的天线、高度、功率和模式，我的电台能到多远。未选波段时显示 20 m；选 6 m 时显示 Es 层概率。
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	地图的 UTC 时间：预报适用于一天中的每个小时。选择其他时间时，晨昏线随之移动，实时数据隐藏。
+Ionosonde GIRO (foEs, foF2)	GIRO 电离层探测站 (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO 网络的探测站 (lgdc.uml.edu)，每 15 分钟更新：三角形颜色表示 foEs，提示中显示 foF2 和 MUF(3000)。它们修正预测的 foEs，并在没有 KC2G 时提供有效 SSN。
+Spot: correzione e attività FT8	报告：修正和 FT8 活动
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	报告不显示在地图上：它们用于将预报与最近一小时谁听到你、你听到谁进行比较，并统计周边的 FT8 活动。
+Attività FT8 delle stazioni vicine	附近电台的 FT8 活动
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	统计附近电台与世界其他地区之间的 FT8 报告，显示在“FT8 活动”选项卡中。地图上不绘制任何内容。使用 PSKReporter 时会占用更多网络流量，半径越大越多。
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter 报告集群，带两端的网格定位。集群对每个呼号只接受一个连接：如果 YA-GT 也开着，请让此项保持关闭。
+Cluster DX, a scelta:	DX 集群，可选：
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	为 YA-CONTEST 重新核查过的 58 个节点、DXMAPS 和我的两个地址。一次一个节点：报告用于修正和 FT8 活动。
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	用所选集群程序（DX Spider、CC Cluster、AR-Cluster）的命令打开或关闭其自动报告
+Indirizzi miei…	我的地址…
+Automatico (eSSN KC2G o GIRO)	自动（eSSN KC2G 或 GIRO）
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	按真实位置计算出射角：YA-NEC 的地形计算（类似 HFTA），基于朝向该电台的 Copernicus GLO-30 剖面，适用于所有预置天线和 YA-NEC 波瓣
+Terreno e lobi…	地形和波瓣…
+Lobi di YA-NEC…	YA-NEC 波瓣…
+Europa	欧洲
+Africa	非洲
+Oceania	大洋洲
+Siberia	西伯利亚
+Caraibi	加勒比
+Legenda	图例
+Verticale	垂直
+Orizzontale	水平
+Togli	移除
+Calcola	计算
+Antenna	天线
+Ferma	停止
+Adesso	现在
+Raggio	半径
+chiusa	关闭
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	各国呼号分区：哪个分区覆盖哪个地区取自 Tim Makins EI8IC 的网站；文字和坐标为 YA-PROP 所作
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA 组：Islands On The Air (IOTA) Ltd 的列表，由用户下载供个人使用；未包含在程序中
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP 监听（WSJT-X、JTDX、MSHV）
+Clic sulla mappa: destinazione, traiettoria SP e LP	点击地图：目标、SP 和 LP 路径
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	点击地图上的一点（或在上方输入网格定位或呼号）即可获得到该点的预报。
+Clicca un punto della mappa per scegliere la destinazione	点击地图上的一点以选择目标
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	网格定位是预报的起点，也是方位地图的中心。
+Indici e destinazione (in alto a destra)	指数和目标（右上角）
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	目标的网格定位或呼号；也可以点击地图上的一点
+Locatore o nominativo non trovato: {0}	未找到网格定位或呼号：{0}
+Per quanto tempo le decodifiche restano sulla mappa	解码在地图上保留多长时间
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF 传播：在分层地图上显示 VOACAP 预报、MUF、晨昏线和极光
+locatore o nominativo	网格定位或呼号
+{0} spot dell'ultima ora per la correzione	用于修正的最近一小时报告：{0} 条

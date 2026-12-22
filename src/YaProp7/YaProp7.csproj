@@ -50,7 +50,7 @@
     <Compile Include="..\YaProp.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="..\YaProp.Core\Prop\*.cs" Link="Core\Prop\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\YaProp.Core\Lang\*.txt" Link="Lang\%(Filename)%(Extension)" LogicalName="YaProp.Lang.%(Filename).txt" />
-    <EmbeddedResource Include="..\YaProp.Core\Assets\*.txt" Link="Assets\%(Filename)%(Extension)" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\YaProp.Core\Assets\*.txt;..\YaProp.Core\Assets\*.csv" Link="Assets\%(Filename)%(Extension)" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\assets\fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" LogicalName="YaProp.Fonts.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\YaProp.Core\Assets\voacap-dati.gz" Link="Assets\voacap-dati.gz" LogicalName="YaProp.Assets.voacap.bin.gz" WithCulture="false" />
     <EmbeddedResource Condition="Exists('..\YaProp.Core\Assets\voacap-antenne.gz')" Include="..\YaProp.Core\Assets\voacap-antenne.gz" Link="Assets\voacap-antenne.gz" LogicalName="YaProp.Assets.voacap-antenne.gz" WithCulture="false" />

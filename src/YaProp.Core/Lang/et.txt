@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Minu dekodeeringud (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	WSJT-X/JTDX/MSHV dekodeeringud UDP kaudu: ovaalne pilv
 Nominativo nei fumetti	Kutsung mullides
 Percorsi (cerchio massimo)	Teed (suurring)
-Griglia Maidenhead	Maidenheadi ruudustik
 Greyline (giorno/notte)	Greyline (päev/öö)
 Propagazione KC2G	KC2G levi
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) või foF2 kõverad ja ionosondide väärtused
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net pordid 7000 (CW/RTTY) ja 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telneti klaster)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporteri spotid klastri kujul
-DXMAPS (2° cluster)	DXMAPS (2. klaster)
 Rete skimmer	Skimmerite võrk
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Saadab set/skimmer (või set/noskimmer) teisele klastrile
 Decodifiche UDP (WSJT-X/MSHV)	UDP dekodeeringud (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP-port ja edastus Seadetes
 Tema	Teema
@@ -186,7 +183,6 @@ tutte 80-10 m	kõik 80-10 m
 non ancora controllato	pole veel kontrollitud
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT-voog (mqtt.pskreporter.info) ja HTTP-liides
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klaster DM4X (dm4x.ddns.net:8500): PSKReporteri spotid klastri kujul
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: teine klaster skimmerite võrguga (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 levikaardid (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: virmaliste ovaali mudel OVATION Prime
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): kinnituste ADIF-aruanne
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: lokaatorite otsing kutsungi järgi (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC eesliited ja riigid
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: rannajooned ja piirid (avalik omand)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kood võetud LIVETROPOVHF-ist ja LoTW Grid Map v2-st (IC8TEM)
 : file non trovato	: faili ei leitud
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	selle Windowsi versiooni jaoks puudub Microsoft Accessi draiver (Access Database Engine)
 i database Access si leggono solo su Windows	Accessi andmebaase saab lugeda ainult Windowsis
@@ -331,7 +326,6 @@ Spot 60 min	Spotid 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotti viimase tunni jooksul ({2} WSJT SNR-iga), {3} teedel, mida mudel pidas suletuks (töökindlus alla 10%). Kuuldud miinus prognoos: {4} dB; praegusele tunnile rakendatud parandus: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-mootor (DVOACAP-i C#-port, VE3NEA): jooksva kuu mediaan näidatud SSN-iga. Värv = töökindlus, number = SNR-i mediaan.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Ei ennusta Es-i, hajumist, virmalisi, TEP-i ega greyline'i võimendust; ei näe hetke torme ega pursked. Raam = tunni parim riba.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Viimase tunni spotid (kes mind kuuleb, keda mina kuulen) parandavad praeguse ümber olevaid tunde: sinine/punane täpp = parandatud üles/alla. "!" = spotid teedel, mida peeti suletuks.
 file d'antenna troppo corto	antennifail on liiga lühike
 tabella d'antenna incompleta	antennitabel on puudulik
@@ -343,7 +337,6 @@ Via corta (SP)	Lühike tee (SP)
 Via lunga (LP)	Pikk tee (LP)
 SNR richiesto (dB)	Nõutud SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz-s, nagu WSJT-X-is: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Automaatne (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Käsitsi SSN (kasutatakse ka siis, kui võrguindeksid pole kättesaadavad)
 Correggi con gli spot	Paranda spottidega
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Võrdleb prognoosi viimase tunni spottidega ja parandab praeguse ümber olevaid tunde
@@ -403,13 +396,11 @@ file VOACAP	VOACAP-fail
 {0} a terra	{0} maapinnal
 {0} a {1:0} m	{0} {1:0} m kõrgusel
 sul terreno vero (HFTA, Copernicus GLO-30)	tegelikul maastikul (HFTA, Copernicus GLO-30)
-le verticali	vertikaalid
 su {0}	{0}
 Primo lobo della mia antenna verso la stazione: {0}	Minu antenni esimene keel jaama suunas: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Kõrgus maapinnast: keskpunkti (dipool, Yagi, Moxon, silmus), tipu (ümberpööratud V) või aluse (vertikaalid, 0 = maas radiaalidega) oma
 Per banda…	Bandi kaupa…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Suunaantennidele: kui väljas, kehtib kõrval kirjutatud fikseeritud suund
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Kiirgusnurgad tegelikust asukohast: YA-NEC-i maastikuarvutus (HFTA moodi) Copernicus GLO-30 profiilil jaama suunas, horisontaalsetele antennidele
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopeeri {0} (minu antenn selle jaama suunas, tüüp 14) kausta itshfbc/antennas/user.
 nessun file scelto	faili pole valitud
 antenne per banda	antennid bandi kaupa
@@ -432,7 +423,6 @@ Suolo medio	Keskmine pinnas
 Suolo scarso	Halb pinnas
 ultimo dato {0}	viimased andmed {0}
 Copertura VOACAP: calcolo in corso…	VOACAP-i katvus: arvutamisel…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP-i katvus {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: ennustatud SNR seal, kus jõutakse {5} dB-ni
 antenna di VOACAP	VOACAP-i antenn
 antenna di VOACAP non scelta	VOACAP-i antenn valimata
 Previsti aperti	Ennustatud avatuks
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	kontroll ebaõnnestus: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub ei vasta ({0}): uus katse kell {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Avab ühendused PSKReporteri, RBN-i ja klastritega kohe uuesti (need proovivad ka ise iga 5 sekundi järel)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP-i katvus (üleval valitud bänd, praegune tund)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP-i ennustatud SNR minu jaamast kogu maailma (või minu poole, kui levi vahekaardil võtan mina vastu) levi vahekaardi seadetega: režiim, võimsus, antenn, müra. Värvid nagu mullidel; värvita seal, kus nõutud SNR-ni ei jõuta. Bänd: üleval valitud (20 m, kui kõik).
 Antenne di VOACAP…	VOACAP-i antennid…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP-iga kaasas olevad antennid (itshfbc/antennas kaustad default ja samples): CCIR-kardinad, rombid, log-perioodilised, vertikaalid, dipoolid, Yagid… arvutatud voacapl-i rutiinidega iga MHz kohta 2 kuni 30
 scegli l'antenna di VOACAP	vali VOACAP-i antenn
 Antenna di VOACAP	VOACAP-i antenn
 Riconnetti	Ühenda uuesti
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	See ei ole IOTA rühmade loend: vaja on faili groups.json saidilt iota-world.org.
+non ci si arriva	ei ulatu
+Banda migliore	Parim bänd
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, tõenäosus 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 kuni {0} km, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Tee MUF-i mediaan, {0:00} UTC: {1:0.0} kuni {2:0.0} MHz olenevalt punktist
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Optimaalne töösagedus (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO ionosond {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (kuu mediaan {4}), foF2 {5} MHz (kuu mediaan {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	vana mõõtmine, ei kasutata
+mediana del mese corretta con {0} ionosonde	kuu mediaan, parandatud {0} ionosondiga
+mediana del mese, senza ionosonde	kuu mediaan, ilma ionosondideta
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP-i katvus {0}, {1:00} UTC, {2}: prognoositud SNR seal, kus saavutatakse {3} dB
+Qualità della propagazione in {0}	Levi kvaliteet, {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: mis läheb läbi 100 W ja isotroopse antenniga kuu mediaanpäeval
+Da dove mi arrivano in {0}	Kust minuni jõutakse, {0}
+Dove arrivo in {0}	Kuhu ma jõuan, {0}
+Affidabilità	Töökindlus
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: kuu päevad, mil saavutatakse {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: suurima töökindlusega bänd
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: tee MUF-i mediaan (peaaegu alati F-kiht)
+{0:00} UTC: foEs del luogo	{0:00} UTC: koha foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: tee Es-MUF, kuni 3 hüpet
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: tõenäosus, et Es-kiht avab 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	muu tund: reaalajas andmed (KC2G, ionosondid, virmalised) on peidetud
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: skimmerivõrguga klaster (dxmaps.com:7300), üks valitavatest
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	58 valitava DX-klastri loend programmist YA-CONTEST (IC8TEM): koostatud allikatest dxcluster.info, Reverse Beacon Network, DXLab Wiki ja NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Ionosondide andmed: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, litsents CC BY-NC-SA 4.0 (ainult mitteäriline kasutus). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): ainult idee tuletada päeva efektiivne päikeseplekkide arv ionosondidest, koodi ei ole kopeeritud
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Päikeseindeksid: eSSN saidilt prop.kc2g.com või selle puudumisel tuletatud GIRO ionosondidest; prognoositud SSN ja planetaarne Kp NOAA SWPC-lt
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kood pärineb programmidest YA-GT, YA-NEC (tegelik maastik), E-LAYER ANALYZER (GIRO ionosondid), LIVETROPOVHF ja LoTW Grid Map v2, kõigi autor IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (KC2G kaudu): värskeid ionosonde {0} / {1}
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: värskeid ionosonde {0} / {1}
+Nord Africa e Medio Oriente	Põhja-Aafrika ja Lähis-Ida
+Asia centrale e Siberia	Kesk-Aasia ja Siber
+Asia del sud	Lõuna-Aasia
+Estremo Oriente	Kaug-Ida
+Sud-est asiatico	Kagu-Aasia
+Nord America est	Põhja-Ameerika ida
+Nord America ovest	Põhja-Ameerika lääs
+Centro America e Caraibi	Kesk-Ameerika ja Kariibi piirkond
+Sud America	Lõuna-Ameerika
+S Asia	L-Aasia
+SE Asia	Kagu-Aas.
+NA est	P-Am. ida
+NA ovest	P-Am. lääs
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 sinust kuni {0} km kaugusel asuvate jaamade ja ülejäänud maailma vahel, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Spotte veel pole: vaja on PSKReporterit, DM4X-i, RBN-i või FT8 spottidega klastrit (märkeruudud vasakul).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Kogumine alles algas: suundumus on usaldusväärne poole tunni pärast.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Number = viimase 15 minuti jooksul kuuldud jaamapaarid; nool = võrdlus eelnenud 15 minutiga.
+nessuno spot nell'ultima ora	viimase tunni jooksul spotte pole
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} paari viimase 15 minuti jooksul, {1} eelnenud 15 minuti jooksul, {2} viimase tunni jooksul; kaugeim {3:N0} km
+; migliore {0} dB ({1})	; parim {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Es-i prognoositud tõenäosus: {0}%
+Affidabilità prevista per te in FT8: {0}%	Prognoositud töökindlus sinu jaoks FT8-s: {0}%
+Si sente anche se il modello la dava chiusa.	Kuuldub, kuigi mudel pidas bändi suletuks.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Värv = VOACAP-i prognoositud töökindlus sinu jaamale FT8-s (-21 dB) piirkonna parima punkti suunas praegusel tunnil; 6 m puhul on see Es-i tõenäosus.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Oranž ääris = bänd on avatud, kuigi mudel pidas seda suletuks. Tulbad = viimane tund 5-minutiliste sammudena.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Tühi lahter ei tähenda, et bänd on suletud: võib-olla pole kedagi eetris või kuulamas.
+Indirizzo mio {0}	Minu aadress {0}
+indirizzo non scritto	aadress kirjutamata
+già collegato con la casella Reverse Beacon Network	juba ühendatud märkeruuduga Reverse Beacon Network
+Lobi di YA-NEC	YA-NEC-i kiirguskeeled
+lobi di YA-NEC ({0})	YA-NEC-i kiirguskeeled ({0})
+Qualità della propagazione	Levi kvaliteet
+Dove arrivo io	Kuhu ma jõuan
+ore {0:00} UTC	kell {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: minu jaam, muudetav vasakul paneelil
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Mis läheb läbi 100 W ja isotroopse antenniga kuu mediaanpäeval: ei sõltu minu antennist
+calcolo in corso…	arvutamisel…
+strato Es, probabilità	Es-kiht, tõenäosus
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP ei arvuta 50 MHz: näidatakse tõenäosust, et Es-kiht bändi avab.
+Clic: mappa grande di questa banda	Klõps: selle bändi suur kaart
+6m: probabilità dello strato Es	6m: Es-kihi tõenäosus
+Qualità della propagazione, per banda	Levi kvaliteet, bändi kaupa
+SNR della banda	Bändi SNR
+Affidabilità della banda	Bändi töökindlus
+MUF che raggiungo, per zona	Minu MUF, piirkonniti
+MUF dello strato Es	Es-kihi MUF
+Es a 50 MHz: probabilità	Es 50 MHz-l: tõenäosus
+scarsa: solo FT8	nõrk: ainult FT8
+discreta: anche CW	rahuldav: ka CW
+buona: anche SSB	hea: ka SSB
+ottima: SSB forte	suurepärane: tugev SSB
+difficile (10-30%)	raske (10-30%)
+possibile (30-70%)	võimalik (30-70%)
+probabile (oltre 70%)	tõenäoline (üle 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Maastiku arvutamine… (esimesel korral laaditakse alla piirkonna Copernicuse kõrgused)
+quota {0:0} m	kõrgus {0:0} m
+(a mano; Copernicus {0:0} m)	(käsitsi; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profiil suunas {0:0}°, {1}
+orizzonte {0:0.0}°	horisont {0:0.0}°
+sul terreno vero	tegeliku maastiku kohal
+sul suolo piatto	tasase pinnase kohal
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	saabumisnurgad 24 tunni jooksul, siht: {0} (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Vajalikel nurkadel: {0:0.0} dBi maastiku kohal, {1:0.0} dBi tasasel pinnasel: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Vali sihtkoht ja suuna asimuut selle poole, et näha saabumisnurki.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Üle kolme hüppe (või pikal teel) Es-kihti ei arvestata.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-kiht, hüppeid {1}: foEs {2:0.0} MHz nõrgimas punktis, MUF {3:0.0} MHz; avanemise tõenäosus 10 m {4:0}%, 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Ei prognoosi hajulevi, virmalisi, TEP-i ega greyline'i paranemist; ei näe hetke torme ega päikeseloiteid. Ääris = tunni parim bänd.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es eraldi: tõenäosus foEs-i kuukaartidelt, praeguse ümber olevatel tundidel parandatud GIRO ionosondidega. Näitab, kas kiht sagedust kannab, mitte kui tugev on signaal.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	See ei ole YA-NEC-i fail (Tegelik maastik, „Ekspordi CSV“).
+Nella prima riga manca la frequenza.	Esimesel real puudub sagedus.
+Il diagramma nel file è incompleto.	Failis olev diagramm on puudulik.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz ei ole üheski bändis vahemikus 160–10 m.
+nessun lobo di YA-NEC importato	YA-NEC-i kiirguskeeli pole imporditud
+Indirizzi miei	Minu aadressid
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	käsud pärast ühendumist, eraldajaks ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Ühendus kasutab sinu kutsungit. Käskudesse võid kirjutada näiteks set/skimmer või set/ft8, olenevalt sõlme programmist.
+Indirizzo non valido: {0}	Vigane aadress: {0}
+Elenco IOTA	IOTA loend
+Elenco caricato: {0} gruppi	Loend laaditud: {0} rühma
+Nessun elenco caricato	Loendit pole laaditud
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Ametlik loend kuulub saidile iota-world.org ja on mõeldud isiklikuks mitteäriliseks kasutuseks: seepärast pole see programmiga kaasas. Laadi lehelt alla rühmade fail (groups.json) ja vali siin, kuhu sa selle salvestasid.
+Apri la pagina	Ava leht
+Scegli groups.json…	Vali groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC-is: Tegelik maastik, Arvuta, „Ekspordi CSV“. Üks fail bändi kohta; fikseeritud antenni puhul tasub teha fail iga huvipakkuva suuna jaoks. Faili asimuudil kasutatakse kiirguskeelt muutmata kujul; teistel asimuutidel, kui tegelik maastik on sees, arvutatakse maastik uuesti, lähtudes vaba ruumi kiirguskeelest.
+Polarizzazione dei file da importare	Imporditavate failide polarisatsioon
+Importa CSV…	Impordi CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC-ist eksporditud kiirguskeeled (Tegelik maastik, „Ekspordi CSV“)
+Terreno e lobi	Maastik ja kiirguskeeled
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Antenni asukoha kõrgus meetrites merepinnast: kirjuta see, kui Copernicus eksib (katus, kaljuserv). Tühi = Copernicuse kõrgus. Kehtib kõigi arvutuste kohta.
+Azimut (°)	Asimuut (°)
+Verso la destinazione	Sihtkoha suunas
+Quota del sito (m)	Asukoha kõrgus (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Lohista valikute laiendamiseks või kitsendamiseks; topeltklõps: vaikelaius
+Attività FT8	FT8 aktiivsus
+Mappe per banda	Kaardid bändi kaupa
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Minu antenn. Fail, VOACAP-i antennid, antennid bändi kaupa, pinnas, suund ja maastik valitakse vahekaardil Levi.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Bändidel on erinevad antennid: nende bändide antenni ja kõrgust muudetakse vahekaardil Levi, „Bandi kaupa…“.
+La mia stazione	Minu jaam
+Anima 24 ore	Animeeri 24 h
+Quadrati WWL (locatori)	WWL-ruudud (lokaatorid)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenheadi ruudustik: väljad ja sissesuumimisel ruudud
+Paesi DXCC	DXCC maad
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Iga DXCC maa prefiks failist cty.dat; sissesuumimisel ilmub ka nimi
+Call area	Kutsungipiirkonnad
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Kutsungipiirkonnad maades, kus number näitab piirkonda (W6, JA8, I8…): nähtavad kaarti sisse suumides
+Isole IOTA	IOTA saared
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Iga IOTA rühma tähis kaarti sisse suumides; alumisel real rühmad, mis võivad hiire all olevat punkti hõlmata
+Elenco IOTA…	IOTA loend…
+Mappa della previsione	Prognoosikaart
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Levi kvaliteet“: mis läheb üleval valitud bändil läbi 100 W ja isotroopse antenniga. „Kuhu ma jõuan“: kui kaugele minu jaam ulatub allpool antud antenni, kõrguse, võimsuse ja režiimiga. Kui bändi pole valitud, näidatakse 20 m; 6 m puhul Es-kihi tõenäosust.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Kaardi UTC-tund: prognoos kehtib ööpäeva iga tunni kohta. Muu tunni korral liigub greyline kaasa ja reaalajas andmed peidetakse.
+Ionosonde GIRO (foEs, foF2)	GIRO ionosondid (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO võrgu jaamad (lgdc.uml.edu), uuendatakse iga 15 minuti järel: foEs-i värvi kolmnurk, vihjes foF2 ja MUF(3000). Need parandavad prognoositud foEs-i ja annavad KC2G puudumisel efektiivse SSN-i.
+Spot: correzione e attività FT8	Spotid: parandus ja FT8 aktiivsus
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotte kaardil ei näidata: nende abil võrreldakse prognoosi sellega, kes sind ja keda sina viimase tunni jooksul kuulsid, ning loendatakse ümbruskonna FT8 aktiivsust.
+Attività FT8 delle stazioni vicine	Lähedaste jaamade FT8 aktiivsus
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Loendab FT8 spotte lähedaste jaamade ja ülejäänud maailma vahel, vahekaardil „FT8 aktiivsus“. Kaardile ei joonistata midagi. PSKReporteriga kasvab võrguliiklus, seda rohkem, mida suurem on raadius.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporteri spottide klaster mõlema otsa lokaatoritega. Klaster lubab kutsungi kohta ainult ühe ühenduse: kui ka YA-GT on avatud, jäta see välja.
+Cluster DX, a scelta:	DX-klaster valikul:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	58 YA-CONTESTi jaoks üle kontrollitud sõlme, DXMAPS ja kaks oma aadressi. Üks sõlm korraga: spotte kasutatakse paranduseks ja FT8 aktiivsuseks.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Lülitab valitud klastri automaatsed spotid sisse või välja selle programmi käskudega (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Minu aadressid…
+Automatico (eSSN KC2G o GIRO)	Automaatne (KC2G või GIRO eSSN)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Lähtenurgad tegelikust asukohast: YA-NEC-i maastikuarvutus (HFTA moodi) Copernicus GLO-30 profiilil jaama suunas, kõigile valmisantennidele ja YA-NEC-i kiirguskeeltele
+Terreno e lobi…	Maastik ja kiirguskeeled…
+Lobi di YA-NEC…	YA-NEC-i kiirguskeeled…
+Europa	Euroopa
+Africa	Aafrika
+Oceania	Okeaania
+Siberia	Siber
+Caraibi	Kariibid
+Legenda	Legend
+Verticale	Vertikaalne
+Orizzontale	Horisontaalne
+Togli	Eemalda
+Calcola	Arvuta
+Antenna	Antenn
+Ferma	Peata
+Adesso	Praegu
+Raggio	Raadius
+chiusa	suletud
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Maade kutsungipiirkonnad: milline piirkond millist regiooni katab, pärineb Tim Makinsi EI8IC saidilt; tekstid ja koordinaadid on YA-PROP-i omad
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA rühmad: Islands On The Air (IOTA) Ltd loend, mille kasutaja laadib alla isiklikuks kasutuseks; ei ole programmiga kaasas
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP kuulamine (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Klõps kaardil: sihtkoht, tee SP ja LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Klõpsa kaardil mõnel punktil (või kirjuta ülal lokaator või kutsung) prognoosi saamiseks selle punktini.
+Clicca un punto della mappa per scegliere la destinazione	Klõpsa kaardil mõnel punktil, et valida sihtkoht
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokaator on prognooside lähtepunkt ja asimuutse kaardi keskpunkt.
+Indici e destinazione (in alto a destra)	Indeksid ja sihtkoht (üleval paremal)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Sihtkoha lokaator või kutsung; võid ka klõpsata kaardil mõnel punktil
+Locatore o nominativo non trovato: {0}	Lokaatorit või kutsungit ei leitud: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Kui kaua dekodeeringud kaardile jäävad
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-levi: VOACAP-i prognoos, MUF, greyline ja virmalised kihilisel kaardil
+locatore o nominativo	lokaator või kutsung
+{0} spot dell'ultima ora per la correzione	{0} viimase tunni spotti paranduse jaoks

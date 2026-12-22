@@ -1,3 +1,4 @@
+using YaProp.Core.Prop;
 using System.Globalization;
 
 namespace YaProp.Core;
@@ -13,6 +14,8 @@ public sealed class HitArea
     public string Dest = "";
     public LatLon? Pos;
     public bool Approx;
+    /// <summary>Nelle linguette disegnate (IPageRenderer): che cosa fa il clic; null = niente.</summary>
+    public Action Click;
     public bool Contains(double x, double y) => x >= X && x <= X + W && y >= Y && y <= Y + H;
 }
 
@@ -150,11 +153,100 @@ public sealed class MapRenderer
         var cov = st.LayerCoverage ? st.Coverage : null;
         if (cov != null)
         {
-            var (snr, rel) = cov.At(p.Lat, p.Lon);
-            if (!double.IsNaN(snr) && !double.IsNaN(rel))
-                t += $"  ·  VOACAP {cov.Band}: " + (rel < 0.01 ? "—" : (snr >= 0 ? "+" : "") + snr.ToString("0", CultureInfo.InvariantCulture) + " dB, " + (rel * 100).ToString("0", CultureInfo.InvariantCulture) + "%");
+            var v = CoverageText(cov, p.Lat, p.Lon);
+            if (v != "") t += "  ·  " + v;
+        }
+        if (st.LayerIota && st.Iota.Groups.Count > 0)
+        {
+            var io = st.Iota.At(p);
+            if (io.Count > 0) t += "  ·  IOTA? " + string.Join(", ", io.Select(i => i.Ref + " " + i.Name));
         }
         return t;
+    }
+
+    /// <summary>Valore della mappa della previsione nel punto, per la riga del mouse.</summary>
+    static string CoverageText(PropCoverage cov, double lat, double lon)
+    {
+        var ci = CultureInfo.InvariantCulture;
+        var (v, rel) = cov.At(lat, lon);
+        if (double.IsNaN(v)) return "";
+        string Pc(double x) => (x * 100).ToString(x < 0.1 ? "0.#" : "0", ci) + "%";
+        double muf = cov.MufAt(lat, lon);
+        string mufText = double.IsNaN(muf) ? "" : ", MUF " + muf.ToString("0.0", ci) + " MHz";
+        switch (cov.Kind)
+        {
+            case CoverageKind.Snr: return $"VOACAP {cov.Band}: " + (rel < 0.01 ? "—" : (v >= 0 ? "+" : "") + v.ToString("0", ci) + " dB, " + Pc(rel)) + mufText;
+            case CoverageKind.Quality:
+            {
+                int q = -1; for (int i = 0; i < CoverageKind.QualityEdges.Length; i++) if (v >= CoverageKind.QualityEdges[i]) q = i;
+                return cov.Band + ": " + L.T(q < 0 ? "chiusa" : CoverageKind.QualityNames[q]) + mufText;
+            }
+            case CoverageKind.Reach:
+            {
+                int q = -1; for (int i = 0; i < CoverageKind.ReachEdges.Length; i++) if (v >= CoverageKind.ReachEdges[i]) q = i;
+                return cov.Band + ": " + (q < 0 ? L.T("non ci si arriva") : L.T(CoverageKind.ReachNames[q]) + ", " + Pc(v)) + mufText;
+            }
+            case CoverageKind.Rel: return $"VOACAP {cov.Band}: {Pc(v)}{mufText}";
+            case CoverageKind.Best: return L.T("Banda migliore") + ": " + (v >= 0 ? PropTable.BandNames[(int)v] + ", " + Pc(rel) : "—") + mufText;
+            case CoverageKind.Muf: return "MUF F " + v.ToString("0.0", ci) + " MHz";
+            case CoverageKind.FoEs: return "foEs " + v.ToString("0.0", ci) + " MHz";
+            case CoverageKind.EsMuf: return "MUF Es " + v.ToString("0.0", ci) + " MHz";
+            default: return $"Es 50 MHz: {Pc(v)}{mufText}";
+        }
+    }
+
+    /// <summary>Colori per banda, dal viola dei 160 m al rosso scuro dei 6 m: valgono per la banda migliore e per la MUF (banda più alta sotto la MUF).</summary>
+    public static readonly uint[] BandColors = { 0xFF5B3A8C, 0xFF3F5FBF, 0xFF2F8FD0, 0xFF1FA7A0, 0xFF3FA34D, 0xFF9BBF2A, 0xFFE6C229, 0xFFF08A24, 0xFFD9432F, 0xFFB01E6B, 0xFF6B0F1A };
+    static readonly double[] BandEdges = { 1.8, 3.5, 5.3, 7.0, 10.1, 14.0, 18.07, 21.0, 24.89, 28.0, 50.0 };
+    static readonly double[] FoEsEdges = { 0, 2, 3, 4, 5, 7, 9 };
+    static readonly uint[] FoEsColors = { 0xFFD5DCE6, 0xFF9EC5E8, 0xFF4FA3D1, 0xFF3FA34D, 0xFFE6C229, 0xFFF08A24, 0xFFD62839 };
+    static readonly double[] ProbEdges = { 0.01, 0.03, 0.1, 0.25, 0.5 };
+    static readonly uint[] ProbColors = { 0xFF9EC5E8, 0xFF3FA34D, 0xFFE6C229, 0xFFF08A24, 0xFFD62839 };
+    static readonly double[] RelEdges = { 0.1, 0.3, 0.5, 0.7, 0.9 };
+    static readonly uint[] RelColors = { 0xFFFFE9A0, 0xFFE3E08A, 0xFFB5D77A, 0xFF6FBF63, 0xFF2E8B4F };
+
+    static readonly uint[] QualityColors = { 0xFF7FB2E5, 0xFFF2D24B, 0xFF7CC36A, 0xFF1B8A3E };
+    static readonly uint[] ReachColors = { 0xFFF0A04B, 0xFFF2D24B, 0xFF2E9E4F };
+
+    static uint Step(double v, double[] edges, uint[] cols) { uint c = 0; for (int i = 0; i < edges.Length && v >= edges[i]; i++) c = cols[i]; return c; }
+
+    /// <summary>Colore della mappa della previsione (0 = niente) e quanto è pieno, da 0 a 1.</summary>
+    public static uint CoverageColor(PropCoverage c, double v, double rel, out double full)
+    {
+        full = 1;
+        if (double.IsNaN(v)) return 0;
+        switch (c.Kind)
+        {
+            case CoverageKind.Snr:
+                if (double.IsNaN(rel) || rel < 0.1 || v < c.ReqSnr - 3) return 0;
+                full = 0.25 + 0.75 * rel; return SnrColor(v);
+            case CoverageKind.Best:
+                if (v < 0) return 0;
+                full = Math.Min(1, 0.35 + 0.65 * rel); return BandColors[(int)v];
+            case CoverageKind.Quality: return Step(v, CoverageKind.QualityEdges, QualityColors);
+            case CoverageKind.Reach: return Step(v, CoverageKind.ReachEdges, ReachColors);
+            case CoverageKind.Rel: return Step(v, RelEdges, RelColors);
+            case CoverageKind.FoEs: return Step(v, FoEsEdges, FoEsColors);
+            case CoverageKind.EsProb: return Step(v, ProbEdges, ProbColors);
+            default: return Step(v, BandEdges, BandColors);   // MUF F e MUF Es
+        }
+    }
+
+    public static List<(uint col, string txt)> CoverageScale(PropCoverage c)
+    {
+        var ci = CultureInfo.InvariantCulture;
+        List<(uint, string)> Mk(double[] e, uint[] col, Func<double, string> f) => e.Select((x, i) => (col[i], f(x))).ToList();
+        switch (c.Kind)
+        {
+            case CoverageKind.Quality: return QualityColors.Select((k, i) => (k, L.T(CoverageKind.QualityNames[i]))).ToList();
+            case CoverageKind.Reach: return ReachColors.Select((k, i) => (k, L.T(CoverageKind.ReachNames[i]))).ToList();
+            case CoverageKind.Best: return PropTable.BandNames.Select((n, i) => (BandColors[i], n)).ToList();
+            case CoverageKind.Rel: return Mk(RelEdges, RelColors, x => "≥ " + (x * 100).ToString("0", ci) + "%");
+            case CoverageKind.FoEs: return Mk(FoEsEdges, FoEsColors, x => x == 0 ? "< 2" : "≥ " + x.ToString("0", ci));
+            case CoverageKind.EsProb: return Mk(ProbEdges, ProbColors, x => "≥ " + (x * 100).ToString("0", ci) + "%");
+            case CoverageKind.Muf: case CoverageKind.EsMuf: return Mk(BandEdges, BandColors, x => "≥ " + x.ToString("0.#", ci));
+            default: return new List<(uint, string)>();
+        }
     }
 
     static double Lum(uint c) => ((c >> 16) & 255) * 0.299 + ((c >> 8) & 255) * 0.587 + (c & 255) * 0.114;
@@ -174,6 +266,8 @@ public sealed class MapRenderer
         }
         EnsureGeometry();
         var f = st.Current;
+        var utc = st.MapUtc(f.Utc);   // con un'altra ora scelta la greyline è quella di quell'ora, e i livelli in diretta non si disegnano
+        bool live = !st.MapOtherHour;
         bool merc = Proj.Kind == ProjKind.Mercator;
         var offs = Proj.WorldCopies().ToList();
 
@@ -189,19 +283,21 @@ public sealed class MapRenderer
         foreach (var off in offs)
             foreach (var l in _land)
                 if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.FillPolygon(Proj.ToScreen(l.ring, off), th.MapLand);
+        // --- 2. raster: notte (greyline) e aurora
+        if (st.LayerGreyline || st.LayerAurora && st.Aurora.Valid || st.LayerCoverage && st.Coverage != null) DrawRaster(g, st, th, utc);
+
+        uint border = st.LayerCoverage && !th.Dark ? 0xFF6B7280 : th.MapBorder;   // più scuri sopra i colori
+        // --- 2b. confini e coste, sempre, sopra i colori della previsione
         foreach (var off in offs)
         {
             foreach (var l in _borders)
-                if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.DrawPolyline(Proj.ToScreen(l.line, off), th.MapBorder, 0.8);
+                if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.DrawPolyline(Proj.ToScreen(l.line, off), border, 1);
             foreach (var l in _coast)
                 if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.DrawPolyline(Proj.ToScreen(l.line, off), th.MapCoast, 0.9);
         }
 
-        // --- 2. raster: notte (greyline) e aurora
-        if (st.LayerGreyline || st.LayerAurora && st.Aurora.Valid || st.LayerCoverage && st.Coverage != null) DrawRaster(g, st, th, f.Utc);
-
         // --- 3. KC2G
-        if (st.LayerKc2g) DrawKc2g(g, st, th, offs);
+        if (st.LayerKc2g && live) DrawKc2g(g, st, th, offs);
 
         // --- 4. griglia Maidenhead
         if (st.LayerGrid) DrawGrid(g, th, offs);
@@ -209,11 +305,15 @@ public sealed class MapRenderer
         // --- 5. quadrati LoTW
         if (st.LayerLotw) DrawSquares(g, st, f, offs);
 
+        // --- 5b. ionosonde GIRO
+        if (st.LayerGiro && live) DrawGiro(g, st, offs);
+
         // --- 6. terminatore
-        if (st.LayerGreyline) DrawTerminator(g, th, f.Utc, offs);
+        if (st.LayerGreyline) DrawTerminator(g, th, utc, offs);
 
         // --- 7. percorsi delle decodifiche e traiettoria SP/LP della destinazione
         if (st.LayerPaths && st.LayerDecodes) foreach (var d in f.Decodes) DrawPath(g, st.Home, d.Pos, Theme.WithAlpha(ColDecode, 160), offs);
+        _destBox.Clear();
         if (st.ClickPaths && st.DestPos.HasValue) DrawSpLp(g, st, st.Home, st.DestPos.Value, st.DestName, offs);
 
         // --- 8. QLog
@@ -230,7 +330,14 @@ public sealed class MapRenderer
         var placed = new List<(double x, double y, double w, double h)>();
         var home = Proj.Screen(st.Home);
         placed.Add((home.X - 8, home.Y - 8, 16, 16));
+        placed.AddRange(_destBox);   // le etichette non coprono il riquadro della destinazione
         if (st.LayerDecodes) DrawDecodes(g, st, f, offs, placed);
+
+        // --- 9b. MUF per zona del mondo
+        if (st.LayerCoverage && st.Coverage?.Kind == CoverageKind.Muf) DrawMufZones(g, st.Coverage, offs, placed);
+
+        // --- 9c. etichette dei paesi, delle call area e dei gruppi IOTA, dove c'è posto
+        if (st.LayerDxcc || st.LayerAreas || st.LayerIota) DrawGeoLabels(g, st, th, offs, placed);
 
         // --- 10. stazione
         foreach (var off in offs)
@@ -289,7 +396,18 @@ public sealed class MapRenderer
                 Ln("  " + L.T("Migliore") + ": " + (best >= 0 ? Cell(best) + how : "—"), best >= 0 ? 0xFF1B7F3A : 0xFF6D6D6D, best >= 0);
                 int sel = Array.IndexOf(PropTable.BandNames, st.BandFilter);
                 if (sel >= 0 && sel != best) Ln("  " + Cell(sel));
+                if (t.EsHops > 0)
+                    Ln("  " + L.F("Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%", t.EsFo[hour], t.EsMuf[hour], t.EsProb[hour, 0] * 100, t.EsProb[hour, 1] * 100),
+                       t.EsProb[hour, 1] >= 0.25 ? 0xFFC0392B : 0xFF111827, t.EsProb[hour, 1] >= 0.25);
             }
+        }
+        if (st.ActivityOn && st.Activity.FirstAdd != default)
+        {
+            var act = st.Activity.Snapshot(DateTime.UtcNow);
+            var top = Enumerable.Range(0, ActivityStore.BandList.Length).Select(b => (b, n: Enumerable.Range(0, WorldZones.Names.Length).Sum(z => act[b, z].Now), o: Enumerable.Range(0, WorldZones.Names.Length).Sum(z => act[b, z].Before)))
+                                .Where(x => x.n > 0).OrderByDescending(x => x.n).Take(4).ToList();
+            if (top.Count > 0)
+                Ln(L.F("FT8 entro {0} km, 15 min: {1}", st.ActivityKm, string.Join(" · ", top.Select(x => ActivityStore.BandList[x.b] + " " + x.n + " " + new ActivityCell { Now = x.n, Before = x.o }.Trend))));
         }
         if (st.LayerDecodes && st.UdpEnabled)
         {
@@ -329,6 +447,52 @@ public sealed class MapRenderer
         }
     }
 
+    /// <summary>Pixel per grado di longitudine al centro della vista, per decidere quante etichette mostrare.</summary>
+    double PxPerDeg => Proj.Scale / 180;
+
+    void DrawGeoLabels(ICanvas g, AppState st, Theme th, List<double> offs, List<(double x, double y, double w, double h)> placed)
+    {
+        double ppd = PxPerDeg;
+        // testo con un filo di fondo: si legge sopra i colori senza coprire la mappa
+        bool Put(string t, LatLon p, double size, uint col, uint back, string tip, int tries = 1)
+        {
+            Proj.Forward(p.Lat, p.Lon, out var wx, out var wy);
+            bool any = false;
+            var sz = g.MeasureText(t, size, true);
+            foreach (var off in offs)
+            {
+                var q = Proj.ToScreen(wx + off, wy);
+                double w = sz.X + 4, h = sz.Y, x = q.X - w / 2, y = 0;
+                bool ok = false;
+                for (int k = 0; k < tries && !ok; k++)   // sul punto; se è occupato (l'isola è anche un paese o una call area) appena sotto o sopra
+                {
+                    y = q.Y - h / 2 + (k == 0 ? 0 : (k % 2 == 1 ? 1 : -1) * (k + 1) / 2 * (h + 3));
+                    ok = !(x < 0 || y < 0 || x + w > Proj.Width || y + h > Proj.Height) && !placed.Any(r => x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y);
+                }
+                if (!ok) continue;
+                placed.Add((x - 2, y - 1, w + 4, h + 2));
+                g.FillRoundRect(x, y, w, h, 3, back); g.DrawText(t, x + 2, y, size, col, true);
+                Hits.Add(new HitArea { X = x, Y = y, W = w, H = h, Text = tip });
+                any = true;
+            }
+            return any;
+        }
+        uint veil = th.Dark ? 0x88101826 : 0x99FFFFFF;
+        var areas = st.LayerAreas && ppd >= 3.5 ? CallAreas.All : new List<GeoLabel>();
+        var withAreas = new HashSet<string>(areas.Select(a => a.Entity));
+        if (st.LayerDxcc)
+            foreach (var e in st.Cty.Entities.Where(e => !e.WaeOnly).OrderByDescending(e => e.Weight))
+            {
+                // i paesi con le call area visibili: basta un'etichetta fra le altre, col nome quando c'è spazio
+                string t = ppd >= 9 ? e.Prefix + " " + e.Name : e.Prefix;
+                if (!Put(t, new LatLon(e.Lat, e.Lon), 10, th.Dark ? 0xFFE5E7EB : 0xFF1F2937, veil, e.Name + " (" + e.Prefix + ")") && t != e.Prefix)
+                    Put(e.Prefix, new LatLon(e.Lat, e.Lon), 10, th.Dark ? 0xFFE5E7EB : 0xFF1F2937, veil, e.Name + " (" + e.Prefix + ")");
+            }
+        foreach (var a in areas) Put(a.Text, a.Pos, 9, th.Dark ? 0xFF93C5FD : 0xFF1D4ED8, veil, a.Text + ": " + a.Name);
+        if (st.LayerIota && ppd >= 6)
+            foreach (var i in st.Iota.Groups) Put(i.Ref, i.Center, 9, th.Dark ? 0xFFFDBA74 : 0xFFB45309, veil, "IOTA " + i.Ref + ": " + i.Name, 5);
+    }
+
     // ------------------------------------------------------------------ raster (notte, aurora)
 
     void DrawRaster(ICanvas g, AppState st, Theme th, DateTime utc)
@@ -336,7 +500,7 @@ public sealed class MapRenderer
         const int step = 3;
         int w = Math.Max(1, (int)Math.Ceiling(Proj.Width / step)), h = Math.Max(1, (int)Math.Ceiling(Proj.Height / step));
         var key = string.Join("|", Proj.Kind, Proj.Home.Lat, Proj.Home.Lon, Proj.ViewCx.ToString("R", CultureInfo.InvariantCulture), Proj.ViewCy.ToString("R", CultureInfo.InvariantCulture),
-            Proj.Scale.ToString("R", CultureInfo.InvariantCulture), w, h, st.LayerGreyline, st.LayerAurora, st.Aurora.Version, st.AuroraAlpha, utc.ToString("yyyyMMddHHmm"), th.Key,
+            Proj.Scale.ToString("R", CultureInfo.InvariantCulture), w, h, st.LayerGreyline, st.LayerAurora, st.MapOtherHour, st.Aurora.Version, st.AuroraAlpha, utc.ToString("yyyyMMddHHmm"), th.Key,
             st.LayerCoverage, st.Coverage?.Version ?? 0, st.CoverageAlpha);
         if (key != _rasterKey || _raster == null)
         {
@@ -355,14 +519,9 @@ public sealed class MapRenderer
                     double a = 0; uint col = night; double r = 0, gg = 0, b = 0;
                     if (cov != null)
                     {
-                        // copertura VOACAP: colore dell'SNR previsto (scala della legenda) dove si arriva al SNR richiesto
-                        var (snr, rel) = cov.At(lat, lon);
-                        if (!double.IsNaN(snr) && !double.IsNaN(rel) && rel >= 0.1 && snr >= cov.ReqSnr - 3)
-                        {
-                            uint cc = SnrColor(snr);
-                            r = (cc >> 16) & 255; gg = (cc >> 8) & 255; b = cc & 255;
-                            a = cMax * Math.Min(1.0, 0.25 + 0.75 * rel);
-                        }
+                        var (v, rel) = cov.At(lat, lon);
+                        uint cc = CoverageColor(cov, v, rel, out var full);
+                        if (cc != 0) { r = (cc >> 16) & 255; gg = (cc >> 8) & 255; b = cc & 255; a = cMax * full; }
                     }
                     if (st.LayerGreyline)
                     {
@@ -377,7 +536,7 @@ public sealed class MapRenderer
                             a = ta;
                         }
                     }
-                    if (st.LayerAurora && st.Aurora.Valid)
+                    if (st.LayerAurora && st.Aurora.Valid && !st.MapOtherHour)
                     {
                         double v = st.Aurora.At(lat, lon);
                         if (v >= 3)
@@ -513,6 +672,91 @@ public sealed class MapRenderer
         }
     }
 
+    // ------------------------------------------------------------------ ionosonde GIRO
+
+    Dictionary<string, (double foF2, double foEs)> _ccir = new Dictionary<string, (double, double)>(); string _ccirKey = "";
+
+    /// <summary>
+    /// Etichette della MUF: per ogni zona del mondo la MUF mediana del percorso dalla mia stazione (la più alta fra i punti campione della
+    /// zona) e la banda più alta che ci sta sotto. Nel suggerimento anche il campo dei valori e la frequenza ottima di lavoro (FOT, 85 %).
+    /// </summary>
+    void DrawMufZones(ICanvas g, PropCoverage cov, List<double> offs, List<(double x, double y, double w, double h)> placed)
+    {
+        var ci = CultureInfo.InvariantCulture;
+        for (int z = 0; z < WorldZones.Names.Length; z++)
+        {
+            var vals = WorldZones.Points[z].Select(p => (p, v: cov.MufAt(p.Lat, p.Lon))).Where(t => !double.IsNaN(t.v)).OrderByDescending(t => t.v).ToList();
+            if (vals.Count == 0) continue;
+            double muf = vals[0].v;
+            int b = -1; for (int i = 0; i < PropTable.BandMHz.Length; i++) if (PropTable.BandMHz[i] <= muf) b = i;
+            string name = L.T(WorldZones.Short[z]), txt = muf.ToString("0.0", ci) + " MHz" + (b >= 0 ? " · " + PropTable.BandNames[b] : "");
+            var s1 = g.MeasureText(name, 9, true); var s2 = g.MeasureText(txt, 11, true);
+            double bw = Math.Max(s1.X, s2.X) + 14, bh = s1.Y + s2.Y + 5;
+            foreach (var off in offs)
+            {
+                Proj.Forward(vals[0].p.Lat, vals[0].p.Lon, out var x, out var y);
+                var q = Proj.ToScreen(x + off, y);
+                if (q.X < 0 || q.X > Proj.Width || q.Y < 0 || q.Y > Proj.Height) continue;
+                // se il posto è occupato si prova poco sopra e poco sotto
+                foreach (double dy in new[] { 0, -bh - 3, bh + 3, -2 * bh - 6, 2 * bh + 6 })
+                {
+                    double bx = Math.Max(2, Math.Min(Proj.Width - bw - 2, q.X - bw / 2)), by = q.Y - bh / 2 + dy;
+                    if (placed.Any(r => bx < r.x + r.w && bx + bw > r.x && by < r.y + r.h && by + bh > r.y)) continue;
+                    placed.Add((bx, by, bw, bh));
+                    g.FillRoundRect(bx, by, bw, bh, 4, 0xEEFFFFFF); g.StrokeRoundRect(bx, by, bw, bh, 4, 0xFF374151, 1);
+                    g.FillRect(bx + 1, by + 4, 3, bh - 8, Step(muf, BandEdges, BandColors));
+                    g.DrawText(name, bx + 8, by + 2, 9, 0xFF6B7280, true); g.DrawText(txt, bx + 8, by + 2 + s1.Y, 11, 0xFF111827, true);
+                    Hits.Add(new HitArea { X = bx, Y = by, W = bw, H = bh, Text = L.T(WorldZones.Names[z]) + "\n" + L.F("MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto", cov.Hour, vals[vals.Count - 1].v, muf) + "\n" + L.F("Frequenza ottima di lavoro (85%): {0:0.0} MHz", muf * 0.85) });
+                    break;
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Ionosonde GIRO: triangolo col colore della foEs (grigio se la traccia Es non c'è o il dato è vecchio) e il suo valore; nel suggerimento
+    /// anche foF2, MUF(3000) e il confronto con le mappe mensili CCIR.
+    /// </summary>
+    void DrawGiro(ICanvas g, AppState st, List<double> offs)
+    {
+        var now = DateTime.UtcNow; var ci = CultureInfo.InvariantCulture;
+        double ssn = st.CurrentSsn(st.Prop, out _);
+        string key = now.ToString("yyyyMMddHH") + "|" + ssn.ToString("0", ci);
+        if (key != _ccirKey)
+        {
+            var m = new EsModel(now.Month, ssn, now.Hour + 0.5);
+            _ccir = st.GiroNet.Stations.ToDictionary(x => x.Code, x => (m.FoF2(x.Pos), m.Median(x.Pos).Fo)); _ccirKey = key;
+        }
+        string F(double v) => double.IsNaN(v) ? "—" : v.ToString("0.0", ci);
+        foreach (var s in st.GiroNet.Stations)
+        {
+            var r = s.Last;
+            if (r == null || (now - r.Utc).TotalHours > 6) continue;
+            bool fresh = s.Fresh, es = fresh && r.FoEs > 0;
+            uint col = es ? Step(r.FoEs, FoEsEdges, FoEsColors) : 0xFFB8BEC8;
+            foreach (var off in offs)
+            {
+                Proj.Forward(s.Pos.Lat, s.Pos.Lon, out var x, out var y);
+                var p = Proj.ToScreen(x + off, y);
+                if (p.X < -10 || p.X > Proj.Width + 10 || p.Y < -10 || p.Y > Proj.Height + 10) continue;
+                var tri = new[] { new P2(p.X, p.Y - 7), new P2(p.X + 7, p.Y + 5), new P2(p.X - 7, p.Y + 5) };
+                g.FillPolygon(tri, col); g.StrokePolygon(tri, 0xFF374151, 1);
+                if (es)
+                {
+                    var txt = F(r.FoEs); var sz = g.MeasureText(txt, 9, true);
+                    g.FillRoundRect(p.X - sz.X / 2 - 2, p.Y + 6, sz.X + 4, sz.Y + 1, 2, 0xD9FFFFFF);
+                    g.DrawText(txt, p.X - sz.X / 2, p.Y + 6, 9, 0xFF111827, true);
+                }
+                var c = _ccir[s.Code];
+                string tip = L.F("Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz",
+                                 s.Name, s.Code, r.Utc, F(r.FoEs), F(c.foEs), F(r.FoF2), F(c.foF2), F(r.Muf));
+                if (!double.IsNaN(r.HEs)) tip += ", h'Es " + r.HEs.ToString("0", ci) + " km";
+                if (!fresh) tip += " · " + L.T("dato vecchio, non usato");
+                Hits.Add(new HitArea { X = p.X - 8, Y = p.Y - 8, W = 16, H = 24, Text = tip });
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ griglia
 
     void DrawGrid(ICanvas g, Theme th, List<double> offs)
@@ -638,6 +882,7 @@ public sealed class MapRenderer
             var s0 = g.MeasureText(t0, 11, true); var s1 = g.MeasureText(t1, 10, true); var s2 = g.MeasureText(t2, 10, true);
             double w = Math.Max(s0.X, Math.Max(s1.X, s2.X)) + 10, h = s0.Y + s1.Y + s2.Y + 7;
             double bx = Math.Max(2, Math.Min(p.X + 11, Proj.Width - w - 2)), by = p.Y + 11 + h > Proj.Height - 2 ? p.Y - 11 - h : p.Y + 11;
+            _destBox.Add((bx, by, w, h)); _destBox.Add((p.X - 8, p.Y - 8, 16, 16));
             g.FillRoundRect(bx, by, w, h, 4, 0xEEFFFFFF);
             g.StrokeRoundRect(bx, by, w, h, 4, 0xFF9CA3AF, 1);
             g.DrawText(t0, bx + 5, by + 2, 11, 0xFF111827, true);
@@ -645,6 +890,8 @@ public sealed class MapRenderer
             g.DrawText(t2, bx + 5, by + 4 + s0.Y + s1.Y, 10, ColLP, true);
         }
     }
+
+    readonly List<(double x, double y, double w, double h)> _destBox = new List<(double x, double y, double w, double h)>();
 
     void DrawQLog(ICanvas g, Frame f, List<double> offs)
     {
@@ -780,39 +1027,63 @@ public sealed class MapRenderer
     public static uint SnrColor(double snr) =>
         snr >= 0 ? 0xFFD62839 : snr >= -6 ? 0xFFF08A3C : snr >= -12 ? 0xFFE8D24A : snr >= -17 ? 0xFF5BC07A : snr >= -21 ? 0xFF27A08A : 0xFF3B82C4;
 
+    static string EsFrom(PropCoverage c) => " · " + (c.EsStations > 0 ? L.F("mediana del mese corretta con {0} ionosonde", c.EsStations) : L.T("mediana del mese, senza ionosonde"));
+
     void DrawLegend(ICanvas g, AppState st, Theme th, double width, double height)
     {
-        bool colors = st.LayerCoverage || st.LayerDecodes;   // la scala dell'SNR serve solo con la copertura o le decodifiche
-        if (!colors && !st.LayerLotw) return;
+        var cv = st.LayerCoverage ? st.Coverage : null;
+        // la scala dell'SNR serve con la copertura in SNR o con le decodifiche; le altre grandezze hanno la loro
+        bool snrMap = st.LayerCoverage && (cv == null || cv.Kind == CoverageKind.Snr);
+        bool colors = snrMap || st.LayerDecodes;
+        var scale = cv == null ? new List<(uint col, string txt)>() : CoverageScale(cv);
+        if (!st.LayerCoverage && !st.LayerDecodes && !st.LayerLotw) return;
         var items = new List<(uint col, string txt)>
         {
             (0xFFD62839, "≥ 0"), (0xFFF08A3C, "-1…-6"), (0xFFE8D24A, "-7…-12"), (0xFF5BC07A, "-13…-17"), (0xFF27A08A, "-18…-21"), (0xFF3B82C4, "< -21"),
         };
-        var cv = st.LayerCoverage ? st.Coverage : null;
-        string covText = "", covCorr = "";
+        string covText = "", covCorr = "", scaleTitle = "";
         if (st.LayerCoverage)
         {
-            covText = cv == null ? L.T("Copertura VOACAP: calcolo in corso…")
-                : L.F("Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB", cv.Band, cv.Hour, cv.Mode, cv.PowerW, cv.Ssn,
-                      (cv.ReqSnr >= 0 ? "+" : "") + cv.ReqSnr.ToString("0", CultureInfo.InvariantCulture))
-                  + (st.CoverageBusy ? " · " + L.T("aggiornamento…") : "");
+            if (cv == null) covText = L.T("Copertura VOACAP: calcolo in corso…");
+            else
+            {
+                string cond = cv.Mode + " " + cv.PowerW.ToString("0.#", CultureInfo.InvariantCulture) + " W, SSN " + cv.Ssn.ToString("0", CultureInfo.InvariantCulture);
+                string req = (cv.ReqSnr >= 0 ? "+" : "") + cv.ReqSnr.ToString("0", CultureInfo.InvariantCulture);
+                switch (cv.Kind)
+                {
+                    case CoverageKind.Snr: covText = L.F("Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB", cv.Band, cv.Hour, cond, req); break;
+                    case CoverageKind.Quality: scaleTitle = L.F("Qualità della propagazione in {0}", cv.Band); covText = L.F("{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese", cv.Hour, cv.Ssn); break;
+                    case CoverageKind.Reach:
+                        scaleTitle = cv.Reverse ? L.F("Da dove mi arrivano in {0}", cv.Band) : L.F("Dove arrivo in {0}", cv.Band);
+                        covText = L.F("{0:00} UTC, SSN {1:0}: {2}, {3:0.#} W, {4} ({5} dB)", cv.Hour, cv.Ssn, cv.Ant, cv.PowerW, cv.Mode, req); break;
+                    case CoverageKind.Rel: scaleTitle = L.T("Affidabilità"); covText = L.F("VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB", cv.Band, cv.Hour, cond, req); break;
+                    case CoverageKind.Best: scaleTitle = L.T("Banda migliore"); covText = L.F("VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta", cv.Hour, cond); break;
+                    case CoverageKind.Muf: scaleTitle = "MUF (MHz)"; covText = L.F("VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)", cv.Hour, cv.Ssn); break;
+                    case CoverageKind.FoEs: scaleTitle = "foEs (MHz)"; covText = L.F("{0:00} UTC: foEs del luogo", cv.Hour) + EsFrom(cv); break;
+                    case CoverageKind.EsMuf: scaleTitle = "MUF Es (MHz)"; covText = L.F("{0:00} UTC: MUF Es del percorso, fino a 3 salti", cv.Hour) + EsFrom(cv); break;
+                    default: scaleTitle = "Es 50 MHz"; covText = L.F("{0:00} UTC: probabilità che lo strato Es apra i 50 MHz", cv.Hour) + EsFrom(cv); break;
+                }
+                if (st.CoverageBusy) covText += " · " + L.T("aggiornamento…");
+            }
             if (cv != null && Math.Abs(cv.Corr) >= 0.5) covCorr = L.F(" · corretto di {0} dB con gli spot dell'ultima ora", (cv.Corr >= 0 ? "+" : "") + cv.Corr.ToString("0", CultureInfo.InvariantCulture)).Trim(' ', '·');
+            if (st.MapOtherHour) covCorr = (covCorr == "" ? "" : covCorr + " · ") + L.T("altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti");
         }
         // righe: titolo e scala dell'SNR, nuvolette, quadrati, copertura (con la correzione)
-        double boxH = 6 + (colors ? 32 : 0) + (st.LayerDecodes ? 16 : 0) + (st.LayerLotw ? 16 : 0) + (covText != "" ? 16 : 0) + (covCorr != "" ? 14 : 0);
+        double boxH = 6 + (scale.Count > 0 ? 32 : 0) + (colors ? 32 : 0) + (st.LayerDecodes ? 16 : 0) + (st.LayerLotw ? 16 : 0) + (covText != "" ? 16 : 0) + (covCorr != "" ? 14 : 0);
         double boxW = 8;
         if (colors) foreach (var it in items) boxW += 14 + g.MeasureText(it.txt, 10, false).X + 8;
-        boxW = Math.Max(boxW, 330);
+        double sw = 8; foreach (var it in scale) sw += 14 + g.MeasureText(it.txt, 10, false).X + 8;
+        boxW = Math.Max(Math.Max(boxW, sw), 330);
         if (covText != "") boxW = Math.Max(boxW, Math.Max(g.MeasureText(covText, 10, false).X, g.MeasureText(covCorr, 10, false).X) + 14);
         double x = 10, y = height - 10 - boxH, ly = y + 3;
         g.FillRoundRect(x, y, boxW, boxH, 5, 0xE6FFFFFF);
         g.StrokeRoundRect(x, y, boxW, boxH, 5, 0xFFC3CBD5, 1);
         double cx = x + 6;
-        if (colors)
+        void Scale(string title, List<(uint col, string txt)> list)
         {
-            g.DrawText("SNR (dB, 2500 Hz)", cx, ly - 1, 10, 0xFF374151, true);
+            g.DrawText(title, cx, ly - 1, 10, 0xFF374151, true);
             ly += 16;
-            foreach (var it in items)
+            foreach (var it in list)
             {
                 g.FillRoundRect(cx, ly + 1, 11, 11, 2, it.col);
                 g.DrawText(it.txt, cx + 14, ly, 10, 0xFF111827, false);
@@ -820,6 +1091,8 @@ public sealed class MapRenderer
             }
             ly += 16; cx = x + 6;
         }
+        if (scale.Count > 0) Scale(scaleTitle, scale);
+        if (colors) Scale("SNR (dB, 2500 Hz)", items);
         if (st.LayerDecodes)
         {
             g.FillEllipse(cx + 7, ly + 6, 7, 5, 0xFFFFFFFF); g.StrokeEllipse(cx + 7, ly + 6, 7, 5, ColDecode, 1.6);

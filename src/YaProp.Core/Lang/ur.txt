@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	میری ڈی کوڈ (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP سے موصول WSJT-X/JTDX/MSHV ڈی کوڈ: بیضوی بادل
 Nominativo nei fumetti	غباروں میں کال سائن
 Percorsi (cerchio massimo)	راستے (عظیم دائرہ)
-Griglia Maidenhead	Maidenhead گرڈ
 Greyline (giorno/notte)	گرے لائن (دن/رات)
 Propagazione KC2G	KC2G پھیلاؤ
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) یا foF2 کے خطوط اور آئنوسونڈ کی قدریں
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net پورٹ 7000 (CW/RTTY) اور 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnet کلسٹر)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500، کلسٹر شکل میں PSKReporter اسپاٹ
-DXMAPS (2° cluster)	DXMAPS (دوسرا کلسٹر)
 Rete skimmer	اسکمر نیٹ ورک
-Invia set/skimmer (o set/noskimmer) al secondo cluster	دوسرے کلسٹر کو set/skimmer (یا set/noskimmer) بھیجتا ہے
 Decodifiche UDP (WSJT-X/MSHV)	UDP ڈی کوڈ (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP پورٹ اور آگے بھیجنا ترتیبات میں
 Tema	تھیم
@@ -186,7 +183,6 @@ tutte 80-10 m	تمام 80-10 m
 non ancora controllato	ابھی جانچا نہیں
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT بہاؤ (mqtt.pskreporter.info) اور HTTP انٹرفیس
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X کلسٹر (dm4x.ddns.net:8500): کلسٹر شکل میں PSKReporter اسپاٹ
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: اسکمر نیٹ ورک والا دوسرا کلسٹر (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 پھیلاؤ کے نقشے (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: قطبی روشنی کے بیضوی دائرے کا OVATION Prime ماڈل
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): تصدیقات کی ADIF رپورٹ
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: کال سائن سے لوکیٹر تلاش (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC سابقے اور ممالک
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: ساحلی خطوط اور سرحدیں (عوامی ملکیت)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF اور LoTW Grid Map v2 سے لیا گیا کوڈ (IC8TEM)
 : file non trovato	: فائل نہیں ملی
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	ونڈوز کے اس ورژن کے لیے Microsoft Access ڈرائیور (Access Database Engine) موجود نہیں
 i database Access si leggono solo su Windows	Access ڈیٹا بیس صرف ونڈوز میں پڑھے جا سکتے ہیں
@@ -331,7 +326,6 @@ Spot 60 min	اسپاٹس 60 منٹ
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: آخری گھنٹے میں {1} اسپاٹس ({2} WSJT SNR کے ساتھ)، {3} ان راستوں پر جنہیں ماڈل بند سمجھتا تھا (اعتبار 10% سے کم)۔ سنا گیا منفی پیش گوئی: {4} dB؛ موجودہ گھنٹے پر لاگو درستگی: {5} dB۔
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP انجن (DVOACAP کا C# ورژن، VE3NEA): موجودہ مہینے کا ماہانہ وسطانیہ، دکھائے گئے SSN کے ساتھ۔ رنگ = اعتبار، عدد = وسطانی SNR۔
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	یہ Es، بکھراؤ، اورورا، TEP یا گرے لائن بہتری کی پیش گوئی نہیں کرتا؛ موجودہ طوفان اور شعلے نہیں دیکھتا۔ فریم = گھنٹے کا بہترین بینڈ۔
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	آخری گھنٹے کے اسپاٹس (کون مجھے سنتا ہے، میں کسے سنتا ہوں) ابھی کے قریب گھنٹوں کو درست کرتے ہیں: نیلا/سرخ نقطہ = اوپر/نیچے درستگی۔ "!" = بند سمجھے گئے راستوں پر اسپاٹس۔
 file d'antenna troppo corto	اینٹینا فائل بہت چھوٹی ہے
 tabella d'antenna incompleta	اینٹینا جدول نامکمل ہے
@@ -343,7 +337,6 @@ Via corta (SP)	چھوٹا راستہ (SP)
 Via lunga (LP)	لمبا راستہ (LP)
 SNR richiesto (dB)	مطلوبہ SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz میں SNR، جیسے WSJT-X میں: FT8 -21، FT4 -17، CW -15، SSB +3
-Automatico (eSSN KC2G)	خودکار (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	دستی SSN (اس وقت بھی استعمال ہوتا ہے جب آن لائن اشاریے دستیاب نہ ہوں)
 Correggi con gli spot	اسپاٹس سے درست کریں
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	پیش گوئی کا آخری گھنٹے کے اسپاٹس سے موازنہ کرتا ہے اور ابھی کے قریب گھنٹوں کو درست کرتا ہے
@@ -403,13 +396,11 @@ file VOACAP	VOACAP فائل
 {0} a terra	{0} زمین پر
 {0} a {1:0} m	{0}، {1:0} میٹر پر
 sul terreno vero (HFTA, Copernicus GLO-30)	حقیقی زمینی سطح پر (HFTA، Copernicus GLO-30)
-le verticali	عمودی اینٹینے
 su {0}	{0} پر
 Primo lobo della mia antenna verso la stazione: {0}	اسٹیشن کی طرف میرے اینٹینا کا پہلا لوب: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	زمین سے اونچائی: مرکز کی (ڈائی پول، Yagi، Moxon، لوپ)، چوٹی کی (الٹا V) یا بنیاد کی (عمودی، 0 = ریڈیلز کے ساتھ زمین پر)
 Per banda…	ہر بینڈ کے لیے…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	سمتی اینٹینوں کے لیے: بند ہونے پر ساتھ لکھی مقررہ سمت لاگو ہوتی ہے
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	حقیقی مقام سے اڑان کے زاویے: اسٹیشن کی طرف Copernicus GLO-30 پروفائل پر YA-NEC کا زمینی حساب (HFTA کی طرح)، افقی اینٹینوں کے لیے
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} (اس اسٹیشن کی طرف میرا اینٹینا، قسم 14) کو itshfbc/antennas/user میں کاپی کریں۔
 nessun file scelto	کوئی فائل منتخب نہیں
 antenne per banda	ہر بینڈ کے اینٹینے
@@ -432,7 +423,6 @@ Suolo medio	درمیانی زمین
 Suolo scarso	کمزور زمین
 ultimo dato {0}	آخری ڈیٹا {0}
 Copertura VOACAP: calcolo in corso…	VOACAP کوریج: حساب ہو رہا ہے…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP کوریج {0}، {1:00} UTC، {2} {3:0} W، SSN {4:0}: متوقع SNR جہاں {5} dB تک پہنچا جائے
 antenna di VOACAP	VOACAP اینٹینا
 antenna di VOACAP non scelta	VOACAP اینٹینا منتخب نہیں
 Previsti aperti	متوقع کھلے
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	جانچ ناکام: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub جواب نہیں دے رہا ({0}): دوبارہ کوشش {1} پر
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter، RBN اور کلسٹرز سے رابطے فوراً دوبارہ کھولتا ہے (یہ خود بھی ہر 5 سیکنڈ بعد کوشش کرتے ہیں)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP کوریج (اوپر والا بینڈ، موجودہ گھنٹہ)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP کا میرے اسٹیشن سے پوری دنیا (یا میری طرف، اگر پروپیگیشن ٹیب میں میں وصول کر رہا ہوں) کے لیے متوقع SNR، پروپیگیشن ٹیب کی ترتیبات کے ساتھ: موڈ، طاقت، اینٹینا، شور۔ رنگ بلبلوں جیسے؛ جہاں مطلوبہ SNR نہ پہنچے وہاں رنگ نہیں۔ بینڈ: اوپر منتخب (سب ہوں تو 20 m)۔
 Antenne di VOACAP…	VOACAP اینٹینے…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP کے ساتھ آنے والے اینٹینے (itshfbc/antennas کے default اور samples فولڈر): CCIR پردے، رومبک، لاگ پیریاڈک، عمودی، ڈائی پول، Yagi… voacapl کے طریقوں سے 2 سے 30 تک ہر MHz کے لیے حساب شدہ
 scegli l'antenna di VOACAP	VOACAP اینٹینا منتخب کریں
 Antenna di VOACAP	VOACAP اینٹینا
 Riconnetti	دوبارہ جوڑیں
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	یہ IOTA گروپوں کی فہرست نہیں ہے: iota-world.org کی groups.json فائل درکار ہے۔
+non ci si arriva	وہاں نہیں پہنچتا
+Banda migliore	بہترین بینڈ
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz، MUF {1:0.0} MHz، امکان 10 m {2:0}%، 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	{0} km کے اندر FT8، 15 منٹ: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	راستے کا وسطانی MUF، {0:00} UTC: مقام کے لحاظ سے {1:0.0} سے {2:0.0} MHz
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	بہترین عملی فریکوئنسی (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO آئنوسونڈ {0} ({1})، {2:HH:mm} UTC: foEs {3} MHz (ماہانہ وسطانیہ {4})، foF2 {5} MHz (ماہانہ وسطانیہ {6})، MUF(3000) {7} MHz
+dato vecchio, non usato	پرانا ڈیٹا، استعمال نہیں ہوا
+mediana del mese corretta con {0} ionosonde	{0} آئنوسونڈ سے درست کیا گیا ماہانہ وسطانیہ
+mediana del mese, senza ionosonde	ماہانہ وسطانیہ، آئنوسونڈ کے بغیر
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP کوریج {0}، {1:00} UTC، {2}: جہاں {3} dB ملے وہاں متوقع SNR
+Qualità della propagazione in {0}	{0} پر پھیلاؤ کا معیار
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC، SSN {1:0}: مہینے کے وسطانی دن 100 W اور ہمہ سمتی اینٹینا سے کہاں تک پہنچتا ہے
+Da dove mi arrivano in {0}	{0} پر مجھ تک کہاں سے پہنچتے ہیں
+Dove arrivo in {0}	{0} پر میں کہاں پہنچتا ہوں
+Affidabilità	اعتبار
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}، {1:00} UTC، {2}: مہینے کے کتنے دن {3} dB ملتا ہے
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP، {0:00} UTC، {1}: سب سے زیادہ اعتبار والا بینڈ
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP، {0:00} UTC، SSN {1:0}: راستے کا وسطانی MUF (تقریباً ہمیشہ F تہ)
+{0:00} UTC: foEs del luogo	{0:00} UTC: مقام کا foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: راستے کا Es MUF، 3 ہاپ تک
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: Es تہ سے 50 MHz کھلنے کا امکان
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	دوسرا وقت: براہ راست ڈیٹا (KC2G، آئنوسونڈ، قطبی روشنی) چھپا ہوا ہے
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: اسکمر نیٹ ورک والا کلسٹر (dxmaps.com:7300)، قابلِ انتخاب کلسٹروں میں سے ایک
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	قابلِ انتخاب 58 DX کلسٹروں کی فہرست، YA-CONTEST (IC8TEM) سے: dxcluster.info، Reverse Beacon Network، DXLab Wiki اور NG3K سے تیار کردہ
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	آئنوسونڈ ڈیٹا: Global Ionospheric Radio Observatory (GIRO)، Lowell GIRO Data Center، لائسنس CC BY-NC-SA 4.0 (صرف غیر تجارتی استعمال)۔ Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): صرف آئنوسونڈ سے دن کے مؤثر شمسی دھبوں کی تعداد نکالنے کا خیال، کوئی کوڈ نقل نہیں کیا گیا
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	شمسی اشاریے: prop.kc2g.com کا eSSN یا، نہ ہو تو، GIRO آئنوسونڈ سے اخذ کردہ؛ متوقع SSN اور سیاروی Kp، NOAA SWPC سے
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	کوڈ YA-GT، YA-NEC (حقیقی زمین)، E-LAYER ANALYZER (GIRO آئنوسونڈ)، LIVETROPOVHF اور LoTW Grid Map v2 سے لیا گیا، سب IC8TEM کے
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (بذریعہ KC2G): {1} میں سے {0} آئنوسونڈ تازہ
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {1} میں سے {0} آئنوسونڈ تازہ
+Nord Africa e Medio Oriente	شمالی افریقہ اور مشرق وسطیٰ
+Asia centrale e Siberia	وسطی ایشیا اور سائبیریا
+Asia del sud	جنوبی ایشیا
+Estremo Oriente	مشرق بعید
+Sud-est asiatico	جنوب مشرقی ایشیا
+Nord America est	مشرقی شمالی امریکہ
+Nord America ovest	مغربی شمالی امریکہ
+Centro America e Caraibi	وسطی امریکہ اور کیریبین
+Sud America	جنوبی امریکہ
+S Asia	ج ایشیا
+SE Asia	ج م ایشیا
+NA est	ش ا مشرق
+NA ovest	ش ا مغرب
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	آپ سے {0} km کے اندر کے اسٹیشنوں اور باقی دنیا کے درمیان FT8، {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	ابھی کوئی اسپاٹ نہیں: PSKReporter، DM4X، RBN یا FT8 اسپاٹس والا کلسٹر درکار ہے (بائیں طرف کے چیک باکس)۔
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	جمع آوری ابھی شروع ہوئی ہے: رجحان آدھے گھنٹے بعد قابلِ اعتبار ہوگا۔
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	عدد = آخری 15 منٹ میں سنے گئے اسٹیشنوں کے جوڑے؛ تیر = اس سے پہلے کے 15 منٹ سے موازنہ۔
+nessuno spot nell'ultima ora	آخری گھنٹے میں کوئی اسپاٹ نہیں
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	آخری 15 منٹ میں {0} جوڑے، اس سے پہلے کے 15 میں {1}، آخری گھنٹے میں {2}؛ سب سے دور {3:N0} km
+; migliore {0} dB ({1})	؛ بہترین {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Es کا متوقع امکان: {0}%
+Affidabilità prevista per te in FT8: {0}%	FT8 میں آپ کے لیے متوقع اعتبار: {0}%
+Si sente anche se il modello la dava chiusa.	سنائی دیتا ہے حالانکہ ماڈل اسے بند سمجھتا تھا۔
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	رنگ = موجودہ گھنٹے میں FT8 (-21 dB) پر آپ کے اسٹیشن سے علاقے کے بہترین مقام تک VOACAP کا متوقع اعتبار؛ 6 m کے لیے یہ Es کا امکان ہے۔
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	نارنجی کنارہ = بینڈ کھلا ہے حالانکہ ماڈل اسے بند سمجھتا تھا۔ پٹیاں = آخری گھنٹہ، 5 منٹ کے وقفوں میں۔
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	خالی خانے کا مطلب بند بینڈ نہیں: ہو سکتا ہے کوئی نشر نہ کر رہا ہو یا سن نہ رہا ہو۔
+Indirizzo mio {0}	میرا پتا {0}
+indirizzo non scritto	پتا نہیں لکھا گیا
+già collegato con la casella Reverse Beacon Network	Reverse Beacon Network کے چیک باکس سے پہلے ہی منسلک
+Lobi di YA-NEC	YA-NEC کے لوب
+lobi di YA-NEC ({0})	YA-NEC کے لوب ({0})
+Qualità della propagazione	پھیلاؤ کا معیار
+Dove arrivo io	میں کہاں پہنچتا ہوں
+ore {0:00} UTC	{0:00} بجے UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}، {1:0.#} W، {2}: میرا اسٹیشن، بائیں پینل میں بدلا جا سکتا ہے
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	مہینے کے وسطانی دن 100 W اور ہمہ سمتی اینٹینا سے کہاں تک پہنچتا ہے: میرے اینٹینا پر منحصر نہیں
+calcolo in corso…	حساب ہو رہا ہے…
+strato Es, probabilità	Es تہ، امکان
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	50 MHz کا حساب VOACAP نہیں کرتا: Es تہ سے اس کے کھلنے کا امکان دکھایا جاتا ہے۔
+Clic: mappa grande di questa banda	کلک: اس بینڈ کا بڑا نقشہ
+6m: probabilità dello strato Es	6m: Es تہ کا امکان
+Qualità della propagazione, per banda	پھیلاؤ کا معیار، ہر بینڈ کے لیے
+SNR della banda	بینڈ کا SNR
+Affidabilità della banda	بینڈ کا اعتبار
+MUF che raggiungo, per zona	MUF جس تک میں پہنچتا ہوں، علاقے کے لحاظ سے
+MUF dello strato Es	Es تہ کا MUF
+Es a 50 MHz: probabilità	50 MHz پر Es: امکان
+scarsa: solo FT8	کمزور: صرف FT8
+discreta: anche CW	مناسب: CW بھی
+buona: anche SSB	اچھا: SSB بھی
+ottima: SSB forte	بہترین: مضبوط SSB
+difficile (10-30%)	مشکل (10-30%)
+possibile (30-70%)	ممکن (30-70%)
+probabile (oltre 70%)	قوی امکان (70% سے زیادہ)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	زمین کا حساب… (پہلی بار علاقے کا Copernicus بلندی ڈیٹا ڈاؤن لوڈ ہوتا ہے)
+quota {0:0} m	بلندی {0:0} میٹر
+(a mano; Copernicus {0:0} m)	(دستی؛ Copernicus {0:0} میٹر)
+Profilo verso {0:0}°, {1}	{0:0}° کی طرف پروفائل، {1}
+orizzonte {0:0.0}°	افق {0:0.0}°
+sul terreno vero	حقیقی زمین پر
+sul suolo piatto	ہموار زمین پر
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	24 گھنٹوں میں {0} کی طرف آمد کے زاویے (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	مطلوبہ زاویوں پر: حقیقی زمین پر {0:0.0} dBi، ہموار پر {1:0.0} dBi: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	آمد کے زاویے دیکھنے کے لیے منزل چنیں اور سمت اس کی طرف کریں۔
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	تین ہاپ سے زیادہ (یا لمبے راستے سے) Es تہ کو شمار نہیں کیا جاتا۔
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC، Es تہ {1} ہاپ کے ساتھ: کمزور ترین مقام پر foEs {2:0.0} MHz، MUF {3:0.0} MHz؛ 10 m کھلنے کا امکان {4:0}%، 6 m کا {5:0}%۔
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	یہ اسکیٹر، قطبی روشنی، TEP یا گرے لائن پر بہتری کی پیش گوئی نہیں کرتا؛ اس وقت کے طوفان اور شمسی شعلے نہیں دیکھتا۔ کنارہ = اس گھنٹے کا بہترین بینڈ۔
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es الگ سے: foEs کے ماہانہ نقشوں سے امکان، ابھی کے قریب گھنٹوں میں GIRO آئنوسونڈ سے درست کیا گیا۔ یہ بتاتا ہے کہ تہ اس فریکوئنسی کو سہارتی ہے یا نہیں، یہ نہیں کہ سگنل کتنا مضبوط ہے۔
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	یہ YA-NEC کی فائل نہیں ہے (حقیقی زمین، "CSV برآمد کریں")۔
+Nella prima riga manca la frequenza.	پہلی سطر میں فریکوئنسی نہیں ہے۔
+Il diagramma nel file è incompleto.	فائل کا پیٹرن نامکمل ہے۔
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz کسی بھی بینڈ میں نہیں ہے جو 160 سے 10 m کے درمیان ہو۔
+nessun lobo di YA-NEC importato	YA-NEC کا کوئی لوب درآمد نہیں ہوا
+Indirizzi miei	میرے پتے
+  (host:porta)	  (ہوسٹ:پورٹ)
+comandi dopo il collegamento, separati da ;	منسلک ہونے کے بعد کی کمانڈز، ; سے الگ
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	کنکشن آپ کا کال سائن استعمال کرتا ہے۔ کمانڈز میں نوڈ کے پروگرام کے مطابق مثلاً set/skimmer یا set/ft8 لکھ سکتے ہیں۔
+Indirizzo non valido: {0}	غلط پتا: {0}
+Elenco IOTA	IOTA فہرست
+Elenco caricato: {0} gruppi	فہرست لوڈ ہو گئی: {0} گروپ
+Nessun elenco caricato	کوئی فہرست لوڈ نہیں
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	سرکاری فہرست iota-world.org کی ہے، ذاتی غیر تجارتی استعمال کے لیے: اسی لیے یہ پروگرام میں شامل نہیں۔ صفحے سے گروپوں کی فائل (groups.json) ڈاؤن لوڈ کریں اور یہاں چنیں کہ اسے کہاں محفوظ کیا ہے۔
+Apri la pagina	صفحہ کھولیں
+Scegli groups.json…	groups.json چنیں…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC میں: حقیقی زمین، حساب کریں، "CSV برآمد کریں"۔ ہر بینڈ کے لیے ایک فائل؛ مقررہ اینٹینا کے لیے ہر مطلوبہ سمت کی ایک فائل بہتر ہے۔ فائل کی سمت پر لوب جوں کا توں استعمال ہوتا ہے؛ دوسری سمتوں پر، حقیقی زمین آن ہو تو، خالی فضا کے لوب سے زمینی حساب دوبارہ کیا جاتا ہے۔
+Polarizzazione dei file da importare	درآمد کی جانے والی فائلوں کی پولرائزیشن
+Importa CSV…	CSV درآمد کریں…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC سے برآمد شدہ لوب (حقیقی زمین، "CSV برآمد کریں")
+Terreno e lobi	زمین اور لوب
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	جہاں اینٹینا ہے اس مقام کی سطح سمندر سے بلندی، میٹر میں: Copernicus غلط ہو (چھت، چٹان کا کنارہ) تو لکھیں۔ خالی = Copernicus والی۔ تمام حسابات پر لاگو۔
+Azimut (°)	سمت (°)
+Verso la destinazione	منزل کی طرف
+Quota del sito (m)	مقام کی بلندی (میٹر)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	اختیارات کا پینل چوڑا یا تنگ کرنے کے لیے گھسیٹیں؛ ڈبل کلک: ڈیفالٹ چوڑائی
+Attività FT8	FT8 سرگرمی
+Mappe per banda	ہر بینڈ کے نقشے
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	میرا اینٹینا۔ فائل، VOACAP اینٹینے، ہر بینڈ کے اینٹینے، زمین، سمت اور زمینی خدوخال پھیلاؤ ٹیب میں چنے جاتے ہیں۔
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	مختلف بینڈز کے لیے مختلف اینٹینے ہیں: ان بینڈز کا اینٹینا اور اونچائی پھیلاؤ ٹیب میں "ہر بینڈ کے لیے…" سے بدلیں۔
+La mia stazione	میرا اسٹیشن
+Anima 24 ore	24 گھنٹے چلائیں
+Quadrati WWL (locatori)	WWL مربعے (لوکیٹر)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead گرڈ: فیلڈ، اور زوم کرنے پر مربعے
+Paesi DXCC	DXCC ممالک
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	ہر DXCC ملک کا سابقہ، cty.dat سے؛ زوم کرنے پر نام بھی ظاہر ہوتا ہے
+Call area	کال ایریا
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	ان ممالک کے کال ایریا جن میں ہندسہ علاقہ بتاتا ہے (W6، JA8، I8…): نقشہ زوم کرنے پر نظر آتے ہیں
+Isole IOTA	IOTA جزائر
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	نقشہ زوم کرنے پر ہر IOTA گروپ کا حوالہ نمبر؛ نچلی سطر میں وہ گروپ جن میں ماؤس کے نیچے کا مقام شامل ہو سکتا ہے
+Elenco IOTA…	IOTA فہرست…
+Mappa della previsione	پیش گوئی کا نقشہ
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"پھیلاؤ کا معیار": اوپر منتخب بینڈ پر 100 W اور ہمہ سمتی اینٹینا سے کہاں تک پہنچتا ہے۔ "میں کہاں پہنچتا ہوں": نیچے لکھے اینٹینا، اونچائی، طاقت اور موڈ کے ساتھ میرا اسٹیشن کہاں تک پہنچتا ہے۔ بینڈ منتخب نہ ہو تو 20 m دکھتا ہے؛ 6 m پر Es تہ کا امکان۔
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	نقشے کا UTC وقت: پیش گوئی دن کے ہر گھنٹے کے لیے ہے۔ دوسرا وقت چننے پر گرے لائن اس کے ساتھ چلتی ہے اور براہ راست ڈیٹا چھپ جاتا ہے۔
+Ionosonde GIRO (foEs, foF2)	GIRO آئنوسونڈ (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO نیٹ ورک کے اسٹیشن (lgdc.uml.edu)، ہر 15 منٹ میں تازہ: foEs کے رنگ کی تکون، ٹول ٹپ میں foF2 اور MUF(3000)۔ یہ متوقع foEs کو درست کرتے ہیں اور KC2G نہ ہو تو مؤثر SSN دیتے ہیں۔
+Spot: correzione e attività FT8	اسپاٹ: درستگی اور FT8 سرگرمی
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	اسپاٹس نقشے پر نظر نہیں آتے: یہ آخری گھنٹے میں کس نے آپ کو سنا اور آپ نے کسے سنا، اس سے پیش گوئی کا موازنہ کرنے اور آس پاس کی FT8 سرگرمی گننے کے کام آتے ہیں۔
+Attività FT8 delle stazioni vicine	قریبی اسٹیشنوں کی FT8 سرگرمی
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	قریبی اسٹیشنوں اور باقی دنیا کے درمیان FT8 اسپاٹس گنتا ہے، "FT8 سرگرمی" ٹیب میں۔ نقشے پر کچھ نہیں بنایا جاتا۔ PSKReporter کے ساتھ زیادہ نیٹ ورک ٹریفک لگتی ہے، رداس جتنا بڑا اتنی زیادہ۔
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	دونوں سروں کے لوکیٹر کے ساتھ PSKReporter اسپاٹس کا کلسٹر۔ کلسٹر ہر کال سائن کے لیے صرف ایک کنکشن قبول کرتا ہے: اگر YA-GT بھی کھلا ہے تو اسے بند رہنے دیں۔
+Cluster DX, a scelta:	DX کلسٹر، منتخب کریں:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	YA-CONTEST کے لیے دوبارہ جانچے گئے 58 نوڈ، DXMAPS اور میرے دو پتے۔ ایک وقت میں ایک نوڈ: اسپاٹس درستگی اور FT8 سرگرمی کے کام آتے ہیں۔
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	منتخب کلسٹر کے خودکار اسپاٹس اس کے پروگرام (DX Spider، CC Cluster، AR-Cluster) کی کمانڈز سے آن یا آف کرتا ہے
+Indirizzi miei…	میرے پتے…
+Automatico (eSSN KC2G o GIRO)	خودکار (eSSN KC2G یا GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	حقیقی مقام سے روانگی کے زاویے: YA-NEC کا زمینی حساب (HFTA کی طرح) اسٹیشن کی طرف Copernicus GLO-30 پروفائل پر، تمام تیار اینٹینوں اور YA-NEC کے لوب کے لیے
+Terreno e lobi…	زمین اور لوب…
+Lobi di YA-NEC…	YA-NEC کے لوب…
+Europa	یورپ
+Africa	افریقہ
+Oceania	اوشیانا
+Siberia	سائبیریا
+Caraibi	کیریبین
+Legenda	علامات
+Verticale	عمودی
+Orizzontale	افقی
+Togli	ہٹائیں
+Calcola	حساب کریں
+Antenna	اینٹینا
+Ferma	روکیں
+Adesso	ابھی
+Raggio	رداس
+chiusa	بند
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	ممالک کے کال ایریا: کون سا ایریا کس علاقے پر محیط ہے یہ Tim Makins EI8IC کی سائٹ سے ہے؛ متن اور نقاط YA-PROP کے ہیں
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA گروپ: Islands On The Air (IOTA) Ltd کی فہرست، صارف نے ذاتی استعمال کے لیے ڈاؤن لوڈ کی؛ پروگرام میں شامل نہیں
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP سماعت (WSJT-X، JTDX، MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	نقشے پر کلک: منزل، SP اور LP راستہ
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	کسی مقام کی طرف پیش گوئی کے لیے نقشے پر اس مقام پر کلک کریں (یا اوپر لوکیٹر یا کال سائن لکھیں)۔
+Clicca un punto della mappa per scegliere la destinazione	منزل منتخب کرنے کے لیے نقشے پر کسی مقام پر کلک کریں
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	لوکیٹر پیش گوئیوں کا نقطۂ آغاز اور سمتی نقشے کا مرکز ہے۔
+Indici e destinazione (in alto a destra)	اشاریے اور منزل (اوپر دائیں)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	منزل کا لوکیٹر یا کال سائن؛ نقشے پر کسی مقام پر کلک بھی کر سکتے ہیں
+Locatore o nominativo non trovato: {0}	لوکیٹر یا کال سائن نہیں ملا: {0}
+Per quanto tempo le decodifiche restano sulla mappa	ڈی کوڈ نقشے پر کتنی دیر رہتے ہیں
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF پھیلاؤ: تہوں والے نقشے پر VOACAP پیش گوئی، MUF، گرے لائن اور قطبی روشنی
+locatore o nominativo	لوکیٹر یا کال سائن
+{0} spot dell'ultima ora per la correzione	درستگی کے لیے آخری گھنٹے کے {0} اسپاٹس

@@ -38,6 +38,7 @@ public sealed class StartWindow : Window
                     new Image { Source = Ui.Icon(), Width = 40, Height = 40 },
                     new StackPanel
                     {
+                        MaxWidth = 380,
                         Children =
                         {
                             Ui.Label("YA-PROP", 20, true, Ui.Th.BandFg),

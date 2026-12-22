@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Mínar afkóðanir (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Afkóðanir frá WSJT-X/JTDX/MSHV um UDP: sporöskjulaga ský
 Nominativo nei fumetti	Kallmerki í blöðrunum
 Percorsi (cerchio massimo)	Leiðir (stórbaugur)
-Griglia Maidenhead	Maidenhead-net
 Greyline (giorno/notte)	Greyline (dagur/nótt)
 Propagazione KC2G	KC2G-útbreiðsla
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: ferlar MUF(3000) eða foF2 og gildi jónóskynjara
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net gáttir 7000 (CW/RTTY) og 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnet-klasi)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, PSKReporter-blettir á klasaformi
-DXMAPS (2° cluster)	DXMAPS (2. klasi)
 Rete skimmer	Skimmer-net
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Sendir set/skimmer (eða set/noskimmer) til annars klasans
 Decodifiche UDP (WSJT-X/MSHV)	UDP-afkóðanir (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP-gátt og framsending í Stillingum
 Tema	Þema
@@ -186,7 +183,6 @@ tutte 80-10 m	öll 80-10 m
 non ancora controllato	ekki athugað enn
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT-straumur (mqtt.pskreporter.info) og HTTP-viðmót
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klasinn DM4X (dm4x.ddns.net:8500): PSKReporter-blettir á klasaformi
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: annar klasi með skimmer-neti (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: útbreiðslukort MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: OVATION Prime-líkan norðurljósabeltisins
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): ADIF-skýrsla staðfestinganna
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: leit að staðsetningarkóðum eftir kallmerki (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC-forskeyti og lönd
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: strandlengjur og landamæri (almenningseign)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kóði tekinn úr LIVETROPOVHF og LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: skrá fannst ekki
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	rekil Microsoft Access (Access Database Engine) vantar fyrir þessa útgáfu Windows
 i database Access si leggono solo su Windows	Access-gagnagrunna er aðeins hægt að lesa í Windows
@@ -331,7 +326,6 @@ Spot 60 min	Spot 60 mín
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot síðustu klukkustund ({2} með WSJT-SNR), {3} á leiðum sem líkanið taldi lokaðar (áreiðanleiki undir 10%). Heyrt mínus spáð: {4} dB; leiðrétting fyrir núverandi klukkustund: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-vél (C#-útgáfa af DVOACAP, VE3NEA): mánaðarmiðgildi núverandi mánaðar, með tilgreindu SSN. Litur = áreiðanleiki, tala = miðgildi SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Spáir ekki Es, dreifingu, norðurljósum, TEP né greyline-styrkingu; sér ekki storma og blossa augnabliksins. Rammi = besta band klukkustundarinnar.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spot síðustu klukkustundar (hver heyrir í mér, hvern ég heyri) leiðrétta stundirnar kringum núna: blár/rauður punktur = leiðrétt upp/niður. "!" = spot á leiðum sem taldar voru lokaðar.
 file d'antenna troppo corto	loftnetsskráin er of stutt
 tabella d'antenna incompleta	loftnetstaflan er ófullgerð
@@ -343,7 +337,6 @@ Via corta (SP)	Stutt leið (SP)
 Via lunga (LP)	Löng leið (LP)
 SNR richiesto (dB)	Krafist SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR í 2500 Hz, eins og í WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Sjálfvirkt (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Handvirkt SSN (líka notað ef vísitölur á netinu nást ekki)
 Correggi con gli spot	Leiðrétta með spottum
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Ber spána saman við spot síðustu klukkustundar og leiðréttir stundirnar kringum núna
@@ -403,13 +396,11 @@ file VOACAP	VOACAP-skrá
 {0} a terra	{0} á jörðu
 {0} a {1:0} m	{0} í {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	á raunverulegu landslagi (HFTA, Copernicus GLO-30)
-le verticali	lóðréttu loftnetin
 su {0}	á {0}
 Primo lobo della mia antenna verso la stazione: {0}	Fyrsta geisli loftnetsins míns í átt að stöðinni: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Hæð yfir jörðu: miðju (tvípóll, Yagi, Moxon, lykkja), topps (öfugt V) eða fótar (lóðrétt, 0 = á jörðu með geislum)
 Per banda…	Eftir bandi…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Fyrir stefnuvirk loftnet: ef slökkt gildir fasta stefnan við hliðina
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Útgeislunarhorn frá raunverulegri staðsetningu: landslagsútreikningur YA-NEC (eins og HFTA) á Copernicus GLO-30-sniðinu í átt að stöðinni, fyrir lárétt loftnet
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Afritaðu {0} (loftnetið mitt í átt að þessari stöð, gerð 14) í itshfbc/antennas/user.
 nessun file scelto	engin skrá valin
 antenne per banda	loftnet eftir bandi
@@ -432,7 +423,6 @@ Suolo medio	Meðaljörð
 Suolo scarso	Léleg jörð
 ultimo dato {0}	síðustu gögn {0}
 Copertura VOACAP: calcolo in corso…	VOACAP-útbreiðsla: reiknað…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP-útbreiðsla {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: spáð SNR þar sem {5} dB næst
 antenna di VOACAP	VOACAP-loftnet
 antenna di VOACAP non scelta	VOACAP-loftnet ekki valið
 Previsti aperti	Spáð opin
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	athugun mistókst: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub svarar ekki ({0}): reyni aftur kl. {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Opnar tengingarnar við PSKReporter, RBN og þyrpingarnar strax aftur (þær reyna líka sjálfar á 5 sekúndna fresti)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP-útbreiðsla (band efst, núverandi klukkustund)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR sem VOACAP spáir frá stöðinni minni um allan heim (eða til mín, ef ég tek á móti í flipanum Útbreiðsla), með stillingum flipans Útbreiðsla: hamur, afl, loftnet, suð. Litir eins og blöðrurnar; enginn litur þar sem tilskilið SNR næst ekki. Band: það sem valið er efst (20 m ef öll).
 Antenne di VOACAP…	VOACAP-loftnet…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Loftnetin sem fylgja VOACAP (möppurnar default og samples í itshfbc/antennas): CCIR-tjöld, tíglar, log-periodísk, lóðrétt, tvípólar, Yagi… reiknuð með aðferðum voacapl fyrir hvert MHz frá 2 til 30
 scegli l'antenna di VOACAP	veldu VOACAP-loftnetið
 Antenna di VOACAP	VOACAP-loftnet
 Riconnetti	Tengja aftur
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Þetta er ekki listinn yfir IOTA-hópa: skrána groups.json frá iota-world.org vantar.
+non ci si arriva	næst ekki
+Banda migliore	Besta band
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, líkur 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 innan {0} km, 15 mín: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Miðgildi MUF á leiðinni, {0:00} UTC: frá {1:0.0} til {2:0.0} MHz eftir stað
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Besta vinnutíðni (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO-jónóskynjari {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mánaðarmiðgildi {4}), foF2 {5} MHz (mánaðarmiðgildi {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	gömul mæling, ekki notuð
+mediana del mese corretta con {0} ionosonde	mánaðarmiðgildi leiðrétt með {0} jónóskynjurum
+mediana del mese, senza ionosonde	mánaðarmiðgildi, án jónóskynjara
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP-útbreiðsla {0}, {1:00} UTC, {2}: spáð SNR þar sem {3} dB nást
+Qualità della propagazione in {0}	Gæði útbreiðslu á {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: hvað kemst í gegn með 100 W og jafnátta loftneti á miðgildisdegi mánaðarins
+Da dove mi arrivano in {0}	Hvaðan næst til mín á {0}
+Dove arrivo in {0}	Hvert ég næ á {0}
+Affidabilità	Áreiðanleiki
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: dagar mánaðarins þegar {3} dB nást
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: bandið með mestan áreiðanleika
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: miðgildi MUF á leiðinni (nær alltaf F-lagið)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs á staðnum
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: Es-MUF leiðarinnar, allt að 3 hopp
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: líkur á að Es-lagið opni 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	önnur klukkustund: rauntímagögn (KC2G, jónóskynjarar, norðurljós) eru falin
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: klasi með skimmer-neti (dxmaps.com:7300), einn af þeim sem velja má
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Listi yfir 58 DX-klasa sem velja má, úr YA-CONTEST (IC8TEM): unninn úr dxcluster.info, Reverse Beacon Network, DXLab Wiki og NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Gögn jónóskynjara: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, leyfi CC BY-NC-SA 4.0 (aðeins til notkunar án hagnaðar). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): aðeins hugmyndin um virka sólblettatölu dagsins út frá jónóskynjurum, enginn kóði afritaður
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Sólarvísitölur: eSSN frá prop.kc2g.com eða, ef það vantar, leitt af GIRO-jónóskynjurum; spáð SSN og Kp fyrir jörðina alla frá NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kóði sóttur í YA-GT, YA-NEC (raunverulegt landslag), E-LAYER ANALYZER (GIRO-jónóskynjarar), LIVETROPOVHF og LoTW Grid Map v2, allt eftir IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (um KC2G): {0} af {1} jónóskynjurum uppfærðir
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} af {1} jónóskynjurum uppfærðir
+Nord Africa e Medio Oriente	Norður-Afríka og Mið-Austurlönd
+Asia centrale e Siberia	Mið-Asía og Síbería
+Asia del sud	Suður-Asía
+Estremo Oriente	Austurlönd fjær
+Sud-est asiatico	Suðaustur-Asía
+Nord America est	Norður-Ameríka, austur
+Nord America ovest	Norður-Ameríka, vestur
+Centro America e Caraibi	Mið-Ameríka og Karíbahaf
+Sud America	Suður-Ameríka
+S Asia	S-Asía
+SE Asia	SA-Asía
+NA est	N-Am. A
+NA ovest	N-Am. V
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 milli stöðva innan {0} km frá þér og umheimsins, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Engin spot enn: það þarf PSKReporter, DM4X, RBN eða klasa með FT8-spottum (reitirnir til vinstri).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Söfnun nýhafin: þróunin er marktæk eftir hálftíma.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Tala = stöðvapör sem heyrðust síðustu 15 mínútur; ör = samanburður við 15 mínúturnar á undan.
+nessuno spot nell'ultima ora	engin spot síðustu klukkustund
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} pör síðustu 15 mínútur, {1} á 15 mínútunum á undan, {2} síðustu klukkustund; lengst {3:N0} km
+; migliore {0} dB ({1})	; best {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Spáðar líkur á Es: {0}%
+Affidabilità prevista per te in FT8: {0}%	Spáður áreiðanleiki fyrir þig á FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Heyrist þótt líkanið teldi bandið lokað.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Litur = áreiðanleiki sem VOACAP spáir fyrir stöðina þína á FT8 (-21 dB) til besta punkts svæðisins á núverandi klukkustund; fyrir 6 m eru það líkur á Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Appelsínugulur rammi = bandið er opið þótt líkanið teldi það lokað. Súlur = síðasta klukkustund í 5 mínútna þrepum.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Auður reitur þýðir ekki að bandið sé lokað: kannski er enginn í loftinu eða að hlusta.
+Indirizzo mio {0}	Vistfangið mitt {0}
+indirizzo non scritto	vistfang ekki skráð
+già collegato con la casella Reverse Beacon Network	þegar tengt með reitnum Reverse Beacon Network
+Lobi di YA-NEC	YA-NEC-geislar
+lobi di YA-NEC ({0})	YA-NEC-geislar ({0})
+Qualità della propagazione	Gæði útbreiðslu
+Dove arrivo io	Hvert ég næ
+ore {0:00} UTC	kl. {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: stöðin mín, breytt í rammanum til vinstri
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Hvað kemst í gegn með 100 W og jafnátta loftneti á miðgildisdegi mánaðarins: óháð loftnetinu mínu
+calcolo in corso…	reiknað…
+strato Es, probabilità	Es-lag, líkur
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP reiknar ekki 50 MHz: hér sjást líkurnar á að Es-lagið opni bandið.
+Clic: mappa grande di questa banda	Smellur: stórt kort fyrir þetta band
+6m: probabilità dello strato Es	6m: líkur á Es-lagi
+Qualità della propagazione, per banda	Gæði útbreiðslu, eftir bandi
+SNR della banda	SNR bandsins
+Affidabilità della banda	Áreiðanleiki bandsins
+MUF che raggiungo, per zona	MUF sem ég næ, eftir svæði
+MUF dello strato Es	MUF Es-lagsins
+Es a 50 MHz: probabilità	Es á 50 MHz: líkur
+scarsa: solo FT8	léleg: aðeins FT8
+discreta: anche CW	sæmileg: einnig CW
+buona: anche SSB	góð: einnig SSB
+ottima: SSB forte	frábær: sterkt SSB
+difficile (10-30%)	erfitt (10-30%)
+possibile (30-70%)	mögulegt (30-70%)
+probabile (oltre 70%)	líklegt (yfir 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Reikna landslag… (í fyrsta sinn eru Copernicus-hæðir svæðisins sóttar)
+quota {0:0} m	hæð {0:0} m
+(a mano; Copernicus {0:0} m)	(handvirkt; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Snið í átt að {0:0}°, {1}
+orizzonte {0:0.0}°	sjóndeildarhringur {0:0.0}°
+sul terreno vero	yfir raunverulegu landslagi
+sul suolo piatto	yfir sléttri jörð
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	komuhorn í átt að {0} á 24 klst. (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Við hornin sem þarf: {0:0.0} dBi yfir landslaginu, {1:0.0} dBi yfir sléttri jörð: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Veldu áfangastað og beindu stefnunni þangað til að sjá komuhornin.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Umfram þrjú hopp (eða um löngu leiðina) er Es-lagið ekki tekið með.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-lag, fjöldi hoppa {1}: foEs {2:0.0} MHz í veikasta punktinum, MUF {3:0.0} MHz; líkur á opnun á 10 m {4:0}%, á 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Spáir ekki scatter, norðurljósum, TEP né bættum skilyrðum við greyline; sér ekki yfirstandandi storma og sólblossa. Rammi = besta band stundarinnar.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es sér á parti: líkur úr mánaðarkortum foEs, leiðréttar með GIRO-jónóskynjurum fyrir stundirnar kringum núna. Segir hvort lagið ber tíðnina, ekki hve sterkt merkið er.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Þetta er ekki YA-NEC-skrá (Raunverulegt landslag, „Flytja út CSV“).
+Nella prima riga manca la frequenza.	Tíðnina vantar í fyrstu línu.
+Il diagramma nel file è incompleto.	Geislunarmyndin í skránni er ófullkomin.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz er ekki á neinu bandi milli 160 og 10 m.
+nessun lobo di YA-NEC importato	engir YA-NEC-geislar fluttir inn
+Indirizzi miei	Vistföngin mín
+  (host:porta)	  (hýsill:gátt)
+comandi dopo il collegamento, separati da ;	skipanir eftir tengingu, aðskildar með ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Tengingin notar kallmerkið þitt. Í skipunum má til dæmis skrifa set/skimmer eða set/ft8, eftir hugbúnaði hnútsins.
+Indirizzo non valido: {0}	Ógilt vistfang: {0}
+Elenco IOTA	IOTA-listi
+Elenco caricato: {0} gruppi	Listi hlaðinn: {0} hópar
+Nessun elenco caricato	Enginn listi hlaðinn
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Opinberi listinn er eign iota-world.org og ætlaður til einkanota án hagnaðar: þess vegna fylgir hann ekki forritinu. Sæktu hópaskrána (groups.json) af síðunni og veldu hér hvar þú vistaðir hana.
+Apri la pagina	Opna síðuna
+Scegli groups.json…	Velja groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	Í YA-NEC: Raunverulegt landslag, Reikna, „Flytja út CSV“. Ein skrá fyrir hvert band; fyrir fast loftnet er best að hafa skrá fyrir hverja stefnu sem skiptir máli. Við stefnu skrárinnar er geislinn notaður óbreyttur; við aðrar stefnur, þegar kveikt er á raunverulegu landslagi, er landslagið reiknað aftur út frá geislanum í frjálsu rými.
+Polarizzazione dei file da importare	Skautun skránna sem á að flytja inn
+Importa CSV…	Flytja inn CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Geislar fluttir út úr YA-NEC (Raunverulegt landslag, „Flytja út CSV“)
+Terreno e lobi	Landslag og geislar
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Hæð staðarins þar sem loftnetið stendur, í metrum yfir sjó: skráðu hana ef Copernicus fer rangt með (þak, bjargbrún). Autt = hæð Copernicus. Gildir fyrir alla útreikninga.
+Azimut (°)	Stefna (°)
+Verso la destinazione	Í átt að áfangastað
+Quota del sito (m)	Hæð staðarins (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Dragðu til að breikka eða mjókka valkostina; tvísmellur: sjálfgefin breidd
+Attività FT8	FT8-virkni
+Mappe per banda	Kort eftir bandi
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Loftnetið mitt. Skrá, VOACAP-loftnet, loftnet eftir bandi, jörð, stefna og landslag eru valin í flipanum Útbreiðsla.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Mismunandi loftnet eru eftir böndum: fyrir þau bönd er loftneti og hæð breytt í flipanum Útbreiðsla, „Eftir bandi…“.
+La mia stazione	Stöðin mín
+Anima 24 ore	Hreyfimynd 24 klst.
+Quadrati WWL (locatori)	WWL-reitir (staðsetningarkóðar)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead-net: svæði, og reitir þegar þysjað er inn
+Paesi DXCC	DXCC-lönd
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Forskeyti hvers DXCC-lands, úr cty.dat; þegar þysjað er inn birtist nafnið líka
+Call area	Kallsvæði
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Kallsvæði landa þar sem tölustafurinn segir til um svæðið (W6, JA8, I8…): sjást þegar þysjað er inn á kortið
+Isole IOTA	IOTA-eyjar
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Tilvísun hvers IOTA-hóps þegar þysjað er inn á kortið; í neðstu línunni eru hóparnir sem geta náð yfir punktinn undir músinni
+Elenco IOTA…	IOTA-listi…
+Mappa della previsione	Spákort
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Gæði útbreiðslu“: hvað kemst í gegn á bandinu sem valið er efst með 100 W og jafnátta loftneti. „Hvert ég næ“: hversu langt stöðin mín dregur með loftneti, hæð, afli og hætti sem skráð eru hér fyrir neðan. Ef ekkert band er valið sjást 20 m; með 6 m líkurnar á Es-laginu.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	UTC-stund kortsins: spáin gildir fyrir hverja klukkustund sólarhringsins. Við aðra stund fylgir greyline með og rauntímagögn eru falin.
+Ionosonde GIRO (foEs, foF2)	GIRO-jónóskynjarar (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stöðvar GIRO-netsins (lgdc.uml.edu), uppfærðar á 15 mínútna fresti: þríhyrningur í lit foEs, með foF2 og MUF(3000) í ábendingunni. Þær leiðrétta spáð foEs og gefa virkt SSN ef KC2G vantar.
+Spot: correzione e attività FT8	Spot: leiðrétting og FT8-virkni
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spot sjást ekki á kortinu: þau eru notuð til að bera spána saman við hverjir heyrðu í þér og hverja þú heyrðir síðustu klukkustund, og til að telja FT8-virkni í grenndinni.
+Attività FT8 delle stazioni vicine	FT8-virkni nálægra stöðva
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Telur FT8-spot milli nálægra stöðva og umheimsins, í flipanum „FT8-virkni“. Ekkert er teiknað á kortið. Með PSKReporter eykst netumferðin, því meira sem radíusinn er stærri.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Klasi með PSKReporter-spottum, með staðsetningarkóðum beggja enda. Klasi leyfir aðeins eina tengingu á hvert kallmerki: ef YA-GT er líka opið skaltu hafa slökkt á þessu.
+Cluster DX, a scelta:	DX-klasi að eigin vali:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	Hnútarnir 58 sem yfirfarnir voru fyrir YA-CONTEST, DXMAPS og tvö eigin vistföng. Einn hnútur í einu: spot eru notuð í leiðréttinguna og FT8-virknina.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Kveikir eða slekkur á sjálfvirkum spottum valda klasans með skipunum hugbúnaðar hans (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Vistföngin mín…
+Automatico (eSSN KC2G o GIRO)	Sjálfvirkt (eSSN frá KC2G eða GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Útgeislunarhorn frá raunverulegri staðsetningu: landslagsútreikningur YA-NEC (eins og HFTA) á Copernicus GLO-30-sniðinu í átt að stöðinni, fyrir öll tilbúin loftnet og YA-NEC-geislana
+Terreno e lobi…	Landslag og geislar…
+Lobi di YA-NEC…	YA-NEC-geislar…
+Europa	Evrópa
+Africa	Afríka
+Oceania	Eyjaálfa
+Siberia	Síbería
+Caraibi	Karíbahaf
+Legenda	Skýringar
+Verticale	Lóðrétt
+Orizzontale	Lárétt
+Togli	Fjarlægja
+Calcola	Reikna
+Antenna	Loftnet
+Ferma	Stöðva
+Adesso	Núna
+Raggio	Radíus
+chiusa	lokað
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Kallsvæði landa: upplýsingar um hvaða svæði nær yfir hvaða landshluta eru af vef Tim Makins EI8IC; textar og hnit eru frá YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA-hópar: listi frá Islands On The Air (IOTA) Ltd, sóttur af notandanum til einkanota; fylgir ekki forritinu
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP-hlustun (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Smellur á kortið: áfangastaður, leið SP og LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Smelltu á punkt á kortinu (eða skrifaðu staðsetningarkóða eða kallmerki hér fyrir ofan) fyrir spána til þess punkts.
+Clicca un punto della mappa per scegliere la destinazione	Smelltu á punkt á kortinu til að velja áfangastað
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Staðsetningarkóðinn er upphafspunktur spánna og miðja stefnuvörpunarkortsins.
+Indici e destinazione (in alto a destra)	Vísitölur og áfangastaður (efst til hægri)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Staðsetningarkóði eða kallmerki áfangastaðar; einnig má smella á punkt á kortinu
+Locatore o nominativo non trovato: {0}	Staðsetningarkóði eða kallmerki fannst ekki: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Hve lengi afkóðanir haldast á kortinu
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-útbreiðsla: VOACAP-spá, MUF, greyline og norðurljós á lagskiptu korti
+locatore o nominativo	staðsetningarkóði eða kallmerki
+{0} spot dell'ultima ora per la correzione	{0} spot síðustu klukkustundar fyrir leiðréttinguna

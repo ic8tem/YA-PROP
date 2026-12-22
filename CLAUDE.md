@@ -17,7 +17,14 @@ Passaggio da una chat di Claude a Claude Code, 22/12/2026. Il programma è di Co
 3. «poi sarà importante effettuare le previsioni di voacap tradotte su mappa»
 4. «da YA-NEC prendi i dati di HFTA per applicare le previsioni voacap ad un contesto personalizzato»
 
-La 1 è fatta nel codice, con la lettura scritta sotto. **La 2, la 3 e la 4 non sono ancora iniziate**: è stato solo raccolto il materiale.
+5. «questo programma deve avere uno scopo preciso: essere usato in HF ed al massimo in 50MHz, non di più»
+6. «mi serve il calcolo delle foes»; «mi serve la materia delle ionosonde giro da e-layer analyzer»; «mi serve capire se hai dei modelli per la MUF nello strato F»
+7. «mi aspetto una mappa per banda della qualità della propagazione, poi mi aspetto una mappa in cui mi indichi anche dove posso verosimilmente arrivare indicando antenna, altezza, potenza e modo di emissione»; «poi se sai anche realizzare una mappa per la MUF che raggiungo per zone»
+8. «puoi creare un fascione laterale a sinistra con le opzioni, ridimensionabile. nelle opzioni metti mappa mercatore o azimutale, sempre confini geografici, opzionale quadrati WWL. da YA-CONTEST puoi anche tentare il riconoscimento delle IOTA, indicare con delle "label" i paesi DXCC e magari dove ci sono le call-area per paese, dove riconoscibili»; «per i dati usa il sito di Ei8IC»
+
+Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACAP con cursore dell'ora e 24 ore, MUF, banda migliore, SNR e affidabilità; HFTA importato da YA-NEC e, per chi non lo usa, calcolo del terreno con Copernicus GLO-30.
+
+**Tutte e otto sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
 ## Che cosa è stato fatto
 
@@ -26,37 +33,29 @@ La 1 è fatta nel codice, con la lettura scritta sotto. **La 2, la 3 e la 4 non 
 - Di serie sono accesi copertura VOACAP, KC2G, greyline, griglia e PSKReporter; spenti RBN, DM4X, DXMAPS e UDP, così il programma può stare aperto insieme a YA-GT (un cluster tiene un solo collegamento per nominativo; la porta UDP 2237 è una).
 - Icona nuova (`tools/icona.py`). Setup con un `AppId` suo: quello copiato era di YA-GT e avrebbe fatto confondere i due programmi a Windows.
 
+- Cluster: `ClusterCatalog.cs` (58 nodi, DXMAPS, due indirizzi propri, un nodo alla volta). Attività FT8: `Activity.cs`. DM4X spento di serie: un solo collegamento per nominativo, si scontrerebbe con YA-GT.
+- Previsione: `Prop/Coverage.cs` (griglia di 4°, 24 ore in memoria), `Prop/Atlas.cs` (mappe per banda), `Prop/EsModel.cs` (foEs CCIR corretta con le ionosonde), `Giro.cs` (ionosonde GIRO, eSSN di riserva; se GIRO risponde 429, KC2G), `Prop/NecLobe.cs` (lobi CSV di YA-NEC), `Prop/TerrainView.cs`.
+- Terreno (`Prop/Terrain.cs`, `AntModels.FreeField`): due correzioni rispetto a YA-NEC, da valutare anche là. Il profilo si semplifica entro λ/60, perché centinaia di tratti quasi allineati seghettavano il lobo; e la potenza delle orizzontali basse si conta con l'immagine. Sul mare piatto ora coincide con il calcolo sul suolo piatto.
+- Etichette: `GeoLabels.cs`. DXCC da cty.dat senza i paesi solo WAE; call area in `Assets/callarea.csv` (fatti dal sito di EI8IC, testi e coordinate nostri: le sue mappe non si possono copiare qui); IOTA da `groups.json`, che scarica l'utente (uso personale non commerciale: non includerlo).
+- Licenze da ricordare: dati GIRO CC BY-NC-SA 4.0; E-LAYER ANALYZER è PolyForm Noncommercial, stesso autore.
+
 ## Verificato e non verificato
 
-- Verificato il 22/12/2026 su Linux: la versione Avalonia compila da zero (0 errori, avviso CS0162 in `Updater.cs`), parte, disegna la copertura, sceglie la destinazione con un clic e riempie la tabella, con dati di esempio. Il motore VOACAP dà 240 righe uguali su 240 contro DVOACAP (`tests/VoaTest`, compilato con .NET 10).
-- **Mai compilata la versione per Windows 7** dopo le modifiche.
-- KC2G, NOAA, PSKReporter e i cluster non erano raggiungibili dall'ambiente di lavoro: con dati veri non si è visto niente.
-- Non guardati: Impostazioni, About, azimutale, tema notte, altre lingue, grandezza 80-150 %, pacchetti e workflow.
+- Verificato il 22/12/2026 su Linux, versione Avalonia, a schermo: mappe qualità, dove arrivo e MUF per zone, mappe per banda, attività FT8 (dati di esempio), tabella, terreno, finestre IOTA e lobi, azimutale, tema notte, fascione. Con dati veri: KC2G, NOAA, ionosonde tramite KC2G. Motore VOACAP 240 righe su 240.
+- La versione Windows 7 **compila ma non è mai stata avviata**: serve Windows. Da guardare: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
+- Non provati: collegamento ai cluster e flusso di PSKReporter (rete chiusa), `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, pacchetti e workflow, grandezza 80-150 %.
+- Call area: le mappe di EI8IC sono in gran parte del 2004 e i punti sono approssimati; Kazakistan, Finlandia e Cile seguono divisioni vecchie.
 
-## Da fare: richieste nuove
+## Limiti da tenere presenti
 
-Le proposte qui sotto sono di Claude, non ancora viste dall'autore.
-
-**2. Cluster e FT8**
-- L'elenco di YA-CONTEST (58 nodi) è già in `src/YaProp.Core/Assets/cluster.csv`, **non ancora collegato al programma** (i `.csproj` incorporano solo `Assets/*.txt`); guida e comandi per tipo di nodo in `docs/CLUSTER.md`. Viene da `ic8tem/YA-CONTEST`, ramo `claude/ya-contest-v0-1`, commit 8a03d52. I nodi risultavano raggiungibili dal controllo di dxcluster.info del 20/12/2026; nessuno è stato provato via telnet da Claude.
-- Oggi i collegamenti sono fissi in `AppState.Start` (`AddFeed`): RBN 7000 e 7001, DM4X `dm4x.ddns.net:8500`, DXMAPS `dxmaps.com:7300`. Proposta: menu con i 58 nodi più due indirizzi propri, un nodo alla volta, comandi iniziali secondo il software (DX Spider `set/skimmer`; CC Cluster `set/skimmer`, `set/ft8`, `set/ft4`; AR-Cluster `SET DX FILTER …`).
-- `ClusterParser.Parse` scarta gli spot che non riguardano il proprio nominativo. Per far vedere che cosa succede in FT8 serve una seconda raccolta: spot con un capo vicino alla stazione (raggio a scelta), contati per banda e zona del mondo, con la tendenza e accanto quello che prevede VOACAP. In tabella o riquadro, non come fumetti: quella visualizzazione è esclusa dalla richiesta 1. Le righe di DM4X portano tutti e due i locatori (`KN09tp<>JN70`) e l'SNR.
-
-**3. VOACAP sulla mappa**
-- C'è `PropCoverage` (`Prop/PropForecast.cs`): una banda, l'ora attuale, SNR e affidabilità su una griglia di 4°. Proposta: ora a scelta e animazione delle 24 ore; grandezza a scelta fra SNR, affidabilità, MUF e banda migliore; risultati tenuti in memoria per ora e banda.
-
-**4. HFTA da YA-NEC**
-- `Prop/Terrain.cs` è già il calcolo "terreno reale" di YA-NEC, con antenne semplificate e Copernicus GLO-30, e vale per la tabella e per la copertura.
-- In YA-NEC (`main`, 5e2365b) ci sono in più: il lobo dal modello NEC, esportabile con «Esporta CSV» in Terreno reale (colonne `elevazione_gradi;reale_dBi;piatto_dBi;spazio_libero_dBi`, elevazione 0-180° a passi di 0,25°; frequenza, azimut e altezza nella prima riga), il DEM TINITALY 10 m, la quota del sito scritta a mano, i tipi di suolo, la rugosità del mare. File: `src/Engine/TerrenoReale.cs`, `src/Engine/Dem.cs`, `src/UI/MainWindow.TerrenoReale.cs`.
-- Proposta: importare quei CSV come antenna della banda; all'azimut del file si usa il lobo reale, agli altri azimut si ricalcola il terreno partendo dal lobo in spazio libero. Il CSV non dice la polarizzazione: va chiesta. Aggiungere TINITALY e la quota a mano.
-- Bozzetti già approvati per YA-NEC, utili come aspetto: `doc/bozzetti_approvati/Terreno_reale_HFTA_rev2_18-11-2026.html` (lobo polare con gli spicchi degli angoli di arrivo) e `Angoli_di_arrivo_mondo_18-11-2026.html`.
-- Per controllare gli angoli calcolati dal motore di YA-PROP: tabelle `.PRN` fatte con voacapl nel ramo `angoli-dati` di YA-NEC (Capri e distretti italiani verso 9 zone).
+- Il segnale VOACAP non comprende l'Es: i 10-12 m possono risultare chiusi con un'apertura Es in corso. Idee in `hfcast-engine` (Apache-2.0).
+- Con i lobi di YA-NEC il guadagno non cala fuori dall'azimut del file.
 
 ## Da fare: completare la 1.0.0
 
-1. Finestra di avvio: il sottotitolo è tagliato a destra (`StartWindow.cs`, larghezza massima dell'etichetta circa 380; guardare anche quella di `YaProp7`).
-2. Traduzioni: `python3 tools/chiavi.py .` elenca le chiavi non più usate (da togliere, tranne «Mia decodifica») e le frasi senza traduzione. Le frasi nuove sono 16, fra cui quelle su destinazione, spot per la correzione e ascolto UDP; nel suggerimento della copertura «Colori della legenda» sostituisce «Colori come i fumetti». Controllare i suffissi attaccati al nome dopo il cambio da YA-GT a YA-PROP (turco, ungherese, coreano).
-3. `Credits.cs`: aggiungere YA-GT a «Codice ripreso da…», con le traduzioni.
+1. (fatto) Sottotitolo della finestra di avvio.
+2. (fatto) Traduzioni delle frasi nuove, 36 lingue. Restano in italiano i nomi delle regioni nelle call area. `python3 tools/chiavi.py .` elenca le chiavi non più usate, alcune ereditate da YA-GT.
+3. (fatto) `Credits.cs`.
 4. README e note di versione completi: quelli attuali sono provvisori (i testi di YA-GT da cui partire sono in `10fee31`). Fotografie vere del programma.
 5. Pacchetti: `installer/homebrew/Casks/ya-prop.rb` ha ancora versione e impronte di YA-GT 1.3.1; testi di Flatpak, `Info.plist` e `installer/gestori/genera.py` da riscrivere; in `YA-PROP.iss` la pulizia della cartella `bin` non serve.
 6. Workflow: adeguare le fotografie al giro di prova di 6 passi (`MainWindow.StartTour`); valutare il lavoro FreeBSD del ramo `freebsd-sperimentale` di YA-GT.

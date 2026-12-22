@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	การถอดรหัสของฉัน (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	การถอดรหัส WSJT-X/JTDX/MSHV ที่ได้รับผ่าน UDP: เมฆรูปวงรี
 Nominativo nei fumetti	นามเรียกขานในบอลลูน
 Percorsi (cerchio massimo)	เส้นทาง (วงกลมใหญ่)
-Griglia Maidenhead	ตาราง Maidenhead
 Greyline (giorno/notte)	เกรย์ไลน์ (กลางวัน/กลางคืน)
 Propagazione KC2G	การแพร่กระจาย KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: เส้นชั้น MUF(3000) หรือ foF2 และค่าของไอโอโนซอนด์
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net พอร์ต 7000 (CW/RTTY) และ 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (คลัสเตอร์ telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, สปอต PSKReporter ในรูปแบบคลัสเตอร์
-DXMAPS (2° cluster)	DXMAPS (คลัสเตอร์ที่ 2)
 Rete skimmer	เครือข่าย skimmer
-Invia set/skimmer (o set/noskimmer) al secondo cluster	ส่ง set/skimmer (หรือ set/noskimmer) ไปยังคลัสเตอร์ที่สอง
 Decodifiche UDP (WSJT-X/MSHV)	การถอดรหัส UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	พอร์ต UDP และการส่งต่ออยู่ในการตั้งค่า
 Tema	ธีม
@@ -186,7 +183,6 @@ tutte 80-10 m	ทั้งหมด 80-10 m
 non ancora controllato	ยังไม่ได้ตรวจสอบ
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: ฟีด MQTT (mqtt.pskreporter.info) และอินเทอร์เฟซ HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	คลัสเตอร์ DM4X (dm4x.ddns.net:8500): สปอต PSKReporter ในรูปแบบคลัสเตอร์
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: คลัสเตอร์ที่สองพร้อมเครือข่าย skimmer (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: แผนที่การแพร่กระจาย MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: แบบจำลอง OVATION Prime ของวงรีออโรรา
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): รายงาน ADIF ของการยืนยัน
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: ค้นหาโลเคเตอร์ตามนามเรียกขาน (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): คำนำหน้าและประเทศ DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: แนวชายฝั่งและพรมแดน (สาธารณสมบัติ)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	โค้ดที่นำมาจาก LIVETROPOVHF และ LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: ไม่พบไฟล์
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	ไม่มีไดรเวอร์ Microsoft Access (Access Database Engine) สำหรับ Windows รุ่นนี้
 i database Access si leggono solo su Windows	ฐานข้อมูล Access อ่านได้เฉพาะบน Windows
@@ -331,7 +326,6 @@ Spot 60 min	สปอต 60 นาที
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} สปอตในชั่วโมงล่าสุด ({2} มี SNR ของ WSJT), {3} อยู่บนเส้นทางที่แบบจำลองถือว่าปิด (ความน่าเชื่อถือต่ำกว่า 10%) ได้ยินลบพยากรณ์: {4} dB; การแก้ไขที่ใช้กับชั่วโมงปัจจุบัน: {5} dB
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	เครื่องยนต์ VOACAP (DVOACAP ที่พอร์ตเป็น C#, VE3NEA): ค่ามัธยฐานรายเดือนของเดือนปัจจุบัน ด้วย SSN ที่แสดง สี = ความน่าเชื่อถือ ตัวเลข = SNR มัธยฐาน
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	ไม่พยากรณ์ Es, การกระเจิง, ออโรรา, TEP หรือการเสริมใน greyline; มองไม่เห็นพายุและเปลวสุริยะในขณะนั้น กรอบ = แบนด์ที่ดีที่สุดของชั่วโมง
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	สปอตของชั่วโมงล่าสุด (ใครได้ยินฉัน ฉันได้ยินใคร) แก้ไขชั่วโมงรอบ ๆ ตอนนี้: จุดสีน้ำเงิน/แดง = แก้ไขขึ้น/ลง "!" = สปอตบนเส้นทางที่ถือว่าปิด
 file d'antenna troppo corto	ไฟล์สายอากาศสั้นเกินไป
 tabella d'antenna incompleta	ตารางสายอากาศไม่ครบ
@@ -343,7 +337,6 @@ Via corta (SP)	เส้นทางสั้น (SP)
 Via lunga (LP)	เส้นทางยาว (LP)
 SNR richiesto (dB)	SNR ที่ต้องการ (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR ใน 2500 Hz เหมือนใน WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	อัตโนมัติ (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ด้วยตนเอง (ใช้เมื่อเข้าถึงดัชนีออนไลน์ไม่ได้ด้วย)
 Correggi con gli spot	แก้ไขด้วยสปอต
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	เปรียบเทียบการพยากรณ์กับสปอตของชั่วโมงล่าสุดและแก้ไขชั่วโมงรอบ ๆ ตอนนี้
@@ -403,13 +396,11 @@ file VOACAP	ไฟล์ VOACAP
 {0} a terra	{0} บนพื้น
 {0} a {1:0} m	{0} ที่ {1:0} ม.
 sul terreno vero (HFTA, Copernicus GLO-30)	บนภูมิประเทศจริง (HFTA, Copernicus GLO-30)
-le verticali	สายอากาศแนวตั้ง
 su {0}	บน{0}
 Primo lobo della mia antenna verso la stazione: {0}	โลบแรกของสายอากาศของฉันไปยังสถานี: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	ความสูงจากพื้น: ของจุดกลาง (ไดโพล, Yagi, Moxon, ลูป), ของยอด (V คว่ำ) หรือของฐาน (แนวตั้ง, 0 = บนพื้นพร้อมเรเดียล)
 Per banda…	ต่อย่าน…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	สำหรับสายอากาศทิศทาง: เมื่อปิด จะใช้ทิศคงที่ที่เขียนไว้ข้างๆ
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	มุมแผ่คลื่นจากตำแหน่งจริง: การคำนวณภูมิประเทศของ YA-NEC (แบบ HFTA) บนโปรไฟล์ Copernicus GLO-30 ไปยังสถานี สำหรับสายอากาศแนวนอน
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	คัดลอก {0} (สายอากาศของฉันไปยังสถานีนี้ ชนิด 14) ไปที่ itshfbc/antennas/user
 nessun file scelto	ยังไม่ได้เลือกไฟล์
 antenne per banda	สายอากาศต่อย่าน
@@ -432,7 +423,6 @@ Suolo medio	พื้นดินปานกลาง
 Suolo scarso	พื้นดินแย่
 ultimo dato {0}	ข้อมูลล่าสุด {0}
 Copertura VOACAP: calcolo in corso…	ความครอบคลุม VOACAP: กำลังคำนวณ…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	ความครอบคลุม VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR ที่คาดการณ์ในที่ที่ถึง {5} dB
 antenna di VOACAP	สายอากาศ VOACAP
 antenna di VOACAP non scelta	ยังไม่ได้เลือกสายอากาศ VOACAP
 Previsti aperti	คาดว่าเปิด
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	การตรวจล้มเหลว: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub ไม่ตอบ ({0}): ลองใหม่เวลา {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	เปิดการเชื่อมต่อกับ PSKReporter, RBN และคลัสเตอร์ใหม่ทันที (ซึ่งจะลองเองทุก 5 วินาทีด้วย)
-Copertura VOACAP (banda in alto, ora attuale)	ความครอบคลุม VOACAP (ย่านด้านบน, ชั่วโมงปัจจุบัน)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR ที่ VOACAP คาดการณ์จากสถานีของฉันไปทั่วโลก (หรือมาหาฉัน หากในแท็บการแพร่กระจายฉันเป็นผู้รับ) ด้วยการตั้งค่าของแท็บการแพร่กระจาย: โหมด กำลัง สายอากาศ สัญญาณรบกวน สีเหมือนฟอง; ไม่มีสีในที่ที่ไม่ถึง SNR ที่ต้องการ ย่าน: ที่เลือกด้านบน (20 m หากเลือกทั้งหมด)
 Antenne di VOACAP…	สายอากาศ VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	สายอากาศที่มากับ VOACAP (โฟลเดอร์ default และ samples ใน itshfbc/antennas): ม่าน CCIR, รอมบิก, ล็อกพีริออดิก, แนวตั้ง, ไดโพล, Yagi… คำนวณด้วยรูทีนของ voacapl สำหรับทุก MHz ตั้งแต่ 2 ถึง 30
 scegli l'antenna di VOACAP	เลือกสายอากาศ VOACAP
 Antenna di VOACAP	สายอากาศ VOACAP
 Riconnetti	เชื่อมต่อใหม่
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	ไม่ใช่รายการกลุ่ม IOTA: ต้องใช้ไฟล์ groups.json จาก iota-world.org
+non ci si arriva	ไปไม่ถึง
+Banda migliore	ย่านที่ดีที่สุด
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, ความน่าจะเป็น 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 ภายใน {0} km, 15 นาที: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	MUF มัธยฐานของเส้นทาง, {0:00} UTC: ตั้งแต่ {1:0.0} ถึง {2:0.0} MHz แล้วแต่จุด
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	ความถี่ใช้งานที่เหมาะสมที่สุด (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	ไอโอโนซอนด์ GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (มัธยฐานของเดือน {4}), foF2 {5} MHz (มัธยฐานของเดือน {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	ข้อมูลเก่า ไม่ได้ใช้
+mediana del mese corretta con {0} ionosonde	มัธยฐานของเดือน แก้ไขด้วยไอโอโนซอนด์ {0} แห่ง
+mediana del mese, senza ionosonde	มัธยฐานของเดือน ไม่มีไอโอโนซอนด์
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	ความครอบคลุม VOACAP {0}, {1:00} UTC, {2}: SNR ที่คาดการณ์ในที่ที่ถึง {3} dB
+Qualità della propagazione in {0}	คุณภาพการแพร่กระจายที่ {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: ไปได้ถึงไหนด้วย 100 W และสายอากาศไอโซทรอปิกในวันมัธยฐานของเดือน
+Da dove mi arrivano in {0}	ใครส่งมาถึงฉันได้ที่ {0}
+Dove arrivo in {0}	ฉันไปถึงไหนที่ {0}
+Affidabilità	ความน่าเชื่อถือ
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: จำนวนวันของเดือนที่ถึง {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: ย่านที่มีความน่าเชื่อถือสูงสุด
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: MUF มัธยฐานของเส้นทาง (เกือบทุกครั้งคือชั้น F)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs ของพื้นที่
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF ของ Es บนเส้นทาง สูงสุด 3 ฮอป
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: ความน่าจะเป็นที่ชั้น Es จะเปิด 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	เวลาอื่น: ซ่อนข้อมูลสด (KC2G, ไอโอโนซอนด์, แสงออโรรา)
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: คลัสเตอร์พร้อมเครือข่าย skimmer (dxmaps.com:7300) หนึ่งในคลัสเตอร์ที่เลือกได้
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	รายการคลัสเตอร์ DX 58 แห่งที่เลือกได้ จาก YA-CONTEST (IC8TEM): รวบรวมจาก dxcluster.info, Reverse Beacon Network, DXLab Wiki และ NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	ข้อมูลไอโอโนซอนด์: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, สัญญาอนุญาต CC BY-NC-SA 4.0 (ใช้เฉพาะที่ไม่ใช่เชิงพาณิชย์) Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): ใช้เฉพาะแนวคิดเรื่องจำนวนจุดดับบนดวงอาทิตย์ยังผลของวันที่คำนวณจากไอโอโนซอนด์ ไม่ได้คัดลอกโค้ดใด ๆ
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	ดัชนีสุริยะ: eSSN จาก prop.kc2g.com หรือหากไม่มี คำนวณจากไอโอโนซอนด์ GIRO; SSN ที่คาดการณ์และ Kp ของโลกจาก NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	โค้ดนำมาจาก YA-GT, YA-NEC (ภูมิประเทศจริง), E-LAYER ANALYZER (ไอโอโนซอนด์ GIRO), LIVETROPOVHF และ LoTW Grid Map v2 ทั้งหมดโดย IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (ผ่าน KC2G): ไอโอโนซอนด์ที่เป็นปัจจุบัน {0} จาก {1} แห่ง
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: ไอโอโนซอนด์ที่เป็นปัจจุบัน {0} จาก {1} แห่ง
+Nord Africa e Medio Oriente	แอฟริกาเหนือและตะวันออกกลาง
+Asia centrale e Siberia	เอเชียกลางและไซบีเรีย
+Asia del sud	เอเชียใต้
+Estremo Oriente	ตะวันออกไกล
+Sud-est asiatico	เอเชียตะวันออกเฉียงใต้
+Nord America est	อเมริกาเหนือฝั่งตะวันออก
+Nord America ovest	อเมริกาเหนือฝั่งตะวันตก
+Centro America e Caraibi	อเมริกากลางและแคริบเบียน
+Sud America	อเมริกาใต้
+S Asia	อช.ใต้
+SE Asia	อช.ต.อ.ต.
+NA est	NA ตอ.
+NA ovest	NA ตต.
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 ระหว่างสถานีภายใน {0} km จากคุณกับส่วนอื่นของโลก, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	ยังไม่มีสปอต: ต้องใช้ PSKReporter, DM4X, RBN หรือคลัสเตอร์ที่มีสปอต FT8 (ช่องทำเครื่องหมายทางซ้าย)
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	เพิ่งเริ่มเก็บข้อมูล: แนวโน้มจะเชื่อถือได้หลังครึ่งชั่วโมง
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	ตัวเลข = จำนวนคู่สถานีที่ได้ยินใน 15 นาทีล่าสุด; ลูกศร = เทียบกับ 15 นาทีก่อนหน้า
+nessuno spot nell'ultima ora	ไม่มีสปอตในชั่วโมงล่าสุด
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} คู่ใน 15 นาทีล่าสุด, {1} ใน 15 นาทีก่อนหน้า, {2} ในชั่วโมงล่าสุด; ไกลที่สุด {3:N0} km
+; migliore {0} dB ({1})	; ดีที่สุด {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	ความน่าจะเป็นของ Es ที่คาดการณ์: {0}%
+Affidabilità prevista per te in FT8: {0}%	ความน่าเชื่อถือที่คาดการณ์สำหรับคุณใน FT8: {0}%
+Si sente anche se il modello la dava chiusa.	ได้ยินแม้แบบจำลองถือว่าปิด
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	สี = ความน่าเชื่อถือที่ VOACAP คาดการณ์สำหรับสถานีของคุณใน FT8 (-21 dB) ไปยังจุดที่ดีที่สุดของโซน ณ ชั่วโมงปัจจุบัน; สำหรับ 6 m คือความน่าจะเป็นของ Es
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	กรอบสีส้ม = ย่านเปิดแม้แบบจำลองถือว่าปิด แท่ง = ชั่วโมงล่าสุด แบ่งช่วงละ 5 นาที
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	ช่องว่างไม่ได้หมายความว่าย่านปิด: อาจไม่มีใครออกอากาศหรือรับฟังอยู่
+Indirizzo mio {0}	ที่อยู่ของฉัน {0}
+indirizzo non scritto	ยังไม่ได้ใส่ที่อยู่
+già collegato con la casella Reverse Beacon Network	เชื่อมต่อแล้วด้วยช่อง Reverse Beacon Network
+Lobi di YA-NEC	โลบจาก YA-NEC
+lobi di YA-NEC ({0})	โลบจาก YA-NEC ({0})
+Qualità della propagazione	คุณภาพการแพร่กระจาย
+Dove arrivo io	ฉันไปถึงไหน
+ore {0:00} UTC	เวลา {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: สถานีของฉัน เปลี่ยนได้ในแผงด้านซ้าย
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	ไปได้ถึงไหนด้วย 100 W และสายอากาศไอโซทรอปิก ในวันมัธยฐานของเดือน: ไม่ขึ้นกับสายอากาศของฉัน
+calcolo in corso…	กำลังคำนวณ…
+strato Es, probabilità	ชั้น Es, ความน่าจะเป็น
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP ไม่คำนวณ 50 MHz: แสดงความน่าจะเป็นที่ชั้น Es จะเปิดย่านนี้
+Clic: mappa grande di questa banda	คลิก: แผนที่ขนาดใหญ่ของย่านนี้
+6m: probabilità dello strato Es	6m: ความน่าจะเป็นของชั้น Es
+Qualità della propagazione, per banda	คุณภาพการแพร่กระจาย ต่อย่าน
+SNR della banda	SNR ของย่าน
+Affidabilità della banda	ความน่าเชื่อถือของย่าน
+MUF che raggiungo, per zona	MUF ที่ฉันไปถึง ต่อโซน
+MUF dello strato Es	MUF ของชั้น Es
+Es a 50 MHz: probabilità	Es ที่ 50 MHz: ความน่าจะเป็น
+scarsa: solo FT8	แย่: FT8 เท่านั้น
+discreta: anche CW	พอใช้: CW ได้ด้วย
+buona: anche SSB	ดี: SSB ได้ด้วย
+ottima: SSB forte	ดีเยี่ยม: SSB แรง
+difficile (10-30%)	ยาก (10-30%)
+possibile (30-70%)	เป็นไปได้ (30-70%)
+probabile (oltre 70%)	น่าจะได้ (เกิน 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	กำลังคำนวณภูมิประเทศ… (ครั้งแรกจะดาวน์โหลดข้อมูลความสูง Copernicus ของพื้นที่)
+quota {0:0} m	ความสูง {0:0} ม.
+(a mano; Copernicus {0:0} m)	(ใส่เอง; Copernicus {0:0} ม.)
+Profilo verso {0:0}°, {1}	โปรไฟล์ไปทาง {0:0}°, {1}
+orizzonte {0:0.0}°	ขอบฟ้า {0:0.0}°
+sul terreno vero	บนภูมิประเทศจริง
+sul suolo piatto	บนพื้นราบ
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	มุมรับจากทิศ {0} ตลอด 24 ชั่วโมง (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	ที่มุมที่ต้องการ: {0:0.0} dBi บนภูมิประเทศ, {1:0.0} dBi บนพื้นราบ: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	เลือกปลายทางแล้วหันแอซิมัทไปทางนั้นเพื่อดูมุมรับ
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	หากเกินสามฮอป (หรือใช้เส้นทางยาว) จะไม่พิจารณาชั้น Es
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, ชั้น Es {1} ฮอป: foEs {2:0.0} MHz ที่จุดอ่อนที่สุด, MUF {3:0.0} MHz; ความน่าจะเป็นที่จะเปิด 10 m {4:0}%, 6 m {5:0}%
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	ไม่พยากรณ์การกระเจิง (scatter) ออโรรา TEP หรือการดีขึ้นช่วงเกรย์ไลน์; มองไม่เห็นพายุและการลุกจ้าที่เกิดขึ้นขณะนั้น กรอบ = ย่านที่ดีที่สุดของชั่วโมง
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es แยกต่างหาก: ความน่าจะเป็นจากแผนที่ foEs รายเดือน แก้ไขด้วยไอโอโนซอนด์ GIRO ในชั่วโมงรอบ ๆ ตอนนี้ บอกว่าชั้นรองรับความถี่นั้นหรือไม่ ไม่ได้บอกว่าสัญญาณแรงแค่ไหน
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	ไม่ใช่ไฟล์ของ YA-NEC (ภูมิประเทศจริง, "ส่งออก CSV")
+Nella prima riga manca la frequenza.	บรรทัดแรกไม่มีความถี่
+Il diagramma nel file è incompleto.	แพตเทิร์นในไฟล์ไม่สมบูรณ์
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz ไม่อยู่ในย่านระหว่าง 160 ถึง 10 m
+nessun lobo di YA-NEC importato	ยังไม่ได้นำเข้าโลบจาก YA-NEC
+Indirizzi miei	ที่อยู่ของฉัน
+  (host:porta)	  (โฮสต์:พอร์ต)
+comandi dopo il collegamento, separati da ;	คำสั่งหลังเชื่อมต่อ คั่นด้วย ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	การเชื่อมต่อใช้นามเรียกขานของคุณ ในคำสั่งสามารถเขียนเช่น set/skimmer หรือ set/ft8 ตามโปรแกรมของโหนด
+Indirizzo non valido: {0}	ที่อยู่ไม่ถูกต้อง: {0}
+Elenco IOTA	รายการ IOTA
+Elenco caricato: {0} gruppi	โหลดรายการแล้ว: {0} กลุ่ม
+Nessun elenco caricato	ยังไม่ได้โหลดรายการ
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	รายการทางการเป็นของ iota-world.org สำหรับใช้ส่วนตัวที่ไม่ใช่เชิงพาณิชย์ จึงไม่ได้รวมอยู่ในโปรแกรม ดาวน์โหลดไฟล์กลุ่ม (groups.json) จากหน้าเว็บ แล้วเลือกตำแหน่งที่บันทึกไว้ที่นี่
+Apri la pagina	เปิดหน้าเว็บ
+Scegli groups.json…	เลือก groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	ใน YA-NEC: ภูมิประเทศจริง, คำนวณ, "ส่งออก CSV" หนึ่งไฟล์ต่อย่าน; สำหรับสายอากาศแบบคงที่ควรมีหนึ่งไฟล์ต่อทิศที่สนใจ ที่แอซิมัทของไฟล์จะใช้โลบตามเดิม; ที่แอซิมัทอื่น หากเปิดภูมิประเทศจริง จะคำนวณภูมิประเทศใหม่โดยเริ่มจากโลบในอวกาศว่าง
+Polarizzazione dei file da importare	โพลาไรเซชันของไฟล์ที่จะนำเข้า
+Importa CSV…	นำเข้า CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	โลบที่ส่งออกจาก YA-NEC (ภูมิประเทศจริง, "ส่งออก CSV")
+Terreno e lobi	ภูมิประเทศและโลบ
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	ความสูงของจุดที่ตั้งสายอากาศ เป็นเมตรจากระดับทะเล: ใส่เมื่อ Copernicus ผิด (หลังคา ขอบหน้าผา) ว่าง = ค่าจาก Copernicus ใช้กับการคำนวณทั้งหมด
+Azimut (°)	แอซิมัท (°)
+Verso la destinazione	ไปทางปลายทาง
+Quota del sito (m)	ความสูงของที่ตั้ง (ม.)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	ลากเพื่อขยายหรือย่อแผงตัวเลือก; ดับเบิลคลิก: ความกว้างเริ่มต้น
+Attività FT8	กิจกรรม FT8
+Mappe per banda	แผนที่ต่อย่าน
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	สายอากาศของฉัน ไฟล์ สายอากาศ VOACAP สายอากาศต่อย่าน พื้นดิน ทิศทาง และภูมิประเทศ เลือกได้ในแท็บการแพร่กระจาย
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	มีสายอากาศต่างกันในแต่ละย่าน: สำหรับย่านเหล่านั้น เปลี่ยนสายอากาศและความสูงได้ในแท็บการแพร่กระจาย "ต่อย่าน…"
+La mia stazione	สถานีของฉัน
+Anima 24 ore	เล่น 24 ชั่วโมง
+Quadrati WWL (locatori)	ช่อง WWL (โลเคเตอร์)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	กริด Maidenhead: ฟิลด์ และช่องย่อยเมื่อซูมเข้า
+Paesi DXCC	ประเทศ DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	คำนำหน้าของแต่ละประเทศ DXCC จาก cty.dat; เมื่อซูมเข้าจะแสดงชื่อด้วย
+Call area	Call area
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Call area ของประเทศที่ตัวเลขบอกเขต (W6, JA8, I8…): มองเห็นเมื่อซูมแผนที่เข้า
+Isole IOTA	เกาะ IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	หมายเลขอ้างอิงของแต่ละกลุ่ม IOTA เมื่อซูมแผนที่เข้า; ในบรรทัดล่าง แสดงกลุ่มที่อาจครอบคลุมจุดใต้เมาส์
+Elenco IOTA…	รายการ IOTA…
+Mappa della previsione	แผนที่พยากรณ์
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"คุณภาพการแพร่กระจาย": ไปได้ถึงไหนบนย่านที่เลือกด้านบนด้วย 100 W และสายอากาศไอโซทรอปิก "ฉันไปถึงไหน": สถานีของฉันไปได้ไกลแค่ไหน ด้วยสายอากาศ ความสูง กำลัง และโหมดที่ใส่ด้านล่าง หากไม่ได้เลือกย่านจะแสดง 20 m; สำหรับ 6 m แสดงความน่าจะเป็นของชั้น Es
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	เวลา UTC ของแผนที่: การพยากรณ์ใช้ได้กับทุกชั่วโมงของวัน เมื่อเลือกเวลาอื่น เกรย์ไลน์จะเลื่อนตามและข้อมูลสดจะถูกซ่อน
+Ionosonde GIRO (foEs, foF2)	ไอโอโนซอนด์ GIRO (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	สถานีของเครือข่าย GIRO (lgdc.uml.edu) อัปเดตทุก 15 นาที: สามเหลี่ยมสีตาม foEs พร้อม foF2 และ MUF(3000) ในคำแนะนำ ใช้แก้ไข foEs ที่คาดการณ์ และให้ SSN ยังผลเมื่อไม่มี KC2G
+Spot: correzione e attività FT8	สปอต: การแก้ไขและกิจกรรม FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	สปอตไม่แสดงบนแผนที่: ใช้เปรียบเทียบการพยากรณ์กับผู้ที่ได้ยินคุณและผู้ที่คุณได้ยินในชั่วโมงล่าสุด และใช้นับกิจกรรม FT8 ในบริเวณใกล้เคียง
+Attività FT8 delle stazioni vicine	กิจกรรม FT8 ของสถานีใกล้เคียง
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	นับสปอต FT8 ระหว่างสถานีใกล้เคียงกับส่วนอื่นของโลก ในแท็บ "กิจกรรม FT8" ไม่วาดอะไรบนแผนที่ เมื่อใช้ PSKReporter จะใช้ข้อมูลเครือข่ายมากขึ้น ยิ่งรัศมีกว้างยิ่งมาก
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	คลัสเตอร์สปอต PSKReporter พร้อมโลเคเตอร์ของทั้งสองฝั่ง คลัสเตอร์รับการเชื่อมต่อเพียงหนึ่งครั้งต่อนามเรียกขาน: หากเปิด YA-GT อยู่ด้วย ให้ปิดไว้
+Cluster DX, a scelta:	คลัสเตอร์ DX ที่เลือก:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	โหนด 58 แห่งที่ตรวจสอบใหม่สำหรับ YA-CONTEST, DXMAPS และที่อยู่ของฉันสองรายการ ครั้งละหนึ่งโหนด: สปอตใช้สำหรับการแก้ไขและกิจกรรม FT8
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	เปิดหรือปิดสปอตอัตโนมัติของคลัสเตอร์ที่เลือก ด้วยคำสั่งของโปรแกรมนั้น (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	ที่อยู่ของฉัน…
+Automatico (eSSN KC2G o GIRO)	อัตโนมัติ (eSSN KC2G หรือ GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	มุมออกจากตำแหน่งจริง: การคำนวณภูมิประเทศของ YA-NEC (แบบ HFTA) บนโปรไฟล์ Copernicus GLO-30 ไปทางสถานี สำหรับสายอากาศสำเร็จรูปทั้งหมดและโลบจาก YA-NEC
+Terreno e lobi…	ภูมิประเทศและโลบ…
+Lobi di YA-NEC…	โลบจาก YA-NEC…
+Europa	ยุโรป
+Africa	แอฟริกา
+Oceania	โอเชียเนีย
+Siberia	ไซบีเรีย
+Caraibi	แคริบเบียน
+Legenda	คำอธิบายสัญลักษณ์
+Verticale	แนวตั้ง
+Orizzontale	แนวนอน
+Togli	เอาออก
+Calcola	คำนวณ
+Antenna	สายอากาศ
+Ferma	หยุด
+Adesso	ตอนนี้
+Raggio	รัศมี
+chiusa	ปิด
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Call area ของประเทศต่าง ๆ: เขตใดครอบคลุมภูมิภาคใดมาจากเว็บไซต์ของ Tim Makins EI8IC; ข้อความและพิกัดเป็นของ YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	กลุ่ม IOTA: รายการของ Islands On The Air (IOTA) Ltd ที่ผู้ใช้ดาวน์โหลดเพื่อใช้ส่วนตัว; ไม่ได้รวมอยู่ในโปรแกรม
+Ascolto UDP (WSJT-X, JTDX, MSHV)	การรับฟัง UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	คลิกบนแผนที่: ปลายทาง, เส้นทาง SP และ LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	คลิกจุดบนแผนที่ (หรือพิมพ์โลเคเตอร์หรือนามเรียกขานด้านบน) เพื่อดูการพยากรณ์ไปยังจุดนั้น
+Clicca un punto della mappa per scegliere la destinazione	คลิกจุดบนแผนที่เพื่อเลือกปลายทาง
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	โลเคเตอร์เป็นจุดเริ่มต้นของการพยากรณ์และจุดศูนย์กลางของแผนที่แบบแอซิมัท
+Indici e destinazione (in alto a destra)	ดัชนีและปลายทาง (มุมขวาบน)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	โลเคเตอร์หรือนามเรียกขานของปลายทาง; คลิกจุดบนแผนที่ก็ได้
+Locatore o nominativo non trovato: {0}	ไม่พบโลเคเตอร์หรือนามเรียกขาน: {0}
+Per quanto tempo le decodifiche restano sulla mappa	ระยะเวลาที่การถอดรหัสจะคงอยู่บนแผนที่
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	การแพร่กระจาย HF: การพยากรณ์ VOACAP, MUF, เกรย์ไลน์ และแสงออโรราบนแผนที่แบบชั้น
+locatore o nominativo	โลเคเตอร์หรือนามเรียกขาน
+{0} spot dell'ultima ora per la correzione	{0} สปอตของชั่วโมงล่าสุดสำหรับการแก้ไข

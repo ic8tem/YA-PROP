@@ -311,7 +311,8 @@ public sealed class TerrainProfile
     public string Source = "";
 
     /// <summary>Profilo dalle mattonelle gia' caricate (vedi Glo30.PrepareAsync); fuori dalle mattonelle = mare.</summary>
-    public static TerrainProfile Sample(LatLon from, double azDeg, double lengthM, double stepM)
+    /// <param name="siteM">Quota del sito scritta a mano (NaN = quella del modello): serve su un tetto, un ciglio o dove il DEM sbaglia.</param>
+    public static TerrainProfile Sample(LatLon from, double azDeg, double lengthM, double stepM, double siteM = double.NaN)
     {
         int n = Math.Max(2, (int)(lengthM / stepM) + 1);
         var p = new TerrainProfile { D = new double[n], H = new double[n], Sea = new bool[n] };
@@ -326,19 +327,20 @@ public sealed class TerrainProfile
             p.D[i] = d;
             if (double.IsNaN(h) || h <= 0.5) { p.H[i] = 0; p.Sea[i] = true; } else p.H[i] = h;
         }
+        if (!double.IsNaN(siteM)) { p.H[0] = siteM; p.Sea[0] = false; }
         p.BaseHeight = p.H[0];
         p.Source = any ? "Copernicus GLO-30" : L.T("mare (nessuna mattonella)");
         return p;
     }
 }
 
-/// <summary>Il calcolo "terreno reale" di YA-NEC (alla HFTA) per un'antenna orizzontale semplificata.</summary>
+/// <summary>Il calcolo "terreno reale" di YA-NEC (alla HFTA) per un'antenna orizzontale o verticale.</summary>
 public static class TerrainGain
 {
     public sealed class Options
     {
         public double EpsLand = 13, SigmaLand = 0.005, EpsSea = 81, SigmaSea = 5;
-        public bool Sea = true, Diffraction = true, Divergence = true;
+        public bool Sea = true, Diffraction = true, Divergence = true, Simplify = true;
     }
 
     public sealed class Result
@@ -353,6 +355,37 @@ public static class TerrainGain
             double f = x - i;
             return Gain[i] + (Gain[i + 1] - Gain[i]) * f;
         }
+    }
+
+    /// <summary>
+    /// Toglie i punti che stanno entro tol metri dalla linea fra quelli tenuti (Douglas-Peucker), senza unire mare e terra. Con centinaia
+    /// di tratti quasi allineati (il mare con la curvatura) le zone di Fresnel dei tratti vicini non combaciano e il lobo esce
+    /// seghettato di 1-2 dB: con un tratto lungo il difetto sparisce (Claude, 22/12/2026).
+    /// </summary>
+    static void Simplify(ref double[] x, ref double[] z, ref bool[] sea, double tol)
+    {
+        int n = x.Length;
+        var keep = new bool[n];
+        double[] xx = x, zz = z;
+        void Split(int a, int b)
+        {
+            if (b - a < 2) return;
+            int w = -1; double worst = tol;
+            for (int i = a + 1; i < b; i++)
+            {
+                double d = Math.Abs(zz[i] - (zz[a] + (zz[b] - zz[a]) * (xx[i] - xx[a]) / (xx[b] - xx[a])));
+                if (d > worst) { worst = d; w = i; }
+            }
+            if (w < 0) return;
+            keep[w] = true; Split(a, w); Split(w, b);
+        }
+        keep[0] = keep[n - 1] = true;
+        for (int i = 1; i < n; i++) if (sea[i] != sea[i - 1]) { keep[i] = true; keep[i - 1] = true; }
+        int from = 0;
+        for (int i = 1; i < n; i++) if (keep[i]) { Split(from, i); from = i; }
+        var idx = Enumerable.Range(0, n).Where(i => keep[i]).ToArray();
+        var s0 = sea;
+        x = idx.Select(i => xx[i]).ToArray(); z = idx.Select(i => zz[i]).ToArray(); sea = idx.Select(i => s0[i]).ToArray();
     }
 
     static Complex Gamma(double psi, double eps, double sigma, double fMHz, bool vert)
@@ -402,9 +435,10 @@ public static class TerrainGain
     /// <summary>
     /// Guadagno (dBi) contro elevazione verso l'azimut del profilo. pattern = campo orizzontale in spazio libero dell'antenna
     /// (AntModels.FreeField) per elevazione in gradi, heightM = altezza dell'antenna sul suolo.
-    /// Il campo "diretto" e' orizzontale (componente phi), con la fase riferita al suolo sotto l'antenna, come il campo del NEC in YA-NEC.
+    /// Il campo "diretto" e' la componente phi (orizzontale) o theta (vert = verticale), con la fase riferita al suolo sotto l'antenna,
+    /// come il campo del NEC in YA-NEC; la verticale si riflette con -rrv.
     /// </summary>
-    public static Result Compute(TerrainProfile p, double fMHz, Func<double, Complex> pattern, double heightM, Options o)
+    public static Result Compute(TerrainProfile p, double fMHz, Func<double, Complex> pattern, double heightM, Options o, bool vert = false)
     {
         var r = new Result();
         double lam = 299.792458 / fMHz, k = 2 * Math.PI / lam;
@@ -425,6 +459,9 @@ public static class TerrainGain
             X[i] = p.D[i];
             Z[i] = p.H[i] - p.BaseHeight - (o.Divergence ? p.D[i] * p.D[i] / (2 * kR) : 0);
         }
+        bool[] water = p.Sea;
+        if (o.Simplify) Simplify(ref X, ref Z, ref water, lam / 60);
+        m = X.Length;
         double om = -90;
         for (int i = 1; i < m; i++) om = Math.Max(om, Math.Atan2(Z[i] - za, X[i]) * 180 / Math.PI);
         r.Horizon = om;
@@ -492,9 +529,9 @@ public static class TerrainGain
                     else if (X[j] > px + 1e-6) { double zl = pz + (X[j] - px) * Math.Tan(a); if (Z[j] > zl + 0.01 && j != i && j != i + 1) free = false; }
                 }
                 if (!free) continue;
-                bool sea = o.Sea && p.Sea[i] && p.Sea[i + 1];
+                bool sea = o.Sea && water[i] && water[i + 1];
                 double eps = sea ? o.EpsSea : o.EpsLand, sgm = sea ? o.SigmaSea : o.SigmaLand;
-                var gh = Gamma(psi, eps, sgm, fMHz, false);
+                var gh = vert ? -Gamma(psi, eps, sgm, fMHz, true) : Gamma(psi, eps, sgm, fMHz, false);
                 double fat = 1;
                 if (o.Divergence) fat /= Math.Sqrt(1 + 2 * px / (kR * Math.Max(Math.Tan(psi), 1e-4)));
                 double dO = (0 - x1) * nx + (0 - z1) * nz;
@@ -527,6 +564,7 @@ public sealed class TerrainAntenna : IVoaAntenna
     public readonly int Model;
     public readonly double HeightM;
     readonly double _step;
+    readonly int _ground;
     readonly bool _rot; readonly double _bearing;
     readonly TerrainGain.Options _opt = new TerrainGain.Options();
     readonly Dictionary<string, TerrainGain.Result> _cache = new Dictionary<string, TerrainGain.Result>();
@@ -534,7 +572,7 @@ public sealed class TerrainAntenna : IVoaAntenna
     /// <summary>stepDeg = passo dell'azimut con cui si riusano i diagrammi (2 gradi per la tabella, 10 per gli spot).</summary>
     public TerrainAntenna(Func<double, TerrainProfile> profile, int model, double heightM, int ground, bool rotating, double bearingDeg, double stepDeg = 2)
     {
-        _profile = profile; Model = model; HeightM = heightM; _step = Math.Max(1, stepDeg); _rot = rotating; _bearing = bearingDeg;
+        _profile = profile; Model = model; HeightM = heightM; _step = Math.Max(1, stepDeg); _rot = rotating; _bearing = bearingDeg; _ground = ground;
         if (ground != 0) { _opt.EpsLand = AntModels.GroundEps[ground]; _opt.SigmaLand = AntModels.GroundSigma[ground]; }
     }
 
@@ -546,7 +584,14 @@ public sealed class TerrainAntenna : IVoaAntenna
             if (_cache.TryGetValue(key, out var r)) return r;
         var p = _profile(az);
         double off = _rot ? 0 : az - _bearing;
-        var res = p == null ? null : TerrainGain.Compute(p, freqMHz, AntModels.FreeField(Model, freqMHz, HeightM, off), HeightM, _opt);
+        var res = p == null ? null : TerrainGain.Compute(p, freqMHz, AntModels.FreeField(Model, freqMHz, HeightM, off), HeightM, _opt, AntModels.IsVertical(Model));
+        if (res != null && AntModels.IsVertical(Model))
+        {
+            // stesse perdite nel suolo del calcolo sul piatto
+            double loss = HeightM <= 1 ? AntModels.VertLossDb[_ground] : 0.5;
+            for (int i = 0; i < res.Gain.Length; i++) res.Gain[i] -= loss;
+            res.FirstLobeGain -= loss;
+        }
         lock (_cache) _cache[key] = res;
         return res;
     }

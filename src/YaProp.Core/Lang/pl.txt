@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Moje dekodowania (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekodowania WSJT-X/JTDX/MSHV odebrane przez UDP: owalna chmurka
 Nominativo nei fumetti	Znak w dymkach
 Percorsi (cerchio massimo)	Trasy (koło wielkie)
-Griglia Maidenhead	Siatka Maidenhead
 Greyline (giorno/notte)	Greyline (dzień/noc)
 Propagazione KC2G	Propagacja KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: krzywe MUF(3000) lub foF2 i wartości jonosond
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net porty 7000 (CW/RTTY) i 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (klaster telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spoty PSKReporter w postaci klastra
-DXMAPS (2° cluster)	DXMAPS (2. klaster)
 Rete skimmer	Sieć skimmerów
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Wysyła set/skimmer (lub set/noskimmer) do drugiego klastra
 Decodifiche UDP (WSJT-X/MSHV)	Dekodowania UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	Port UDP i przekazywanie w Ustawieniach
 Tema	Motyw
@@ -186,7 +183,6 @@ tutte 80-10 m	wszystkie 80-10 m
 non ancora controllato	jeszcze nie sprawdzono
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: strumień MQTT (mqtt.pskreporter.info) i interfejs HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Klaster DM4X (dm4x.ddns.net:8500): spoty PSKReporter w postaci klastra
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: drugi klaster z siecią skimmerów (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: mapy propagacji MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: model OVATION Prime owalu zorzowego
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): raport ADIF potwierdzeń
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: wyszukiwanie lokatorów po znaku (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefiksy i kraje DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: wybrzeża i granice (domena publiczna)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kod przejęty z LIVETROPOVHF i LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: nie znaleziono pliku
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	brak sterownika Microsoft Access (Access Database Engine) dla tej wersji Windows
 i database Access si leggono solo su Windows	bazy Access można czytać tylko w Windows
@@ -331,7 +326,6 @@ Spot 60 min	Spoty 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotów w ostatniej godzinie ({2} z SNR WSJT), {3} na ścieżkach, które model uznał za zamknięte (niezawodność poniżej 10%). Słyszane minus prognoza: {4} dB; korekta dla bieżącej godziny: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Silnik VOACAP (port C# DVOACAP, VE3NEA): mediana miesięczna bieżącego miesiąca z podanym SSN. Kolor = niezawodność, liczba = mediana SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nie prognozuje Es, rozproszeń, zorzy, TEP ani wzmocnienia w greyline; nie widzi bieżących burz i rozbłysków. Ramka = najlepsze pasmo godziny.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spoty z ostatniej godziny (kto mnie słyszy, kogo ja słyszę) korygują godziny wokół teraz: niebieska/czerwona kropka = korekta w górę/w dół. "!" = spoty na ścieżkach uznanych za zamknięte.
 file d'antenna troppo corto	plik anteny jest za krótki
 tabella d'antenna incompleta	tabela anteny jest niepełna
@@ -343,7 +337,6 @@ Via corta (SP)	Krótka ścieżka (SP)
 Via lunga (LP)	Długa ścieżka (LP)
 SNR richiesto (dB)	Wymagany SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR w 2500 Hz, jak w WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Automatycznie (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ręczny (używany także, gdy indeksy online są niedostępne)
 Correggi con gli spot	Koryguj spotami
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Porównuje prognozę ze spotami z ostatniej godziny i koryguje godziny wokół teraz
@@ -403,13 +396,11 @@ file VOACAP	plik VOACAP
 {0} a terra	{0} na ziemi
 {0} a {1:0} m	{0} na {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	na rzeczywistym terenie (HFTA, Copernicus GLO-30)
-le verticali	pionowe
 su {0}	na {0}
 Primo lobo della mia antenna verso la stazione: {0}	Pierwszy listek mojej anteny w stronę stacji: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Wysokość nad ziemią: środka (dipol, Yagi, Moxon, pętla), wierzchołka (odwrócone V) lub podstawy (pionowe, 0 = na ziemi z przeciwwagami)
 Per banda…	Na pasmo…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Dla anten kierunkowych: gdy wyłączone, obowiązuje stały kierunek wpisany obok
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Kąty startu z rzeczywistej pozycji: obliczenie terenu z YA-NEC (jak HFTA) na profilu Copernicus GLO-30 w stronę stacji, dla anten poziomych
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Skopiuj {0} (moja antena w stronę tej stacji, typ 14) do itshfbc/antennas/user.
 nessun file scelto	nie wybrano pliku
 antenne per banda	anteny na pasmo
@@ -432,7 +423,6 @@ Suolo medio	Średni grunt
 Suolo scarso	Słaby grunt
 ultimo dato {0}	ostatnie dane {0}
 Copertura VOACAP: calcolo in corso…	Pokrycie VOACAP: obliczanie…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Pokrycie VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: przewidywany SNR tam, gdzie osiąga się {5} dB
 antenna di VOACAP	antena VOACAP
 antenna di VOACAP non scelta	nie wybrano anteny VOACAP
 Previsti aperti	Przewidziane otwarte
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	sprawdzanie nieudane: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub nie odpowiada ({0}): ponowna próba o {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Od razu ponownie otwiera połączenia z PSKReporter, RBN i klastrami (same też próbują co 5 sekund)
-Copertura VOACAP (banda in alto, ora attuale)	Pokrycie VOACAP (pasmo u góry, bieżąca godzina)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR przewidywany przez VOACAP z mojej stacji na cały świat (lub do mnie, jeśli w karcie Propagacja odbieram ja), z ustawieniami karty Propagacja: emisja, moc, antena, szum. Kolory jak dymki; bez koloru tam, gdzie nie osiąga się wymaganego SNR. Pasmo: wybrane u góry (20 m, jeśli wszystkie).
 Antenne di VOACAP…	Anteny VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Anteny dołączone do VOACAP (foldery default i samples w itshfbc/antennas): kurtyny CCIR, romby, logoperiodyczne, pionowe, dipole, Yagi… obliczone procedurami voacapl dla każdego MHz od 2 do 30
 scegli l'antenna di VOACAP	wybierz antenę VOACAP
 Antenna di VOACAP	Antena VOACAP
 Riconnetti	Połącz ponownie
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	To nie jest lista grup IOTA: potrzebny jest plik groups.json z iota-world.org.
+non ci si arriva	poza zasięgiem
+Banda migliore	Najlepsze pasmo
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, prawdopodobieństwo 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 w promieniu {0} km, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Mediana MUF ścieżki, {0:00} UTC: od {1:0.0} do {2:0.0} MHz zależnie od punktu
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Optymalna częstotliwość pracy (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	Jonosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana miesiąca {4}), foF2 {5} MHz (mediana miesiąca {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	stary odczyt, nieużywany
+mediana del mese corretta con {0} ionosonde	mediana miesiąca skorygowana według {0} jonosond
+mediana del mese, senza ionosonde	mediana miesiąca, bez jonosond
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	Pokrycie VOACAP {0}, {1:00} UTC, {2}: przewidywany SNR tam, gdzie osiąga się {3} dB
+Qualità della propagazione in {0}	Jakość propagacji w paśmie {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: co przechodzi przy 100 W i antenie izotropowej w medianowym dniu miesiąca
+Da dove mi arrivano in {0}	Skąd do mnie dociera w paśmie {0}
+Dove arrivo in {0}	Dokąd docieram w paśmie {0}
+Affidabilità	Niezawodność
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: dni miesiąca, w których osiąga się {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: pasmo o najwyższej niezawodności
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: mediana MUF ścieżki (prawie zawsze warstwa F)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs w danym miejscu
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es ścieżki, do 3 skoków
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: prawdopodobieństwo, że warstwa Es otworzy 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	inna godzina: dane na żywo (KC2G, jonosondy, zorza) są ukryte
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: klaster z siecią skimmerów (dxmaps.com:7300), jeden z klastrów do wyboru
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Lista 58 klastrów DX do wyboru, z YA-CONTEST (IC8TEM): na podstawie dxcluster.info, Reverse Beacon Network, DXLab Wiki i NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Dane jonosond: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licencja CC BY-NC-SA 4.0 (tylko użytek niekomercyjny). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): tylko pomysł wyznaczania efektywnej liczby plam słonecznych dnia z jonosond, bez kopiowania kodu
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Wskaźniki słoneczne: eSSN z prop.kc2g.com lub, gdy go brak, wyznaczony z jonosond GIRO; prognozowana SSN i planetarny Kp z NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kod przejęty z YA-GT, YA-NEC (rzeczywisty teren), E-LAYER ANALYZER (jonosondy GIRO), LIVETROPOVHF i LoTW Grid Map v2, wszystkie autorstwa IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (przez KC2G): {0} aktualnych jonosond z {1}
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} aktualnych jonosond z {1}
+Nord Africa e Medio Oriente	Afryka Północna i Bliski Wschód
+Asia centrale e Siberia	Azja Środkowa i Syberia
+Asia del sud	Azja Południowa
+Estremo Oriente	Daleki Wschód
+Sud-est asiatico	Azja Południowo-Wschodnia
+Nord America est	Ameryka Północna – wschód
+Nord America ovest	Ameryka Północna – zachód
+Centro America e Caraibi	Ameryka Środkowa i Karaiby
+Sud America	Ameryka Południowa
+S Asia	Azja Pd
+SE Asia	Azja PdW
+NA est	NA wsch
+NA ovest	NA zach
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 między stacjami w promieniu {0} km od ciebie a resztą świata, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Nie ma jeszcze spotów: potrzebne są PSKReporter, DM4X, RBN lub klaster ze spotami FT8 (pola wyboru po lewej).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Zbieranie dopiero się zaczęło: tendencja jest wiarygodna po pół godziny.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Liczba = pary stacji słyszane w ostatnich 15 minutach; strzałka = porównanie z poprzednimi 15 minutami.
+nessuno spot nell'ultima ora	brak spotów w ostatniej godzinie
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	Pary: {0} w ostatnich 15 minutach, {1} w poprzednich 15, {2} w ostatniej godzinie; najdalej {3:N0} km
+; migliore {0} dB ({1})	; najlepszy {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Przewidywane prawdopodobieństwo Es: {0}%
+Affidabilità prevista per te in FT8: {0}%	Przewidywana niezawodność dla ciebie na FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Słychać, choć model uznał pasmo za zamknięte.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Kolor = niezawodność przewidywana przez VOACAP dla twojej stacji na FT8 (-21 dB) do najlepszego punktu strefy o bieżącej godzinie; dla 6 m to prawdopodobieństwo Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Pomarańczowa ramka = pasmo jest otwarte, choć model uznał je za zamknięte. Słupki = ostatnia godzina w odcinkach po 5 minut.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Puste pole nie oznacza zamkniętego pasma: być może nikt nie nadaje albo nikt nie słucha.
+Indirizzo mio {0}	Mój adres {0}
+indirizzo non scritto	nie wpisano adresu
+già collegato con la casella Reverse Beacon Network	już połączony przez pole Reverse Beacon Network
+Lobi di YA-NEC	Charakterystyki z YA-NEC
+lobi di YA-NEC ({0})	charakterystyki z YA-NEC ({0})
+Qualità della propagazione	Jakość propagacji
+Dove arrivo io	Dokąd docieram
+ore {0:00} UTC	godz. {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: moja stacja, zmienisz ją w panelu po lewej
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Co przechodzi przy 100 W i antenie izotropowej, w medianowym dniu miesiąca: nie zależy od mojej anteny
+calcolo in corso…	obliczanie…
+strato Es, probabilità	warstwa Es, prawdopodobieństwo
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP nie oblicza 50 MHz: pokazane jest prawdopodobieństwo, że otworzy je warstwa Es.
+Clic: mappa grande di questa banda	Kliknięcie: duża mapa tego pasma
+6m: probabilità dello strato Es	6m: prawdopodobieństwo warstwy Es
+Qualità della propagazione, per banda	Jakość propagacji, na pasmo
+SNR della banda	SNR pasma
+Affidabilità della banda	Niezawodność pasma
+MUF che raggiungo, per zona	MUF w moim zasięgu, według stref
+MUF dello strato Es	MUF warstwy Es
+Es a 50 MHz: probabilità	Es na 50 MHz: prawdopodobieństwo
+scarsa: solo FT8	słaba: tylko FT8
+discreta: anche CW	dostateczna: także CW
+buona: anche SSB	dobra: także SSB
+ottima: SSB forte	bardzo dobra: silne SSB
+difficile (10-30%)	trudno (10-30%)
+possibile (30-70%)	możliwe (30-70%)
+probabile (oltre 70%)	prawdopodobne (ponad 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Obliczanie terenu… (za pierwszym razem pobierane są wysokości Copernicus dla okolicy)
+quota {0:0} m	wysokość {0:0} m n.p.m.
+(a mano; Copernicus {0:0} m)	(ręcznie; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profil w kierunku {0:0}°, {1}
+orizzonte {0:0.0}°	horyzont {0:0.0}°
+sul terreno vero	na rzeczywistym terenie
+sul suolo piatto	na płaskim gruncie
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	kąty przyjścia z kierunku {0} w ciągu 24 godzin (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Pod potrzebnymi kątami: {0:0.0} dBi na terenie, {1:0.0} dBi na płaskim: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Wybierz cel i ustaw azymut w jego stronę, aby zobaczyć kąty przyjścia.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Powyżej trzech skoków (lub długą drogą) warstwa Es nie jest brana pod uwagę.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, warstwa Es, liczba skoków: {1}: foEs {2:0.0} MHz w najsłabszym punkcie, MUF {3:0.0} MHz; prawdopodobieństwo otwarcia 10 m {4:0}%, 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nie przewiduje rozproszenia (scatter), zorzy, TEP ani poprawy na greyline; nie widzi bieżących burz i rozbłysków. Ramka = najlepsze pasmo danej godziny.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es osobno: prawdopodobieństwo z miesięcznych map foEs, skorygowanych według jonosond GIRO w godzinach bliskich teraz. Mówi, czy warstwa odbija daną częstotliwość, a nie jak silny jest sygnał.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	To nie jest plik YA-NEC (Rzeczywisty teren, „Eksportuj CSV”).
+Nella prima riga manca la frequenza.	W pierwszym wierszu brakuje częstotliwości.
+Il diagramma nel file è incompleto.	Charakterystyka w pliku jest niepełna.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nie należy do żadnego pasma od 160 do 10 m.
+nessun lobo di YA-NEC importato	nie zaimportowano charakterystyk z YA-NEC
+Indirizzi miei	Moje adresy
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	polecenia po połączeniu, oddzielone znakiem ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Połączenie używa twojego znaku. W poleceniach możesz wpisać na przykład set/skimmer lub set/ft8, zależnie od programu węzła.
+Indirizzo non valido: {0}	Nieprawidłowy adres: {0}
+Elenco IOTA	Lista IOTA
+Elenco caricato: {0} gruppi	Wczytano listę, liczba grup: {0}
+Nessun elenco caricato	Nie wczytano listy
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Oficjalna lista należy do iota-world.org i jest przeznaczona do osobistego, niekomercyjnego użytku: dlatego nie ma jej w programie. Pobierz ze strony plik grup (groups.json) i wskaż tutaj, gdzie go zapisano.
+Apri la pagina	Otwórz stronę
+Scegli groups.json…	Wybierz groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	W YA-NEC: Rzeczywisty teren, Oblicz, „Eksportuj CSV”. Jeden plik na pasmo; dla anteny stałej warto mieć osobny plik dla każdego interesującego kierunku. Dla azymutu z pliku charakterystyka jest używana bez zmian; dla innych azymutów, przy włączonym rzeczywistym terenie, teren jest przeliczany od nowa na podstawie charakterystyki w wolnej przestrzeni.
+Polarizzazione dei file da importare	Polaryzacja importowanych plików
+Importa CSV…	Importuj CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Charakterystyki wyeksportowane z YA-NEC (Rzeczywisty teren, „Eksportuj CSV”)
+Terreno e lobi	Teren i charakterystyki
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Wysokość miejsca, w którym stoi antena, w metrach nad poziomem morza: wpisz, jeśli Copernicus się myli (dach, krawędź klifu). Puste = wysokość z Copernicus. Obowiązuje we wszystkich obliczeniach.
+Azimut (°)	Azymut (°)
+Verso la destinazione	W stronę celu
+Quota del sito (m)	Wysokość terenu n.p.m. (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Przeciągnij, aby poszerzyć lub zwęzić opcje; podwójne kliknięcie: szerokość domyślna
+Attività FT8	Aktywność FT8
+Mappe per banda	Mapy na pasmo
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Moja antena. Plik, anteny VOACAP, anteny na pasmo, grunt, kierunek i teren wybiera się w karcie Propagacja.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Są różne anteny na poszczególne pasma: dla tych pasm antenę i wysokość zmienia się w karcie Propagacja, „Na pasmo…”.
+La mia stazione	Moja stacja
+Anima 24 ore	Animacja 24 h
+Quadrati WWL (locatori)	Kwadraty WWL (lokatory)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Siatka Maidenhead: pola, a po powiększeniu kwadraty
+Paesi DXCC	Kraje DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Prefiks każdego kraju DXCC, z cty.dat; po powiększeniu pojawia się też nazwa
+Call area	Okręgi wywoławcze
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Okręgi wywoławcze krajów, w których cyfra oznacza rejon (W6, JA8, I8…): widoczne po powiększeniu mapy
+Isole IOTA	Wyspy IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Oznaczenie każdej grupy IOTA po powiększeniu mapy; w dolnym wierszu grupy, które mogą obejmować punkt pod kursorem
+Elenco IOTA…	Lista IOTA…
+Mappa della previsione	Mapa prognozy
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Jakość propagacji”: co przechodzi na paśmie wybranym u góry przy 100 W i antenie izotropowej. „Dokąd docieram”: dokąd wystarcza moja stacja, z anteną, wysokością, mocą i emisją wpisanymi poniżej. Bez wybranego pasma widać 20 m; dla 6 m prawdopodobieństwo warstwy Es.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Godzina UTC mapy: prognoza obowiązuje dla każdej godziny doby. Przy innej godzinie greyline podąża za nią, a dane na żywo są ukrywane.
+Ionosonde GIRO (foEs, foF2)	Jonosondy GIRO (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stacje sieci GIRO (lgdc.uml.edu), aktualizowane co 15 minut: trójkąt w kolorze foEs, z foF2 i MUF(3000) w podpowiedzi. Korygują prognozowaną foEs i, gdy brak KC2G, dają efektywną SSN.
+Spot: correzione e attività FT8	Spoty: korekta i aktywność FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotów nie widać na mapie: służą do porównania prognozy z tym, kto cię słyszał i kogo słyszałeś w ostatniej godzinie, oraz do liczenia aktywności FT8 w okolicy.
+Attività FT8 delle stazioni vicine	Aktywność FT8 pobliskich stacji
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Liczy spoty FT8 między pobliskimi stacjami a resztą świata, w karcie „Aktywność FT8”. Na mapie nic nie jest rysowane. Z PSKReporter zużywa więcej transferu, tym więcej, im większy promień.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Klaster spotów PSKReporter z lokatorami obu stron. Klaster przyjmuje tylko jedno połączenie na znak: jeśli otwarty jest też YA-GT, pozostaw wyłączone.
+Cluster DX, a scelta:	Klaster DX, do wyboru:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	58 węzłów ponownie sprawdzonych dla YA-CONTEST, DXMAPS i dwa moje adresy. Jeden węzeł naraz: spoty służą do korekty i do aktywności FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Włącza lub wyłącza automatyczne spoty wybranego klastra poleceniami jego programu (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Moje adresy…
+Automatico (eSSN KC2G o GIRO)	Automatycznie (eSSN KC2G lub GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Kąty startu z rzeczywistej lokalizacji: obliczenie terenu z YA-NEC (jak HFTA) na profilu Copernicus GLO-30 w kierunku stacji, dla wszystkich gotowych anten i dla charakterystyk z YA-NEC
+Terreno e lobi…	Teren i charakterystyki…
+Lobi di YA-NEC…	Charakterystyki z YA-NEC…
+Europa	Europa
+Africa	Afryka
+Oceania	Oceania
+Siberia	Syberia
+Caraibi	Karaiby
+Legenda	Legenda
+Verticale	Pionowa
+Orizzontale	Pozioma
+Togli	Usuń
+Calcola	Oblicz
+Antenna	Antena
+Ferma	Stop
+Adesso	Teraz
+Raggio	Promień
+chiusa	zamknięte
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Okręgi wywoławcze krajów: przyporządkowanie okręgów do regionów pochodzi ze strony Tima Makinsa EI8IC; teksty i współrzędne są z YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	Grupy IOTA: lista Islands On The Air (IOTA) Ltd, pobrana przez użytkownika do użytku osobistego; nie jest dołączona do programu
+Ascolto UDP (WSJT-X, JTDX, MSHV)	Nasłuch UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Kliknięcie mapy: cel, trasa SP i LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Kliknij punkt na mapie (albo wpisz powyżej lokator lub znak), aby uzyskać prognozę do tego punktu.
+Clicca un punto della mappa per scegliere la destinazione	Kliknij punkt na mapie, aby wybrać cel
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokator jest punktem wyjścia prognoz i środkiem mapy azymutalnej.
+Indici e destinazione (in alto a destra)	Wskaźniki i cel (u góry po prawej)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Lokator lub znak celu; można też kliknąć punkt na mapie
+Locatore o nominativo non trovato: {0}	Nie znaleziono lokatora ani znaku: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Jak długo dekodowania pozostają na mapie
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagacja HF: prognoza VOACAP, MUF, greyline i zorza na mapie z warstwami
+locatore o nominativo	lokator lub znak
+{0} spot dell'ultima ora per la correzione	spoty z ostatniej godziny do korekty: {0}

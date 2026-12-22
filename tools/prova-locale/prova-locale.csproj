@@ -20,7 +20,7 @@
     <Reference Include="$(R)/MicroCom.Runtime.dll;$(R)/HarfBuzzSharp.dll;$(R)/SkiaSharp.dll;$(R)/Tmds.DBus.Protocol.dll;$(R)/MQTTnet.dll;$(R)/Microsoft.Data.Sqlite.dll;$(R)/SQLitePCLRaw.*.dll;$(R)/MySqlConnector.dll;$(R)/System.Data.OleDb.dll;$(R)/System.Configuration.ConfigurationManager.dll;$(R)/System.Security.Cryptography.ProtectedData.dll;$(R)/System.Diagnostics.PerformanceCounter.dll;$(R)/System.Diagnostics.EventLog.dll;$(R)/Microsoft.Extensions.Logging.Abstractions.dll;$(R)/Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
     <Compile Include="$(S)/src/YaProp/*.cs;$(S)/src/YaProp.Core/*.cs;$(S)/src/YaProp.Core/Prop/*.cs" />
     <EmbeddedResource Include="$(S)/src/YaProp.Core/Lang/*.txt" LogicalName="YaProp.Lang.%(Filename).txt" />
-    <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/*.txt" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/*.txt;$(S)/src/YaProp.Core/Assets/*.csv" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />
     <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/voacap-dati.gz" LogicalName="YaProp.Assets.voacap.bin.gz" WithCulture="false" />
     <EmbeddedResource Include="$(S)/src/YaProp.Core/Assets/voacap-antenne.gz" LogicalName="YaProp.Assets.voacap-antenne.gz" WithCulture="false" />
     <EmbeddedResource Include="$(S)/assets/ya-prop-256.png;$(S)/assets/ya-prop.ico" LogicalName="YaProp.Assets.%(Filename)%(Extension)" />

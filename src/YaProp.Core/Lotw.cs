@@ -118,10 +118,9 @@ public sealed class LotwLog
     public static readonly uint ColAllHf = 0xA0646464;
 
     /// <summary>Gruppi selezionabili: ALL, G:1 (HF 80-10), G:2 (VHF), G:3 (UHF e oltre) o B:banda.</summary>
-    public static bool Matches(QsoRecord q, string tag, bool onlyEme)
+    public static bool Matches(QsoRecord q, string tag)
     {
-        if (onlyEme && q.PropMode != "EME") return false;
-        if (tag == "ALL") return true;
+        if (tag == "ALL") return Bands.InScope(q.Band);
         if (tag.StartsWith("G:")) return Bands.GroupOf(q.Band).ToString(CultureInfo.InvariantCulture) == tag.Substring(2);
         if (tag.StartsWith("B:")) return q.Band == tag.Substring(2);
         return false;
@@ -210,13 +209,12 @@ public sealed class LotwLog
         return res;
     }
 
-    HashSet<string> AllHfConfirmed(List<QsoRecord> all, bool onlyEme)
+    HashSet<string> AllHfConfirmed(List<QsoRecord> all)
     {
         var perGrid = new Dictionary<string, HashSet<string>>();
         foreach (var q in all)
         {
             if (!q.Lotw && !q.Qsl) continue;
-            if (onlyEme && q.PropMode != "EME") continue;
             if (!Bands.IsGreyBand(q.Band)) continue;
             foreach (var g in q.Grids)
             {
@@ -229,7 +227,7 @@ public sealed class LotwLog
         return res;
     }
 
-    public Dictionary<string, SquareInfo> BuildSquares(string tag, bool onlyConfirmed, bool onlyEme, IEnumerable<QsoRecord> extra = null)
+    public Dictionary<string, SquareInfo> BuildSquares(string tag, bool onlyConfirmed, IEnumerable<QsoRecord> extra = null)
     {
         var d = new Dictionary<string, SquareInfo>();
         lock (Lock)
@@ -237,7 +235,7 @@ public sealed class LotwLog
             var all = All(extra);
             foreach (var q in all)
             {
-                if (!Matches(q, tag, onlyEme)) continue;
+                if (!Matches(q, tag)) continue;
                 if (onlyConfirmed && !q.Lotw && !q.Qsl) continue;
                 foreach (var g in q.Grids)
                 {
@@ -246,7 +244,7 @@ public sealed class LotwLog
                     si.Lotw |= q.Lotw; si.Qsl |= q.Qsl;
                 }
             }
-            var grey = AllHfConfirmed(all, onlyEme);
+            var grey = AllHfConfirmed(all);
             foreach (var si in d.Values) si.AllHf = grey.Contains(si.Grid);
         }
         return d;

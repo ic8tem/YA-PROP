@@ -15,6 +15,8 @@ public sealed class TelnetFeed
     public string Cmds = "";
     public bool Reconnect = true;
     public bool AutoStart;
+    /// <summary>Perché non ci si può collegare (vuoto = si può).</summary>
+    public string Blocked = "";
 
     public int Lines;
     public string LastError = "";

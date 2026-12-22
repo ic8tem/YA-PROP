@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Decodările mele (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Decodări WSJT-X/JTDX/MSHV primite prin UDP: nor oval
 Nominativo nei fumetti	Indicativ în baloane
 Percorsi (cerchio massimo)	Trasee (cerc mare)
-Griglia Maidenhead	Grila Maidenhead
 Greyline (giorno/notte)	Greyline (zi/noapte)
 Propagazione KC2G	Propagare KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: curbele MUF(3000) sau foF2 și valorile ionosondelor
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net porturile 7000 (CW/RTTY) și 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (cluster telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spoturi PSKReporter sub formă de cluster
-DXMAPS (2° cluster)	DXMAPS (al 2-lea cluster)
 Rete skimmer	Rețea skimmer
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Trimite set/skimmer (sau set/noskimmer) celui de-al doilea cluster
 Decodifiche UDP (WSJT-X/MSHV)	Decodări UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	Port UDP și retransmisie în Setări
 Tema	Temă
@@ -186,7 +183,6 @@ tutte 80-10 m	toate 80-10 m
 non ancora controllato	încă neverificat
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: flux MQTT (mqtt.pskreporter.info) și interfață HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Clusterul DM4X (dm4x.ddns.net:8500): spoturi PSKReporter sub formă de cluster
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: al doilea cluster cu rețea skimmer (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: hărți de propagare MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: modelul OVATION Prime al ovalului auroral
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): raportul ADIF al confirmărilor
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: căutarea locatorilor după indicativ (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefixe și țări DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: coaste și granițe (domeniu public)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Cod preluat din LIVETROPOVHF și LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: fișier negăsit
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	lipsește driverul Microsoft Access (Access Database Engine) pentru această versiune de Windows
 i database Access si leggono solo su Windows	bazele de date Access se pot citi doar în Windows
@@ -331,7 +326,6 @@ Spot 60 min	Spoturi 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spoturi în ultima oră ({2} cu SNR WSJT), {3} pe trasee pe care modelul le dădea închise (fiabilitate sub 10%). Auzit minus prognozat: {4} dB; corecție aplicată orei curente: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Motor VOACAP (port C# al DVOACAP, VE3NEA): mediana lunară a lunii curente, cu SSN-ul indicat. Culoare = fiabilitate, număr = SNR median.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nu prevede Es, scatter, aurora, TEP sau îmbunătățirea în greyline; nu vede furtunile și erupțiile de moment. Chenar = cea mai bună bandă a orei.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spoturile din ultima oră (cine mă aude, pe cine aud) corectează orele din jurul momentului: punct albastru/roșu = corectat în sus/jos. "!" = spoturi pe trasee date drept închise.
 file d'antenna troppo corto	fișierul antenei este prea scurt
 tabella d'antenna incompleta	tabelul antenei este incomplet
@@ -343,7 +337,6 @@ Via corta (SP)	Cale scurtă (SP)
 Via lunga (LP)	Cale lungă (LP)
 SNR richiesto (dB)	SNR necesar (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR în 2500 Hz, ca în WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Automat (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (folosit și când indicii online nu sunt accesibili)
 Correggi con gli spot	Corectează cu spoturile
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Compară prognoza cu spoturile din ultima oră și corectează orele din jurul momentului
@@ -403,13 +396,11 @@ file VOACAP	fișier VOACAP
 {0} a terra	{0} la sol
 {0} a {1:0} m	{0} la {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	pe terenul real (HFTA, Copernicus GLO-30)
-le verticali	verticalele
 su {0}	pe {0}
 Primo lobo della mia antenna verso la stazione: {0}	Primul lob al antenei mele spre stație: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Înălțime deasupra solului: a centrului (dipol, Yagi, Moxon, buclă), a vârfului (V inversat) sau a bazei (verticale, 0 = la sol cu radiale)
 Per banda…	Pe bandă…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Pentru antene directive: dacă e oprită, se aplică direcția fixă scrisă alături
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Unghiuri de plecare din poziția reală: calculul terenului din YA-NEC (ca HFTA) pe profilul Copernicus GLO-30 spre stație, pentru antenele orizontale
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Copiați {0} (antena mea spre această stație, tip 14) în itshfbc/antennas/user.
 nessun file scelto	niciun fișier ales
 antenne per banda	antene pe bandă
@@ -432,7 +423,6 @@ Suolo medio	Sol mediu
 Suolo scarso	Sol slab
 ultimo dato {0}	ultimele date {0}
 Copertura VOACAP: calcolo in corso…	Acoperire VOACAP: se calculează…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Acoperire VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR prevăzut acolo unde se ajunge la {5} dB
 antenna di VOACAP	antenă VOACAP
 antenna di VOACAP non scelta	antenă VOACAP nealeasă
 Previsti aperti	Prevăzute deschise
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	verificarea a eșuat: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub nu răspunde ({0}): reîncerc la {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Redeschide imediat conexiunile cu PSKReporter, RBN și clusterele (reîncearcă și singure la fiecare 5 secunde)
-Copertura VOACAP (banda in alto, ora attuale)	Acoperire VOACAP (banda de sus, ora curentă)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR prevăzut de VOACAP de la stația mea spre toată lumea (sau spre mine, dacă în fila Propagare recepționez eu), cu setările filei Propagare: mod, putere, antenă, zgomot. Culori ca bulele; fără culoare unde nu se atinge SNR-ul cerut. Banda: cea aleasă sus (20 m dacă toate).
 Antenne di VOACAP…	Antene VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antenele care vin cu VOACAP (dosarele default și samples din itshfbc/antennas): cortine CCIR, romburi, log-periodice, verticale, dipoli, Yagi… calculate cu rutinele voacapl pentru fiecare MHz de la 2 la 30
 scegli l'antenna di VOACAP	alegeți antena VOACAP
 Antenna di VOACAP	Antenă VOACAP
 Riconnetti	Reconectare
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Nu este lista grupurilor IOTA: este nevoie de fișierul groups.json de pe iota-world.org.
+non ci si arriva	nu se ajunge
+Banda migliore	Cea mai bună bandă
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilitate 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 pe o rază de {0} km, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	MUF median al traseului, {0:00} UTC: de la {1:0.0} la {2:0.0} MHz în funcție de punct
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Frecvența optimă de lucru (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana lunii {4}), foF2 {5} MHz (mediana lunii {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	date vechi, nefolosite
+mediana del mese corretta con {0} ionosonde	mediana lunii corectată cu {0} ionosonde
+mediana del mese, senza ionosonde	mediana lunii, fără ionosonde
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	Acoperire VOACAP {0}, {1:00} UTC, {2}: SNR prevăzut acolo unde se ating {3} dB
+Qualità della propagazione in {0}	Calitatea propagării în {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: ce trece cu 100 W și o antenă izotropă în ziua mediană a lunii
+Da dove mi arrivano in {0}	De unde se ajunge la mine în {0}
+Dove arrivo in {0}	Unde ajung în {0}
+Affidabilità	Fiabilitate
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: zilele din lună în care se ating {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: banda cu cea mai mare fiabilitate
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: MUF median al traseului (aproape mereu stratul F)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs al locului
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es al traseului, până la 3 salturi
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: probabilitatea ca stratul Es să deschidă banda de 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	altă oră: datele în direct (KC2G, ionosonde, auroră) sunt ascunse
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: cluster cu rețea skimmer (dxmaps.com:7300), unul dintre cele la alegere
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Lista celor 58 de clustere DX la alegere, din YA-CONTEST (IC8TEM): alcătuită din dxcluster.info, Reverse Beacon Network, DXLab Wiki și NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Datele ionosondelor: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licență CC BY-NC-SA 4.0 (numai uz necomercial). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): numai ideea numărului efectiv de pete solare al zilei dedus din ionosonde, niciun cod copiat
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Indici solari: eSSN de la prop.kc2g.com sau, dacă lipsește, dedus din ionosondele GIRO; SSN prevăzut și Kp planetar de la NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Cod preluat din YA-GT, YA-NEC (teren real), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF și LoTW Grid Map v2, toate de IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (prin KC2G): {0} din {1} ionosonde actualizate
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} din {1} ionosonde actualizate
+Nord Africa e Medio Oriente	Africa de Nord și Orientul Mijlociu
+Asia centrale e Siberia	Asia Centrală și Siberia
+Asia del sud	Asia de Sud
+Estremo Oriente	Extremul Orient
+Sud-est asiatico	Asia de Sud-Est
+Nord America est	America de Nord est
+Nord America ovest	America de Nord vest
+Centro America e Caraibi	America Centrală și Caraibe
+Sud America	America de Sud
+S Asia	Asia S
+SE Asia	Asia SE
+NA est	NA est
+NA ovest	NA vest
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 între stațiile aflate la cel mult {0} km de tine și restul lumii, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Încă niciun spot: este nevoie de PSKReporter, DM4X, RBN sau un cluster cu spoturi FT8 (casetele din stânga).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Colectarea abia a început: tendința este concludentă după o jumătate de oră.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Număr = perechi de stații auzite în ultimele 15 minute; săgeată = comparație cu cele 15 minute dinainte.
+nessuno spot nell'ultima ora	niciun spot în ultima oră
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} perechi în ultimele 15 minute, {1} în cele 15 dinainte, {2} în ultima oră; cel mai îndepărtat {3:N0} km
+; migliore {0} dB ({1})	; cel mai bun {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Probabilitate Es prevăzută: {0}%
+Affidabilità prevista per te in FT8: {0}%	Fiabilitate prevăzută pentru tine în FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Se aude, deși modelul o dădea închisă.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Culoare = fiabilitatea prevăzută de VOACAP pentru stația ta în FT8 (-21 dB) spre cel mai bun punct al zonei, la ora curentă; pentru 6 m este probabilitatea Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Chenar portocaliu = banda este deschisă, deși modelul o dădea închisă. Bare = ultima oră, în trepte de 5 minute.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	O casetă goală nu înseamnă bandă închisă: poate că nu emite sau nu ascultă nimeni.
+Indirizzo mio {0}	Adresa mea {0}
+indirizzo non scritto	adresă necompletată
+già collegato con la casella Reverse Beacon Network	deja conectat prin caseta Reverse Beacon Network
+Lobi di YA-NEC	Lobii YA-NEC
+lobi di YA-NEC ({0})	lobii YA-NEC ({0})
+Qualità della propagazione	Calitatea propagării
+Dove arrivo io	Unde ajung
+ore {0:00} UTC	ora {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: stația mea, se schimbă în panoul din stânga
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Ce trece cu 100 W și o antenă izotropă, în ziua mediană a lunii: nu depinde de antena mea
+calcolo in corso…	se calculează…
+strato Es, probabilità	strat Es, probabilitate
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	Banda de 50 MHz nu este calculată de VOACAP: se arată probabilitatea ca stratul Es să o deschidă.
+Clic: mappa grande di questa banda	Clic: harta mare a acestei benzi
+6m: probabilità dello strato Es	6m: probabilitatea stratului Es
+Qualità della propagazione, per banda	Calitatea propagării, pe bandă
+SNR della banda	SNR-ul benzii
+Affidabilità della banda	Fiabilitatea benzii
+MUF che raggiungo, per zona	MUF pe care îl ating, pe zone
+MUF dello strato Es	MUF al stratului Es
+Es a 50 MHz: probabilità	Es la 50 MHz: probabilitate
+scarsa: solo FT8	slabă: numai FT8
+discreta: anche CW	acceptabilă: și CW
+buona: anche SSB	bună: și SSB
+ottima: SSB forte	excelentă: SSB puternic
+difficile (10-30%)	dificil (10-30%)
+possibile (30-70%)	posibil (30-70%)
+probabile (oltre 70%)	probabil (peste 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Se calculează terenul… (prima dată se descarcă altitudinile Copernicus ale zonei)
+quota {0:0} m	altitudine {0:0} m
+(a mano; Copernicus {0:0} m)	(manual; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profil spre {0:0}°, {1}
+orizzonte {0:0.0}°	orizont {0:0.0}°
+sul terreno vero	pe terenul real
+sul suolo piatto	pe sol plat
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	unghiuri de sosire spre {0} în 24 de ore (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	La unghiurile care contează: {0:0.0} dBi pe teren, {1:0.0} dBi pe sol plat: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Alege o destinație și îndreaptă azimutul spre ea ca să vezi unghiurile de sosire.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Peste trei salturi (sau pe calea lungă) stratul Es nu se ia în considerare.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, strat Es cu {1} salturi: foEs {2:0.0} MHz în punctul cel mai slab, MUF {3:0.0} MHz; probabilitatea să deschidă 10 m {4:0}%, 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nu prevede scatter, auroră, TEP și nici îmbunătățirea din greyline; nu vede furtunile și erupțiile de moment. Chenar = cea mai bună bandă a orei.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es separat: probabilitate din hărțile lunare foEs, corectate cu ionosondele GIRO în orele din jurul momentului. Arată dacă stratul susține frecvența, nu cât de puternic este semnalul.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Nu este un fișier YA-NEC (Teren real, „Exportă CSV”).
+Nella prima riga manca la frequenza.	În primul rând lipsește frecvența.
+Il diagramma nel file è incompleto.	Diagrama din fișier este incompletă.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nu este într-o bandă între 160 și 10 m.
+nessun lobo di YA-NEC importato	niciun lob YA-NEC importat
+Indirizzi miei	Adresele mele
+  (host:porta)	  (gazdă:port)
+comandi dopo il collegamento, separati da ;	comenzi după conectare, separate prin ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Conexiunea folosește indicativul tău. La comenzi poți scrie, de exemplu, set/skimmer sau set/ft8, în funcție de programul nodului.
+Indirizzo non valido: {0}	Adresă nevalidă: {0}
+Elenco IOTA	Lista IOTA
+Elenco caricato: {0} gruppi	Listă încărcată: {0} grupuri
+Nessun elenco caricato	Nicio listă încărcată
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Lista oficială aparține iota-world.org și este pentru uz personal necomercial: de aceea nu este inclusă în program. Descarcă din pagină fișierul grupurilor (groups.json) și alege aici unde l-ai salvat.
+Apri la pagina	Deschide pagina
+Scegli groups.json…	Alege groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	În YA-NEC: Teren real, Calculează, „Exportă CSV”. Un fișier pe bandă; pentru o antenă fixă e bine să ai câte un fișier pentru fiecare direcție care te interesează. La azimutul fișierului lobul se folosește așa cum este; la celelalte azimuturi, cu terenul real activat, calculul terenului se reface pornind de la lobul în spațiu liber.
+Polarizzazione dei file da importare	Polarizarea fișierelor de importat
+Importa CSV…	Importă CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lobi exportați din YA-NEC (Teren real, „Exportă CSV”)
+Terreno e lobi	Teren și lobi
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Altitudinea punctului unde se află antena, în metri deasupra mării: de completat dacă Copernicus greșește (acoperiș, margine de faleză). Gol = cea din Copernicus. Este valabilă pentru toate calculele.
+Azimut (°)	Azimut (°)
+Verso la destinazione	Spre destinație
+Quota del sito (m)	Altitudinea locului (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Trage pentru a lărgi sau îngusta opțiunile; dublu clic: lățimea implicită
+Attività FT8	Activitate FT8
+Mappe per banda	Hărți pe bandă
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Antena mea. Fișierul, antenele VOACAP, antenele pe bandă, solul, direcția și terenul se aleg în fila Propagare.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Există antene diferite pe bandă: pentru acele benzi, antena și înălțimea se schimbă în fila Propagare, „Pe bandă…”.
+La mia stazione	Stația mea
+Anima 24 ore	Animă 24 h
+Quadrati WWL (locatori)	Careuri WWL (locatoare)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Grila Maidenhead: câmpuri, iar la mărire și careuri
+Paesi DXCC	Țări DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Prefixul fiecărei țări DXCC, din cty.dat; la mărire apare și numele
+Call area	Call area
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Zonele call area ale țărilor în care cifra indică zona (W6, JA8, I8…): se văd la mărirea hărții
+Isole IOTA	Insule IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Referința fiecărui grup IOTA la mărirea hărții; în rândul de jos, grupurile care pot cuprinde punctul de sub mouse
+Elenco IOTA…	Lista IOTA…
+Mappa della previsione	Harta prognozei
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Calitatea propagării”: ce trece în banda aleasă sus cu 100 W și o antenă izotropă. „Unde ajung”: până unde ajunge stația mea, cu antena, înălțimea, puterea și modul scrise mai jos. Fără o bandă aleasă se văd 20 m; la 6 m, probabilitatea stratului Es.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Ora UTC a hărții: prognoza este valabilă pentru fiecare oră a zilei. La altă oră, greyline o urmează, iar datele în direct se ascund.
+Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stațiile rețelei GIRO (lgdc.uml.edu), actualizate la fiecare 15 minute: triunghi în culoarea foEs, cu foF2 și MUF(3000) în indiciu. Corectează foEs prevăzut și, dacă lipsește KC2G, dau SSN-ul efectiv.
+Spot: correzione e attività FT8	Spoturi: corecție și activitate FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Aceste spoturi nu se văd pe hartă: servesc la compararea prognozei cu cine te-a auzit și pe cine ai auzit în ultima oră și la numărarea activității FT8 din împrejurimi.
+Attività FT8 delle stazioni vicine	Activitatea FT8 a stațiilor apropiate
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Numără spoturile FT8 dintre stațiile apropiate și restul lumii, în fila „Activitate FT8”. Pe hartă nu se desenează nimic. Cu PSKReporter folosește mai mult trafic de rețea, cu atât mai mult cu cât raza este mai mare.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster de spoturi PSKReporter, cu locatoarele ambelor capete. Un cluster acceptă o singură conexiune pe indicativ: dacă este deschis și YA-GT, lasă-l oprit.
+Cluster DX, a scelta:	Cluster DX, la alegere:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	Cele 58 de noduri reverificate pentru YA-CONTEST, DXMAPS și două adrese ale mele. Câte un nod o dată: spoturile servesc la corecție și la activitatea FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Pornește sau oprește spoturile automate ale clusterului ales, cu comenzile programului său (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Adresele mele…
+Automatico (eSSN KC2G o GIRO)	Automat (eSSN KC2G sau GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Unghiuri de plecare din poziția reală: calculul terenului din YA-NEC (ca HFTA) pe profilul Copernicus GLO-30 spre stație, pentru toate antenele gata făcute și pentru lobii YA-NEC
+Terreno e lobi…	Teren și lobi…
+Lobi di YA-NEC…	Lobii YA-NEC…
+Europa	Europa
+Africa	Africa
+Oceania	Oceania
+Siberia	Siberia
+Caraibi	Caraibe
+Legenda	Legendă
+Verticale	Verticală
+Orizzontale	Orizontală
+Togli	Elimină
+Calcola	Calculează
+Antenna	Antenă
+Ferma	Oprește
+Adesso	Acum
+Raggio	Rază
+chiusa	închisă
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Zonele call area ale țărilor: ce zonă acoperă ce regiune provine de pe site-ul lui Tim Makins EI8IC; textele și coordonatele sunt ale YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	Grupuri IOTA: listă a Islands On The Air (IOTA) Ltd, descărcată de utilizator pentru uz personal; nu este inclusă în program
+Ascolto UDP (WSJT-X, JTDX, MSHV)	Ascultare UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Clic pe hartă: destinație, traiectoria SP și LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Fă clic pe un punct de pe hartă (sau scrie mai sus un locator ori un indicativ) pentru prognoza către acel punct.
+Clicca un punto della mappa per scegliere la destinazione	Fă clic pe un punct de pe hartă pentru a alege destinația
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Locatorul este punctul de plecare al prognozelor și centrul hărții azimutale.
+Indici e destinazione (in alto a destra)	Indici și destinație (sus în dreapta)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Locatorul sau indicativul destinației; poți face clic și pe un punct de pe hartă
+Locatore o nominativo non trovato: {0}	Locator sau indicativ negăsit: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Cât timp rămân decodările pe hartă
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagare HF: prognoză VOACAP, MUF, greyline și auroră pe o hartă pe straturi
+locatore o nominativo	locator sau indicativ
+{0} spot dell'ultima ora per la correzione	{0} spoturi din ultima oră pentru corecție

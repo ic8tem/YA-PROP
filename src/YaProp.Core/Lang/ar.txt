@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	فك الترميز الخاص بي (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	فك ترميز WSJT-X/JTDX/MSHV المستلم عبر UDP: سحابة بيضوية
 Nominativo nei fumetti	النداء في الفقاعات
 Percorsi (cerchio massimo)	المسارات (الدائرة العظمى)
-Griglia Maidenhead	شبكة Maidenhead
 Greyline (giorno/notte)	Greyline (نهار/ليل)
 Propagazione KC2G	انتشار KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: منحنيات MUF(3000) أو foF2 وقيم المسابير
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net المنفذان 7000 (CW/RTTY) و7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (عنقود telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500، بلاغات PSKReporter بصيغة عنقود
-DXMAPS (2° cluster)	DXMAPS (العنقود الثاني)
 Rete skimmer	شبكة skimmer
-Invia set/skimmer (o set/noskimmer) al secondo cluster	يرسل set/skimmer (أو set/noskimmer) إلى العنقود الثاني
 Decodifiche UDP (WSJT-X/MSHV)	فك ترميز UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	منفذ UDP وإعادة الإرسال في الإعدادات
 Tema	السمة
@@ -186,7 +183,6 @@ tutte 80-10 m	كل 80-10 m
 non ancora controllato	لم يُفحص بعد
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: تدفق MQTT (mqtt.pskreporter.info) وواجهة HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	عنقود DM4X (dm4x.ddns.net:8500): بلاغات PSKReporter بصيغة عنقود
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: عنقود ثانٍ مع شبكة skimmer (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: خرائط انتشار MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: نموذج OVATION Prime للشكل البيضوي للشفق
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): تقرير ADIF بالتأكيدات
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: البحث عن المحددات حسب النداء (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): بادئات وبلدان DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: السواحل والحدود (ملكية عامة)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	شيفرة مأخوذة من LIVETROPOVHF وLoTW Grid Map v2 (IC8TEM)
 : file non trovato	: الملف غير موجود
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	برنامج تشغيل Microsoft Access (Access Database Engine) مفقود لهذا الإصدار من Windows
 i database Access si leggono solo su Windows	لا تُقرأ قواعد بيانات Access إلا في Windows
@@ -331,7 +326,6 @@ Spot 60 min	سبوتات 60 دقيقة
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} سبوت في الساعة الأخيرة ({2} مع SNR WSJT)، و{3} على مسارات اعتبرها النموذج مغلقة (الموثوقية أقل من 10%). المسموع ناقص المتوقع: {4} dB؛ التصحيح المطبق على الساعة الحالية: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	محرك VOACAP (نقل DVOACAP إلى C#، VE3NEA): الوسيط الشهري للشهر الحالي مع SSN المعروض. اللون = الموثوقية، الرقم = SNR الوسيطة.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	لا يتنبأ بـ Es أو التشتت أو الشفق أو TEP أو التحسن في الخط الرمادي؛ ولا يرى العواصف والتوهجات الحالية. الإطار = أفضل نطاق في الساعة.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	سبوتات الساعة الأخيرة (من يسمعني، ومن أسمعه) تصحح الساعات القريبة من الآن: نقطة زرقاء/حمراء = تصحيح للأعلى/للأسفل. "!" = سبوتات على مسارات اعتُبرت مغلقة.
 file d'antenna troppo corto	ملف الهوائي قصير جدًا
 tabella d'antenna incompleta	جدول الهوائي غير مكتمل
@@ -343,7 +337,6 @@ Via corta (SP)	المسار القصير (SP)
 Via lunga (LP)	المسار الطويل (LP)
 SNR richiesto (dB)	SNR المطلوبة (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR في 2500 Hz، كما في WSJT-X: FT8 -21، FT4 -17، CW -15، SSB +3
-Automatico (eSSN KC2G)	تلقائي (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN يدوي (يُستخدم أيضًا إذا كانت المؤشرات على الإنترنت غير متاحة)
 Correggi con gli spot	التصحيح بالسبوتات
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	يقارن التنبؤ بسبوتات الساعة الأخيرة ويصحح الساعات القريبة من الآن
@@ -403,13 +396,11 @@ file VOACAP	ملف VOACAP
 {0} a terra	{0} على الأرض
 {0} a {1:0} m	{0} على ارتفاع {1:0} م
 sul terreno vero (HFTA, Copernicus GLO-30)	على التضاريس الحقيقية (HFTA، Copernicus GLO-30)
-le verticali	الهوائيات الرأسية
 su {0}	على {0}
 Primo lobo della mia antenna verso la stazione: {0}	الفص الأول لهوائيي نحو المحطة: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	الارتفاع فوق الأرض: للمركز (ثنائي القطب، Yagi، Moxon، حلقة)، أو للقمة (V مقلوب) أو للقاعدة (الرأسية، 0 = على الأرض مع أسلاك أرضية)
 Per banda…	لكل نطاق…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	للهوائيات الموجهة: عند الإيقاف يُعتمد الاتجاه الثابت المكتوب بجانبه
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	زوايا الإقلاع من الموقع الحقيقي: حساب التضاريس في YA-NEC (على طريقة HFTA) على مقطع Copernicus GLO-30 نحو المحطة، للهوائيات الأفقية
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	انسخ {0} (هوائيي نحو هذه المحطة، النوع 14) إلى itshfbc/antennas/user.
 nessun file scelto	لم يُختر أي ملف
 antenne per banda	هوائيات لكل نطاق
@@ -432,7 +423,6 @@ Suolo medio	تربة متوسطة
 Suolo scarso	تربة ضعيفة
 ultimo dato {0}	آخر بيانات {0}
 Copertura VOACAP: calcolo in corso…	تغطية VOACAP: جارٍ الحساب…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	تغطية VOACAP {0}، {1:00} UTC، {2} {3:0} واط، SSN {4:0}: نسبة SNR المتوقعة حيث يُبلغ {5} dB
 antenna di VOACAP	هوائي VOACAP
 antenna di VOACAP non scelta	لم يُختر هوائي VOACAP
 Previsti aperti	متوقعة مفتوحة
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	فشل الفحص: {0}
 GitHub non risponde ({0}): riprovo alle {1}	لا يجيب GitHub ({0}): إعادة المحاولة في {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	يعيد فتح الاتصالات مع PSKReporter وRBN والعناقيد فورًا (وهي تعيد المحاولة وحدها كل 5 ثوانٍ)
-Copertura VOACAP (banda in alto, ora attuale)	تغطية VOACAP (النطاق في الأعلى، الساعة الحالية)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	نسبة SNR التي يتوقعها VOACAP من محطتي إلى العالم كله (أو نحوي إن كنت أستقبل في تبويب الانتشار)، بإعدادات تبويب الانتشار: النمط والقدرة والهوائي والضجيج. الألوان كالفقاعات؛ بلا لون حيث لا تُبلغ نسبة SNR المطلوبة. النطاق: المختار في الأعلى (20 م إن كانت كلها).
 Antenne di VOACAP…	هوائيات VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	الهوائيات المرفقة مع VOACAP (مجلدا default وsamples في itshfbc/antennas): ستائر CCIR ومعيّنات ولوغاريتمية دورية وعمودية وثنائيات أقطاب وYagi… محسوبة بإجراءات voacapl لكل ميغاهرتز من 2 إلى 30
 scegli l'antenna di VOACAP	اختر هوائي VOACAP
 Antenna di VOACAP	هوائي VOACAP
 Riconnetti	إعادة الاتصال
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	هذه ليست قائمة مجموعات IOTA: المطلوب ملف groups.json من iota-world.org.
+non ci si arriva	خارج المدى
+Banda migliore	أفضل نطاق
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz، MUF {1:0.0} MHz، الاحتمال 10 م {2:0}%، 6 م {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 ضمن {0} كم، 15 دقيقة: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	وسيط MUF للمسار، {0:00} UTC: من {1:0.0} إلى {2:0.0} MHz حسب النقطة
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	تردد العمل الأمثل (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	مسبار الأيونوسفير GIRO {0} ({1})، {2:HH:mm} UTC: foEs {3} MHz (الوسيط الشهري {4})، foF2 {5} MHz (الوسيط الشهري {6})، MUF(3000) {7} MHz
+dato vecchio, non usato	بيانات قديمة، غير مستخدمة
+mediana del mese corretta con {0} ionosonde	الوسيط الشهري مصحح بعدد {0} من المسابير
+mediana del mese, senza ionosonde	الوسيط الشهري، دون مسابير
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	تغطية VOACAP {0}، {1:00} UTC، {2}: نسبة SNR المتوقعة حيث تُبلغ {3} dB
+Qualità della propagazione in {0}	جودة الانتشار على {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC، SSN {1:0}: ما الذي يمر بقدرة 100 W وهوائي متناحٍ في اليوم الوسيط من الشهر
+Da dove mi arrivano in {0}	من أين تصلني الإشارات على {0}
+Dove arrivo in {0}	إلى أين أصل على {0}
+Affidabilità	الموثوقية
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}، {1:00} UTC، {2}: أيام الشهر التي تُبلغ فيها {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP، {0:00} UTC، {1}: النطاق ذو الموثوقية الأعلى
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP، {0:00} UTC، SSN {1:0}: وسيط MUF للمسار (طبقة F في الغالب الأعم)
+{0:00} UTC: foEs del luogo	{0:00} UTC: قيمة foEs في الموقع
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es للمسار، حتى 3 قفزات
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: احتمال أن تفتح طبقة Es نطاق 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	ساعة أخرى: البيانات المباشرة (KC2G والمسابير والشفق) مخفية
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: عنقود مع شبكة skimmer (dxmaps.com:7300)، أحد العناقيد المتاحة للاختيار
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	قائمة 58 عنقود DX للاختيار، من YA-CONTEST (IC8TEM): مستخلصة من dxcluster.info وReverse Beacon Network وDXLab Wiki وNG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	بيانات المسابير: Global Ionospheric Radio Observatory (GIRO)، Lowell GIRO Data Center، رخصة CC BY-NC-SA 4.0 (للاستخدام غير التجاري فقط). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): فكرة استخلاص عدد البقع الشمسية الفعال لليوم من المسابير فقط، دون نسخ أي كود
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	المؤشرات الشمسية: eSSN من prop.kc2g.com أو، إن غاب، مستخلص من مسابير GIRO؛ وSSN المتوقع وKp الكوكبي من NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	كود مأخوذ من YA-GT وYA-NEC (التضاريس الحقيقية) وE-LAYER ANALYZER (مسابير GIRO) وLIVETROPOVHF وLoTW Grid Map v2، وكلها من IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (عبر KC2G): {0} مسبار محدّث من {1}
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} مسبار محدّث من {1}
+Nord Africa e Medio Oriente	شمال أفريقيا والشرق الأوسط
+Asia centrale e Siberia	آسيا الوسطى وسيبيريا
+Asia del sud	جنوب آسيا
+Estremo Oriente	الشرق الأقصى
+Sud-est asiatico	جنوب شرق آسيا
+Nord America est	شرق أمريكا الشمالية
+Nord America ovest	غرب أمريكا الشمالية
+Centro America e Caraibi	أمريكا الوسطى والكاريبي
+Sud America	أمريكا الجنوبية
+S Asia	ج آسيا
+SE Asia	ج ش آسيا
+NA est	NA شرق
+NA ovest	NA غرب
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 بين المحطات ضمن {0} كم منك وبقية العالم، {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	لا سبوتات بعد: يلزم PSKReporter أو DM4X أو RBN أو عنقود فيه سبوتات FT8 (مربعات الاختيار على اليسار).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	بدأ الجمع للتو: يصبح الاتجاه موثوقًا بعد نصف ساعة.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	الرقم = أزواج المحطات المسموعة في آخر 15 دقيقة؛ السهم = المقارنة مع 15 دقيقة قبلها.
+nessuno spot nell'ultima ora	لا سبوتات في الساعة الأخيرة
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	الأزواج: {0} في آخر 15 دقيقة، {1} في 15 دقيقة قبلها، {2} في الساعة الأخيرة؛ الأبعد {3:N0} كم
+; migliore {0} dB ({1})	؛ الأفضل {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	احتمال Es المتوقع: {0}%
+Affidabilità prevista per te in FT8: {0}%	الموثوقية المتوقعة لك في FT8: {0}%
+Si sente anche se il modello la dava chiusa.	مسموع رغم أن النموذج اعتبر النطاق مغلقًا.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	اللون = الموثوقية التي يتوقعها VOACAP لمحطتك في FT8 (-21 dB) نحو أفضل نقطة في المنطقة، في الساعة الحالية؛ ولنطاق 6 م هو احتمال Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	إطار برتقالي = النطاق مفتوح رغم أن النموذج اعتبره مغلقًا. الأعمدة = الساعة الأخيرة، بفواصل 5 دقائق.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	الخانة الفارغة لا تعني أن النطاق مغلق: قد لا يكون هناك من يرسل أو يستمع.
+Indirizzo mio {0}	عنواني {0}
+indirizzo non scritto	لم يُكتب عنوان
+già collegato con la casella Reverse Beacon Network	متصل بالفعل عبر خانة Reverse Beacon Network
+Lobi di YA-NEC	فصوص YA-NEC
+lobi di YA-NEC ({0})	فصوص YA-NEC ({0})
+Qualità della propagazione	جودة الانتشار
+Dove arrivo io	إلى أين أصل
+ore {0:00} UTC	الساعة {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}، {1:0.#} W، {2}: محطتي، تُغيَّر من اللوحة على اليسار
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	ما الذي يمر بقدرة 100 W وهوائي متناحٍ، في اليوم الوسيط من الشهر: لا يعتمد على هوائيي
+calcolo in corso…	جارٍ الحساب…
+strato Es, probabilità	طبقة Es، الاحتمال
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	لا يحسب VOACAP نطاق 50 MHz: يُعرض احتمال أن تفتحه طبقة Es.
+Clic: mappa grande di questa banda	نقرة: خريطة كبيرة لهذا النطاق
+6m: probabilità dello strato Es	6m: احتمال طبقة Es
+Qualità della propagazione, per banda	جودة الانتشار، لكل نطاق
+SNR della banda	SNR للنطاق
+Affidabilità della banda	موثوقية النطاق
+MUF che raggiungo, per zona	MUF التي أصل إليها، حسب المنطقة
+MUF dello strato Es	MUF لطبقة Es
+Es a 50 MHz: probabilità	Es على 50 MHz: الاحتمال
+scarsa: solo FT8	ضعيفة: FT8 فقط
+discreta: anche CW	مقبولة: CW أيضًا
+buona: anche SSB	جيدة: SSB أيضًا
+ottima: SSB forte	ممتازة: SSB قوي
+difficile (10-30%)	صعب (10-30%)
+possibile (30-70%)	ممكن (30-70%)
+probabile (oltre 70%)	مرجّح (أكثر من 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	حساب التضاريس… (في المرة الأولى تُنزَّل ارتفاعات Copernicus للمنطقة)
+quota {0:0} m	الارتفاع {0:0} م فوق سطح البحر
+(a mano; Copernicus {0:0} m)	(يدويًا؛ Copernicus {0:0} م)
+Profilo verso {0:0}°, {1}	المقطع نحو {0:0}°، {1}
+orizzonte {0:0.0}°	الأفق {0:0.0}°
+sul terreno vero	على التضاريس الحقيقية
+sul suolo piatto	على أرض مستوية
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	زوايا الوصول من اتجاه {0} على مدى 24 ساعة (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	عند الزوايا المطلوبة: {0:0.0} dBi على التضاريس، {1:0.0} dBi على أرض مستوية: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	اختر وجهة ووجّه السمت نحوها لرؤية زوايا الوصول.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	بعد ثلاث قفزات (أو عبر المسار الطويل) لا تُؤخذ طبقة Es في الحسبان.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC، طبقة Es، عدد القفزات {1}: foEs {2:0.0} MHz في أضعف نقطة، MUF {3:0.0} MHz؛ احتمال فتح 10 م {4:0}%، و6 م {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	لا يتوقع التشتت (scatter) ولا الشفق ولا TEP ولا التحسن عند greyline؛ ولا يرى العواصف والتوهجات الحالية. الإطار = أفضل نطاق في الساعة.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es على حدة: احتمال من خرائط foEs الشهرية، مصححة بمسابير GIRO في الساعات القريبة من الآن. يبيّن هل تعكس الطبقة التردد، لا مدى قوة الإشارة.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	هذا ليس ملفًا من YA-NEC (التضاريس الحقيقية، «تصدير CSV»).
+Nella prima riga manca la frequenza.	التردد مفقود في السطر الأول.
+Il diagramma nel file è incompleto.	المخطط في الملف غير مكتمل.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz ليس ضمن أي نطاق بين 160 و10 م.
+nessun lobo di YA-NEC importato	لم تُستورد فصوص من YA-NEC
+Indirizzi miei	عناويني
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	أوامر بعد الاتصال، مفصولة بـ ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	يستخدم الاتصال نداءك. يمكنك أن تكتب في الأوامر مثلًا set/skimmer أو set/ft8، حسب برنامج العقدة.
+Indirizzo non valido: {0}	عنوان غير صالح: {0}
+Elenco IOTA	قائمة IOTA
+Elenco caricato: {0} gruppi	حُمّلت القائمة، عدد المجموعات: {0}
+Nessun elenco caricato	لم تُحمّل أي قائمة
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	القائمة الرسمية ملك iota-world.org وهي للاستخدام الشخصي غير التجاري: لذلك ليست ضمن البرنامج. نزّل من الصفحة ملف المجموعات (groups.json) واختر هنا مكان حفظه.
+Apri la pagina	فتح الصفحة
+Scegli groups.json…	اختر groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	في YA-NEC: التضاريس الحقيقية، احسب، «تصدير CSV». ملف لكل نطاق؛ وللهوائي الثابت يُفضَّل ملف لكل اتجاه يهمك. عند سمت الملف يُستخدم الفص كما هو؛ وعند السموت الأخرى، مع تفعيل التضاريس الحقيقية، يُعاد حساب التضاريس انطلاقًا من الفص في الفضاء الحر.
+Polarizzazione dei file da importare	استقطاب الملفات المراد استيرادها
+Importa CSV…	استيراد CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	فصوص مصدّرة من YA-NEC (التضاريس الحقيقية، «تصدير CSV»)
+Terreno e lobi	التضاريس والفصوص
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	ارتفاع النقطة التي يقف فيها الهوائي، بالأمتار فوق سطح البحر: اكتبه إذا أخطأ Copernicus (سطح مبنى، حافة جرف). فارغ = ارتفاع Copernicus. يسري على كل الحسابات.
+Azimut (°)	السمت (°)
+Verso la destinazione	نحو الوجهة
+Quota del sito (m)	ارتفاع الموقع (م)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	اسحب لتوسيع الخيارات أو تضييقها؛ نقرة مزدوجة: العرض الافتراضي
+Attività FT8	نشاط FT8
+Mappe per banda	خرائط لكل نطاق
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	هوائيي. يُختار الملف وهوائيات VOACAP والهوائيات لكل نطاق والتربة والاتجاه والتضاريس في تبويب الانتشار.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	توجد هوائيات مختلفة لكل نطاق: لتلك النطاقات يُغيَّر الهوائي والارتفاع في تبويب الانتشار، «لكل نطاق…».
+La mia stazione	محطتي
+Anima 24 ore	تحريك 24 ساعة
+Quadrati WWL (locatori)	مربعات WWL (المحددات)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	شبكة Maidenhead: الحقول، والمربعات عند التكبير
+Paesi DXCC	بلدان DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	بادئة كل بلد DXCC، من cty.dat؛ وعند التكبير يظهر الاسم أيضًا
+Call area	مناطق النداء
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	مناطق النداء للبلدان التي يدل فيها الرقم على المنطقة (W6، JA8، I8…): تظهر عند تكبير الخريطة
+Isole IOTA	جزر IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	مرجع كل مجموعة IOTA عند تكبير الخريطة؛ وفي السطر السفلي المجموعات التي قد تشمل النقطة تحت المؤشر
+Elenco IOTA…	قائمة IOTA…
+Mappa della previsione	خريطة التنبؤ
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«جودة الانتشار»: ما الذي يمر على النطاق المختار في الأعلى بقدرة 100 W وهوائي متناحٍ. «إلى أين أصل»: إلى أي مدى تكفي محطتي، بالهوائي والارتفاع والقدرة والنمط المكتوبة أدناه. إن لم يُختر نطاق يُعرض 20 م؛ ومع 6 م يُعرض احتمال طبقة Es.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	ساعة UTC للخريطة: يسري التنبؤ على كل ساعات اليوم. عند اختيار ساعة أخرى يتبعها خط greyline وتُخفى البيانات المباشرة.
+Ionosonde GIRO (foEs, foF2)	مسابير GIRO (foEs، foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	محطات شبكة GIRO (lgdc.uml.edu)، تُحدَّث كل 15 دقيقة: مثلث بلون foEs، مع foF2 وMUF(3000) في التلميح. تصحح foEs المتوقعة، وإن غاب KC2G تعطي SSN الفعال.
+Spot: correzione e attività FT8	السبوتات: التصحيح ونشاط FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	لا تظهر السبوتات على الخريطة: تُستخدم لمقارنة التنبؤ بمن سمعك ومن سمعته في الساعة الأخيرة، ولعدّ نشاط FT8 في الجوار.
+Attività FT8 delle stazioni vicine	نشاط FT8 للمحطات القريبة
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	يعدّ سبوتات FT8 بين المحطات القريبة وبقية العالم، في تبويب «نشاط FT8». لا يُرسم شيء على الخريطة. مع PSKReporter يستهلك بيانات شبكة أكثر، وتزداد كلما كبر نصف القطر.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	عنقود سبوتات PSKReporter، مع محددات موقع الطرفين. لا يقبل العنقود إلا اتصالًا واحدًا لكل نداء: إذا كان YA-GT مفتوحًا أيضًا فاتركه متوقفًا.
+Cluster DX, a scelta:	عنقود DX، للاختيار:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	العقد الـ58 التي أُعيد فحصها من أجل YA-CONTEST، وDXMAPS، وعنوانان لي. عقدة واحدة في كل مرة: تُستخدم السبوتات للتصحيح ولنشاط FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	يشغّل السبوتات التلقائية للعنقود المختار أو يوقفها، بأوامر برنامجه (DX Spider، CC Cluster، AR-Cluster)
+Indirizzi miei…	عناويني…
+Automatico (eSSN KC2G o GIRO)	تلقائي (eSSN من KC2G أو GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	زوايا الانطلاق من الموقع الحقيقي: حساب التضاريس في YA-NEC (على طريقة HFTA) على مقطع Copernicus GLO-30 نحو المحطة، لكل الهوائيات الجاهزة ولفصوص YA-NEC
+Terreno e lobi…	التضاريس والفصوص…
+Lobi di YA-NEC…	فصوص YA-NEC…
+Europa	أوروبا
+Africa	أفريقيا
+Oceania	أوقيانوسيا
+Siberia	سيبيريا
+Caraibi	الكاريبي
+Legenda	مفتاح الرموز
+Verticale	رأسي
+Orizzontale	أفقي
+Togli	إزالة
+Calcola	احسب
+Antenna	الهوائي
+Ferma	إيقاف
+Adesso	الآن
+Raggio	نصف القطر
+chiusa	مغلق
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	مناطق النداء في البلدان: توزيع المناطق على الأقاليم من موقع Tim Makins EI8IC؛ النصوص والإحداثيات من YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	مجموعات IOTA: قائمة Islands On The Air (IOTA) Ltd، ينزّلها المستخدم للاستخدام الشخصي؛ وليست ضمن البرنامج
+Ascolto UDP (WSJT-X, JTDX, MSHV)	الاستماع عبر UDP (WSJT-X، JTDX، MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	النقر على الخريطة: الوجهة ومسار SP وLP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	انقر نقطة على الخريطة (أو اكتب في الأعلى محدد موقع أو نداءً) للحصول على التنبؤ نحو تلك النقطة.
+Clicca un punto della mappa per scegliere la destinazione	انقر نقطة على الخريطة لاختيار الوجهة
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	محدد الموقع هو نقطة انطلاق التنبؤات ومركز الخريطة السمتية.
+Indici e destinazione (in alto a destra)	المؤشرات والوجهة (أعلى اليمين)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	محدد موقع الوجهة أو نداؤها؛ يمكن أيضًا النقر على نقطة في الخريطة
+Locatore o nominativo non trovato: {0}	لم يُعثر على محدد الموقع أو النداء: {0}
+Per quanto tempo le decodifiche restano sulla mappa	مدة بقاء فك الترميز على الخريطة
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	انتشار HF: تنبؤ VOACAP وMUF وgreyline والشفق على خريطة متعددة الطبقات
+locatore o nominativo	محدد موقع أو نداء
+{0} spot dell'ultima ora per la correzione	سبوتات الساعة الأخيرة للتصحيح: {0}

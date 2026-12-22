@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Dekode saya (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekode WSJT-X/JTDX/MSHV yang diterima lewat UDP: awan oval
 Nominativo nei fumetti	Callsign di balon
 Percorsi (cerchio massimo)	Lintasan (lingkaran besar)
-Griglia Maidenhead	Kisi Maidenhead
 Greyline (giorno/notte)	Greyline (siang/malam)
 Propagazione KC2G	Propagasi KC2G
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: kurva MUF(3000) atau foF2 dan nilai ionosonde
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net port 7000 (CW/RTTY) dan 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (kluster telnet)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spot PSKReporter dalam bentuk kluster
-DXMAPS (2° cluster)	DXMAPS (kluster ke-2)
 Rete skimmer	Jaringan skimmer
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Mengirim set/skimmer (atau set/noskimmer) ke kluster kedua
 Decodifiche UDP (WSJT-X/MSHV)	Dekode UDP (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	Port UDP dan penerusan di Pengaturan
 Tema	Tema
@@ -186,7 +183,6 @@ tutte 80-10 m	semua 80-10 m
 non ancora controllato	belum diperiksa
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: aliran MQTT (mqtt.pskreporter.info) dan antarmuka HTTP
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Kluster DM4X (dm4x.ddns.net:8500): spot PSKReporter dalam bentuk kluster
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: kluster kedua dengan jaringan skimmer (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: peta propagasi MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: model OVATION Prime oval aurora
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): laporan ADIF konfirmasi
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: pencarian lokator berdasarkan callsign (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefiks dan negara DXCC
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: garis pantai dan perbatasan (domain publik)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Kode diambil dari LIVETROPOVHF dan LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: file tidak ditemukan
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	driver Microsoft Access (Access Database Engine) untuk versi Windows ini tidak ada
 i database Access si leggono solo su Windows	basis data Access hanya bisa dibaca di Windows
@@ -331,7 +326,6 @@ Spot 60 min	Spot 60 mnt
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot dalam satu jam terakhir ({2} dengan SNR WSJT), {3} pada jalur yang dianggap tertutup oleh model (keandalan di bawah 10%). Terdengar dikurangi prakiraan: {4} dB; koreksi untuk jam sekarang: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Mesin VOACAP (port C# dari DVOACAP, VE3NEA): median bulanan bulan ini, dengan SSN yang ditampilkan. Warna = keandalan, angka = median SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Tidak memprakirakan Es, hamburan, aurora, TEP atau peningkatan greyline; tidak melihat badai dan suar saat ini. Bingkai = pita terbaik pada jam itu.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spot satu jam terakhir (siapa yang mendengar saya, siapa yang saya dengar) mengoreksi jam-jam di sekitar sekarang: titik biru/merah = dikoreksi naik/turun. "!" = spot pada jalur yang dianggap tertutup.
 file d'antenna troppo corto	berkas antena terlalu pendek
 tabella d'antenna incompleta	tabel antena tidak lengkap
@@ -343,7 +337,6 @@ Via corta (SP)	Jalur pendek (SP)
 Via lunga (LP)	Jalur panjang (LP)
 SNR richiesto (dB)	SNR yang diperlukan (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR dalam 2500 Hz, seperti di WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Otomatis (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (juga dipakai jika indeks daring tidak terjangkau)
 Correggi con gli spot	Koreksi dengan spot
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Membandingkan prakiraan dengan spot satu jam terakhir dan mengoreksi jam-jam di sekitar sekarang
@@ -403,13 +396,11 @@ file VOACAP	berkas VOACAP
 {0} a terra	{0} di tanah
 {0} a {1:0} m	{0} pada {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	di medan sebenarnya (HFTA, Copernicus GLO-30)
-le verticali	antena vertikal
 su {0}	di atas {0}
 Primo lobo della mia antenna verso la stazione: {0}	Lobus pertama antena saya ke arah stasiun: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Tinggi di atas tanah: titik tengah (dipol, Yagi, Moxon, loop), puncak (V terbalik) atau dasar (vertikal, 0 = di tanah dengan radial)
 Per banda…	Per band…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Untuk antena terarah: jika mati, berlaku arah tetap yang ditulis di sebelahnya
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Sudut pancar dari posisi sebenarnya: perhitungan medan YA-NEC (gaya HFTA) pada profil Copernicus GLO-30 ke arah stasiun, untuk antena horizontal
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Salin {0} (antena saya ke arah stasiun ini, tipe 14) ke itshfbc/antennas/user.
 nessun file scelto	tidak ada berkas dipilih
 antenne per banda	antena per band
@@ -432,7 +423,6 @@ Suolo medio	Tanah sedang
 Suolo scarso	Tanah buruk
 ultimo dato {0}	data terakhir {0}
 Copertura VOACAP: calcolo in corso…	Cakupan VOACAP: sedang dihitung…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Cakupan VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR prakiraan di tempat yang mencapai {5} dB
 antenna di VOACAP	antena VOACAP
 antenna di VOACAP non scelta	antena VOACAP belum dipilih
 Previsti aperti	Diprakirakan terbuka
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	pemeriksaan gagal: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub tidak menjawab ({0}): coba lagi pukul {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Membuka lagi seketika sambungan ke PSKReporter, RBN dan klaster (mereka juga mencoba sendiri setiap 5 detik)
-Copertura VOACAP (banda in alto, ora attuale)	Cakupan VOACAP (band di atas, jam sekarang)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR prakiraan VOACAP dari stasiun saya ke seluruh dunia (atau ke saya, jika di tab Propagasi saya yang menerima), dengan pengaturan tab Propagasi: mode, daya, antena, derau. Warna seperti gelembung; tanpa warna di tempat SNR yang diperlukan tidak tercapai. Band: yang dipilih di atas (20 m jika semua).
 Antenne di VOACAP…	Antena VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antena yang menyertai VOACAP (folder default dan samples di itshfbc/antennas): tirai CCIR, rombik, log-periodik, vertikal, dipol, Yagi… dihitung dengan rutin voacapl untuk setiap MHz dari 2 sampai 30
 scegli l'antenna di VOACAP	pilih antena VOACAP
 Antenna di VOACAP	Antena VOACAP
 Riconnetti	Sambung ulang
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Ini bukan daftar grup IOTA: diperlukan berkas groups.json dari iota-world.org.
+non ci si arriva	tidak terjangkau
+Banda migliore	Band terbaik
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, peluang 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 dalam radius {0} km, 15 mnt: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Median MUF jalur, {0:00} UTC: dari {1:0.0} hingga {2:0.0} MHz tergantung titiknya
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Frekuensi kerja optimum (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	Ionosonde GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (median bulanan {4}), foF2 {5} MHz (median bulanan {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	data lama, tidak dipakai
+mediana del mese corretta con {0} ionosonde	median bulanan dikoreksi dengan {0} ionosonde
+mediana del mese, senza ionosonde	median bulanan, tanpa ionosonde
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	Cakupan VOACAP {0}, {1:00} UTC, {2}: SNR prakiraan di tempat yang mencapai {3} dB
+Qualità della propagazione in {0}	Kualitas propagasi di {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: apa yang tembus dengan 100 W dan antena isotropik pada hari median bulan ini
+Da dove mi arrivano in {0}	Dari mana sinyal sampai ke saya di {0}
+Dove arrivo in {0}	Jangkauan saya di {0}
+Affidabilità	Keandalan
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: hari dalam sebulan yang mencapai {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: band dengan keandalan tertinggi
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: median MUF jalur (hampir selalu lapisan F)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs setempat
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es jalur, hingga 3 hop
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: peluang lapisan Es membuka 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	jam lain: data langsung (KC2G, ionosonde, aurora) disembunyikan
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: kluster dengan jaringan skimmer (dxmaps.com:7300), salah satu yang dapat dipilih
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Daftar 58 kluster DX yang dapat dipilih, dari YA-CONTEST (IC8TEM): disusun dari dxcluster.info, Reverse Beacon Network, DXLab Wiki, dan NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Data ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, lisensi CC BY-NC-SA 4.0 (hanya untuk penggunaan nonkomersial). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): hanya gagasan bilangan bintik matahari efektif harian yang diturunkan dari ionosonde, tidak ada kode yang disalin
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Indeks matahari: eSSN dari prop.kc2g.com atau, jika tidak ada, diturunkan dari ionosonde GIRO; SSN prakiraan dan Kp planet dari NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Kode diambil dari YA-GT, YA-NEC (medan sebenarnya), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF, dan LoTW Grid Map v2, semuanya karya IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (melalui KC2G): {0} dari {1} ionosonde terbarui
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} dari {1} ionosonde terbarui
+Nord Africa e Medio Oriente	Afrika Utara dan Timur Tengah
+Asia centrale e Siberia	Asia Tengah dan Siberia
+Asia del sud	Asia Selatan
+Estremo Oriente	Timur Jauh
+Sud-est asiatico	Asia Tenggara
+Nord America est	Amerika Utara bagian timur
+Nord America ovest	Amerika Utara bagian barat
+Centro America e Caraibi	Amerika Tengah dan Karibia
+Sud America	Amerika Selatan
+S Asia	Asia S
+SE Asia	Asia Tg
+NA est	AU tmr
+NA ovest	AU brt
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 antara stasiun dalam radius {0} km dari Anda dan seluruh dunia, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Belum ada spot: diperlukan PSKReporter, DM4X, RBN, atau kluster dengan spot FT8 (kotak centang di kiri).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Pengumpulan baru dimulai: tren dapat diandalkan setelah setengah jam.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Angka = pasangan stasiun yang terdengar dalam 15 menit terakhir; panah = perbandingan dengan 15 menit sebelumnya.
+nessuno spot nell'ultima ora	tidak ada spot dalam satu jam terakhir
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} pasangan dalam 15 menit terakhir, {1} dalam 15 menit sebelumnya, {2} dalam satu jam terakhir; terjauh {3:N0} km
+; migliore {0} dB ({1})	; terbaik {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Prakiraan peluang Es: {0}%
+Affidabilità prevista per te in FT8: {0}%	Prakiraan keandalan untuk Anda di FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Terdengar meskipun model menganggapnya tertutup.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Warna = keandalan prakiraan VOACAP untuk stasiun Anda di FT8 (-21 dB) ke titik terbaik di wilayah itu, pada jam sekarang; untuk 6 m, peluang Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Tepi oranye = band terbuka meskipun model menganggapnya tertutup. Batang = satu jam terakhir, per 5 menit.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Kotak kosong tidak berarti band tertutup: mungkin tidak ada yang memancar atau mendengarkan.
+Indirizzo mio {0}	Alamat saya {0}
+indirizzo non scritto	alamat belum diisi
+già collegato con la casella Reverse Beacon Network	sudah terhubung lewat kotak centang Reverse Beacon Network
+Lobi di YA-NEC	Lobus YA-NEC
+lobi di YA-NEC ({0})	lobus YA-NEC ({0})
+Qualità della propagazione	Kualitas propagasi
+Dove arrivo io	Jangkauan saya
+ore {0:00} UTC	pukul {0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: stasiun saya, diubah di panel kiri
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Apa yang tembus dengan 100 W dan antena isotropik, pada hari median bulan ini: tidak bergantung pada antena saya
+calcolo in corso…	sedang dihitung…
+strato Es, probabilità	lapisan Es, peluang
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	50 MHz tidak dihitung oleh VOACAP: yang ditampilkan adalah peluang lapisan Es membukanya.
+Clic: mappa grande di questa banda	Klik: peta besar band ini
+6m: probabilità dello strato Es	6m: peluang lapisan Es
+Qualità della propagazione, per banda	Kualitas propagasi, per band
+SNR della banda	SNR band
+Affidabilità della banda	Keandalan band
+MUF che raggiungo, per zona	MUF yang saya jangkau, per wilayah
+MUF dello strato Es	MUF lapisan Es
+Es a 50 MHz: probabilità	Es di 50 MHz: peluang
+scarsa: solo FT8	buruk: hanya FT8
+discreta: anche CW	cukup: juga CW
+buona: anche SSB	baik: juga SSB
+ottima: SSB forte	sangat baik: SSB kuat
+difficile (10-30%)	sulit (10-30%)
+possibile (30-70%)	mungkin (30-70%)
+probabile (oltre 70%)	besar kemungkinan (di atas 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Menghitung medan… (pertama kali, data ketinggian Copernicus wilayah ini diunduh)
+quota {0:0} m	ketinggian {0:0} m
+(a mano; Copernicus {0:0} m)	(manual; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profil ke arah {0:0}°, {1}
+orizzonte {0:0.0}°	cakrawala {0:0.0}°
+sul terreno vero	di medan sebenarnya
+sul suolo piatto	di tanah datar
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	sudut datang ke arah {0} selama 24 jam (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Pada sudut yang diperlukan: {0:0.0} dBi di medan sebenarnya, {1:0.0} dBi di tanah datar: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Pilih tujuan dan arahkan azimut ke sana untuk melihat sudut datang.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Lebih dari tiga hop (atau lewat jalur panjang) lapisan Es tidak diperhitungkan.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, lapisan Es dengan {1} hop: foEs {2:0.0} MHz di titik terlemah, MUF {3:0.0} MHz; peluang membuka 10 m {4:0}%, 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Tidak memprakirakan scatter, aurora, TEP, maupun peningkatan di greyline; tidak melihat badai dan suar matahari yang sedang terjadi. Tepi = band terbaik pada jam itu.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es terpisah: peluang dari peta bulanan foEs, dikoreksi dengan ionosonde GIRO pada jam-jam di sekitar sekarang. Ini menunjukkan apakah lapisan mendukung frekuensi itu, bukan seberapa kuat sinyalnya.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Bukan berkas YA-NEC (Medan sebenarnya, "Ekspor CSV").
+Nella prima riga manca la frequenza.	Frekuensi tidak ada di baris pertama.
+Il diagramma nel file è incompleto.	Diagram dalam berkas tidak lengkap.
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz tidak termasuk band antara 160 dan 10 m.
+nessun lobo di YA-NEC importato	belum ada lobus YA-NEC yang diimpor
+Indirizzi miei	Alamat saya
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	perintah setelah terhubung, dipisahkan dengan ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Koneksi memakai callsign Anda. Dalam perintah Anda dapat menulis misalnya set/skimmer atau set/ft8, sesuai program node.
+Indirizzo non valido: {0}	Alamat tidak valid: {0}
+Elenco IOTA	Daftar IOTA
+Elenco caricato: {0} gruppi	Daftar dimuat: {0} grup
+Nessun elenco caricato	Belum ada daftar yang dimuat
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Daftar resmi berasal dari iota-world.org, untuk penggunaan pribadi nonkomersial: karena itu tidak disertakan dalam program. Unduh berkas grup (groups.json) dari halaman itu, lalu pilih di sini tempat Anda menyimpannya.
+Apri la pagina	Buka halaman
+Scegli groups.json…	Pilih groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	Di YA-NEC: Medan sebenarnya, Hitung, "Ekspor CSV". Satu berkas per band; untuk antena tetap sebaiknya satu berkas untuk setiap arah yang diminati. Pada azimut berkas, lobus dipakai apa adanya; pada azimut lain, jika medan sebenarnya aktif, perhitungan medan diulang mulai dari lobus ruang bebas.
+Polarizzazione dei file da importare	Polarisasi berkas yang akan diimpor
+Importa CSV…	Impor CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lobus yang diekspor dari YA-NEC (Medan sebenarnya, "Ekspor CSV")
+Terreno e lobi	Medan dan lobus
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Ketinggian titik tempat antena berada, dalam meter di atas permukaan laut: isi jika Copernicus keliru (atap, tepi tebing). Kosong = nilai Copernicus. Berlaku untuk semua perhitungan.
+Azimut (°)	Azimut (°)
+Verso la destinazione	Ke arah tujuan
+Quota del sito (m)	Ketinggian lokasi (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Seret untuk melebarkan atau menyempitkan panel opsi; klik ganda: lebar bawaan
+Attività FT8	Aktivitas FT8
+Mappe per banda	Peta per band
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Antena saya. Berkas, antena VOACAP, antena per band, tanah, arah, dan medan dipilih di tab Propagasi.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Ada antena berbeda per band: untuk band itu, antena dan tingginya diubah di tab Propagasi, "Per band…".
+La mia stazione	Stasiun saya
+Anima 24 ore	Animasi 24 jam
+Quadrati WWL (locatori)	Kotak WWL (lokator)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Grid Maidenhead: field, dan kotak saat diperbesar
+Paesi DXCC	Negara DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Prefiks setiap negara DXCC, dari cty.dat; saat diperbesar namanya juga muncul
+Call area	Call area
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Call area negara yang angkanya menunjukkan wilayah (W6, JA8, I8…): terlihat saat peta diperbesar
+Isole IOTA	Pulau IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Referensi setiap grup IOTA saat peta diperbesar; di baris bawah, grup yang mungkin mencakup titik di bawah mouse
+Elenco IOTA…	Daftar IOTA…
+Mappa della previsione	Peta prakiraan
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Kualitas propagasi": apa yang tembus di band yang dipilih di atas dengan 100 W dan antena isotropik. "Jangkauan saya": sejauh mana stasiun saya mampu, dengan antena, tinggi, daya, dan mode yang ditulis di bawah ini. Tanpa band terpilih ditampilkan 20 m; untuk 6 m, peluang lapisan Es.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Jam UTC peta: prakiraan berlaku untuk setiap jam dalam sehari. Pada jam lain greyline ikut bergeser dan data langsung disembunyikan.
+Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stasiun jaringan GIRO (lgdc.uml.edu), diperbarui setiap 15 menit: segitiga dengan warna foEs, serta foF2 dan MUF(3000) di tooltip. Mengoreksi foEs prakiraan dan, jika KC2G tidak ada, memberikan SSN efektif.
+Spot: correzione e attività FT8	Spot: koreksi dan aktivitas FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spot tidak ditampilkan di peta: gunanya untuk membandingkan prakiraan dengan siapa yang mendengar Anda dan siapa yang Anda dengar dalam satu jam terakhir, serta menghitung aktivitas FT8 di sekitar.
+Attività FT8 delle stazioni vicine	Aktivitas FT8 stasiun terdekat
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Menghitung spot FT8 antara stasiun terdekat dan seluruh dunia, di tab "Aktivitas FT8". Tidak ada yang digambar di peta. Dengan PSKReporter, lalu lintas jaringan bertambah, makin besar radiusnya makin banyak.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Kluster spot PSKReporter, dengan lokator kedua ujung. Kluster hanya menerima satu koneksi per callsign: jika YA-GT juga terbuka, biarkan mati.
+Cluster DX, a scelta:	Kluster DX, pilihan:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	58 node yang diperiksa ulang untuk YA-CONTEST, DXMAPS, dan dua alamat saya. Satu node setiap kali: spotnya dipakai untuk koreksi dan aktivitas FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Menyalakan atau mematikan spot otomatis kluster yang dipilih, dengan perintah programnya (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Alamat saya…
+Automatico (eSSN KC2G o GIRO)	Otomatis (eSSN KC2G atau GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Sudut lepas landas dari lokasi sebenarnya: perhitungan medan YA-NEC (gaya HFTA) pada profil Copernicus GLO-30 ke arah stasiun, untuk semua antena siap pakai dan untuk lobus YA-NEC
+Terreno e lobi…	Medan dan lobus…
+Lobi di YA-NEC…	Lobus YA-NEC…
+Europa	Eropa
+Africa	Afrika
+Oceania	Oseania
+Siberia	Siberia
+Caraibi	Karibia
+Legenda	Legenda
+Verticale	Vertikal
+Orizzontale	Horizontal
+Togli	Hapus
+Calcola	Hitung
+Antenna	Antena
+Ferma	Berhenti
+Adesso	Sekarang
+Raggio	Radius
+chiusa	tertutup
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Call area tiap negara: area mana mencakup wilayah mana berasal dari situs Tim Makins EI8IC; teks dan koordinat karya YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	Grup IOTA: daftar dari Islands On The Air (IOTA) Ltd, diunduh pengguna untuk penggunaan pribadi; tidak disertakan dalam program
+Ascolto UDP (WSJT-X, JTDX, MSHV)	Penerimaan UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	Klik di peta: tujuan, lintasan SP dan LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	Klik sebuah titik di peta (atau ketik lokator atau callsign di atas) untuk prakiraan ke titik itu.
+Clicca un punto della mappa per scegliere la destinazione	Klik sebuah titik di peta untuk memilih tujuan
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Lokator adalah titik awal prakiraan dan pusat peta azimutal.
+Indici e destinazione (in alto a destra)	Indeks dan tujuan (kanan atas)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Lokator atau callsign tujuan; bisa juga dengan mengeklik sebuah titik di peta
+Locatore o nominativo non trovato: {0}	Lokator atau callsign tidak ditemukan: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Berapa lama dekode tetap ada di peta
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagasi HF: prakiraan VOACAP, MUF, greyline, dan aurora pada peta berlapis
+locatore o nominativo	lokator atau callsign
+{0} spot dell'ultima ora per la correzione	{0} spot satu jam terakhir untuk koreksi

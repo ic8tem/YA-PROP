@@ -16,6 +16,8 @@ public sealed class PskMqtt
     public string Host = "mqtt.pskreporter.info";
     public int Port = 1883;
     public string MyCall = "";
+    /// <summary>Quadrati a 4 caratteri intorno alla stazione di cui seguire l'attività FT8 (vuoto = nessuno).</summary>
+    public List<string> NearSquares = new List<string>();
 
     public bool Connected { get; private set; }
     public bool Wanted { get; private set; }
@@ -26,6 +28,9 @@ public sealed class PskMqtt
 
     public event Action StateChanged;
     public event Action<SpotItem> Spot;
+    /// <summary>Ogni rapporto ricevuto, anche di altre stazioni (attività FT8 intorno a me).</summary>
+    public event Action<SpotItem> AnySpot;
+    DateTime _seenPruned;
 
     IMqttClient _client;
     CancellationTokenSource _cts;
@@ -92,6 +97,10 @@ public sealed class PskMqtt
                 StateChanged?.Invoke();
                 foreach (var t in new[] { $"pskr/filter/v2/+/+/{T(MyCall)}/#", $"pskr/filter/v2/+/+/+/{T(MyCall)}/#" })
                     await client.SubscribeAsync(factory.CreateSubscribeOptionsBuilder().WithTopicFilter(f => f.WithTopic(t)).Build(), ct);
+                // attività FT8 dei dintorni: chi trasmette e chi riceve nei quadrati vicini
+                foreach (var q in NearSquares.ToList())
+                    await client.SubscribeAsync(factory.CreateSubscribeOptionsBuilder().WithTopicFilter(f => f.WithTopic($"pskr/filter/v2/+/FT8/+/+/{q}/#"))
+                                                       .WithTopicFilter(f => f.WithTopic($"pskr/filter/v2/+/FT8/+/+/+/{q}/#")).Build(), ct);
                 await Task.WhenAny(closed.Task, Task.Delay(Timeout.Infinite, ct));
             }
             catch (Exception ex)
@@ -115,8 +124,11 @@ public sealed class PskMqtt
         {
             if (_seen.ContainsKey(key)) return;
             _seen[key] = DateTime.UtcNow;
-            if (_seen.Count > 5000)
+            if (_seen.Count > 5000 && DateTime.UtcNow - _seenPruned > TimeSpan.FromSeconds(20))
+            {
+                _seenPruned = DateTime.UtcNow;
                 foreach (var k in _seen.Where(kv => DateTime.UtcNow - kv.Value > TimeSpan.FromMinutes(2)).Select(kv => kv.Key).ToList()) _seen.Remove(k);
+            }
         }
         var s = new SpotItem
         {
@@ -148,12 +160,13 @@ public sealed class PskMqtt
             catch { }
         }
         if (s.FreqKHz > 0) { var b = Bands.FromKHz(s.FreqKHz); if (b != "") s.Band = b; }
+        LastData = DateTime.UtcNow;
+        AnySpot?.Invoke(s);
         var me = MyCall.ToUpperInvariant();
         if (s.Tx == me) s.Dir = SpotDir.HeardMe;
         else if (s.Rx == me || ClusterParser.SkimmerBase(s.Rx) == me) s.Dir = SpotDir.IHeard;
         else return;
         Interlocked.Increment(ref Reports);
-        LastData = DateTime.UtcNow;
         Spot?.Invoke(s);
     }
 

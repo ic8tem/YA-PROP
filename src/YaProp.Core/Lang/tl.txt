@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	Aking mga decode (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Mga decode ng WSJT-X/JTDX/MSHV sa UDP: hugis-itlog na ulap
 Nominativo nei fumetti	Callsign sa mga lobo
 Percorsi (cerchio massimo)	Mga ruta (great circle)
-Griglia Maidenhead	Maidenhead grid
 Greyline (giorno/notte)	Greyline (araw/gabi)
 Propagazione KC2G	KC2G propagation
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: mga kurba ng MUF(3000) o foF2 at mga halaga ng ionosonde
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net port 7000 (CW/RTTY) at 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnet cluster)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, mga spot ng PSKReporter na anyong cluster
-DXMAPS (2° cluster)	DXMAPS (ika-2 cluster)
 Rete skimmer	Skimmer network
-Invia set/skimmer (o set/noskimmer) al secondo cluster	Nagpapadala ng set/skimmer (o set/noskimmer) sa ikalawang cluster
 Decodifiche UDP (WSJT-X/MSHV)	Mga UDP decode (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP port at pagpapasa sa Settings
 Tema	Tema
@@ -186,7 +183,6 @@ tutte 80-10 m	lahat 80-10 m
 non ancora controllato	hindi pa nasusuri
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT stream (mqtt.pskreporter.info) at HTTP interface
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): mga spot ng PSKReporter na anyong cluster
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: ikalawang cluster na may skimmer network (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: mga mapa ng propagation MUF/foF2 (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: OVATION Prime model ng auroral oval
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): ADIF report ng mga kumpirmasyon
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: paghahanap ng locator ayon sa callsign (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): mga DXCC prefix at bansa
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: mga baybayin at hangganan (pampublikong domain)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Code na kinuha mula sa LIVETROPOVHF at LoTW Grid Map v2 (IC8TEM)
 : file non trovato	: hindi nakita ang file
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	walang driver ng Microsoft Access (Access Database Engine) para sa bersyong ito ng Windows
 i database Access si leggono solo su Windows	sa Windows lang nababasa ang mga database ng Access
@@ -331,7 +326,6 @@ Spot 60 min	Spot 60 min
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot sa huling oras ({2} may WSJT SNR), {3} sa mga daang itinuring ng modelo na sarado (pagkamaaasahan na mas mababa sa 10%). Narinig bawas hula: {4} dB; pagwawasto sa kasalukuyang oras: {5} dB.
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP engine (C# port ng DVOACAP, VE3NEA): buwanang median ng kasalukuyang buwan, gamit ang ipinapakitang SSN. Kulay = pagkamaaasahan, numero = median na SNR.
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Hindi nito hinuhulaan ang Es, scatter, aurora, TEP o ang pagbuti sa greyline; hindi nito nakikita ang kasalukuyang bagyo at flare. Kahon = pinakamahusay na band ng oras.
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Ang mga spot ng huling oras (sino ang nakakarinig sa akin, sino ang naririnig ko) ay nagtatama sa mga oras malapit sa ngayon: asul/pulang tuldok = itinama pataas/pababa. "!" = mga spot sa mga daang itinuring na sarado.
 file d'antenna troppo corto	masyadong maikli ang antenna file
 tabella d'antenna incompleta	kulang ang talaan ng antena
@@ -343,7 +337,6 @@ Via corta (SP)	Maikling daan (SP)
 Via lunga (LP)	Mahabang daan (LP)
 SNR richiesto (dB)	Kailangang SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR sa 2500 Hz, tulad ng sa WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	Awtomatiko (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manwal na SSN (ginagamit din kapag hindi maabot ang mga online index)
 Correggi con gli spot	Itama gamit ang mga spot
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Inihahambing ang hula sa mga spot ng huling oras at itinatama ang mga oras malapit sa ngayon
@@ -403,13 +396,11 @@ file VOACAP	file ng VOACAP
 {0} a terra	{0} sa lupa
 {0} a {1:0} m	{0} sa {1:0} m
 sul terreno vero (HFTA, Copernicus GLO-30)	sa tunay na lupain (HFTA, Copernicus GLO-30)
-le verticali	ang mga patayong antena
 su {0}	sa {0}
 Primo lobo della mia antenna verso la stazione: {0}	Unang lobe ng aking antena patungo sa istasyon: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Taas mula sa lupa: ng gitna (dipole, Yagi, Moxon, loop), ng tuktok (baligtad na V) o ng base (patayo, 0 = sa lupa na may radial)
 Per banda…	Bawat banda…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Para sa mga directional na antena: kapag naka-off, ang nakapirming direksiyon sa tabi ang gagamitin
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Mga anggulo ng paglabas mula sa tunay na posisyon: ang kalkulasyon ng lupain ng YA-NEC (gaya ng HFTA) sa profile ng Copernicus GLO-30 patungo sa istasyon, para sa mga pahigang antena
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopyahin ang {0} (aking antena patungo sa istasyong ito, uri 14) sa itshfbc/antennas/user.
 nessun file scelto	walang napiling file
 antenne per banda	mga antena bawat banda
@@ -432,7 +423,6 @@ Suolo medio	Katamtamang lupa
 Suolo scarso	Mahinang lupa
 ultimo dato {0}	huling datos {0}
 Copertura VOACAP: calcolo in corso…	Saklaw ng VOACAP: kinakalkula…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Saklaw ng VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: inaasahang SNR kung saan naaabot ang {5} dB
 antenna di VOACAP	antena ng VOACAP
 antenna di VOACAP non scelta	walang napiling antena ng VOACAP
 Previsti aperti	Inaasahang bukas
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	nabigo ang pagsuri: {0}
 GitHub non risponde ({0}): riprovo alle {1}	Hindi sumasagot ang GitHub ({0}): susubukan muli sa {1}
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Muling binubuksan agad ang koneksyon sa PSKReporter, RBN at mga cluster (sumusubok din sila mismo kada 5 segundo)
-Copertura VOACAP (banda in alto, ora attuale)	Saklaw ng VOACAP (banda sa itaas, kasalukuyang oras)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR na inaasahan ng VOACAP mula sa aking istasyon sa buong mundo (o patungo sa akin, kung sa tab na Propagation ako ang tumatanggap), gamit ang mga setting ng tab na Propagation: mode, lakas, antena, ingay. Kulay gaya ng mga bula; walang kulay kung saan hindi naaabot ang kinakailangang SNR. Banda: ang napili sa itaas (20 m kung lahat).
 Antenne di VOACAP…	Mga antena ng VOACAP…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Ang mga antenang kasama ng VOACAP (mga folder na default at samples ng itshfbc/antennas): mga kurtinang CCIR, rhombic, log-periodic, patayo, dipole, Yagi… kinalkula gamit ang mga routine ng voacapl para sa bawat MHz mula 2 hanggang 30
 scegli l'antenna di VOACAP	piliin ang antena ng VOACAP
 Antenna di VOACAP	Antena ng VOACAP
 Riconnetti	Kumonekta muli
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	Hindi ito ang listahan ng mga grupong IOTA: kailangan ang file na groups.json mula sa iota-world.org.
+non ci si arriva	hindi naaabot
+Banda migliore	Pinakamahusay na band
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, posibilidad 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	FT8 sa loob ng {0} km, 15 min: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	Median na MUF ng daan, {0:00} UTC: mula {1:0.0} hanggang {2:0.0} MHz depende sa punto
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	Pinakamainam na frequency sa paggamit (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO ionosonde {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (buwanang median {4}), foF2 {5} MHz (buwanang median {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	lumang datos, hindi ginamit
+mediana del mese corretta con {0} ionosonde	buwanang median na itinama gamit ang {0} ionosonde
+mediana del mese, senza ionosonde	buwanang median, walang ionosonde
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	Saklaw ng VOACAP {0}, {1:00} UTC, {2}: inaasahang SNR kung saan naaabot ang {3} dB
+Qualità della propagazione in {0}	Kalidad ng propagasyon sa {0}
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: kung ano ang nakakalusot gamit ang 100 W at isotropic na antena sa median na araw ng buwan
+Da dove mi arrivano in {0}	Mula saan ako naaabot sa {0}
+Dove arrivo in {0}	Saan ako umaabot sa {0}
+Affidabilità	Pagkamaaasahan
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: mga araw ng buwan na naaabot ang {3} dB
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: band na may pinakamataas na pagkamaaasahan
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: median na MUF ng daan (halos palaging F layer)
+{0:00} UTC: foEs del luogo	{0:00} UTC: foEs ng lugar
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: MUF Es ng daan, hanggang 3 hop
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: posibilidad na buksan ng Es layer ang 50 MHz
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	ibang oras: nakatago ang mga live na datos (KC2G, ionosonde, aurora)
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: cluster na may skimmer network (dxmaps.com:7300), isa sa mga mapagpipilian
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	Listahan ng 58 DX cluster na mapagpipilian, mula sa YA-CONTEST (IC8TEM): hinango sa dxcluster.info, Reverse Beacon Network, DXLab Wiki at NG3K
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	Datos ng mga ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, lisensyang CC BY-NC-SA 4.0 (para sa di-komersyal na gamit lamang). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): ang ideya lamang ng epektibong bilang ng sunspot sa araw na hinango sa mga ionosonde, walang kinopyang code
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	Mga solar index: eSSN ng prop.kc2g.com o, kung wala, hinango sa mga GIRO ionosonde; inaasahang SSN at planetary Kp ng NOAA SWPC
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	Code na kinuha sa YA-GT, YA-NEC (tunay na lupain), E-LAYER ANALYZER (mga GIRO ionosonde), LIVETROPOVHF at LoTW Grid Map v2, lahat ay gawa ni IC8TEM
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (sa pamamagitan ng KC2G): {0} sa {1} ionosonde ang updated
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {0} sa {1} ionosonde ang updated
+Nord Africa e Medio Oriente	Hilagang Africa at Gitnang Silangan
+Asia centrale e Siberia	Gitnang Asya at Siberia
+Asia del sud	Timog Asya
+Estremo Oriente	Malayong Silangan
+Sud-est asiatico	Timog-silangang Asya
+Nord America est	Silangang North America
+Nord America ovest	Kanlurang North America
+Centro America e Caraibi	Central America at Caribbean
+Sud America	South America
+S Asia	S Asia
+SE Asia	SE Asia
+NA est	NA East
+NA ovest	NA West
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	FT8 sa pagitan ng mga istasyong nasa loob ng {0} km mula sa iyo at ng iba pang bahagi ng mundo, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	Wala pang spot: kailangan ang PSKReporter, DM4X, RBN o isang cluster na may mga FT8 spot (mga checkbox sa kaliwa).
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	Kasisimula pa lang ng pagkolekta: maaasahan ang trend pagkalipas ng kalahating oras.
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	Numero = mga pares ng istasyong narinig sa huling 15 minuto; arrow = paghahambing sa naunang 15 minuto.
+nessuno spot nell'ultima ora	walang spot sa huling oras
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	{0} pares sa huling 15 minuto, {1} sa naunang 15, {2} sa huling oras; pinakamalayo {3:N0} km
+; migliore {0} dB ({1})	; pinakamahusay {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Inaasahang posibilidad ng Es: {0}%
+Affidabilità prevista per te in FT8: {0}%	Inaasahang pagkamaaasahan para sa iyo sa FT8: {0}%
+Si sente anche se il modello la dava chiusa.	Naririnig kahit itinuring ng modelo na sarado.
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Kulay = pagkamaaasahang inaasahan ng VOACAP para sa iyong istasyon sa FT8 (-21 dB) patungo sa pinakamahusay na punto ng sona, sa kasalukuyang oras; para sa 6 m, ito ang posibilidad ng Es.
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	Kahel na gilid = bukas ang band kahit itinuring ng modelo na sarado. Mga bar = ang huling oras, tig-5 minuto.
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	Hindi nangangahulugang sarado ang band kapag walang laman ang kahon: maaaring walang nagta-transmit o nakikinig.
+Indirizzo mio {0}	Aking address {0}
+indirizzo non scritto	walang nakasulat na address
+già collegato con la casella Reverse Beacon Network	nakakonekta na sa pamamagitan ng checkbox na Reverse Beacon Network
+Lobi di YA-NEC	Mga lobe ng YA-NEC
+lobi di YA-NEC ({0})	mga lobe ng YA-NEC ({0})
+Qualità della propagazione	Kalidad ng propagasyon
+Dove arrivo io	Saan ako umaabot
+ore {0:00} UTC	{0:00} UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: ang aking istasyon, binabago sa panel sa kaliwa
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	Kung ano ang nakakalusot gamit ang 100 W at isotropic na antena, sa median na araw ng buwan: hindi nakadepende sa aking antena
+calcolo in corso…	kinakalkula…
+strato Es, probabilità	Es layer, posibilidad
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	Hindi kinakalkula ng VOACAP ang 50 MHz: ipinapakita ang posibilidad na buksan ito ng Es layer.
+Clic: mappa grande di questa banda	I-click: malaking mapa ng band na ito
+6m: probabilità dello strato Es	6m: posibilidad ng Es layer
+Qualità della propagazione, per banda	Kalidad ng propagasyon, bawat band
+SNR della banda	SNR ng band
+Affidabilità della banda	Pagkamaaasahan ng band
+MUF che raggiungo, per zona	MUF na naaabot ko, bawat sona
+MUF dello strato Es	MUF ng Es layer
+Es a 50 MHz: probabilità	Es sa 50 MHz: posibilidad
+scarsa: solo FT8	mahina: FT8 lamang
+discreta: anche CW	katamtaman: pati CW
+buona: anche SSB	maganda: pati SSB
+ottima: SSB forte	napakaganda: malakas na SSB
+difficile (10-30%)	mahirap (10-30%)
+possibile (30-70%)	posible (30-70%)
+probabile (oltre 70%)	malamang (higit sa 70%)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	Kinakalkula ang lupain… (sa unang pagkakataon, dina-download ang mga elevation ng Copernicus para sa lugar)
+quota {0:0} m	elevation {0:0} m
+(a mano; Copernicus {0:0} m)	(manwal; Copernicus {0:0} m)
+Profilo verso {0:0}°, {1}	Profile patungo sa {0:0}°, {1}
+orizzonte {0:0.0}°	horizon {0:0.0}°
+sul terreno vero	sa tunay na lupain
+sul suolo piatto	sa patag na lupa
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	mga anggulo ng pagdating patungo sa {0} sa loob ng 24 oras (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	Sa mga anggulong kailangan: {0:0.0} dBi sa lupain, {1:0.0} dBi sa patag na lupa: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	Pumili ng destinasyon at itutok dito ang azimuth para makita ang mga anggulo ng pagdating.
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Kapag lampas sa tatlong hop (o sa mahabang daan), hindi isinasaalang-alang ang Es layer.
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es layer na may {1} hop: foEs {2:0.0} MHz sa pinakamahinang punto, MUF {3:0.0} MHz; posibilidad na buksan ang 10 m {4:0}%, ang 6 m {5:0}%.
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Hindi hinuhulaan ang scatter, aurora, TEP o ang paglakas sa greyline; hindi nakikita ang mga kasalukuyang bagyong geomagnetic at solar flare. Gilid = pinakamahusay na band sa oras na iyon.
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es nang hiwalay: posibilidad mula sa mga buwanang mapa ng foEs, itinama gamit ang mga GIRO ionosonde sa mga oras na malapit sa ngayon. Sinasabi nito kung kaya ng layer ang frequency, hindi kung gaano kalakas ang signal.
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Hindi ito file ng YA-NEC (Tunay na lupain, "I-export ang CSV").
+Nella prima riga manca la frequenza.	Walang frequency sa unang linya.
+Il diagramma nel file è incompleto.	Hindi kumpleto ang pattern sa file.
+{0} MHz non è in una banda fra i 160 e i 10 m.	Ang {0} MHz ay wala sa band sa pagitan ng 160 at 10 m.
+nessun lobo di YA-NEC importato	walang na-import na lobe ng YA-NEC
+Indirizzi miei	Aking mga address
+  (host:porta)	  (host:port)
+comandi dopo il collegamento, separati da ;	mga command pagkatapos kumonekta, pinaghihiwalay ng ;
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	Ginagamit ng koneksyon ang iyong callsign. Sa mga command, maaari mong isulat halimbawa ang set/skimmer o set/ft8, depende sa software ng node.
+Indirizzo non valido: {0}	Hindi wastong address: {0}
+Elenco IOTA	Listahan ng IOTA
+Elenco caricato: {0} gruppi	Na-load ang listahan: {0} grupo
+Nessun elenco caricato	Walang na-load na listahan
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Ang opisyal na listahan ay sa iota-world.org, para sa personal at di-komersyal na gamit: kaya hindi ito kasama sa programa. I-download mula sa pahina ang file ng mga grupo (groups.json) at piliin dito kung saan mo ito na-save.
+Apri la pagina	Buksan ang pahina
+Scegli groups.json…	Piliin ang groups.json…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	Sa YA-NEC: Tunay na lupain, Kalkulahin, "I-export ang CSV". Isang file bawat band; para sa nakapirming antena, mas mabuti ang isang file sa bawat direksyong mahalaga sa iyo. Sa azimuth ng file, ginagamit ang lobe nang walang pagbabago; sa ibang azimuth, kapag nakabukas ang tunay na lupain, inuulit ang kalkulasyon ng lupain mula sa free-space na lobe.
+Polarizzazione dei file da importare	Polarization ng mga file na ii-import
+Importa CSV…	I-import ang CSV…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Mga lobe na na-export mula sa YA-NEC (Tunay na lupain, "I-export ang CSV")
+Terreno e lobi	Lupain at mga lobe
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Elevation ng puntong kinatatayuan ng antena, sa metro mula sa dagat: isulat kung mali ang Copernicus (bubong, gilid ng bangin). Walang laman = ang sa Copernicus. Para sa lahat ng kalkulasyon.
+Azimut (°)	Azimuth (°)
+Verso la destinazione	Patungo sa destinasyon
+Quota del sito (m)	Elevation ng lugar (m)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	I-drag para palaparin o paliitin ang mga opsyon; dobleng click: default na lapad
+Attività FT8	Aktibidad ng FT8
+Mappe per banda	Mga mapa bawat band
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Aking antena. Ang file, mga antena ng VOACAP, mga antena bawat banda, lupa, direksyon at lupain ay pinipili sa tab na Propagasyon.
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	May magkakaibang antena bawat banda: para sa mga band na iyon, binabago ang antena at taas sa tab na Propagasyon, "Bawat banda…".
+La mia stazione	Aking istasyon
+Anima 24 ore	I-animate 24 h
+Quadrati WWL (locatori)	Mga WWL square (locator)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead grid: mga field, at mga square kapag nag-zoom in
+Paesi DXCC	Mga bansang DXCC
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	Prefix ng bawat bansang DXCC, mula sa cty.dat; lumalabas din ang pangalan kapag nag-zoom in
+Call area	Mga call area
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	Ang mga call area ng mga bansa kung saan sinasabi ng numero ang lugar (W6, JA8, I8…): makikita kapag nag-zoom in sa mapa
+Isole IOTA	Mga islang IOTA
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Reference ng bawat grupong IOTA kapag nag-zoom in sa mapa; sa linya sa ibaba, ang mga grupong maaaring sumaklaw sa puntong nasa ilalim ng mouse
+Elenco IOTA…	Listahan ng IOTA…
+Mappa della previsione	Mapa ng hula
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Kalidad ng propagasyon": kung ano ang nakakalusot sa band na pinili sa itaas gamit ang 100 W at isotropic na antena. "Saan ako umaabot": hanggang saan kaya ng aking istasyon, gamit ang antena, taas, lakas at mode na nakasulat sa ibaba. Kung walang napiling band, 20 m ang makikita; sa 6 m, ang posibilidad ng Es layer.
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Oras UTC ng mapa: ang hula ay para sa bawat oras ng araw. Sa ibang oras, sumusunod ang greyline at itinatago ang mga live na datos.
+Ionosonde GIRO (foEs, foF2)	Mga GIRO ionosonde (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Mga istasyon ng GIRO network (lgdc.uml.edu), ina-update bawat 15 minuto: tatsulok na kakulay ng foEs, na may foF2 at MUF(3000) sa tooltip. Itinatama nila ang inaasahang foEs at, kung wala ang KC2G, ibinibigay ang epektibong SSN.
+Spot: correzione e attività FT8	Mga spot: pagwawasto at aktibidad ng FT8
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Hindi makikita sa mapa ang mga spot na ito: ginagamit ang mga ito para ihambing ang hula sa kung sino ang nakarinig sa iyo at kung sino ang narinig mo sa huling oras, at para bilangin ang aktibidad ng FT8 sa paligid.
+Attività FT8 delle stazioni vicine	Aktibidad ng FT8 ng mga kalapit na istasyon
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Binibilang ang mga FT8 spot sa pagitan ng mga kalapit na istasyon at ng iba pang bahagi ng mundo, sa tab na "Aktibidad ng FT8". Walang iginuguhit sa mapa. Sa PSKReporter, mas maraming network traffic ang ginagamit, lalo na kapag mas malaki ang radius.
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster ng mga PSKReporter spot, na may mga locator ng magkabilang dulo. Isang koneksyon lamang bawat callsign ang tinatanggap ng cluster: kung bukas din ang YA-GT, iwanan itong nakapatay.
+Cluster DX, a scelta:	DX cluster na mapipili:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	Ang 58 node na muling sinuri para sa YA-CONTEST, ang DXMAPS at dalawang sarili kong address. Isang node lamang sa bawat pagkakataon: ginagamit ang mga spot sa pagwawasto at sa aktibidad ng FT8.
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	Binubuksan o pinapatay ang mga awtomatikong spot ng napiling cluster, gamit ang mga command ng software nito (DX Spider, CC Cluster, AR-Cluster)
+Indirizzi miei…	Aking mga address…
+Automatico (eSSN KC2G o GIRO)	Awtomatiko (eSSN ng KC2G o GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	Mga anggulo ng paglabas mula sa tunay na lokasyon: ang kalkulasyon ng lupain ng YA-NEC (tulad ng HFTA) sa profile ng Copernicus GLO-30 patungo sa istasyon, para sa lahat ng handang antena at para sa mga lobe ng YA-NEC
+Terreno e lobi…	Lupain at mga lobe…
+Lobi di YA-NEC…	Mga lobe ng YA-NEC…
+Europa	Europa
+Africa	Africa
+Oceania	Oceania
+Siberia	Siberia
+Caraibi	Caribbean
+Legenda	Legend
+Verticale	Patayo
+Orizzontale	Pahalang
+Togli	Alisin
+Calcola	Kalkulahin
+Antenna	Antena
+Ferma	Ihinto
+Adesso	Ngayon
+Raggio	Radius
+chiusa	sarado
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	Mga call area ng mga bansa: kung aling area ang sumasaklaw sa aling rehiyon ay mula sa website ni Tim Makins EI8IC; ang mga teksto at coordinate ay sa YA-PROP
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	Mga grupong IOTA: listahan ng Islands On The Air (IOTA) Ltd, dina-download ng gumagamit para sa personal na gamit; hindi ito kasama sa programa
+Ascolto UDP (WSJT-X, JTDX, MSHV)	Pakikinig sa UDP (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	I-click ang mapa: destinasyon, daang SP at LP
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	I-click ang isang punto sa mapa (o mag-type ng locator o callsign sa itaas) para sa hula patungo sa puntong iyon.
+Clicca un punto della mappa per scegliere la destinazione	I-click ang isang punto sa mapa para piliin ang destinasyon
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	Ang locator ang pinagsisimulan ng mga hula at ang gitna ng azimuthal na mapa.
+Indici e destinazione (in alto a destra)	Mga index at destinasyon (sa itaas sa kanan)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	Locator o callsign ng destinasyon; maaari ding i-click ang isang punto sa mapa
+Locatore o nominativo non trovato: {0}	Hindi nahanap ang locator o callsign: {0}
+Per quanto tempo le decodifiche restano sulla mappa	Gaano katagal nananatili ang mga decode sa mapa
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagasyon sa HF: hula ng VOACAP, MUF, greyline at aurora sa mapang may mga layer
+locatore o nominativo	locator o callsign
+{0} spot dell'ultima ora per la correzione	{0} spot ng huling oras para sa pagwawasto

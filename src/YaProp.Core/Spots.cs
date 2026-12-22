@@ -97,23 +97,31 @@ public static class ClusterParser
     /// Legge una riga di cluster. Restituisce lo spot solo se riguarda myCall: come DX (mi hanno sentito) o come chi spotta
     /// (ho sentito io, con il proprio skimmer). Il primo locatore del commento è quello di chi spotta (stile DM4X "KN09tp&lt;&gt;JN70").
     /// </summary>
-    public static SpotItem Parse(string line, string source, string myCall, DateTime nowUtc)
+    public static SpotItem Parse(string line, string source, string myCall, DateTime nowUtc) => Mine(ParseAny(line, source, nowUtc), myCall);
+
+    /// <summary>Segna la direzione se lo spot riguarda myCall; altrimenti null.</summary>
+    public static SpotItem Mine(SpotItem s, string myCall)
+    {
+        if (s == null) return null;
+        var me = (myCall ?? "").ToUpperInvariant();
+        if (s.Tx == me) { s.Dir = SpotDir.HeardMe; return s; }
+        if (SkimmerBase(s.Rx) == me) { s.Dir = SpotDir.IHeard; return s; }
+        return null;
+    }
+
+    /// <summary>Legge una riga qualsiasi, di chiunque sia lo spot (null se non è una riga "DX de").</summary>
+    public static SpotItem ParseAny(string line, string source, DateTime nowUtc)
     {
         var m = ReSpot.Match((line ?? "").Trim());
         if (!m.Success) return null;
         if (!double.TryParse(m.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out double f)) return null;
         var spotter = CleanCall(m.Groups[1].Value);
         var dx = CleanCall(m.Groups[3].Value);
-        var me = (myCall ?? "").ToUpperInvariant();
-        bool heardMe = dx == me;
-        bool iHeard = !heardMe && SkimmerBase(spotter) == me;
-        if (!heardMe && !iHeard) return null;
         var comment = m.Groups[4].Value.Trim();
         var s = new SpotItem
         {
             Time = nowUtc,
             Source = source,
-            Dir = heardMe ? SpotDir.HeardMe : SpotDir.IHeard,
             Tx = dx,
             Rx = spotter,
             FreqKHz = f,

@@ -96,7 +96,6 @@ Le mie decodifiche (UDP)	আমার ডিকোড (UDP)
 Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	UDP দিয়ে পাওয়া WSJT-X/JTDX/MSHV ডিকোড: ডিম্বাকার মেঘ
 Nominativo nei fumetti	বেলুনে কল সাইন
 Percorsi (cerchio massimo)	পথ (বৃহৎ বৃত্ত)
-Griglia Maidenhead	Maidenhead গ্রিড
 Greyline (giorno/notte)	গ্রেলাইন (দিন/রাত)
 Propagazione KC2G	KC2G প্রসারণ
 prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: MUF(3000) বা foF2-এর বক্ররেখা ও আয়নোসোন্ডের মান
@@ -116,9 +115,7 @@ mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter
 telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net পোর্ট 7000 (CW/RTTY) ও 7001 (FT8/FT4)
 DM4X (cluster telnet)	DM4X (telnet ক্লাস্টার)
 dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, ক্লাস্টার আকারে PSKReporter স্পট
-DXMAPS (2° cluster)	DXMAPS (২য় ক্লাস্টার)
 Rete skimmer	স্কিমার নেটওয়ার্ক
-Invia set/skimmer (o set/noskimmer) al secondo cluster	দ্বিতীয় ক্লাস্টারে set/skimmer (বা set/noskimmer) পাঠায়
 Decodifiche UDP (WSJT-X/MSHV)	UDP ডিকোড (WSJT-X/MSHV)
 Porta e inoltro UDP in Impostazioni	UDP পোর্ট ও ফরোয়ার্ডিং সেটিংসে
 Tema	থিম
@@ -186,7 +183,6 @@ tutte 80-10 m	সব 80-10 m
 non ancora controllato	এখনো দেখা হয়নি
 PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: MQTT প্রবাহ (mqtt.pskreporter.info) ও HTTP ইন্টারফেস
 Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	DM4X ক্লাস্টার (dm4x.ddns.net:8500): ক্লাস্টার আকারে PSKReporter স্পট
-DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: স্কিমার নেটওয়ার্কসহ দ্বিতীয় ক্লাস্টার (dxmaps.com:7300)
 prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: MUF/foF2 প্রসারণ মানচিত্র (GeoJSON)
 NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: মেরুজ্যোতি ডিম্বাকারের OVATION Prime মডেল
 ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): নিশ্চিতকরণের ADIF প্রতিবেদন
@@ -196,7 +192,6 @@ CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, d
 G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: কল সাইন দিয়ে লোকেটর খোঁজা (api.g7vrd.co.uk)
 cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): DXCC উপসর্গ ও দেশ
 Natural Earth: coste e confini (pubblico dominio)	Natural Earth: উপকূলরেখা ও সীমান্ত (পাবলিক ডোমেইন)
-Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	LIVETROPOVHF ও LoTW Grid Map v2 থেকে নেওয়া কোড (IC8TEM)
 : file non trovato	: ফাইল পাওয়া যায়নি
 manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	Windows-এর এই সংস্করণের জন্য Microsoft Access ড্রাইভার (Access Database Engine) নেই
 i database Access si leggono solo su Windows	Access ডেটাবেস কেবল Windows-এ পড়া যায়
@@ -331,7 +326,6 @@ Spot 60 min	স্পট 60 মিনিট
 Δ dB	Δ dB
 {0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: শেষ ঘণ্টায় {1} স্পট ({2} টি WSJT SNR সহ), {3} টি এমন পথে যা মডেল বন্ধ ধরেছিল (নির্ভরযোগ্যতা 10%-এর নিচে)। শোনা বিয়োগ পূর্বাভাস: {4} dB; বর্তমান ঘণ্টায় প্রয়োগ করা সংশোধন: {5} dB।
 Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP ইঞ্জিন (DVOACAP-এর C# সংস্করণ, VE3NEA): বর্তমান মাসের মাসিক মধ্যমা, দেখানো SSN সহ। রং = নির্ভরযোগ্যতা, সংখ্যা = মধ্যমা SNR।
-Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	এটি Es, বিক্ষেপণ, অরোরা, TEP বা গ্রেলাইন উন্নতির পূর্বাভাস দেয় না; বর্তমান ঝড় ও বিস্ফোরণ দেখে না। ফ্রেম = ঘণ্টার সেরা ব্যান্ড।
 Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	শেষ ঘণ্টার স্পট (কে আমাকে শোনে, আমি কাকে শুনি) এখনকার কাছাকাছি ঘণ্টাগুলো সংশোধন করে: নীল/লাল বিন্দু = উপরে/নিচে সংশোধন। "!" = বন্ধ ধরা পথে স্পট।
 file d'antenna troppo corto	অ্যান্টেনা ফাইল খুব ছোট
 tabella d'antenna incompleta	অ্যান্টেনা সারণি অসম্পূর্ণ
@@ -343,7 +337,6 @@ Via corta (SP)	সংক্ষিপ্ত পথ (SP)
 Via lunga (LP)	দীর্ঘ পথ (LP)
 SNR richiesto (dB)	প্রয়োজনীয় SNR (dB)
 SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz-এ SNR, WSJT-X-এর মতো: FT8 -21, FT4 -17, CW -15, SSB +3
-Automatico (eSSN KC2G)	স্বয়ংক্রিয় (eSSN KC2G)
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	ম্যানুয়াল SSN (অনলাইন সূচক না পেলেও ব্যবহৃত হয়)
 Correggi con gli spot	স্পট দিয়ে সংশোধন
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	পূর্বাভাসকে শেষ ঘণ্টার স্পটের সাথে তুলনা করে এবং এখনকার কাছাকাছি ঘণ্টাগুলো সংশোধন করে
@@ -403,13 +396,11 @@ file VOACAP	VOACAP ফাইল
 {0} a terra	{0} মাটিতে
 {0} a {1:0} m	{0}, {1:0} মি উচ্চতায়
 sul terreno vero (HFTA, Copernicus GLO-30)	প্রকৃত ভূখণ্ডের উপর (HFTA, Copernicus GLO-30)
-le verticali	উল্লম্ব অ্যান্টেনা
 su {0}	{0}-এর উপর
 Primo lobo della mia antenna verso la stazione: {0}	স্টেশনের দিকে আমার অ্যান্টেনার প্রথম লোব: {0}
 Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	মাটি থেকে উচ্চতা: কেন্দ্রের (ডাইপোল, Yagi, Moxon, লুপ), শীর্ষের (উল্টো V) বা ভিত্তির (উল্লম্ব, 0 = রেডিয়ালসহ মাটিতে)
 Per banda…	প্রতি ব্যান্ডে…
 Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	দিকনির্দেশক অ্যান্টেনার জন্য: বন্ধ থাকলে পাশে লেখা স্থির দিক প্রযোজ্য
-Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	প্রকৃত অবস্থান থেকে উৎক্ষেপণ কোণ: স্টেশনের দিকে Copernicus GLO-30 প্রোফাইলে YA-NEC-এর ভূখণ্ড গণনা (HFTA-র মতো), অনুভূমিক অ্যান্টেনার জন্য
 Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} (এই স্টেশনের দিকে আমার অ্যান্টেনা, টাইপ 14) itshfbc/antennas/user-এ কপি করুন।
 nessun file scelto	কোনো ফাইল বাছাই হয়নি
 antenne per banda	প্রতি ব্যান্ডের অ্যান্টেনা
@@ -432,7 +423,6 @@ Suolo medio	মাঝারি মাটি
 Suolo scarso	দুর্বল মাটি
 ultimo dato {0}	সর্বশেষ ডেটা {0}
 Copertura VOACAP: calcolo in corso…	VOACAP কভারেজ: গণনা চলছে…
-Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP কভারেজ {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: যেখানে {5} dB পৌঁছায় সেখানে প্রত্যাশিত SNR
 antenna di VOACAP	VOACAP অ্যান্টেনা
 antenna di VOACAP non scelta	VOACAP অ্যান্টেনা বাছাই হয়নি
 Previsti aperti	প্রত্যাশিত খোলা
@@ -441,10 +431,198 @@ compilazione di sviluppo: il controllo automatico è spento (si può controllare
 controllo non riuscito: {0}	যাচাই ব্যর্থ: {0}
 GitHub non risponde ({0}): riprovo alle {1}	GitHub সাড়া দিচ্ছে না ({0}): {1}-এ আবার চেষ্টা
 Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN ও ক্লাস্টারগুলির সংযোগ সঙ্গে সঙ্গে আবার খোলে (নিজেরাও প্রতি 5 সেকেন্ডে চেষ্টা করে)
-Copertura VOACAP (banda in alto, ora attuale)	VOACAP কভারেজ (উপরের ব্যান্ড, বর্তমান ঘণ্টা)
 SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	আমার স্টেশন থেকে সারা বিশ্বে (বা আমার দিকে, যদি প্রোপাগেশন ট্যাবে আমি গ্রহণ করি) VOACAP-এর প্রত্যাশিত SNR, প্রোপাগেশন ট্যাবের সেটিংস দিয়ে: মোড, শক্তি, অ্যান্টেনা, শব্দ। রং বুদবুদের মতো; যেখানে প্রয়োজনীয় SNR পৌঁছায় না সেখানে রং নেই। ব্যান্ড: উপরে বাছাই করা (সব হলে 20 m)।
 Antenne di VOACAP…	VOACAP অ্যান্টেনা…
 Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP-এর সাথে আসা অ্যান্টেনা (itshfbc/antennas-এর default ও samples ফোল্ডার): CCIR পর্দা, রম্বিক, লগ-পিরিয়ডিক, উল্লম্ব, ডাইপোল, Yagi… voacapl-এর রুটিন দিয়ে 2 থেকে 30 পর্যন্ত প্রতি MHz-এর জন্য গণনা করা
 scegli l'antenna di VOACAP	VOACAP অ্যান্টেনা বাছাই করুন
 Antenna di VOACAP	VOACAP অ্যান্টেনা
 Riconnetti	আবার সংযোগ
+Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.	এটি IOTA গ্রুপের তালিকা নয়: iota-world.org-এর groups.json ফাইল দরকার।
+non ci si arriva	সেখানে পৌঁছায় না
+Banda migliore	সেরা ব্যান্ড
+Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%	Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, সম্ভাবনা 10 m {2:0}%, 6 m {3:0}%
+FT8 entro {0} km, 15 min: {1}	{0} km-এর মধ্যে FT8, 15 মিনিট: {1}
+MUF mediana del percorso, {0:00} UTC: da {1:0.0} a {2:0.0} MHz secondo il punto	পথের মধ্যমা MUF, {0:00} UTC: স্থানভেদে {1:0.0} থেকে {2:0.0} MHz
+Frequenza ottima di lavoro (85%): {0:0.0} MHz	সর্বোত্তম কার্যকর ফ্রিকোয়েন্সি (85%): {0:0.0} MHz
+Ionosonda GIRO {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (mediana del mese {4}), foF2 {5} MHz (mediana del mese {6}), MUF(3000) {7} MHz	GIRO আয়নোসোন্ড {0} ({1}), {2:HH:mm} UTC: foEs {3} MHz (মাসিক মধ্যমা {4}), foF2 {5} MHz (মাসিক মধ্যমা {6}), MUF(3000) {7} MHz
+dato vecchio, non usato	পুরনো ডেটা, ব্যবহার করা হয়নি
+mediana del mese corretta con {0} ionosonde	{0}টি আয়নোসোন্ড দিয়ে সংশোধিত মাসিক মধ্যমা
+mediana del mese, senza ionosonde	মাসিক মধ্যমা, আয়নোসোন্ড ছাড়া
+Copertura VOACAP {0}, {1:00} UTC, {2}: SNR previsto dove si arriva a {3} dB	VOACAP কভারেজ {0}, {1:00} UTC, {2}: যেখানে {3} dB পাওয়া যায় সেখানে প্রত্যাশিত SNR
+Qualità della propagazione in {0}	{0}-এ প্রসারণের মান
+{0:00} UTC, SSN {1:0}: che cosa passa con 100 W e un'antenna isotropa nella giornata mediana del mese	{0:00} UTC, SSN {1:0}: মাসের মধ্যমা দিনে 100 W ও আইসোট্রপিক অ্যান্টেনায় কোথায় পৌঁছানো যায়
+Da dove mi arrivano in {0}	{0}-এ কোথা থেকে আমার কাছে পৌঁছায়
+Dove arrivo in {0}	{0}-এ আমি কোথায় পৌঁছাই
+Affidabilità	নির্ভরযোগ্যতা
+VOACAP {0}, {1:00} UTC, {2}: giorni del mese in cui si arriva a {3} dB	VOACAP {0}, {1:00} UTC, {2}: মাসের কত দিন {3} dB পাওয়া যায়
+VOACAP, {0:00} UTC, {1}: banda con l'affidabilità più alta	VOACAP, {0:00} UTC, {1}: সর্বোচ্চ নির্ভরযোগ্যতার ব্যান্ড
+VOACAP, {0:00} UTC, SSN {1:0}: MUF mediana del percorso (quasi sempre strato F)	VOACAP, {0:00} UTC, SSN {1:0}: পথের মধ্যমা MUF (প্রায় সবসময় F স্তর)
+{0:00} UTC: foEs del luogo	{0:00} UTC: স্থানটির foEs
+{0:00} UTC: MUF Es del percorso, fino a 3 salti	{0:00} UTC: পথের Es MUF, সর্বোচ্চ 3 হপ
+{0:00} UTC: probabilità che lo strato Es apra i 50 MHz	{0:00} UTC: Es স্তর 50 MHz খোলার সম্ভাবনা
+altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti	অন্য সময়: লাইভ ডেটা (KC2G, আয়নোসোন্ড, মেরুজ্যোতি) লুকানো
+DXMAPS — Gabriel Sampol EA6VQ: cluster con rete skimmer (dxmaps.com:7300), uno di quelli a scelta	DXMAPS — Gabriel Sampol EA6VQ: স্কিমার নেটওয়ার্কসহ ক্লাস্টার (dxmaps.com:7300), বাছাইযোগ্যগুলোর একটি
+Elenco dei 58 cluster DX a scelta, da YA-CONTEST (IC8TEM): ricavato da dxcluster.info, Reverse Beacon Network, DXLab Wiki e NG3K	বাছাইযোগ্য 58টি DX ক্লাস্টারের তালিকা, YA-CONTEST (IC8TEM) থেকে: dxcluster.info, Reverse Beacon Network, DXLab Wiki ও NG3K থেকে তৈরি
+Dati delle ionosonde: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, licenza CC BY-NC-SA 4.0 (solo uso non commerciale). Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011	আয়নোসোন্ডের ডেটা: Global Ionospheric Radio Observatory (GIRO), Lowell GIRO Data Center, লাইসেন্স CC BY-NC-SA 4.0 (শুধু অবাণিজ্যিক ব্যবহার)। Reinisch B.W., Galkin I.A., "Global Ionospheric Radio Observatory (GIRO)", Earth Planets Space 63, 377-381, 2011
+hfcast-engine — jonathanmcsweet (Apache-2.0): solo l'idea del numero di macchie effettivo del giorno ricavato dalle ionosonde, nessun codice copiato	hfcast-engine — jonathanmcsweet (Apache-2.0): শুধু আয়নোসোন্ড থেকে দিনের কার্যকর সৌরকলঙ্ক সংখ্যা বের করার ধারণা, কোনো কোড কপি করা হয়নি
+Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC	সৌর সূচক: prop.kc2g.com-এর eSSN বা, না থাকলে, GIRO আয়নোসোন্ড থেকে বের করা; প্রত্যাশিত SSN ও গ্রহীয় Kp NOAA SWPC-এর
+Codice ripreso da YA-GT, YA-NEC (terreno reale), E-LAYER ANALYZER (ionosonde GIRO), LIVETROPOVHF e LoTW Grid Map v2, tutti di IC8TEM	কোড নেওয়া হয়েছে YA-GT, YA-NEC (প্রকৃত ভূখণ্ড), E-LAYER ANALYZER (GIRO আয়নোসোন্ড), LIVETROPOVHF ও LoTW Grid Map v2 থেকে, সবই IC8TEM-এর
+GIRO (tramite KC2G): {0} ionosonde aggiornate su {1}	GIRO (KC2G-এর মাধ্যমে): {1}টির মধ্যে {0}টি আয়নোসোন্ড হালনাগাদ
+GIRO ⚠ 	GIRO ⚠ 
+GIRO: {0} ionosonde aggiornate su {1}	GIRO: {1}টির মধ্যে {0}টি আয়নোসোন্ড হালনাগাদ
+Nord Africa e Medio Oriente	উত্তর আফ্রিকা ও মধ্যপ্রাচ্য
+Asia centrale e Siberia	মধ্য এশিয়া ও সাইবেরিয়া
+Asia del sud	দক্ষিণ এশিয়া
+Estremo Oriente	দূরপ্রাচ্য
+Sud-est asiatico	দক্ষিণ-পূর্ব এশিয়া
+Nord America est	উত্তর আমেরিকা পূর্ব
+Nord America ovest	উত্তর আমেরিকা পশ্চিম
+Centro America e Caraibi	মধ্য আমেরিকা ও ক্যারিবীয়
+Sud America	দক্ষিণ আমেরিকা
+S Asia	দ. এশিয়া
+SE Asia	দ.পূ. এশিয়া
+NA est	উ.আ. পূর্ব
+NA ovest	উ.আ. পশ্চিম
+FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	আপনার {0} km-এর মধ্যের স্টেশন ও বাকি বিশ্বের মধ্যে FT8, {1:HH:mm} UTC
+Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).	এখনও কোনো স্পট নেই: PSKReporter, DM4X, RBN বা FT8 স্পটসহ একটি ক্লাস্টার দরকার (বাঁ দিকের চেকবক্স)।
+Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.	সংগ্রহ সবে শুরু হয়েছে: আধ ঘণ্টা পরে প্রবণতা নির্ভরযোগ্য হবে।
+Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.	সংখ্যা = শেষ 15 মিনিটে শোনা স্টেশনের জোড়া; তীর = তার আগের 15 মিনিটের সঙ্গে তুলনা।
+nessuno spot nell'ultima ora	শেষ ঘণ্টায় কোনো স্পট নেই
+{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km	শেষ 15 মিনিটে {0} জোড়া, তার আগের 15 মিনিটে {1}, শেষ ঘণ্টায় {2}; সবচেয়ে দূরে {3:N0} km
+; migliore {0} dB ({1})	; সেরা {0} dB ({1})
+Probabilità dell'Es prevista: {0}%	Es-এর প্রত্যাশিত সম্ভাবনা: {0}%
+Affidabilità prevista per te in FT8: {0}%	FT8-এ আপনার প্রত্যাশিত নির্ভরযোগ্যতা: {0}%
+Si sente anche se il modello la dava chiusa.	মডেল বন্ধ ধরলেও শোনা যাচ্ছে।
+Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	রং = বর্তমান ঘণ্টায় FT8-এ (-21 dB) আপনার স্টেশন থেকে অঞ্চলের সেরা বিন্দু পর্যন্ত VOACAP-এর প্রত্যাশিত নির্ভরযোগ্যতা; 6 m-এর জন্য এটি Es-এর সম্ভাবনা।
+Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti.	কমলা সীমানা = মডেল বন্ধ ধরলেও ব্যান্ড খোলা। ছোট বার = শেষ ঘণ্টা, 5 মিনিটের ধাপে।
+Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto.	ফাঁকা ঘর মানে ব্যান্ড বন্ধ নয়: হয়তো কেউ সম্প্রচার করছে না বা শুনছে না।
+Indirizzo mio {0}	আমার ঠিকানা {0}
+indirizzo non scritto	ঠিকানা লেখা হয়নি
+già collegato con la casella Reverse Beacon Network	Reverse Beacon Network চেকবক্স দিয়ে আগেই সংযুক্ত
+Lobi di YA-NEC	YA-NEC-এর লোব
+lobi di YA-NEC ({0})	YA-NEC-এর লোব ({0})
+Qualità della propagazione	প্রসারণের মান
+Dove arrivo io	আমি কোথায় পৌঁছাই
+ore {0:00} UTC	{0:00}টা UTC
+{0}, {1:0.#} W, {2}: la mia stazione, si cambia nel riquadro a sinistra	{0}, {1:0.#} W, {2}: আমার স্টেশন, বাঁ দিকের প্যানেলে বদলানো যায়
+Che cosa passa con 100 W e un'antenna isotropa, nella giornata mediana del mese: non dipende dalla mia antenna	মাসের মধ্যমা দিনে 100 W ও আইসোট্রপিক অ্যান্টেনায় কোথায় পৌঁছানো যায়: আমার অ্যান্টেনার উপর নির্ভর করে না
+calcolo in corso…	গণনা চলছে…
+strato Es, probabilità	Es স্তর, সম্ভাবনা
+I 50 MHz non sono calcolati da VOACAP: si vede la probabilità che li apra lo strato Es.	VOACAP 50 MHz গণনা করে না: Es স্তর এটি খোলার সম্ভাবনা দেখানো হয়।
+Clic: mappa grande di questa banda	ক্লিক: এই ব্যান্ডের বড় মানচিত্র
+6m: probabilità dello strato Es	6m: Es স্তরের সম্ভাবনা
+Qualità della propagazione, per banda	প্রসারণের মান, প্রতি ব্যান্ডে
+SNR della banda	ব্যান্ডের SNR
+Affidabilità della banda	ব্যান্ডের নির্ভরযোগ্যতা
+MUF che raggiungo, per zona	যে MUF-এ আমি পৌঁছাই, অঞ্চল অনুযায়ী
+MUF dello strato Es	Es স্তরের MUF
+Es a 50 MHz: probabilità	50 MHz-এ Es: সম্ভাবনা
+scarsa: solo FT8	দুর্বল: শুধু FT8
+discreta: anche CW	মোটামুটি: CW-ও
+buona: anche SSB	ভালো: SSB-ও
+ottima: SSB forte	চমৎকার: জোরালো SSB
+difficile (10-30%)	কঠিন (10-30%)
+possibile (30-70%)	সম্ভব (30-70%)
+probabile (oltre 70%)	খুব সম্ভব (70%-এর বেশি)
+Calcolo del terreno… (la prima volta si scaricano le quote Copernicus della zona)	ভূখণ্ড গণনা হচ্ছে… (প্রথমবার এলাকার Copernicus উচ্চতার ডেটা ডাউনলোড হয়)
+quota {0:0} m	উচ্চতা {0:0} মি
+(a mano; Copernicus {0:0} m)	(ম্যানুয়াল; Copernicus {0:0} মি)
+Profilo verso {0:0}°, {1}	{0:0}° দিকে প্রোফাইল, {1}
+orizzonte {0:0.0}°	দিগন্ত {0:0.0}°
+sul terreno vero	প্রকৃত ভূখণ্ডের উপর
+sul suolo piatto	সমতল মাটির উপর
+angoli d'arrivo verso {0} nelle 24 ore (VOACAP)	24 ঘণ্টায় {0}-এর দিকে আগমন কোণ (VOACAP)
+Agli angoli che servono: {0:0.0} dBi sul terreno, {1:0.0} dBi sul piatto: {2} dB	প্রয়োজনীয় কোণে: ভূখণ্ডে {0:0.0} dBi, সমতলে {1:0.0} dBi: {2} dB
+Scegli una destinazione e punta l'azimut verso di lei per vedere gli angoli d'arrivo.	আগমন কোণ দেখতে একটি গন্তব্য বাছুন ও দিগংশ সেদিকে ঘোরান।
+Oltre tre salti (o per la via lunga) lo strato Es non si considera.	তিন হপের বেশি হলে (বা দীর্ঘ পথে) Es স্তর বিবেচনা করা হয় না।
+{0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, {1} হপে Es স্তর: দুর্বলতম বিন্দুতে foEs {2:0.0} MHz, MUF {3:0.0} MHz; 10 m খোলার সম্ভাবনা {4:0}%, 6 m {5:0}%।
+Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	স্ক্যাটার, মেরুজ্যোতি, TEP বা গ্রেলাইনের উন্নতির পূর্বাভাস দেয় না; তাৎক্ষণিক ঝড় ও সৌরশিখা দেখে না। সীমানা = ঐ ঘণ্টার সেরা ব্যান্ড।
+Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es আলাদা: foEs-এর মাসিক মানচিত্র থেকে সম্ভাবনা, এখনকার কাছাকাছি ঘণ্টায় GIRO আয়নোসোন্ড দিয়ে সংশোধিত। এটি বলে স্তরটি ঐ ফ্রিকোয়েন্সি ধরে রাখে কি না, সংকেত কতটা জোরালো তা নয়।
+Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	এটি YA-NEC-এর ফাইল নয় (প্রকৃত ভূখণ্ড, "CSV রপ্তানি")।
+Nella prima riga manca la frequenza.	প্রথম লাইনে ফ্রিকোয়েন্সি নেই।
+Il diagramma nel file è incompleto.	ফাইলের প্যাটার্ন অসম্পূর্ণ।
+{0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz 160 থেকে 10 m-এর কোনো ব্যান্ডে নেই।
+nessun lobo di YA-NEC importato	YA-NEC-এর কোনো লোব আমদানি করা হয়নি
+Indirizzi miei	আমার ঠিকানাগুলো
+  (host:porta)	  (হোস্ট:পোর্ট)
+comandi dopo il collegamento, separati da ;	সংযোগের পরের কমান্ড, ; দিয়ে আলাদা
+Il collegamento usa il tuo nominativo. Nei comandi puoi scrivere per esempio set/skimmer o set/ft8, secondo il programma del nodo.	সংযোগে আপনার কল সাইন ব্যবহৃত হয়। কমান্ডে নোডের প্রোগ্রাম অনুযায়ী যেমন set/skimmer বা set/ft8 লিখতে পারেন।
+Indirizzo non valido: {0}	অবৈধ ঠিকানা: {0}
+Elenco IOTA	IOTA তালিকা
+Elenco caricato: {0} gruppi	তালিকা লোড হয়েছে: {0}টি গ্রুপ
+Nessun elenco caricato	কোনো তালিকা লোড হয়নি
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	আনুষ্ঠানিক তালিকাটি iota-world.org-এর, ব্যক্তিগত অবাণিজ্যিক ব্যবহারের জন্য: তাই এটি প্রোগ্রামে নেই। পৃষ্ঠা থেকে গ্রুপের ফাইল (groups.json) ডাউনলোড করুন এবং কোথায় সংরক্ষণ করেছেন তা এখানে বাছুন।
+Apri la pagina	পৃষ্ঠা খুলুন
+Scegli groups.json…	groups.json বাছুন…
+In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC-এ: প্রকৃত ভূখণ্ড, গণনা করুন, "CSV রপ্তানি"। প্রতি ব্যান্ডে একটি ফাইল; স্থির অ্যান্টেনার জন্য প্রতিটি প্রয়োজনীয় দিকের একটি করে ফাইল ভালো। ফাইলের দিগংশে লোব যেমন আছে তেমনই ব্যবহৃত হয়; অন্য দিগংশে, প্রকৃত ভূখণ্ড চালু থাকলে, মুক্ত স্থানের লোব থেকে ভূখণ্ডের গণনা আবার করা হয়।
+Polarizzazione dei file da importare	আমদানির ফাইলগুলোর পোলারাইজেশন
+Importa CSV…	CSV আমদানি…
+Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC থেকে রপ্তানি করা লোব (প্রকৃত ভূখণ্ড, "CSV রপ্তানি")
+Terreno e lobi	ভূখণ্ড ও লোব
+Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	অ্যান্টেনা যেখানে আছে সেই বিন্দুর সমুদ্রপৃষ্ঠ থেকে উচ্চতা, মিটারে: Copernicus ভুল হলে (ছাদ, খাড়া পাহাড়ের কিনারা) লিখুন। ফাঁকা = Copernicus-এর মান। সব গণনায় প্রযোজ্য।
+Azimut (°)	দিগংশ (°)
+Verso la destinazione	গন্তব্যের দিকে
+Quota del sito (m)	স্থানের উচ্চতা (মি)
+Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	বিকল্পের প্যানেল চওড়া বা সরু করতে টানুন; ডাবল ক্লিক: ডিফল্ট প্রস্থ
+Attività FT8	FT8 কার্যকলাপ
+Mappe per banda	প্রতি ব্যান্ডের মানচিত্র
+La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	আমার অ্যান্টেনা। ফাইল, VOACAP অ্যান্টেনা, প্রতি ব্যান্ডের অ্যান্টেনা, মাটি, দিক ও ভূখণ্ড প্রসারণ ট্যাবে বাছাই করা হয়।
+Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	ব্যান্ডভেদে আলাদা অ্যান্টেনা আছে: ঐ ব্যান্ডগুলোর অ্যান্টেনা ও উচ্চতা প্রসারণ ট্যাবে "প্রতি ব্যান্ডে…" থেকে বদলানো যায়।
+La mia stazione	আমার স্টেশন
+Anima 24 ore	24 ঘণ্টা চালান
+Quadrati WWL (locatori)	WWL বর্গ (লোকেটর)
+Griglia Maidenhead: campi, e quadrati quando si ingrandisce	Maidenhead গ্রিড: ফিল্ড, এবং জুম করলে বর্গ
+Paesi DXCC	DXCC দেশ
+Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome	প্রতিটি DXCC দেশের উপসর্গ, cty.dat থেকে; জুম করলে নামও দেখা যায়
+Call area	কল এরিয়া
+Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa	যেসব দেশে অঙ্কটি অঞ্চল বোঝায় তাদের কল এরিয়া (W6, JA8, I8…): মানচিত্র জুম করলে দেখা যায়
+Isole IOTA	IOTA দ্বীপ
+Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	মানচিত্র জুম করলে প্রতিটি IOTA গ্রুপের রেফারেন্স; নিচের লাইনে, মাউসের নিচের বিন্দুটি যেসব গ্রুপে থাকতে পারে
+Elenco IOTA…	IOTA তালিকা…
+Mappa della previsione	পূর্বাভাসের মানচিত্র
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"প্রসারণের মান": উপরে বাছাই করা ব্যান্ডে 100 W ও আইসোট্রপিক অ্যান্টেনায় কোথায় পৌঁছানো যায়। "আমি কোথায় পৌঁছাই": নিচে লেখা অ্যান্টেনা, উচ্চতা, শক্তি ও মোডে আমার স্টেশন কত দূর যায়। ব্যান্ড বাছাই না থাকলে 20 m দেখা যায়; 6 m-এ Es স্তরের সম্ভাবনা।
+Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	মানচিত্রের UTC সময়: পূর্বাভাস দিনের প্রতিটি ঘণ্টার জন্য প্রযোজ্য। অন্য সময় বাছলে গ্রেলাইন তা অনুসরণ করে এবং লাইভ ডেটা লুকানো হয়।
+Ionosonde GIRO (foEs, foF2)	GIRO আয়নোসোন্ড (foEs, foF2)
+Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO নেটওয়ার্কের স্টেশন (lgdc.uml.edu), প্রতি 15 মিনিটে হালনাগাদ: foEs-এর রঙের ত্রিভুজ, টুলটিপে foF2 ও MUF(3000)। এগুলো প্রত্যাশিত foEs সংশোধন করে এবং KC2G না থাকলে কার্যকর SSN দেয়।
+Spot: correzione e attività FT8	স্পট: সংশোধন ও FT8 কার্যকলাপ
+Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	স্পট মানচিত্রে দেখা যায় না: শেষ ঘণ্টায় কে আপনাকে শুনেছে ও আপনি কাকে শুনেছেন তার সঙ্গে পূর্বাভাস তুলনা করতে এবং আশেপাশের FT8 কার্যকলাপ গুনতে এগুলো কাজে লাগে।
+Attività FT8 delle stazioni vicine	কাছাকাছি স্টেশনের FT8 কার্যকলাপ
+Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	কাছাকাছি স্টেশন ও বাকি বিশ্বের মধ্যে FT8 স্পট গোনে, "FT8 কার্যকলাপ" ট্যাবে। মানচিত্রে কিছু আঁকা হয় না। PSKReporter-এ বেশি নেটওয়ার্ক ট্রাফিক লাগে, ব্যাসার্ধ যত বড় তত বেশি।
+Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	দুই প্রান্তের লোকেটরসহ PSKReporter স্পটের ক্লাস্টার। ক্লাস্টার প্রতি কল সাইনে একটিই সংযোগ গ্রহণ করে: YA-GT-ও খোলা থাকলে এটি বন্ধ রাখুন।
+Cluster DX, a scelta:	DX ক্লাস্টার, বাছাই করুন:
+I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8.	YA-CONTEST-এর জন্য আবার যাচাই করা 58টি নোড, DXMAPS ও আমার দুটি ঠিকানা। একবারে একটি নোড: স্পট সংশোধন ও FT8 কার্যকলাপে কাজে লাগে।
+Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)	বাছাই করা ক্লাস্টারের স্বয়ংক্রিয় স্পট তার প্রোগ্রামের (DX Spider, CC Cluster, AR-Cluster) কমান্ড দিয়ে চালু বা বন্ধ করে
+Indirizzi miei…	আমার ঠিকানাগুলো…
+Automatico (eSSN KC2G o GIRO)	স্বয়ংক্রিয় (eSSN KC2G বা GIRO)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC	প্রকৃত অবস্থান থেকে প্রস্থান কোণ: YA-NEC-এর ভূখণ্ড গণনা (HFTA-র মতো) স্টেশনের দিকে Copernicus GLO-30 প্রোফাইলে, সব তৈরি অ্যান্টেনা ও YA-NEC-এর লোবের জন্য
+Terreno e lobi…	ভূখণ্ড ও লোব…
+Lobi di YA-NEC…	YA-NEC-এর লোব…
+Europa	ইউরোপ
+Africa	আফ্রিকা
+Oceania	ওশেনিয়া
+Siberia	সাইবেরিয়া
+Caraibi	ক্যারিবীয়
+Legenda	সংকেত তালিকা
+Verticale	উল্লম্ব
+Orizzontale	অনুভূমিক
+Togli	সরান
+Calcola	গণনা করুন
+Antenna	অ্যান্টেনা
+Ferma	থামান
+Adesso	এখন
+Raggio	ব্যাসার্ধ
+chiusa	বন্ধ
+Call area dei paesi: quale area copre quale regione viene dal sito di Tim Makins EI8IC; testi e coordinate sono di YA-PROP	দেশগুলোর কল এরিয়া: কোন এরিয়া কোন অঞ্চল জুড়ে তা Tim Makins EI8IC-এর সাইট থেকে নেওয়া; লেখা ও স্থানাঙ্ক YA-PROP-এর
+Gruppi IOTA: elenco di Islands On The Air (IOTA) Ltd, scaricato dall'utente per uso personale; non è incluso nel programma	IOTA গ্রুপ: Islands On The Air (IOTA) Ltd-এর তালিকা, ব্যবহারকারী ব্যক্তিগত ব্যবহারের জন্য ডাউনলোড করেন; প্রোগ্রামে অন্তর্ভুক্ত নয়
+Ascolto UDP (WSJT-X, JTDX, MSHV)	UDP শোনা (WSJT-X, JTDX, MSHV)
+Clic sulla mappa: destinazione, traiettoria SP e LP	মানচিত্রে ক্লিক: গন্তব্য, SP ও LP পথ
+Clicca un punto della mappa (o scrivi qui sopra un locatore o un nominativo) per la previsione verso quel punto.	কোনো বিন্দুর দিকে পূর্বাভাসের জন্য মানচিত্রে সেই বিন্দুতে ক্লিক করুন (বা উপরে একটি লোকেটর বা কল সাইন লিখুন)।
+Clicca un punto della mappa per scegliere la destinazione	গন্তব্য বাছাই করতে মানচিত্রে একটি বিন্দুতে ক্লিক করুন
+Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.	লোকেটর পূর্বাভাসের শুরুর বিন্দু এবং দিগংশীয় মানচিত্রের কেন্দ্র।
+Indici e destinazione (in alto a destra)	সূচক ও গন্তব্য (উপরে ডানে)
+Locatore o nominativo della destinazione; si può anche cliccare un punto della mappa	গন্তব্যের লোকেটর বা কল সাইন; মানচিত্রে একটি বিন্দুতে ক্লিকও করা যায়
+Locatore o nominativo non trovato: {0}	লোকেটর বা কল সাইন পাওয়া যায়নি: {0}
+Per quanto tempo le decodifiche restano sulla mappa	ডিকোডগুলো মানচিত্রে কতক্ষণ থাকে
+Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF প্রসারণ: স্তরযুক্ত মানচিত্রে VOACAP পূর্বাভাস, MUF, গ্রেলাইন ও মেরুজ্যোতি
+locatore o nominativo	লোকেটর বা কল সাইন
+{0} spot dell'ultima ora per la correzione	সংশোধনের জন্য শেষ ঘণ্টার {0}টি স্পট
