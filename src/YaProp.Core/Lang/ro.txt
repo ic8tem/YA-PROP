@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR în 2500 Hz
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (folosit și când indicii online nu sunt accesibili)
 Correggi con gli spot	Corectează cu spoturile
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Compară prognoza cu spoturile din ultima oră și corectează orele din jurul momentului
-Mia antenna	Antena mea
 File VOACAP…	Fișier VOACAP…
 Rotativa (punta la stazione)	Rotativă (îndreptată spre stație)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Doar pentru fișierele de tip 13 (câștig după azimut): dezactivat = se folosește direcția fixă alăturată
@@ -566,8 +565,6 @@ Quota del sito (m)	Altitudinea locului (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Trage pentru a lărgi sau îngusta opțiunile; dublu clic: lățimea implicită
 Attività FT8	Activitate FT8
 Mappe per banda	Hărți pe bandă
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Antena mea. Fișierul, antenele VOACAP, antenele pe bandă, solul, direcția și terenul se aleg în fila Propagare.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Există antene diferite pe bandă: pentru acele benzi, antena și înălțimea se schimbă în fila Propagare, „Pe bandă…”.
 La mia stazione	Stația mea
 Anima 24 ore	Animă 24 h
 Quadrati WWL (locatori)	Careuri WWL (locatoare)
@@ -580,7 +577,6 @@ Isole IOTA	Insule IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Referința fiecărui grup IOTA la mărirea hărții; în rândul de jos, grupurile care pot cuprinde punctul de sub mouse
 Elenco IOTA…	Lista IOTA…
 Mappa della previsione	Harta prognozei
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Calitatea propagării”: ce trece în banda aleasă sus cu 100 W și o antenă izotropă. „Unde ajung”: până unde ajunge stația mea, cu antena, înălțimea, puterea și modul scrise mai jos. Fără o bandă aleasă se văd 20 m; la 6 m, probabilitatea stratului Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Ora UTC a hărții: prognoza este valabilă pentru fiecare oră a zilei. La altă oră, greyline o urmează, iar datele în direct se ascund.
 Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stațiile rețelei GIRO (lgdc.uml.edu), actualizate la fiecare 15 minute: triunghi în culoarea foEs, cu foF2 și MUF(3000) în indiciu. Corectează foEs prevăzut și, dacă lipsește KC2G, dau SSN-ul efectiv.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	Orizont la 360°
 Orizzonte…	Orizont…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Unghiul acoperit de teren în toate direcțiile, cu munții până la 100 km, și cât ia spre fiecare zonă a lumii
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Calitatea propagării”: ce trece în banda aleasă sus cu 100 W și o antenă izotropă. „Unde ajung”: până unde ajunge stația mea, cu antena, înălțimea, puterea și modul scrise în „Stația mea”. Fără o bandă aleasă se văd 20 m; la 6 m, probabilitatea stratului Es.
+Previsione	Prognoză
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spoturi FT8 din împrejurimi în {0}: măsurat {1} dB, prevăzut {2} dB ({3} perechi)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	corectat cu media ponderată a {0} perechi FT8 auzite din împrejurimi

@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz juo
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Rankinis SSN (naudojamas ir tada, kai internetiniai indeksai nepasiekiami)
 Correggi con gli spot	Taisyti pagal spotus
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Palygina prognozę su paskutinės valandos spotais ir taiso valandas apie dabartį
-Mia antenna	Mano antena
 File VOACAP…	VOACAP failas…
 Rotativa (punta la stazione)	Sukama (nukreipta į stotį)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Tik 13 tipo failams (stiprinimas pagal azimutą): išjungus galioja šalia nurodyta fiksuota kryptis
@@ -566,8 +565,6 @@ Quota del sito (m)	Vietos aukštis (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Vilkite, kad praplatintumėte ar susiaurintumėte parinktis; dvigubas spustelėjimas: standartinis plotis
 Attività FT8	FT8 aktyvumas
 Mappe per banda	Žemėlapiai pagal juostas
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Mano antena. Failas, VOACAP antenos, antenos pagal juostas, gruntas, kryptis ir reljefas pasirenkami skirtuke Sklidimas.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Juostoms priskirtos skirtingos antenos: tų juostų antena ir aukštis keičiami skirtuke Sklidimas, „Pagal juostas…“.
 La mia stazione	Mano stotis
 Anima 24 ore	Animuoti 24 val.
 Quadrati WWL (locatori)	WWL kvadratai (lokatoriai)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA salos
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Kiekvienos IOTA grupės žymuo priartinus žemėlapį; apatinėje eilutėje grupės, kurioms gali priklausyti taškas po pele
 Elenco IOTA…	IOTA sąrašas…
 Mappa della previsione	Prognozės žemėlapis
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Sklidimo kokybė“: kas viršuje pasirinktoje juostoje praeina su 100 W ir izotropine antena. „Kur aš pasiekiu“: kaip toli pasiekia mano stotis su žemiau nurodyta antena, aukščiu, galia ir režimu. Nepasirinkus juostos rodoma 20 m; pasirinkus 6 m – Es sluoksnio tikimybė.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Žemėlapio UTC valanda: prognozė galioja kiekvienai paros valandai. Pasirinkus kitą valandą greyline ją seka, o tiesioginiai duomenys paslepiami.
 Ionosonde GIRO (foEs, foF2)	GIRO jonozondai (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO tinklo stotys (lgdc.uml.edu), atnaujinamos kas 15 minučių: foEs spalvos trikampis, patarime foF2 ir MUF(3000). Jos pataiso prognozuojamą foEs ir, jei nėra KC2G, pateikia efektyvųjį SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° horizontas
 Orizzonte…	Horizontas…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Reljefo dengiamas kampas visomis kryptimis, su kalnais iki 100 km atstumu, ir kiek jis atima kiekvienos pasaulio zonos kryptimi
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Sklidimo kokybė“: kas viršuje pasirinktoje juostoje praeina su 100 W ir izotropine antena. „Kur aš pasiekiu“: kaip toli pasiekia mano stotis su skiltyje „Mano stotis“ nurodyta antena, aukščiu, galia ir režimu. Nepasirinkus juostos rodoma 20 m; pasirinkus 6 m – Es sluoksnio tikimybė.
+Previsione	Prognozė
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8 spotai iš apylinkių, {0}: išmatuota {1} dB, prognozuota {2} dB (porų: {3})
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	pataisyta pagal iš apylinkių girdėtų FT8 porų svertinį vidurkį (porų: {0})

@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR dalam 2500 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (juga dipakai jika indeks daring tidak terjangkau)
 Correggi con gli spot	Koreksi dengan spot
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Membandingkan prakiraan dengan spot satu jam terakhir dan mengoreksi jam-jam di sekitar sekarang
-Mia antenna	Antena saya
 File VOACAP…	Berkas VOACAP…
 Rotativa (punta la stazione)	Dapat diputar (mengarah ke stasiun)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Hanya untuk berkas jenis 13 (penguatan per azimut): jika mati, arah tetap di sebelahnya yang berlaku
@@ -566,8 +565,6 @@ Quota del sito (m)	Ketinggian lokasi (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Seret untuk melebarkan atau menyempitkan panel opsi; klik ganda: lebar bawaan
 Attività FT8	Aktivitas FT8
 Mappe per banda	Peta per band
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Antena saya. Berkas, antena VOACAP, antena per band, tanah, arah, dan medan dipilih di tab Propagasi.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Ada antena berbeda per band: untuk band itu, antena dan tingginya diubah di tab Propagasi, "Per band…".
 La mia stazione	Stasiun saya
 Anima 24 ore	Animasi 24 jam
 Quadrati WWL (locatori)	Kotak WWL (lokator)
@@ -580,7 +577,6 @@ Isole IOTA	Pulau IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Referensi setiap grup IOTA saat peta diperbesar; di baris bawah, grup yang mungkin mencakup titik di bawah mouse
 Elenco IOTA…	Daftar IOTA…
 Mappa della previsione	Peta prakiraan
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Kualitas propagasi": apa yang tembus di band yang dipilih di atas dengan 100 W dan antena isotropik. "Jangkauan saya": sejauh mana stasiun saya mampu, dengan antena, tinggi, daya, dan mode yang ditulis di bawah ini. Tanpa band terpilih ditampilkan 20 m; untuk 6 m, peluang lapisan Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Jam UTC peta: prakiraan berlaku untuk setiap jam dalam sehari. Pada jam lain greyline ikut bergeser dan data langsung disembunyikan.
 Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stasiun jaringan GIRO (lgdc.uml.edu), diperbarui setiap 15 menit: segitiga dengan warna foEs, serta foF2 dan MUF(3000) di tooltip. Mengoreksi foEs prakiraan dan, jika KC2G tidak ada, memberikan SSN efektif.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	Cakrawala 360°
 Orizzonte…	Cakrawala…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Sudut yang tertutup medan ke segala arah, termasuk gunung hingga 100 km, dan rugi yang ditimbulkannya ke setiap wilayah dunia
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Kualitas propagasi": apa yang tembus di band yang dipilih di atas dengan 100 W dan antena isotropik. "Jangkauan saya": sejauh mana stasiun saya mampu, dengan antena, tinggi, daya, dan mode yang ditulis di "Stasiun saya". Tanpa band terpilih ditampilkan 20 m; untuk 6 m, peluang lapisan Es.
+Previsione	Prakiraan
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spot FT8 dari stasiun sekitar di {0}: terukur {1} dB, prakiraan {2} dB ({3} pasangan)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	dikoreksi dengan rata-rata tertimbang {0} pasangan FT8 yang terdengar dari stasiun sekitar

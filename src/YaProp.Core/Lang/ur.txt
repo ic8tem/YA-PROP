@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz میں 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	دستی SSN (اس وقت بھی استعمال ہوتا ہے جب آن لائن اشاریے دستیاب نہ ہوں)
 Correggi con gli spot	اسپاٹس سے درست کریں
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	پیش گوئی کا آخری گھنٹے کے اسپاٹس سے موازنہ کرتا ہے اور ابھی کے قریب گھنٹوں کو درست کرتا ہے
-Mia antenna	میرا اینٹینا
 File VOACAP…	VOACAP فائل…
 Rotativa (punta la stazione)	گھومنے والا (اسٹیشن کی طرف)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	صرف قسم 13 فائلوں کے لیے (سمت کے لحاظ سے گین): بند ہو تو ساتھ لکھی مقررہ سمت لاگو ہوتی ہے
@@ -566,8 +565,6 @@ Quota del sito (m)	مقام کی بلندی (میٹر)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	اختیارات کا پینل چوڑا یا تنگ کرنے کے لیے گھسیٹیں؛ ڈبل کلک: ڈیفالٹ چوڑائی
 Attività FT8	FT8 سرگرمی
 Mappe per banda	ہر بینڈ کے نقشے
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	میرا اینٹینا۔ فائل، VOACAP اینٹینے، ہر بینڈ کے اینٹینے، زمین، سمت اور زمینی خدوخال پھیلاؤ ٹیب میں چنے جاتے ہیں۔
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	مختلف بینڈز کے لیے مختلف اینٹینے ہیں: ان بینڈز کا اینٹینا اور اونچائی پھیلاؤ ٹیب میں "ہر بینڈ کے لیے…" سے بدلیں۔
 La mia stazione	میرا اسٹیشن
 Anima 24 ore	24 گھنٹے چلائیں
 Quadrati WWL (locatori)	WWL مربعے (لوکیٹر)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA جزائر
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	نقشہ زوم کرنے پر ہر IOTA گروپ کا حوالہ نمبر؛ نچلی سطر میں وہ گروپ جن میں ماؤس کے نیچے کا مقام شامل ہو سکتا ہے
 Elenco IOTA…	IOTA فہرست…
 Mappa della previsione	پیش گوئی کا نقشہ
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"پھیلاؤ کا معیار": اوپر منتخب بینڈ پر 100 W اور ہمہ سمتی اینٹینا سے کہاں تک پہنچتا ہے۔ "میں کہاں پہنچتا ہوں": نیچے لکھے اینٹینا، اونچائی، طاقت اور موڈ کے ساتھ میرا اسٹیشن کہاں تک پہنچتا ہے۔ بینڈ منتخب نہ ہو تو 20 m دکھتا ہے؛ 6 m پر Es تہ کا امکان۔
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	نقشے کا UTC وقت: پیش گوئی دن کے ہر گھنٹے کے لیے ہے۔ دوسرا وقت چننے پر گرے لائن اس کے ساتھ چلتی ہے اور براہ راست ڈیٹا چھپ جاتا ہے۔
 Ionosonde GIRO (foEs, foF2)	GIRO آئنوسونڈ (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO نیٹ ورک کے اسٹیشن (lgdc.uml.edu)، ہر 15 منٹ میں تازہ: foEs کے رنگ کی تکون، ٹول ٹپ میں foF2 اور MUF(3000)۔ یہ متوقع foEs کو درست کرتے ہیں اور KC2G نہ ہو تو مؤثر SSN دیتے ہیں۔
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° افق
 Orizzonte…	افق…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	تمام سمتوں میں زمین سے ڈھکا زاویہ، 100 km تک کے پہاڑوں سمیت، اور دنیا کے ہر علاقے کی طرف اس سے ہونے والا نقصان
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"پھیلاؤ کا معیار": اوپر منتخب بینڈ پر 100 W اور ہمہ سمتی اینٹینا سے کہاں تک پہنچتا ہے۔ "میں کہاں پہنچتا ہوں": "میرا اسٹیشن" میں لکھے اینٹینا، اونچائی، طاقت اور موڈ کے ساتھ میرا اسٹیشن کہاں تک پہنچتا ہے۔ بینڈ منتخب نہ ہو تو 20 m دکھتا ہے؛ 6 m پر Es تہ کا امکان۔
+Previsione	پیش گوئی
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} پر قریبی اسٹیشنوں کے FT8 اسپاٹس: ناپا گیا {1} dB، متوقع {2} dB ({3} جوڑے)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	قریبی اسٹیشنوں سے سنے گئے {0} FT8 جوڑوں کی وزنی اوسط سے درست کیا گیا

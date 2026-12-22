@@ -50,15 +50,20 @@ public sealed class PropControl : Control
     }
 }
 
-/// <summary>Linguetta "Propagazione (sperimentale)": comandi in alto e tabella sotto.</summary>
+/// <summary>
+/// Linguetta "Propagazione (sperimentale)": destinazione in alto e tabella sotto. Le opzioni della stazione e del calcolo valgono per tutto il
+/// programma: si costruiscono qui ma stanno nel fascione a sinistra (richiesta di IC8TEM, 22/12/2026).
+/// </summary>
 public sealed class PropView : DockPanel
 {
     readonly AppState _st;
     readonly PropControl _table;
     readonly TextBox _req, _ssn, _power, _loc, _bearing;
-    readonly TextBlock _ant, _destErr;
+    readonly TextBlock _ant, _destErr, _msg, _warn;
     readonly DispatcherTimer _timer;
     public bool Active;
+    /// <summary>"La mia stazione" e "Previsione", da mettere nel fascione delle opzioni.</summary>
+    public readonly StackPanel Station = new StackPanel();
 
     static double Num(string s, double def) =>
         double.TryParse((s ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : def;
@@ -77,6 +82,8 @@ public sealed class PropView : DockPanel
             return b;
         }
         TextBlock Lb(string t) { var l = Ui.Label(t, 12); l.Margin = new Thickness(8, 0, 3, 0); return l; }
+
+        void Row(params Control[] cs) { var w = new WrapPanel { Orientation = Orientation.Horizontal }; foreach (var x in cs) w.Children.Add(x); Station.Children.Add(w); }
 
         var bar = new WrapPanel { Orientation = Orientation.Horizontal };
         bar.Children.Add(Lb("Verso"));
@@ -97,44 +104,35 @@ public sealed class PropView : DockPanel
         st.DestChanged += () => Dispatcher.UIThread.Post(() => { _loc.Text = st.DestName; _destErr.Text = ""; _destErr.IsVisible = false; });
         bar.Children.Add(Ui.Combo(new[] { "Via corta (SP)", "Via lunga (LP)" }, p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; Changed(); }, 135));
         bar.Children.Add(Ui.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 120));
-        bar.Children.Add(Lb("Modo"));
+        bar.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));
+        bar.Children.Add(Ui.Button("Esporta per voacapl…", async () => await Export()));
+        _msg = Ui.Label("", 12, false, Ui.Th.Muted);
+        _msg.TextWrapping = TextWrapping.Wrap; _msg.MaxWidth = 700;
+        bar.Children.Add(_msg);
+
+        // --- la mia stazione
+        Station.Children.Add(Ui.Section("La mia stazione"));
         _req = Box(p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture), 46, v => { p.ReqSnr = Num(v, p.ReqSnr); Changed(); });
         var mode = Ui.Combo(PropSettings.Modes, p.Mode, i => { if (i == p.Mode) return; p.Mode = i; p.ReqSnr = PropSettings.ModeSnr[i]; _req.Text = p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture); Changed(); }, 75);
-        bar.Children.Add(mode);
-        bar.Children.Add(Lb("SNR richiesto (dB)"));
         ToolTip.SetTip(_req, "SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3");
-        bar.Children.Add(_req);
-        bar.Children.Add(Lb("Potenza (W)"));
         _power = Box(p.PowerW.ToString("0.#", CultureInfo.InvariantCulture), 56, v => { p.PowerW = Math.Max(0.1, Num(v, p.PowerW)); Changed(); });
-        bar.Children.Add(_power);
-        bar.Children.Add(Lb("Rumore"));
-        bar.Children.Add(Ui.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 120));
-        bar.Children.Add(Lb("SSN"));
-        bar.Children.Add(Ui.Combo(new[] { "Automatico (eSSN KC2G o GIRO)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 190));
         _ssn = Box(p.SsnManual.ToString("0", CultureInfo.InvariantCulture), 46, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); });
         ToolTip.SetTip(_ssn, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)");
-        bar.Children.Add(_ssn);
-        bar.Children.Add(Ui.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
 
-        var bar2 = new WrapPanel { Orientation = Orientation.Horizontal };
-        bar2.Children.Add(Lb("Mia antenna"));
         var model = Ui.Combo(YaProp.Core.Prop.AntModels.Names, p.AntModel, i =>
         {
             if (i == p.AntModel) return;
             p.AntModel = i;
             if (i == YaProp.Core.Prop.AntModels.File && string.IsNullOrWhiteSpace(p.AntFile)) _ = PickAntenna();
             if (i == YaProp.Core.Prop.AntModels.Nec && YaProp.Core.Prop.NecLobes.All.Count == 0) NecDialog();
-            _ant.Text = AntText(); Changed();
+            ShowAnt(); Changed();
         }, 140);
         ToolTip.SetTip(model, "Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.");
-        bar2.Children.Add(model);
-        bar2.Children.Add(Lb("altezza (m)"));
+        Row(Lb("Antenna"), model);
         var hb = Box(p.AntHeight.ToString("0.#", CultureInfo.InvariantCulture), 46, v => { p.AntHeight = Math.Max(0, Math.Min(300, Num(v, p.AntHeight))); Changed(); });
         ToolTip.SetTip(hb, "Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)");
-        bar2.Children.Add(hb);
-        bar2.Children.Add(Ui.Combo(YaProp.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 120));
-        bar2.Children.Add(Ui.Button("Per banda…", () => BandDialog()));
-        bar2.Children.Add(Ui.Button("File VOACAP…", async () => await PickAntenna()));
+        Row(Lb("altezza (m)"), hb, Ui.Combo(YaProp.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 120));
+        Row(Ui.Button("Per banda…", () => BandDialog()), Ui.Button("File VOACAP…", async () => await PickAntenna()), Ui.Button("Lobi di YA-NEC…", NecDialog));
         // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro il programma
         var lib = YaProp.Core.Prop.VoaLibrary.All;
         if (lib.Count > 0)
@@ -146,51 +144,49 @@ public sealed class PropView : DockPanel
                 if (i <= 0) return;
                 p.VoaLibName = lib[i - 1].Name;
                 if (model.SelectedIndex != YaProp.Core.Prop.AntModels.VoaLib) model.SelectedIndex = YaProp.Core.Prop.AntModels.VoaLib;
-                else { _ant.Text = AntText(); Changed(); }
+                else { ShowAnt(); Changed(); }
             }, 230);
             ToolTip.SetTip(libCombo, "Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30");
-            bar2.Children.Add(libCombo);
+            Station.Children.Add(libCombo);
         }
-        // antenna, altezza, potenza e modo si cambiano anche accanto alla mappa
         st.StationChanged += () => Dispatcher.UIThread.Post(() =>
         {
             mode.SelectedIndex = p.Mode; model.SelectedIndex = p.AntModel;
             _req.Text = p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture); _power.Text = p.PowerW.ToString("0.#", CultureInfo.InvariantCulture); hb.Text = p.AntHeight.ToString("0.#", CultureInfo.InvariantCulture);
-            _ant.Text = AntText();
+            ShowAnt();
         });
-        _ant = Ui.Label(AntText(), 12, false, Ui.Th.Muted);
-        _ant.TextWrapping = TextWrapping.Wrap;
-        _ant.MaxWidth = 420;
-        _ant.Margin = new Thickness(6, 0, 6, 0);
-        bar2.Children.Add(_ant);
-        bar2.Children.Add(Ui.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, "Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto"));
-        bar2.Children.Add(Lb("direzione fissa (°)"));
+        _ant = Ui.Label("", 11, false, Ui.Th.Muted);
+        _ant.TextWrapping = TextWrapping.Wrap; _ant.Margin = new Thickness(8, 0, 4, 2);
+        Station.Children.Add(_ant);
+        Station.Children.Add(Ui.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, "Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto"));
         _bearing = Box(p.AntBearing.ToString("0", CultureInfo.InvariantCulture), 46, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); });
-        bar2.Children.Add(_bearing);
-        var bar3 = new WrapPanel { Orientation = Orientation.Horizontal };
-        bar3.Children.Add(Ui.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); },
+        Row(Lb("direzione fissa (°)"), _bearing);
+        Row(Lb("Modo"), mode, Lb("Potenza (W)"), _power);
+        Row(Lb("SNR richiesto (dB)"), _req);
+        Row(Lb("Rumore"), Ui.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 120));
+        Station.Children.Add(Ui.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); },
             "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC"));
-        bar3.Children.Add(Lb("locatore preciso dell'antenna"));
-        var tl = Box(p.TerrainLoc, 110, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); });
+        var tl = Box(p.TerrainLoc, 96, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); });
         tl.Watermark = st.MyLoc;
         ToolTip.SetTip(tl, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione");
-        bar3.Children.Add(tl);
-        bar3.Children.Add(Ui.Button("Terreno e lobi…", () =>
-        {
-            if (TopLevel.GetTopLevel(this) is Window o) new TerrainWindow(st, _table.Th, Changed).Show(o);
-        }));
-        bar3.Children.Add(Ui.Button("Orizzonte…", () =>
-        {
-            if (TopLevel.GetTopLevel(this) is Window o) new TerrainWindow(st, _table.Th, Changed, true).Show(o);
-        }));
-        bar3.Children.Add(Ui.Button("Lobi di YA-NEC…", NecDialog));
-        bar3.Children.Add(Ui.Button("Esporta per voacapl…", async () => await Export()));
-        bar2.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));
+        Row(Lb("locatore preciso dell'antenna"), tl);
+        // con il locatore corto il terreno parte dal centro di un rettangolo di chilometri: si dice (Claude, 22/12/2026)
+        _warn = Ui.Label("⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.", 11, false, 0xFFB45309);
+        _warn.TextWrapping = TextWrapping.Wrap; _warn.Margin = new Thickness(8, 0, 4, 2);
+        Station.Children.Add(_warn);
+        void Terrain(bool horizon) { if (TopLevel.GetTopLevel(Station) is Window o) new TerrainWindow(st, _table.Th, Changed, horizon).Show(o); }
+        Row(Ui.Button("Terreno e lobi…", () => Terrain(false)), Ui.Button("Orizzonte…", () => Terrain(true)));
+
+        // --- previsione
+        Station.Children.Add(Ui.Section("Previsione"));
+        Row(Lb("SSN"), Ui.Combo(new[] { "Automatico (eSSN KC2G o GIRO)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 160), _ssn);
+        Station.Children.Add(Ui.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
+        ShowAnt();
 
         var top = new Border
         {
             Background = Ui.B(Ui.Th.Bar), BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(6, 3),
-            Child = new StackPanel { Children = { bar, bar2, bar3 } }
+            Child = bar
         };
         SetDock(top, Avalonia.Controls.Dock.Top);
         Children.Add(top);
@@ -202,16 +198,22 @@ public sealed class PropView : DockPanel
         _timer.Start();
     }
 
+    void ShowAnt()
+    {
+        _ant.Text = AntText(); _ant.IsVisible = _ant.Text != "";
+        _warn.IsVisible = _st.Prop.Terrain && (_st.Prop.TerrainLoc ?? "").Trim().Length < 8;
+    }
+
     void NecDialog()
     {
-        if (TopLevel.GetTopLevel(this) is Window o)
-            new NecWindow(() => { _ant.Text = AntText(); _st.StationEdited(); _table.InvalidateVisual(); }).ShowDialog(o);
+        if (TopLevel.GetTopLevel(Station) is Window o)
+            new NecWindow(() => { ShowAnt(); _st.StationEdited(); _table.InvalidateVisual(); }).ShowDialog(o);
     }
 
     async Task Export()
     {
         var t = _st.PropResult;
-        var top = TopLevel.GetTopLevel(this);
+        var top = TopLevel.GetTopLevel(Station);
         if (top == null) return;
         if (t == null || t.Error != "") { ToolTip.SetTip(_table, L.T("Prima scegli una stazione o scrivi un locatore.")); ToolTip.SetIsOpen(_table, true); return; }
         var f = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
@@ -228,13 +230,13 @@ public sealed class PropView : DockPanel
             if (t.MyAnt != null)
             {
                 var antPath = Path.Combine(Path.GetDirectoryName(path) ?? "", VoacapDeck.AntFileOut);
-                _ant.Text = L.T("aggiornamento…");
+                _msg.Text = L.T("aggiornamento…");
                 File.WriteAllText(antPath, await Task.Run(() => VoacapDeck.BuildAntFile(t)));
                 msg += " " + L.F("Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.", VoacapDeck.AntFileOut);
             }
-            _ant.Text = msg;
+            _msg.Text = msg;
         }
-        catch (Exception ex) { _ant.Text = "⚠ " + ex.Message; }
+        catch (Exception ex) { _msg.Text = "⚠ " + ex.Message; }
     }
 
     public void SetTheme(Theme th) { _table.Th = th; _table.InvalidateVisual(); }
@@ -289,7 +291,7 @@ public sealed class PropView : DockPanel
                 p.BandAnts[b] = sel <= 0 ? "" : (sel - 1).ToString(CultureInfo.InvariantCulture) + ":" + h.ToString("0.##", CultureInfo.InvariantCulture);
             }
             w.Close();
-            _ant.Text = AntText();
+            ShowAnt();
             _st.StationEdited(); _table.InvalidateVisual();
         }, true);
         var all = Ui.Button("Tutte come la mia antenna", () => { foreach (var c in combos) c.SelectedIndex = 0; });
@@ -302,14 +304,14 @@ public sealed class PropView : DockPanel
             Children = { note, grid, new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 6, Children = { all, cancel, ok } } }
         };
         Ui.Translate(w);
-        var owner = TopLevel.GetTopLevel(this) as Window;
+        var owner = TopLevel.GetTopLevel(Station) as Window;
         if (owner != null && modal) w.ShowDialog(owner); else if (owner != null) w.Show(owner); else w.Show();
         return w;
     }
 
     async Task PickAntenna()
     {
-        var top = TopLevel.GetTopLevel(this);
+        var top = TopLevel.GetTopLevel(Station);
         if (top == null) return;
         var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
@@ -320,7 +322,7 @@ public sealed class PropView : DockPanel
         if (path == null) return;
         _st.Prop.AntFile = path;
         _st.Prop.AntModel = YaProp.Core.Prop.AntModels.File;
-        _ant.Text = AntText();
+        ShowAnt();
         _st.StationEdited();
     }
 }

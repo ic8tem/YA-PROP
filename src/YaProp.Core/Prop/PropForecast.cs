@@ -553,7 +553,7 @@ public static class PropForecast
     }
 
     public static PropTable Compute(LatLon home, LatLon other, string call, PropSettings s, double ssn, string ssnSource, double? kp,
-                                    DateTime nowUtc, IEnumerable<SpotItem> spots, List<EsObs> esObs = null)
+                                    DateTime nowUtc, IEnumerable<SpotItem> spots, List<EsObs> esObs = null, SpotField field = null)
     {
         var t = new PropTable
         {
@@ -636,13 +636,17 @@ public static class PropForecast
                 int dh = Math.Abs(h - nowH); dh = Math.Min(dh, 24 - dh);
                 double decay = Math.Exp(-dh / 2.0);   // la correzione vale per le ore vicine all'adesso
                 for (int b = 0; b < PropTable.BandMHz.Length; b++)
-                    if (t.Checks.TryGetValue(PropTable.BandNames[b], out var c) && c.WithSnr > 0)
+                {
+                    double own = t.Checks.TryGetValue(PropTable.BandNames[b], out var c) && c.WithSnr > 0 ? c.Corr : 0;
+                    if (field != null && !s.LongPath) own = field.Total(b, CoverageHour.CellOf(other), own, t.Cells[h, b].Snr);   // come sulla mappa
+                    if (own != 0)
                     {
                         var cell = t.Cells[h, b];
-                        cell.Corr = c.Corr * decay;
+                        cell.Corr = own * decay;
                         cell.Rel = RelWith(cell, cell.Corr, s.ReqSnr);
                         cell.Snr += cell.Corr;
                     }
+                }
             }
         }
         return t;

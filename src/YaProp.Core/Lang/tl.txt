@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR sa 2500 Hz,
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manwal na SSN (ginagamit din kapag hindi maabot ang mga online index)
 Correggi con gli spot	Itama gamit ang mga spot
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Inihahambing ang hula sa mga spot ng huling oras at itinatama ang mga oras malapit sa ngayon
-Mia antenna	Aking antena
 File VOACAP…	VOACAP file…
 Rotativa (punta la stazione)	Naiikot (nakaturo sa istasyon)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Para lamang sa mga file na uri 13 (gain ayon sa azimuth): kapag naka-off, ang nakapirming direksyon sa tabi ang gagamitin
@@ -566,8 +565,6 @@ Quota del sito (m)	Elevation ng lugar (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	I-drag para palaparin o paliitin ang mga opsyon; dobleng click: default na lapad
 Attività FT8	Aktibidad ng FT8
 Mappe per banda	Mga mapa bawat band
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Aking antena. Ang file, mga antena ng VOACAP, mga antena bawat banda, lupa, direksyon at lupain ay pinipili sa tab na Propagasyon.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	May magkakaibang antena bawat banda: para sa mga band na iyon, binabago ang antena at taas sa tab na Propagasyon, "Bawat banda…".
 La mia stazione	Aking istasyon
 Anima 24 ore	I-animate 24 h
 Quadrati WWL (locatori)	Mga WWL square (locator)
@@ -580,7 +577,6 @@ Isole IOTA	Mga islang IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Reference ng bawat grupong IOTA kapag nag-zoom in sa mapa; sa linya sa ibaba, ang mga grupong maaaring sumaklaw sa puntong nasa ilalim ng mouse
 Elenco IOTA…	Listahan ng IOTA…
 Mappa della previsione	Mapa ng hula
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Kalidad ng propagasyon": kung ano ang nakakalusot sa band na pinili sa itaas gamit ang 100 W at isotropic na antena. "Saan ako umaabot": hanggang saan kaya ng aking istasyon, gamit ang antena, taas, lakas at mode na nakasulat sa ibaba. Kung walang napiling band, 20 m ang makikita; sa 6 m, ang posibilidad ng Es layer.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Oras UTC ng mapa: ang hula ay para sa bawat oras ng araw. Sa ibang oras, sumusunod ang greyline at itinatago ang mga live na datos.
 Ionosonde GIRO (foEs, foF2)	Mga GIRO ionosonde (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Mga istasyon ng GIRO network (lgdc.uml.edu), ina-update bawat 15 minuto: tatsulok na kakulay ng foEs, na may foF2 at MUF(3000) sa tooltip. Itinatama nila ang inaasahang foEs at, kung wala ang KC2G, ibinibigay ang epektibong SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° na horizon
 Orizzonte…	Horizon…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Anggulong natatakpan ng lupain sa lahat ng direksyon, kasama ang mga bundok hanggang 100 km, at kung gaano ang binabawas nito patungo sa bawat sona ng mundo
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Kalidad ng propagasyon": kung ano ang nakakalusot sa band na pinili sa itaas gamit ang 100 W at isotropic na antena. "Saan ako umaabot": hanggang saan kaya ng aking istasyon, gamit ang antena, taas, lakas at mode na nakasulat sa "Aking istasyon". Kung walang napiling band, 20 m ang makikita; sa 6 m, ang posibilidad ng Es layer.
+Previsione	Hula
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	mga FT8 spot mula sa paligid mo sa {0}: nasukat {1} dB, inaasahan {2} dB ({3} pares)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	itinama gamit ang weighted average ng {0} pares ng FT8 na narinig mula sa paligid mo

@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR ב-2500 Hz,
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ידני (משמש גם כשהמדדים ברשת אינם זמינים)
 Correggi con gli spot	תיקון לפי ספוטים
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	משווה את התחזית לספוטים של השעה האחרונה ומתקן את השעות סביב עכשיו
-Mia antenna	האנטנה שלי
 File VOACAP…	קובץ VOACAP…
 Rotativa (punta la stazione)	מסתובבת (מכוונת לתחנה)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	רק לקובצי סוג 13 (הגבר לפי אזימוט): כבוי = הכיוון הקבוע שליד חל
@@ -566,8 +565,6 @@ Quota del sito (m)	גובה האתר (מ')
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	גרור כדי להרחיב או לצמצם את האפשרויות; לחיצה כפולה: רוחב ברירת מחדל
 Attività FT8	פעילות FT8
 Mappe per banda	מפות לפי תחום
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	האנטנה שלי. קובץ, אנטנות VOACAP, אנטנות לפי תחום, קרקע, כיוון ופני שטח נבחרים בלשונית התפשטות.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	יש אנטנות שונות לפי תחום: בתחומים אלה משנים את האנטנה והגובה בלשונית התפשטות, "לפי תחום…".
 La mia stazione	התחנה שלי
 Anima 24 ore	הנפש 24 שעות
 Quadrati WWL (locatori)	ריבועי WWL (לוקייטורים)
@@ -580,7 +577,6 @@ Isole IOTA	איי IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	מספר הייחוס של כל קבוצת IOTA בהגדלת המפה; בשורה התחתונה, הקבוצות שעשויות לכלול את הנקודה שמתחת לעכבר
 Elenco IOTA…	רשימת IOTA…
 Mappa della previsione	מפת התחזית
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"איכות ההתפשטות": מה עובר בתחום שנבחר למעלה עם 100 W ואנטנה איזוטרופית. "לאן אני מגיע": עד לאן מספיקה התחנה שלי, עם האנטנה, הגובה, ההספק והאופן הרשומים כאן למטה. בלי תחום נבחר מוצג 20 מ'; ב-6 מ', הסתברות שכבת Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	שעת ה-UTC של המפה: התחזית תקפה לכל שעה ביממה. בשעה אחרת ה-greyline עוקב אחריה והנתונים החיים מוסתרים.
 Ionosonde GIRO (foEs, foF2)	יונוסונדות GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	תחנות רשת GIRO (lgdc.uml.edu), מתעדכנות כל 15 דקות: משולש בצבע ה-foEs, עם foF2 ו-MUF(3000) בחלונית המידע. הן מתקנות את ה-foEs החזוי ואם KC2G חסר, נותנות את ה-SSN האפקטיבי.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	אופק 360°
 Orizzonte…	אופק…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	הזווית שפני השטח מסתירים בכל הכיוונים, כולל הרים עד 100 ק"מ, וכמה היא גורעת לכיוון כל אזור בעולם
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"איכות ההתפשטות": מה עובר בתחום שנבחר למעלה עם 100 W ואנטנה איזוטרופית. "לאן אני מגיע": עד לאן מספיקה התחנה שלי, עם האנטנה, הגובה, ההספק והאופן הרשומים ב"התחנה שלי". בלי תחום נבחר מוצג 20 מ'; ב-6 מ', הסתברות שכבת Es.
+Previsione	תחזית
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	ספוטי FT8 מהסביבה ב-{0}: נמדד {1} dB, נחזה {2} dB ({3} זוגות)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	תוקן לפי הממוצע המשוקלל של {0} זוגות FT8 שנשמעו מהסביבה

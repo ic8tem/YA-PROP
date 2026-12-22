@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR in 2500 Hz,
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manual SSN (also used when the online indices are not reachable)
 Correggi con gli spot	Correct with spots
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Compares the forecast with the last-hour spots and corrects the hours around now
-Mia antenna	My antenna
 File VOACAP…	VOACAP file…
 Rotativa (punta la stazione)	Rotatable (points at the station)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Only for type 13 files (gain by azimuth): when off, the fixed direction next to it is used
@@ -566,8 +565,6 @@ Quota del sito (m)	Site elevation (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Drag to widen or narrow the options; double click: default width
 Attività FT8	FT8 activity
 Mappe per banda	Maps per band
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	My antenna. File, VOACAP antennas, antennas per band, ground, direction and terrain are chosen in the Propagation tab.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	There are different antennas per band: for those bands, antenna and height are changed in the Propagation tab, "Per band…".
 La mia stazione	My station
 Anima 24 ore	Animate 24 h
 Quadrati WWL (locatori)	WWL squares (locators)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA islands
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Reference of every IOTA group when zooming in on the map; in the bottom line, the groups that may include the point under the mouse
 Elenco IOTA…	IOTA list…
 Mappa della previsione	Forecast map
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Propagation quality": what gets through on the band chosen at the top with 100 W and an isotropic antenna. "Where I reach": how far my station gets, with the antenna, height, power and mode entered below. With no band chosen, 20 m is shown; with 6 m, the Es layer probability.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	UTC hour of the map: the forecast covers every hour of the day. With a different hour the greyline follows it and live data are hidden.
 Ionosonde GIRO (foEs, foF2)	GIRO ionosondes (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stations of the GIRO network (lgdc.uml.edu), updated every 15 minutes: triangle in the foEs colour, with foF2 and MUF(3000) in the tooltip. They correct the predicted foEs and, if KC2G is missing, provide the effective SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° horizon
 Orizzonte…	Horizon…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Angle blocked by the terrain in all directions, with mountains up to 100 km away, and how much it takes away towards each area of the world
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Propagation quality": what gets through on the band chosen at the top with 100 W and an isotropic antenna. "Where I reach": how far my station gets, with the antenna, height, power and mode entered under "My station". With no band chosen, 20 m is shown; with 6 m, the Es layer probability.
+Previsione	Forecast
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8 spots from stations near you on {0}: measured {1} dB, predicted {2} dB ({3} pairs)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	corrected with the weighted average of {0} FT8 pairs heard from stations near you

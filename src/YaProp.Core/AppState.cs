@@ -157,6 +157,10 @@ public sealed class AppState
     public void SetAtlas(bool on) { _atlasOn = on; if (on) RequestCoverage(); }
     public void SetAtlasKind(string kind) { AtlasKind = kind; SaveSettings(); RequestCoverage(); Updated?.Invoke(); }
     bool NeedReference => LayerCoverage && CoverageKindSel == CoverageKind.Quality || _atlasOn && AtlasKind == CoverageKind.Quality;
+    /// <summary>Spot FT8 dei dintorni con l'SNR, e la correzione della mappa che ne viene (si rifà ogni minuto).</summary>
+    readonly SpotSnrStore _snrs = new SpotSnrStore();
+    DateTime _fieldAt = DateTime.MinValue; string _fieldKey = ""; volatile bool _fieldBusy;
+    public SpotField Field { get; private set; }
     /// <summary>Ore calcolate con la stazione di riferimento, per la qualità.</summary>
     readonly Dictionary<int, CoverageHour> _refHours = new Dictionary<int, CoverageHour>();
     string _refBase = "", _atlasKey = "";
@@ -307,11 +311,12 @@ public sealed class AppState
         if (CoverageHourSel >= 0) _covAllHours = true;
         var now = DateTime.UtcNow;
         double ssn = CurrentSsn(s, out _);
+        RequestField(s, now);
         string bk = string.Join("|", home, now.ToString("yyyyMM"), PropKey(s), s.Reverse, ssn.ToString("0.0", CultureInfo.InvariantCulture));
         string ek = string.Join("|", home, now.ToString("yyyyMMddHH"), ssn.ToString("0.0", CultureInfo.InvariantCulture), GiroNet.Version);
         // la qualità non dipende da antenna, potenza, terreno e modo: cambiandoli non si rifà
         string rk = string.Join("|", home, now.ToString("yyyyMM"), s.Noise, s.MinAngleDeg, ssn.ToString("0.0", CultureInfo.InvariantCulture));
-        bool needRef = NeedReference;
+        bool needRef = NeedReference, needNow = s.Nowcast && ActivityOn;   // il confronto con i dintorni vuole il riferimento dell'ora attuale
         List<int> todo;
         lock (_covHours)
         {
@@ -320,7 +325,7 @@ public sealed class AppState
             if (rk != _refBase) { _refBase = rk; _refHours.Clear(); }
             bool map = LayerCoverage || _atlasOn;
             todo = new[] { map ? CoverageHourNow : now.Hour, now.Hour }
-                .Concat(map && _covAllHours ? Enumerable.Range(1, 23).Select(i => (CoverageHourNow + i) % 24) : new int[0]).Distinct().Where(h => !_covHours.ContainsKey(h) || !_esHours.ContainsKey(h) || needRef && !_refHours.ContainsKey(h)).ToList();
+                .Concat(map && _covAllHours ? Enumerable.Range(1, 23).Select(i => (CoverageHourNow + i) % 24) : new int[0]).Distinct().Where(h => !_covHours.ContainsKey(h) || !_esHours.ContainsKey(h) || (needRef || needNow && h == now.Hour) && !_refHours.ContainsKey(h)).ToList();
         }
         UpdateView(s, ssn, now);
         if (todo.Count == 0 || CoverageBusy) return;
@@ -344,7 +349,7 @@ public sealed class AppState
                     lock (_covHours) { _covHours.TryGetValue(h, out f); _esHours.TryGetValue(h, out e); _refHours.TryGetValue(h, out q); }
                     if (f == null) f = CoverageHour.Compute(home, s, ssn, now.Month, h, ant, _cts.Token);
                     if (e == null) e = EsHour.Compute(home, now.Month, ssn, h, obs, PropCoverage.DecayFrom(h, now.Hour), _cts.Token);
-                    if (q == null && needRef) q = CoverageHour.Compute(home, CoverageKind.Reference(s), ssn, now.Month, h, null, _cts.Token);
+                    if (q == null && (needRef || needNow && h == now.Hour)) q = CoverageHour.Compute(home, CoverageKind.Reference(s), ssn, now.Month, h, null, _cts.Token);
                     lock (_covHours)
                     {
                         if (bk != _covBase || ek != _esBase || rk != _refBase) break;
@@ -364,8 +369,30 @@ public sealed class AppState
         });
     }
 
+    /// <summary>Ogni minuto: media pesata delle differenze fra SNR misurato dalle stazioni dei dintorni e SNR previsto.</summary>
+    void RequestField(PropSettings s, DateTime now)
+    {
+        if (!s.Nowcast || !ActivityOn) { Field = null; _fieldKey = ""; return; }
+        CoverageHour q; string key;
+        lock (_covHours) { if (!_refHours.TryGetValue(now.Hour, out q)) return; key = _refBase + "|" + now.Hour + "|" + s.Reverse; }
+        if (_fieldBusy || key == _fieldKey && (now - _fieldAt).TotalSeconds < 60) return;
+        _fieldBusy = true; _fieldKey = key; _fieldAt = now;
+        Task.Run(() =>
+        {
+            try
+            {
+                var f = SpotField.Compute(_snrs.Snapshot(), q, s.Reverse, DateTime.UtcNow);
+                f.Version = (Field?.Version ?? 0) + 1;
+                Field = f.Pairs.Sum() > 0 ? f : null;
+            }
+            catch (Exception ex) { ErrorLog.Write("spot dei dintorni", ex); }
+            finally { _fieldBusy = false; }
+        });
+    }
+
     void UpdateView(PropSettings s, double ssn, DateTime now)
     {
+        var field = Field;
         int h = CoverageHourNow, band = CoverageBand;
         var corr = new double[PropTable.BandNames.Length];
         var checks = _checks;
@@ -375,14 +402,14 @@ public sealed class AppState
         {
             if (!_covHours.TryGetValue(h, out var f) || !_esHours.TryGetValue(h, out var e)) return;
             _refHours.TryGetValue(h, out var q);
-            string bas = string.Join("|", _covBase, _esBase, _refBase, h, now.Hour, string.Join(",", corr));
+            string bas = string.Join("|", _covBase, _esBase, _refBase, h, now.Hour, string.Join(",", corr), field?.Version ?? 0);
             // le mappe piccole, solo con la loro linguetta aperta
             string akey = bas + "|" + AtlasKind;
             bool quality = AtlasKind == CoverageKind.Quality, fresh = false;
             if (_atlasOn && akey != _atlasKey && (!quality || q != null))
             {
                 _atlasKey = akey; fresh = true;
-                Atlas = Enumerable.Range(0, PropTable.BandNames.Length + 1).Select(b => PropCoverage.View(quality ? q : f, e, AtlasKind, b == PropTable.BandNames.Length ? -1 : b, quality ? new double[corr.Length] : corr, s, ssn, now.Hour)).ToArray();
+                Atlas = Enumerable.Range(0, PropTable.BandNames.Length + 1).Select(b => PropCoverage.View(quality ? q : f, e, AtlasKind, b == PropTable.BandNames.Length ? -1 : b, quality ? new double[corr.Length] : corr, s, ssn, now.Hour, field)).ToArray();
                 AtlasVersion++;
             }
             string key = bas + "|" + CoverageKindSel + "|" + band;
@@ -390,7 +417,7 @@ public sealed class AppState
             if (key != _covView && (!quality || q != null))
             {
                 _covView = key; fresh = true;
-                var c = PropCoverage.View(quality ? q : f, e, CoverageKindSel, band, quality ? new double[corr.Length] : corr, s, ssn, now.Hour);
+                var c = PropCoverage.View(quality ? q : f, e, CoverageKindSel, band, quality ? new double[corr.Length] : corr, s, ssn, now.Hour, field);
                 c.Version = (Coverage?.Version ?? 0) + 1;
                 Coverage = c;
             }
@@ -411,7 +438,7 @@ public sealed class AppState
         ActivityOn = on; ActivityKm = km;
         SaveSettings();
         if (!change) return;
-        Activity.Clear();
+        Activity.Clear(); _snrs.Clear(); Field = null; _fieldKey = "";
         Mqtt.NearSquares = ActivityOn ? ActivityStore.Squares(Home, ActivityKm) : new List<string>();
         Mqtt.Reconnect();
         Updated?.Invoke();
@@ -436,6 +463,8 @@ public sealed class AppState
         bool na = !aa && Geo.DistKm(Home, a) <= ActivityKm, nb = !ba && Geo.DistKm(Home, b) <= ActivityKm;
         if (na == nb) return;   // nessuno dei due è vicino, o lo sono entrambi (onda di terra e NVIS: non dice niente sulle zone)
         Activity.Add(s.Time, s.Band, WorldZones.Of(na ? b : a), s.Tx, s.Rx, s.Snr, Geo.DistKm(a, b));
+        // per la correzione della mappa: SNR veri, posizioni precise, e non i miei spot, che hanno già il loro confronto
+        if (s.Snr.HasValue && !(na ? ba : aa) && s.Tx != MyCall && s.Rx != MyCall && Geo.DistKm(a, b) > 300) _snrs.Add(s.Time, s.Band, s.Tx, s.Rx, na ? b : a, s.Snr.Value, na);
     }
 
     /// <summary>Previsione per l'ora attuale [banda, zona], FT8 a -21 dB, nel punto migliore di ogni zona; null finché non è calcolata.</summary>
@@ -518,6 +547,7 @@ public sealed class AppState
     /// Ricalcola la previsione verso la destinazione se è cambiato qualcosa (o se sono passati 10 minuti, per la correzione con gli
     /// spot). Si chiama ogni secondo: serve alla linguetta Propagazione e al riquadro sulla mappa.
     /// </summary>
+    bool _propField;
     public void RequestProp(bool force = false)
     {
         if (!DestPos.HasValue)
@@ -528,10 +558,10 @@ public sealed class AppState
         var pos = DestPos.Value; var call = DestName;
         var s = Prop.Clone();
         string key = string.Join("|", pos.ToString(), call, PropKey(s), s.Reverse, s.LongPath, s.Nowcast, MyLoc);
-        bool stale = PropResult == null || _propGiro != GiroNet.Version || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
+        bool stale = PropResult == null || _propGiro != GiroNet.Version || s.Nowcast && (Field != null) != _propField || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
         if (!force && key == _propKey && !stale) return;
         if (PropBusy) { if (force || key != _propKey) _propAgain = true; return; }
-        _propKey = key; _propGiro = GiroNet.Version;
+        _propKey = key; _propGiro = GiroNet.Version; _propField = Field != null;
         PropBusy = true;
         PropUpdated?.Invoke();
         Task.Run(async () =>
@@ -542,7 +572,7 @@ public sealed class AppState
                 double ssn = CurrentSsn(s, out var src);
                 string terrErr = await PrepareTerrain(s, Home);
                 var now = DateTime.UtcNow;
-                var res = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, SpotsForCheck(now), EsModel.Observations(GiroNet, ssn, now));
+                var res = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, SpotsForCheck(now), EsModel.Observations(GiroNet, ssn, now), Field);
                 if (s.Nowcast) { _checks = res.Checks; _checksAt = now; _checksKey = ChecksKey(s, Home); }
                 PropVerifyLog.Write(res.Checks, now, MyCall);
                 if (terrErr != "") res.AntName = L.F("⚠ terreno non disponibile ({0})", terrErr) + (res.AntName != "" ? " · " + res.AntName : "");
@@ -1211,7 +1241,11 @@ public sealed class AppState
             for (int m = 0; m < 60; m++)
                 for (int k = 0; k < n; k++)
                     if (rnd.NextDouble() < 0.02 + 0.12 * (z % 2 == 0 ? 60 - m : m) / 60.0)
+                    {
+                        var fp = WorldZones.Points[z][k % 3];
+                        _snrs.Add(now.AddMinutes(-m), b, "I" + k % 8 + "B", "DX" + k + "A", fp, -18 + rnd.Next(12), true);
                         Activity.Add(now.AddMinutes(-m), b, z, "DX" + k + "A", "I" + k % 8 + "B", -20 + rnd.Next(25), Geo.DistKm(Home, WorldZones.Points[z][k % 3]));
+                    }
         // ionosonde di esempio: la mediana del mese con uno scarto
         if (GiroNet.Stations.All(x => x.Last == null))
         {

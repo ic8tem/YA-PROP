@@ -155,6 +155,8 @@ public sealed class MapRenderer
         {
             var v = CoverageText(cov, p.Lat, p.Lon);
             if (v != "") t += "  ·  " + v;
+            var sf = st.Field?.Text(st.CoverageBand, p) ?? "";
+            if (sf != "" && !st.MapOtherHour) t += "  ·  " + sf;
         }
         if (st.LayerIota && st.Iota.Groups.Count > 0)
         {
@@ -396,6 +398,8 @@ public sealed class MapRenderer
                 Ln("  " + L.T("Migliore") + ": " + (best >= 0 ? Cell(best) + how : "—"), best >= 0 ? 0xFF1B7F3A : 0xFF6D6D6D, best >= 0);
                 int sel = Array.IndexOf(PropTable.BandNames, st.BandFilter);
                 if (sel >= 0 && sel != best) Ln("  " + Cell(sel));
+                var sf = t.LongPath ? "" : st.Field?.Text(sel >= 0 ? sel : best, st.DestPos.Value) ?? "";
+                if (sf != "") Ln("  " + sf, 0xFF1F6FD1);
                 if (t.EsHops > 0)
                     Ln("  " + L.F("Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%", t.EsFo[hour], t.EsMuf[hour], t.EsProb[hour, 0] * 100, t.EsProb[hour, 1] * 100),
                        t.EsProb[hour, 1] >= 0.25 ? 0xFFC0392B : 0xFF111827, t.EsProb[hour, 1] >= 0.25);
@@ -1065,7 +1069,8 @@ public sealed class MapRenderer
                 }
                 if (st.CoverageBusy) covText += " · " + L.T("aggiornamento…");
             }
-            if (cv != null && Math.Abs(cv.Corr) >= 0.5) covCorr = L.F(" · corretto di {0} dB con gli spot dell'ultima ora", (cv.Corr >= 0 ? "+" : "") + cv.Corr.ToString("0", CultureInfo.InvariantCulture)).Trim(' ', '·');
+            if (cv != null && cv.AreaPairs > 0) covCorr = L.F("corretto con la media pesata di {0} coppie FT8 sentite dai dintorni", cv.AreaPairs);
+            else if (cv != null && Math.Abs(cv.Corr) >= 0.5) covCorr = L.F(" · corretto di {0} dB con gli spot dell'ultima ora", (cv.Corr >= 0 ? "+" : "") + cv.Corr.ToString("0", CultureInfo.InvariantCulture)).Trim(' ', '·');
             if (st.MapOtherHour) covCorr = (covCorr == "" ? "" : covCorr + " · ") + L.T("altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti");
         }
         // righe: titolo e scala dell'SNR, nuvolette, quadrati, copertura (con la correzione)

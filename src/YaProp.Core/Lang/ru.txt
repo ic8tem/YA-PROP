@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR в 2500 Г�
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN вручную (используется и тогда, когда онлайн-индексы недоступны)
 Correggi con gli spot	Исправлять по спотам
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Сравнивает прогноз со спотами последнего часа и исправляет часы около текущего момента
-Mia antenna	Моя антенна
 File VOACAP…	Файл VOACAP…
 Rotativa (punta la stazione)	Поворотная (направлена на станцию)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Только для файлов типа 13 (усиление по азимуту): если выключено, действует фиксированное направление рядом
@@ -566,8 +565,6 @@ Quota del sito (m)	Высота места над у. м. (м)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Перетащите, чтобы расширить или сузить панель параметров; двойной щелчок: ширина по умолчанию
 Attività FT8	Активность FT8
 Mappe per banda	Карты по диапазонам
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Моя антенна. Файл, антенны VOACAP, антенны по диапазонам, грунт, направление и рельеф выбираются на вкладке Прохождение.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Для диапазонов заданы разные антенны: для них антенна и высота меняются на вкладке Прохождение, «По диапазонам…».
 La mia stazione	Моя станция
 Anima 24 ore	Анимация 24 ч
 Quadrati WWL (locatori)	Квадраты WWL (локаторы)
@@ -580,7 +577,6 @@ Isole IOTA	Острова IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Номер каждой группы IOTA при увеличении карты; в нижней строке — группы, к которым может относиться точка под курсором
 Elenco IOTA…	Список IOTA…
 Mappa della previsione	Карта прогноза
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«Качество прохождения»: что проходит на диапазоне, выбранном вверху, при 100 Вт и изотропной антенне. «Куда я достаю»: докуда хватает моей станции с антенной, высотой, мощностью и видом связи, указанными ниже. Если диапазон не выбран, показаны 20 м; для 6 м — вероятность слоя Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Час UTC карты: прогноз действует для любого часа суток. При выборе другого часа greyline следует за ним, а текущие данные скрываются.
 Ionosonde GIRO (foEs, foF2)	Ионозонды GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Станции сети GIRO (lgdc.uml.edu), обновление каждые 15 минут: треугольник цвета foEs, в подсказке foF2 и MUF(3000). Они исправляют прогноз foEs и, если нет KC2G, дают эффективное SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	Горизонт 360°
 Orizzonte…	Горизонт…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Угол, закрытый рельефом, во всех направлениях, с горами до 100 км, и потери в сторону каждой зоны мира
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«Качество прохождения»: что проходит на диапазоне, выбранном вверху, при 100 Вт и изотропной антенне. «Куда я достаю»: докуда хватает моей станции с антенной, высотой, мощностью и видом связи, указанными в «Моя станция». Если диапазон не выбран, показаны 20 м; для 6 м — вероятность слоя Es.
+Previsione	Прогноз
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	споты FT8 из окрестностей на {0}: измерено {1} дБ, прогноз {2} дБ (пар: {3})
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	исправлено по средневзвешенному значению пар FT8, слышанных из окрестностей ({0})

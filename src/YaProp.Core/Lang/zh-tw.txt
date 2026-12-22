@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 頻寬�
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	手動 SSN（線上指數無法取得時也使用此值）
 Correggi con gli spot	用回報修正
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	將預報與最近一小時的回報比較，並修正目前前後的小時
-Mia antenna	我的天線
 File VOACAP…	VOACAP 檔案…
 Rotativa (punta la stazione)	可旋轉（指向該電台）
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	僅用於類型 13 檔案（依方位角的增益）：關閉時使用旁邊的固定方向
@@ -566,8 +565,6 @@ Quota del sito (m)	站址海拔 (公尺)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	拖曳可加寬或縮窄選項欄；雙擊：預設寬度
 Attività FT8	FT8 活動
 Mappe per banda	按波段的地圖
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	我的天線。檔案、VOACAP 天線、按波段的天線、地面、方向和地形在「傳播」分頁中選擇。
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	各波段設有不同的天線：這些波段的天線和高度請在「傳播」分頁的「按波段…」中更改。
 La mia stazione	我的電台
 Anima 24 ore	24 小時動畫
 Quadrati WWL (locatori)	WWL 網格（定位）
@@ -580,7 +577,6 @@ Isole IOTA	IOTA 島嶼
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	放大地圖後顯示每個 IOTA 群組的編號；底部一行顯示可能包含滑鼠所指位置的群組
 Elenco IOTA…	IOTA 清單…
 Mappa della previsione	預報地圖
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	「傳播品質」：在頂部所選波段上，用 100 W 和等向性天線能通到哪裡。「我能到達哪裡」：以下方填寫的天線、高度、功率和模式，我的電台能到多遠。未選波段時顯示 20 m；選 6 m 時顯示 Es 層機率。
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	地圖的 UTC 時間：預報適用於一天中的每個小時。選擇其他時間時，晨昏線隨之移動，即時資料隱藏。
 Ionosonde GIRO (foEs, foF2)	GIRO 電離層探測站 (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO 網路的探測站 (lgdc.uml.edu)，每 15 分鐘更新：三角形顏色表示 foEs，提示中顯示 foF2 和 MUF(3000)。它們修正預測的 foEs，並在沒有 KC2G 時提供有效 SSN。
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° 地平線
 Orizzonte…	地平線…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	各個方向被地形遮擋的角度（含 100 km 內的山脈），以及對世界各區域造成的損耗
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	「傳播品質」：在頂部所選波段上，用 100 W 和等向性天線能通到哪裡。「我能到達哪裡」：以「我的電台」中填寫的天線、高度、功率和模式，我的電台能到多遠。未選波段時顯示 20 m；選 6 m 時顯示 Es 層機率。
+Previsione	預報
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} 上周邊電台的 FT8 回報：實測 {1} dB，預測 {2} dB（{3} 對）
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	已用周邊電台 {0} 對 FT8 回報的加權平均修正

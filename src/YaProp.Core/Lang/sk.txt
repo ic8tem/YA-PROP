@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR v 2500 Hz, 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Ručný SSN (použije sa aj vtedy, keď online indexy nie sú dostupné)
 Correggi con gli spot	Opraviť podľa spotov
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Porovná predpoveď so spotmi z poslednej hodiny a opraví hodiny okolo teraz
-Mia antenna	Moja anténa
 File VOACAP…	Súbor VOACAP…
 Rotativa (punta la stazione)	Otočná (mieri na stanicu)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Len pre súbory typu 13 (zisk podľa azimutu): vypnuté = platí pevný smer vedľa
@@ -566,8 +565,6 @@ Quota del sito (m)	Nadmorská výška miesta (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Ťahaním rozšírite alebo zúžite voľby; dvojklik: predvolená šírka
 Attività FT8	Aktivita FT8
 Mappe per banda	Mapy po pásmach
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Moja anténa. Súbor, antény VOACAP, antény po pásmach, pôda, smer a terén sa vyberajú na karte Šírenie.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Pre jednotlivé pásma sú rôzne antény: pri týchto pásmach sa anténa a výška menia na karte Šírenie, „Po pásmach…“.
 La mia stazione	Moja stanica
 Anima 24 ore	Animácia 24 h
 Quadrati WWL (locatori)	Štvorce WWL (lokátory)
@@ -580,7 +577,6 @@ Isole IOTA	Ostrovy IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Označenie každej skupiny IOTA po priblížení mapy; v dolnom riadku skupiny, ktoré môžu zahŕňať miesto pod myšou
 Elenco IOTA…	Zoznam IOTA…
 Mappa della previsione	Mapa predpovede
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Kvalita šírenia“: čo prejde na pásme zvolenom hore so 100 W a izotropnou anténou. „Kam sa dostanem“: kam stačí moja stanica, s anténou, výškou, výkonom a druhom prevádzky zadanými nižšie. Bez zvoleného pásma sa zobrazí 20 m; pri 6 m pravdepodobnosť vrstvy Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Hodina UTC mapy: predpoveď platí pre každú hodinu dňa. Pri inej hodine ju greyline sleduje a živé údaje sa skryjú.
 Ionosonde GIRO (foEs, foF2)	Ionosondy GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stanice siete GIRO (lgdc.uml.edu), aktualizované každých 15 minút: trojuholník vo farbe foEs, s foF2 a MUF(3000) v pomôcke. Opravujú predpovedanú foEs a pri výpadku KC2G dávajú efektívne SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	Horizont 360°
 Orizzonte…	Horizont…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Uhol zakrytý terénom vo všetkých smeroch, s horami do 100 km, a strata smerom ku každej oblasti sveta
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Kvalita šírenia“: čo prejde na pásme zvolenom hore so 100 W a izotropnou anténou. „Kam sa dostanem“: kam stačí moja stanica, s anténou, výškou, výkonom a druhom prevádzky zadanými v „Moja stanica“. Bez zvoleného pásma sa zobrazí 20 m; pri 6 m pravdepodobnosť vrstvy Es.
+Previsione	Predpoveď
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spoty FT8 z okolia na {0}: namerané {1} dB, predpovedané {2} dB (dvojice: {3})
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	opravené váženým priemerom dvojíc FT8 počutých z okolia ({0})

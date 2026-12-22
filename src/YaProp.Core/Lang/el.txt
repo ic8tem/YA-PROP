@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR σε 2500 H
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Χειροκίνητο SSN (χρησιμοποιείται και όταν οι δείκτες στο διαδίκτυο δεν είναι προσβάσιμοι)
 Correggi con gli spot	Διόρθωση με τα spot
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Συγκρίνει την πρόγνωση με τα spot της τελευταίας ώρας και διορθώνει τις ώρες γύρω από το τώρα
-Mia antenna	Η κεραία μου
 File VOACAP…	Αρχείο VOACAP…
 Rotativa (punta la stazione)	Περιστρεφόμενη (στοχεύει τον σταθμό)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Μόνο για αρχεία τύπου 13 (κέρδος ανά αζιμούθιο): απενεργοποιημένο = ισχύει η σταθερή κατεύθυνση δίπλα
@@ -566,8 +565,6 @@ Quota del sito (m)	Υψόμετρο θέσης (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Σύρε για να φαρδύνεις ή να στενέψεις τις επιλογές· διπλό κλικ: αρχικό πλάτος
 Attività FT8	Δραστηριότητα FT8
 Mappe per banda	Χάρτες ανά μπάντα
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Η κεραία μου. Αρχείο, κεραίες VOACAP, κεραίες ανά μπάντα, έδαφος, κατεύθυνση και ανάγλυφο επιλέγονται στην καρτέλα Διάδοση.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Υπάρχουν διαφορετικές κεραίες ανά μπάντα: για αυτές τις μπάντες η κεραία και το ύψος αλλάζουν στην καρτέλα Διάδοση, «Ανά μπάντα…».
 La mia stazione	Ο σταθμός μου
 Anima 24 ore	Κίνηση 24 ωρών
 Quadrati WWL (locatori)	Τετράγωνα WWL (locator)
@@ -580,7 +577,6 @@ Isole IOTA	Νησιά IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Αριθμός αναφοράς κάθε ομάδας IOTA στη μεγέθυνση του χάρτη· στην κάτω γραμμή, οι ομάδες που μπορεί να περιλαμβάνουν το σημείο κάτω από το ποντίκι
 Elenco IOTA…	Κατάλογος IOTA…
 Mappa della previsione	Χάρτης πρόγνωσης
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«Ποιότητα διάδοσης»: τι περνά στη μπάντα που επιλέχθηκε επάνω με 100 W και ισοτροπική κεραία. «Πού φτάνω»: μέχρι πού αρκεί ο σταθμός μου, με κεραία, ύψος, ισχύ και τρόπο που γράφονται εδώ κάτω. Χωρίς επιλεγμένη μπάντα φαίνονται τα 20 m· με τα 6 m, η πιθανότητα του στρώματος Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Ώρα UTC του χάρτη: η πρόγνωση ισχύει για κάθε ώρα της ημέρας. Με άλλη ώρα το greyline την ακολουθεί και τα ζωντανά δεδομένα κρύβονται.
 Ionosonde GIRO (foEs, foF2)	Ιονοσόντες GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Σταθμοί του δικτύου GIRO (lgdc.uml.edu), με ενημέρωση κάθε 15 λεπτά: τρίγωνο στο χρώμα της foEs, με foF2 και MUF(3000) στην επεξήγηση. Διορθώνουν την προβλεπόμενη foEs και, αν λείπει το KC2G, δίνουν το ενεργό SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	Ορίζοντας 360°
 Orizzonte…	Ορίζοντας…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Γωνία που καλύπτει το ανάγλυφο προς όλες τις κατευθύνσεις, με τα βουνά έως 100 km, και πόσο αφαιρεί προς κάθε ζώνη του κόσμου
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«Ποιότητα διάδοσης»: τι περνά στη μπάντα που επιλέχθηκε επάνω με 100 W και ισοτροπική κεραία. «Πού φτάνω»: μέχρι πού αρκεί ο σταθμός μου, με κεραία, ύψος, ισχύ και τρόπο που γράφονται στο «Ο σταθμός μου». Χωρίς επιλεγμένη μπάντα φαίνονται τα 20 m· με τα 6 m, η πιθανότητα του στρώματος Es.
+Previsione	Πρόγνωση
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spot FT8 από τα γύρω μέρη στα {0}: μετρημένα {1} dB, προβλεπόμενα {2} dB ({3} ζεύγη)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	διορθωμένο με τον σταθμισμένο μέσο όρο {0} ζευγών FT8 που ακούστηκαν από τα γύρω μέρη

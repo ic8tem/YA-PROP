@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	WSJT-X'teki gib
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Elle SSN (çevrim içi endeksler erişilemezse de kullanılır)
 Correggi con gli spot	Spotlarla düzelt
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Tahmini son saatin spotlarıyla karşılaştırır ve şimdiye yakın saatleri düzeltir
-Mia antenna	Antenim
 File VOACAP…	VOACAP dosyası…
 Rotativa (punta la stazione)	Döner (istasyona yönelir)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Yalnızca tür 13 dosyalar için (azimuta göre kazanç): kapalıysa yanındaki sabit yön geçerlidir
@@ -566,8 +565,6 @@ Quota del sito (m)	Konumun rakımı (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Seçenekleri genişletmek veya daraltmak için sürükleyin; çift tıklama: varsayılan genişlik
 Attività FT8	FT8 etkinliği
 Mappe per banda	Bant başına haritalar
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Antenim. Dosya, VOACAP antenleri, bant başına antenler, zemin, yön ve arazi Yayılım sekmesinde seçilir.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Bantlara göre farklı antenler var: o bantlarda anten ve yükseklik Yayılım sekmesinde, "Bant başına…" ile değiştirilir.
 La mia stazione	İstasyonum
 Anima 24 ore	24 saat oynat
 Quadrati WWL (locatori)	WWL kareleri (lokatörler)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA adaları
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Harita yakınlaştırılınca her IOTA grubunun referansı; alt satırda, farenin altındaki noktayı içerebilecek gruplar
 Elenco IOTA…	IOTA listesi…
 Mappa della previsione	Tahmin haritası
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Yayılım kalitesi": üstte seçilen bantta 100 W ve izotropik antenle neler geçer. "Nereye ulaşıyorum": aşağıda yazılı anten, yükseklik, güç ve modla istasyonumun nereye kadar yettiği. Bant seçilmemişse 20 m gösterilir; 6 m'de Es katmanı olasılığı.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Haritanın UTC saati: tahmin günün her saati için geçerlidir. Başka bir saatte greyline onu izler ve canlı veriler gizlenir.
 Ionosonde GIRO (foEs, foF2)	GIRO iyonosondları (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO ağının istasyonları (lgdc.uml.edu), 15 dakikada bir güncellenir: foEs renginde üçgen, ipucunda foF2 ve MUF(3000). Öngörülen foEs'i düzeltir ve KC2G yoksa etkin SSN'yi verir.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° ufuk
 Orizzonte…	Ufuk…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	100 km'ye kadar dağlarla birlikte, arazinin her yönde kapattığı açı ve dünyanın her bölgesine doğru kayıp
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Yayılım kalitesi": üstte seçilen bantta 100 W ve izotropik antenle neler geçer. "Nereye ulaşıyorum": "İstasyonum" bölümünde yazılı anten, yükseklik, güç ve modla istasyonumun nereye kadar yettiği. Bant seçilmemişse 20 m gösterilir; 6 m'de Es katmanı olasılığı.
+Previsione	Tahmin
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} bandında çevreden FT8 spotları: ölçülen {1} dB, öngörülen {2} dB ({3} çift)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	çevreden duyulan {0} FT8 çiftinin ağırlıklı ortalamasıyla düzeltildi

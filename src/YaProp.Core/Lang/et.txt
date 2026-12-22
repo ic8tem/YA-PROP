@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz-s, 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Käsitsi SSN (kasutatakse ka siis, kui võrguindeksid pole kättesaadavad)
 Correggi con gli spot	Paranda spottidega
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Võrdleb prognoosi viimase tunni spottidega ja parandab praeguse ümber olevaid tunde
-Mia antenna	Minu antenn
 File VOACAP…	VOACAP-fail…
 Rotativa (punta la stazione)	Pööratav (suunatud jaamale)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Ainult tüüp 13 failidele (võimendus asimuudi järgi): väljas = kehtib kõrvalolev fikseeritud suund
@@ -566,8 +565,6 @@ Quota del sito (m)	Asukoha kõrgus (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Lohista valikute laiendamiseks või kitsendamiseks; topeltklõps: vaikelaius
 Attività FT8	FT8 aktiivsus
 Mappe per banda	Kaardid bändi kaupa
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Minu antenn. Fail, VOACAP-i antennid, antennid bändi kaupa, pinnas, suund ja maastik valitakse vahekaardil Levi.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Bändidel on erinevad antennid: nende bändide antenni ja kõrgust muudetakse vahekaardil Levi, „Bandi kaupa…“.
 La mia stazione	Minu jaam
 Anima 24 ore	Animeeri 24 h
 Quadrati WWL (locatori)	WWL-ruudud (lokaatorid)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA saared
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Iga IOTA rühma tähis kaarti sisse suumides; alumisel real rühmad, mis võivad hiire all olevat punkti hõlmata
 Elenco IOTA…	IOTA loend…
 Mappa della previsione	Prognoosikaart
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Levi kvaliteet“: mis läheb üleval valitud bändil läbi 100 W ja isotroopse antenniga. „Kuhu ma jõuan“: kui kaugele minu jaam ulatub allpool antud antenni, kõrguse, võimsuse ja režiimiga. Kui bändi pole valitud, näidatakse 20 m; 6 m puhul Es-kihi tõenäosust.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Kaardi UTC-tund: prognoos kehtib ööpäeva iga tunni kohta. Muu tunni korral liigub greyline kaasa ja reaalajas andmed peidetakse.
 Ionosonde GIRO (foEs, foF2)	GIRO ionosondid (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO võrgu jaamad (lgdc.uml.edu), uuendatakse iga 15 minuti järel: foEs-i värvi kolmnurk, vihjes foF2 ja MUF(3000). Need parandavad prognoositud foEs-i ja annavad KC2G puudumisel efektiivse SSN-i.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° horisont
 Orizzonte…	Horisont…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Maastiku varjatud nurk kõigis suundades, koos kuni 100 km kaugusel olevate mägedega, ja kui palju see iga maailma piirkonna suunas ära võtab
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Levi kvaliteet“: mis läheb üleval valitud bändil läbi 100 W ja isotroopse antenniga. „Kuhu ma jõuan“: kui kaugele minu jaam ulatub jaotises „Minu jaam“ antud antenni, kõrguse, võimsuse ja režiimiga. Kui bändi pole valitud, näidatakse 20 m; 6 m puhul Es-kihi tõenäosust.
+Previsione	Prognoos
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8 spotid ümbruskonnast, {0}: mõõdetud {1} dB, prognoositud {2} dB ({3} paari)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	parandatud ümbruskonnast kuuldud {0} FT8 paari kaalutud keskmisega

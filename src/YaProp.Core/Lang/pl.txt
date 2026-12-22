@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR w 2500 Hz, 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ręczny (używany także, gdy indeksy online są niedostępne)
 Correggi con gli spot	Koryguj spotami
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Porównuje prognozę ze spotami z ostatniej godziny i koryguje godziny wokół teraz
-Mia antenna	Moja antena
 File VOACAP…	Plik VOACAP…
 Rotativa (punta la stazione)	Obrotowa (skierowana na stację)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Tylko dla plików typu 13 (zysk wg azymutu): wyłączone = obowiązuje stały kierunek obok
@@ -566,8 +565,6 @@ Quota del sito (m)	Wysokość terenu n.p.m. (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Przeciągnij, aby poszerzyć lub zwęzić opcje; podwójne kliknięcie: szerokość domyślna
 Attività FT8	Aktywność FT8
 Mappe per banda	Mapy na pasmo
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Moja antena. Plik, anteny VOACAP, anteny na pasmo, grunt, kierunek i teren wybiera się w karcie Propagacja.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Są różne anteny na poszczególne pasma: dla tych pasm antenę i wysokość zmienia się w karcie Propagacja, „Na pasmo…”.
 La mia stazione	Moja stacja
 Anima 24 ore	Animacja 24 h
 Quadrati WWL (locatori)	Kwadraty WWL (lokatory)
@@ -580,7 +577,6 @@ Isole IOTA	Wyspy IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Oznaczenie każdej grupy IOTA po powiększeniu mapy; w dolnym wierszu grupy, które mogą obejmować punkt pod kursorem
 Elenco IOTA…	Lista IOTA…
 Mappa della previsione	Mapa prognozy
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Jakość propagacji”: co przechodzi na paśmie wybranym u góry przy 100 W i antenie izotropowej. „Dokąd docieram”: dokąd wystarcza moja stacja, z anteną, wysokością, mocą i emisją wpisanymi poniżej. Bez wybranego pasma widać 20 m; dla 6 m prawdopodobieństwo warstwy Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Godzina UTC mapy: prognoza obowiązuje dla każdej godziny doby. Przy innej godzinie greyline podąża za nią, a dane na żywo są ukrywane.
 Ionosonde GIRO (foEs, foF2)	Jonosondy GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stacje sieci GIRO (lgdc.uml.edu), aktualizowane co 15 minut: trójkąt w kolorze foEs, z foF2 i MUF(3000) w podpowiedzi. Korygują prognozowaną foEs i, gdy brak KC2G, dają efektywną SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	Horyzont 360°
 Orizzonte…	Horyzont…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Kąt zasłonięty przez teren we wszystkich kierunkach, z górami do 100 km, oraz strata w stronę każdej strefy świata
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Jakość propagacji”: co przechodzi na paśmie wybranym u góry przy 100 W i antenie izotropowej. „Dokąd docieram”: dokąd wystarcza moja stacja, z anteną, wysokością, mocą i emisją wpisanymi w „Moja stacja”. Bez wybranego pasma widać 20 m; dla 6 m prawdopodobieństwo warstwy Es.
+Previsione	Prognoza
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spoty FT8 z okolicy na {0}: zmierzono {1} dB, przewidywano {2} dB (pary: {3})
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	skorygowano średnią ważoną par FT8 słyszanych z okolicy ({0})

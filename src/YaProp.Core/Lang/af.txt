@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR in 2500 Hz,
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Handmatige SSN (ook gebruik as die aanlyn-indekse onbereikbaar is)
 Correggi con gli spot	Stel reg met spots
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Vergelyk die voorspelling met die laaste uur se spots en stel die ure rondom nou reg
-Mia antenna	My antenna
 File VOACAP…	VOACAP-lêer…
 Rotativa (punta la stazione)	Draaibaar (wys na die stasie)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Net vir lêers van tipe 13 (wins volgens asimut): af = die vaste rigting langsaan geld
@@ -566,8 +565,6 @@ Quota del sito (m)	Hoogte van die ligging (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Sleep om die opsies breër of smaller te maak; dubbelklik: standaardbreedte
 Attività FT8	FT8-aktiwiteit
 Mappe per banda	Kaarte per band
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	My antenna. Lêer, VOACAP-antennas, antennas per band, grond, rigting en terrein word in die oortjie Voortplanting gekies.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Daar is verskillende antennas per band: vir daardie bande word antenna en hoogte in die oortjie Voortplanting verander, "Per band…".
 La mia stazione	My stasie
 Anima 24 ore	Animeer 24 uur
 Quadrati WWL (locatori)	WWL-blokke (lokaliseerders)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA-eilande
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Verwysing van elke IOTA-groep wanneer jy op die kaart inzoem; in die onderste reël die groepe wat die punt onder die muis kan insluit
 Elenco IOTA…	IOTA-lys…
 Mappa della previsione	Voorspellingskaart
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Voortplantingskwaliteit": wat op die band bo gekies deurkom met 100 W en 'n isotropiese antenna. "Waar ek uitkom": hoe ver my stasie reik met die antenna, hoogte, krag en modus hieronder. Sonder 'n gekose band word 20 m gewys; met 6 m, die waarskynlikheid van die Es-laag.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	UTC-uur van die kaart: die voorspelling geld vir elke uur van die dag. By 'n ander uur volg die greyline dit en word die regstreekse data versteek.
 Ionosonde GIRO (foEs, foF2)	GIRO-ionosondes (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stasies van die GIRO-netwerk (lgdc.uml.edu), elke 15 minute bygewerk: driehoek in die kleur van foEs, met foF2 en MUF(3000) in die wenk. Hulle stel die voorspelde foEs reg en gee, as KC2G ontbreek, die effektiewe SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360°-horison
 Orizzonte…	Horison…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Hoek wat die terrein in alle rigtings bedek, met berge tot 100 km ver, en hoeveel dit na elke gebied van die wêreld wegneem
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"Voortplantingskwaliteit": wat op die band bo gekies deurkom met 100 W en 'n isotropiese antenna. "Waar ek uitkom": hoe ver my stasie reik met die antenna, hoogte, krag en modus wat in "My stasie" ingevul is. Sonder 'n gekose band word 20 m gewys; met 6 m, die waarskynlikheid van die Es-laag.
+Previsione	Voorspelling
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spots uit die omgewing op {0}: gemeet {1} dB, voorspel {2} dB ({3} pare)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	reggestel met die geweegde gemiddelde van {0} FT8-pare wat uit die omgewing gehoor is

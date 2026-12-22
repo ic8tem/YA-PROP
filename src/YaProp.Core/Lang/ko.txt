@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 기준 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	수동 SSN (온라인 지수에 연결할 수 없을 때도 사용)
 Correggi con gli spot	스팟으로 보정
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	예보를 최근 1시간 스팟과 비교해 현재 전후 시간을 보정합니다
-Mia antenna	내 안테나
 File VOACAP…	VOACAP 파일…
 Rotativa (punta la stazione)	회전식 (상대국을 향함)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	유형 13 파일(방위별 이득)만 해당: 끄면 옆의 고정 방향을 사용
@@ -566,8 +565,6 @@ Quota del sito (m)	설치 장소 고도 (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	끌어서 옵션 영역을 넓히거나 좁힘; 더블클릭: 기본 너비
 Attività FT8	FT8 활동
 Mappe per banda	밴드별 지도
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	내 안테나. 파일, VOACAP 안테나, 밴드별 안테나, 지면, 방향, 지형은 전파 탭에서 선택합니다.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	밴드마다 다른 안테나가 있습니다: 그 밴드의 안테나와 높이는 전파 탭의 "밴드별…"에서 바꿉니다.
 La mia stazione	내 국
 Anima 24 ore	24시간 재생
 Quadrati WWL (locatori)	WWL 그리드(로케이터)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA 섬
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	지도를 확대하면 각 IOTA 그룹의 번호 표시; 아래 줄에는 마우스 위치의 지점을 포함할 수 있는 그룹 표시
 Elenco IOTA…	IOTA 목록…
 Mappa della previsione	예보 지도
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"전파 상태": 위에서 선택한 밴드에서 100 W와 등방성 안테나로 통하는 곳. "내가 도달하는 곳": 아래에 적은 안테나, 높이, 출력, 모드로 내 국이 닿는 범위. 밴드를 선택하지 않으면 20 m를 표시; 6 m에서는 Es층 확률을 표시.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	지도의 UTC 시각: 예보는 하루 중 모든 시각에 유효합니다. 다른 시각을 고르면 그레이라인도 따라가고 실시간 데이터는 숨겨집니다.
 Ionosonde GIRO (foEs, foF2)	GIRO 이오노존데 (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO 네트워크 관측소(lgdc.uml.edu), 15분마다 갱신: foEs 색의 삼각형, 툴팁에 foF2와 MUF(3000). 예측 foEs를 보정하고, KC2G가 없으면 유효 SSN을 제공합니다.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° 수평선
 Orizzonte…	수평선…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	100 km까지의 산을 포함해 모든 방향에서 지형이 가리는 각도와 세계 각 지역 방향의 손실
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"전파 상태": 위에서 선택한 밴드에서 100 W와 등방성 안테나로 통하는 곳. "내가 도달하는 곳": "내 국"에 적은 안테나, 높이, 출력, 모드로 내 국이 닿는 범위. 밴드를 선택하지 않으면 20 m를 표시; 6 m에서는 Es층 확률을 표시.
+Previsione	예보
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} 주변 국의 FT8 스팟: 측정 {1} dB, 예측 {2} dB ({3}쌍)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	주변 국의 FT8 스팟 {0}쌍의 가중 평균으로 보정됨

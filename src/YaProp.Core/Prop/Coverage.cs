@@ -40,6 +40,9 @@ public sealed class CoverageHour
     public static float[] NewGrid() => Grid();
     public static LatLon Center(int k) => new LatLon(-88 + k / NLon * Step, -178 + k % NLon * Step);
 
+    /// <summary>Punto della griglia più vicino.</summary>
+    public static int CellOf(LatLon p) => Math.Max(0, Math.Min(NLat - 1, (int)Math.Round((p.Lat + 88) / Step))) * NLon + ((int)Math.Round((p.Lon + 178) / Step) % NLon + NLon) % NLon;
+
     public static void Rows(Action<int> row, CancellationToken ct) =>
         Parallel.For(0, NLat, new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) }, row);
 
@@ -148,6 +151,8 @@ public sealed class PropCoverage
     public bool Reverse;
     public double PowerW;
     public int EsStations, Version;
+    /// <summary>Coppie FT8 dei dintorni con cui la mappa è stata corretta (0 = nessuna).</summary>
+    public int AreaPairs;
     /// <summary>Valore da colorare (dB, 0-1, MHz o indice della banda) e affidabilità, che regola quanto il colore è pieno.</summary>
     public float[] Val, Rel;
     float[] _muf;
@@ -155,7 +160,7 @@ public sealed class PropCoverage
     public static double DecayFrom(int hour, int nowHour) { int d = Math.Abs(hour - nowHour); return Math.Min(d, 24 - d); }
 
     /// <param name="band">Indice in PropTable.BandNames; -1 = 6 m, che VOACAP non calcola: al posto dell'SNR si vede la probabilità dell'Es.</param>
-    public static PropCoverage View(CoverageHour f, EsHour es, string kind, int band, double[] corr, PropSettings s, double ssn, int nowHour)
+    public static PropCoverage View(CoverageHour f, EsHour es, string kind, int band, double[] corr, PropSettings s, double ssn, int nowHour, SpotField field = null)
     {
         if (band < 0 && (kind == CoverageKind.Snr || kind == CoverageKind.Rel || kind == CoverageKind.Quality || kind == CoverageKind.Reach)) kind = CoverageKind.EsProb;
         bool isEs = kind == CoverageKind.FoEs || kind == CoverageKind.EsMuf || kind == CoverageKind.EsProb;
@@ -166,7 +171,8 @@ public sealed class PropCoverage
             Kind = kind, Hour = hour, IsNow = hour == nowHour, ReqSnr = s.ReqSnr, Ssn = ssn, PowerW = s.PowerW, EsStations = es?.Stations ?? 0,
             Mode = PropSettings.Modes[Math.Max(0, Math.Min(PropSettings.Modes.Length - 1, s.Mode))], _muf = isEs ? es.Muf : f.Muf, Reverse = s.Reverse,
         };
-        double RelAt(int b, int k) => PropForecast.RelWith(new PropCell { Snr = f.Snr[b][k], Snr10 = f.Lo[b][k], Snr90 = f.Hi[b][k] }, corr[b] * decay, s.ReqSnr);
+        double Ck(int b, int k) => (field == null ? corr[b] : field.Total(b, k, corr[b], f.Snr[b][k])) * decay;
+        double RelAt(int b, int k) => PropForecast.RelWith(new PropCell { Snr = f.Snr[b][k], Snr10 = f.Lo[b][k], Snr90 = f.Hi[b][k] }, Ck(b, k), s.ReqSnr);
         int n = CoverageHour.NLat * CoverageHour.NLon;
         switch (kind)
         {
@@ -183,7 +189,7 @@ public sealed class PropCoverage
                     int best = -1; double br = 0, bs = 0;
                     for (int b = 0; b < PropTable.BandMHz.Length; b++)
                     {
-                        double r = RelAt(b, k), v = f.Snr[b][k] + corr[b] * decay;
+                        double r = RelAt(b, k), v = f.Snr[b][k] + Ck(b, k);
                         if (double.IsNaN(r) || r < 0.1) continue;
                         if (best < 0 || r > br + 0.02 || Math.Abs(r - br) <= 0.02 && v > bs) { best = b; br = r; bs = v; }
                     }
@@ -191,13 +197,13 @@ public sealed class PropCoverage
                 }
                 break;
             default:
-                c.Band = PropTable.BandNames[band]; c.Corr = corr[band] * decay; c.Ant = s.AntText(band);
+                c.Band = PropTable.BandNames[band]; c.Corr = corr[band] * decay; if (field != null && decay > 0.1) c.AreaPairs = field.Pairs[band]; c.Ant = s.AntText(band);
                 c.Val = CoverageHour.NewGrid(); c.Rel = CoverageHour.NewGrid();
                 for (int k = 0; k < n; k++)
                 {
                     if (float.IsNaN(f.Snr[band][k])) continue;
                     c.Rel[k] = (float)RelAt(band, k);
-                    c.Val[k] = kind == CoverageKind.Rel || kind == CoverageKind.Reach ? c.Rel[k] : (float)(f.Snr[band][k] + c.Corr);
+                    c.Val[k] = kind == CoverageKind.Rel || kind == CoverageKind.Reach ? c.Rel[k] : (float)(f.Snr[band][k] + Ck(band, k));
                 }
                 break;
         }

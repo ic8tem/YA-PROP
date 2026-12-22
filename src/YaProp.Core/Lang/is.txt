@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR í 2500 Hz,
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Handvirkt SSN (líka notað ef vísitölur á netinu nást ekki)
 Correggi con gli spot	Leiðrétta með spottum
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Ber spána saman við spot síðustu klukkustundar og leiðréttir stundirnar kringum núna
-Mia antenna	Loftnetið mitt
 File VOACAP…	VOACAP-skrá…
 Rotativa (punta la stazione)	Snúanlegt (bendir á stöðina)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Aðeins fyrir skrár af gerð 13 (mögnun eftir stefnu): slökkt = fasta stefnan við hliðina gildir
@@ -566,8 +565,6 @@ Quota del sito (m)	Hæð staðarins (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Dragðu til að breikka eða mjókka valkostina; tvísmellur: sjálfgefin breidd
 Attività FT8	FT8-virkni
 Mappe per banda	Kort eftir bandi
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Loftnetið mitt. Skrá, VOACAP-loftnet, loftnet eftir bandi, jörð, stefna og landslag eru valin í flipanum Útbreiðsla.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Mismunandi loftnet eru eftir böndum: fyrir þau bönd er loftneti og hæð breytt í flipanum Útbreiðsla, „Eftir bandi…“.
 La mia stazione	Stöðin mín
 Anima 24 ore	Hreyfimynd 24 klst.
 Quadrati WWL (locatori)	WWL-reitir (staðsetningarkóðar)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA-eyjar
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Tilvísun hvers IOTA-hóps þegar þysjað er inn á kortið; í neðstu línunni eru hóparnir sem geta náð yfir punktinn undir músinni
 Elenco IOTA…	IOTA-listi…
 Mappa della previsione	Spákort
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Gæði útbreiðslu“: hvað kemst í gegn á bandinu sem valið er efst með 100 W og jafnátta loftneti. „Hvert ég næ“: hversu langt stöðin mín dregur með loftneti, hæð, afli og hætti sem skráð eru hér fyrir neðan. Ef ekkert band er valið sjást 20 m; með 6 m líkurnar á Es-laginu.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	UTC-stund kortsins: spáin gildir fyrir hverja klukkustund sólarhringsins. Við aðra stund fylgir greyline með og rauntímagögn eru falin.
 Ionosonde GIRO (foEs, foF2)	GIRO-jónóskynjarar (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stöðvar GIRO-netsins (lgdc.uml.edu), uppfærðar á 15 mínútna fresti: þríhyrningur í lit foEs, með foF2 og MUF(3000) í ábendingunni. Þær leiðrétta spáð foEs og gefa virkt SSN ef KC2G vantar.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° sjóndeildarhringur
 Orizzonte…	Sjóndeildarhringur…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Hornið sem landslagið skyggir á í allar áttir, með fjöllum í allt að 100 km fjarlægð, og hve mikið það tekur af til hvers svæðis heimsins
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Gæði útbreiðslu“: hvað kemst í gegn á bandinu sem valið er efst með 100 W og jafnátta loftneti. „Hvert ég næ“: hversu langt stöðin mín dregur með loftneti, hæð, afli og hætti sem skráð eru í „Stöðin mín“. Ef ekkert band er valið sjást 20 m; með 6 m líkurnar á Es-laginu.
+Previsione	Spá
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spot úr grenndinni á {0}: mælt {1} dB, spáð {2} dB ({3} pör)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	leiðrétt með vegnu meðaltali {0} FT8-para sem heyrðust úr grenndinni

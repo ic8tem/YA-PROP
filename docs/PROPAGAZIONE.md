@@ -7,7 +7,7 @@ Guida a quello che YA-PROP mostra: che cosa vuol dire ogni mappa, con quali sogl
 Il calcolo di base è VOACAP. VOACAP è una statistica: dice che cosa succede di solito in quel mese, a quell'ora UTC, con quel numero di macchie solari. **Non** dice che cosa succede oggi. YA-PROP lo avvicina alla giornata in due modi:
 
 - usa un numero di macchie **effettivo**, ricavato dalle ionosonde (vedi «Il numero di macchie»);
-- con «Correggi con gli spot» (linguetta Propagazione, acceso di serie) confronta la previsione con gli spot dell'ultima ora che riguardano il tuo nominativo, e sposta l'SNR della banda di 10 dB al massimo. La correzione vale per adesso e si spegne nelle ore lontane: a due ore di distanza ne resta poco più di un terzo.
+- con «Correggi con gli spot» (nel fascione, sotto «Previsione», acceso di serie) confronta la previsione con gli spot dell'ultima ora che riguardano il tuo nominativo, e sposta l'SNR della banda di 10 dB al massimo. La correzione vale per adesso e si spegne nelle ore lontane: a due ore di distanza ne resta poco più di un terzo.
 
 Tempeste geomagnetiche e brillamenti del momento non sono previsti. Non sono previsti nemmeno scatter, aurora, TEP e il miglioramento lungo la greyline.
 
@@ -32,7 +32,22 @@ Che cosa passa sulla banda con una stazione di riferimento: **100 W e antenna is
 
 Sotto -21 dB la mappa resta vuota e la banda è data per chiusa.
 
-La correzione con gli spot qui **non** si applica: nasce dal confronto con la tua stazione, e questa mappa deve restare indipendente da antenna e potenza tue.
+La correzione con i **tuoi** spot qui non si applica, perché dipende dalla tua antenna. Si applica invece quella con gli spot dei dintorni, spiegata sotto.
+
+### La correzione con gli spot dei dintorni
+
+Con «Correggi con gli spot» e «Attività FT8 delle stazioni vicine» accesi, la mappa tiene conto di come si arriva **adesso**. Per ogni coppia FT8 fra una stazione vicina a te (entro il raggio scelto: 150, 300 o 500 km) e il resto del mondo, il programma confronta l'SNR misurato con quello previsto in quel punto per 100 W e un'antenna isotropa. La differenza corregge la mappa con una **media pesata**:
+
+- conta di più lo spot recente: il peso si dimezza ogni 15 minuti, oltre l'ora non conta;
+- conta di più lo spot nel tuo verso: con «Io trasmetto», quello in cui trasmette la stazione vicina;
+- conta di più lo spot vicino al punto guardato: l'effetto cala con la distanza (scala di 900 km), quindi gli spot dagli Stati Uniti correggono gli Stati Uniti e non l'Australia;
+- pochi spot correggono poco: con 2 coppie recenti si applica meno della metà della differenza, con 50 quasi tutta. Il massimo è 15 dB.
+
+Se il modello dà la banda chiusa ma gli spot arrivano, la mappa si apre lì attorno: si parte da -30 dB e si aggiunge la correzione.
+
+Dove non ci sono spot resta la previsione, corretta con i tuoi. Con le ore lontane da adesso l'effetto svanisce. Passando il mouse sulla mappa, nella riga in basso si legge «misurati … previsti …» per la banda scelta; lo stesso si vede nel riquadro della destinazione e nella tabella «Attività FT8». La correzione vale anche per la tabella verso una destinazione, per la via corta.
+
+**Limiti.** Potenza e antenna delle altre stazioni non si conoscono: la media dice come arriva la stazione tipica dei dintorni. Chi non è decodificato non lascia spot, quindi dove il segnale è al limite la media è un po' ottimista.
 
 ### Dove arrivo io
 
@@ -55,7 +70,7 @@ L'SNR richiesto, in 2500 Hz, è:
 | CW | -15 dB |
 | SSB | +3 dB |
 
-Il valore si può cambiare nella linguetta Propagazione, casella «SNR richiesto (dB)». Quando si cambia modo torna quello della tabella.
+Il valore si può cambiare in «La mia stazione», casella «SNR richiesto (dB)». Quando si cambia modo torna quello della tabella.
 
 L'altra stazione si suppone con un'antenna isotropa e con un rumore uguale al tuo. Un corrispondente con una buona direttiva ti sentirà meglio di così, uno in città peggio.
 
@@ -127,19 +142,19 @@ Accanto al nome della banda ci sono le zone del mondo aperte, dalla migliore. In
 
 ## La mia stazione
 
-Il riquadro sotto il menu della mappa contiene antenna, altezza, modo e potenza. Sono gli stessi dati della linguetta Propagazione: cambiandoli da una parte cambiano anche dall'altra. Dopo aver scritto un numero si preme Invio o si esce dalla casella.
+«La mia stazione», nel fascione a sinistra, contiene tutte le opzioni che valgono per l'intero programma: mappe, tabella e attività. Dopo aver scritto un numero si preme Invio o si esce dalla casella.
 
 1. **Antenna**: isotropa, antenne pronte (dipolo, V invertita, verticali, Yagi, Moxon, quad, delta loop), file VOACAP, antenne di VOACAP, lobi di YA-NEC.
 2. **Altezza** in metri sul suolo: del centro per dipoli, Yagi e loop, del vertice per la V invertita, della base per le verticali (0 = a terra con i radiali).
 3. **Modo**: decide l'SNR richiesto.
 4. **Potenza** in watt, quella che arriva all'antenna.
 
-Nella linguetta Propagazione si trova il resto: rumore del posto (industriale, residenziale, rurale, isolato), suolo, rotativa o direzione fissa, terreno reale, numero di macchie, un'antenna diversa per ogni banda.
+Ci sono anche il rumore del posto (industriale, residenziale, rurale, isolato), il suolo, la rotativa o la direzione fissa, il terreno reale con il locatore preciso e un'antenna diversa per ogni banda. Sotto «Previsione» stanno il numero di macchie e la correzione con gli spot. Nella linguetta Propagazione restano la destinazione, la via corta o lunga e il verso.
 
 Tre avvertenze:
 
 - «Rotativa» vuol dire che l'antenna è sempre puntata verso il punto calcolato: sulla mappa è come girarla in tutte le direzioni. Per un'antenna fissa va spenta e va scritta la direzione.
-- Se hai impostato «Per banda…», per quelle bande vale l'antenna della banda, e il riquadro accanto alla mappa non la cambia.
+- Se hai impostato «Per banda…», per quelle bande vale l'antenna della banda: l'antenna generale non la cambia.
 - Le antenne pronte sono modelli semplificati. Se hai il modello della tua antenna in YA-NEC, conviene importare il lobo.
 
 ## Da dove viene la MUF
@@ -197,7 +212,7 @@ La tabella della linguetta Propagazione porta gli stessi numeri ora per ora, anc
 
 ### Terreno reale
 
-Con «Terreno reale (HFTA, Copernicus GLO-30)» nella linguetta Propagazione, il diagramma verticale dell'antenna si calcola sul profilo vero del terreno, con il metodo di YA-NEC, alla HFTA: riflessioni, diffrazione e mare. Il profilo è lungo 5 km, con un punto ogni 20 m; le direzioni vanno a passi di 10 gradi sulla mappa e di 2 nella tabella. Vale per le antenne pronte, orizzontali e verticali, e per i lobi di YA-NEC. Non vale per i file VOACAP e per le antenne di VOACAP.
+Con «Terreno reale (HFTA, Copernicus GLO-30)» in «La mia stazione», il diagramma verticale dell'antenna si calcola sul profilo vero del terreno, con il metodo di YA-NEC, alla HFTA: riflessioni, diffrazione e mare. Il profilo è lungo 5 km, con un punto ogni 20 m; le direzioni vanno a passi di 10 gradi sulla mappa e di 2 nella tabella. Vale per le antenne pronte, orizzontali e verticali, e per i lobi di YA-NEC. Non vale per i file VOACAP e per le antenne di VOACAP.
 
 - Le quote Copernicus si scaricano la prima volta e restano nella cartella dei dati.
 - Conviene scrivere il **locatore preciso dell'antenna**, a 8 o 10 caratteri: con 6 caratteri il punto può cadere a chilometri di distanza.
@@ -209,7 +224,7 @@ Copernicus GLO-30 ha una maglia di circa 30 m e descrive la superficie, compresi
 
 ### Orizzonte a 360°
 
-Con «Orizzonte…» nella linguetta Propagazione (o la casella «Orizzonte a 360°» in «Terreno e lobi…») si vede quanto cielo copre il terreno in ogni direzione, un grado alla volta, fino a **100 km**. Entro i 5 km le quote sono quelle di Copernicus GLO-30, più lontano quelle di GLO-90 (maglia di 90 m). Si tiene conto della curvatura terrestre, con il raggio di 4/3 usato per le onde radio.
+Con «Orizzonte…» in «La mia stazione» (o la casella «Orizzonte a 360°» in «Terreno e lobi…») si vede quanto cielo copre il terreno in ogni direzione, un grado alla volta, fino a **100 km**. Entro i 5 km le quote sono quelle di Copernicus GLO-30, più lontano quelle di GLO-90 (maglia di 90 m). Si tiene conto della curvatura terrestre, con il raggio di 4/3 usato per le onde radio.
 
 La tabella dice, per ogni zona del mondo e per la banda scelta: l'azimut per la via corta, l'angolo dell'orizzonte e la distanza dell'ostacolo, gli angoli d'arrivo che VOACAP prevede nelle 24 ore e quanti dB toglie l'orizzonte a quegli angoli. Il calcolo è quello della lama di coltello: un segnale che sfiora la cresta perde 6 dB, sotto la cresta di più. La perdita riguarda solo l'ostacolo; il guadagno o la perdita del lobo sul terreno si vedono in «Terreno e lobi…».
 
@@ -222,7 +237,7 @@ Con il terreno reale acceso, anche i monti oltre i 5 km entrano nella previsione
 Per usare il diagramma della tua antenna calcolato con il NEC:
 
 1. in YA-NEC aprire Terreno reale, premere Calcola, poi «Esporta CSV»;
-2. in YA-PROP, linguetta Propagazione, «Lobi di YA-NEC…»;
+2. in YA-PROP, nel fascione, «Lobi di YA-NEC…»;
 3. scegliere la polarizzazione (il file non la contiene) e premere «Importa CSV…»;
 4. come antenna scegliere «Lobi di YA-NEC».
 

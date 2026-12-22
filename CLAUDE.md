@@ -25,6 +25,8 @@ Passaggio da una chat di Claude a Claude Code, 22/12/2026. Il programma è di Co
 Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACAP con cursore dell'ora e 24 ore, MUF, banda migliore, SNR e affidabilità; HFTA importato da YA-NEC e, per chi non lo usa, calcolo del terreno con Copernicus GLO-30.
 
 9. «per la mia posizione riesci a calcolare anche le occlusioni dell'orizzonte?» e, alla proposta di un grafico a 360°, «si»: fatto (`Prop/Horizon.cs`), dopo la 1.0.0.
+10. «queste non possono essere opzioni generali per il programma?» (le opzioni della linguetta Propagazione): spostate nel fascione, «La mia stazione» e «Previsione»; si costruiscono in `PropView`/`PropPage`.
+11. «mi aspetto che la mappa tenga conto di quanto si arrivi negli usa. magari fai una media», «media pesata con gli spot pskreporter»: `Prop/SpotField.cs`.
 
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 

@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR i 2500 Hz, 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manuellt SSN (används även när onlineindex inte kan nås)
 Correggi con gli spot	Korrigera med spotar
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Jämför prognosen med senaste timmens spotar och korrigerar timmarna kring nu
-Mia antenna	Min antenn
 File VOACAP…	VOACAP-fil…
 Rotativa (punta la stazione)	Vridbar (pekar mot stationen)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Endast för filer av typ 13 (förstärkning per azimut): av = den fasta riktningen bredvid gäller
@@ -566,8 +565,6 @@ Quota del sito (m)	Platsens höjd (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Dra för att göra alternativen bredare eller smalare; dubbelklick: standardbredd
 Attività FT8	FT8-aktivitet
 Mappe per banda	Kartor per band
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Min antenn. Fil, VOACAP-antenner, antenner per band, mark, riktning och terräng väljs i fliken Utbredning.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Det finns olika antenner per band: för de banden ändras antenn och höjd i fliken Utbredning, ”Per band…”.
 La mia stazione	Min station
 Anima 24 ore	Animera 24 h
 Quadrati WWL (locatori)	WWL-rutor (lokatorer)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA-öar
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Referens för varje IOTA-grupp när du zoomar in kartan; på raden längst ned de grupper som kan omfatta punkten under musen
 Elenco IOTA…	IOTA-lista…
 Mappa della previsione	Prognoskarta
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	”Utbredningskvalitet”: vad som går igenom på bandet valt överst med 100 W och en isotrop antenn. ”Vart jag når”: hur långt min station räcker med antenn, höjd, effekt och trafiksätt som anges nedan. Utan valt band visas 20 m; med 6 m sannolikheten för Es-skiktet.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	Kartans UTC-timme: prognosen gäller för dygnets alla timmar. Vid en annan timme följer greyline med och livedata döljs.
 Ionosonde GIRO (foEs, foF2)	GIRO-jonosonder (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stationer i GIRO-nätet (lgdc.uml.edu), uppdaterade var 15:e minut: triangel i foEs-färgen, med foF2 och MUF(3000) i verktygstipset. De korrigerar förutsagd foEs och ger, om KC2G saknas, effektivt SSN.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° horisont
 Orizzonte…	Horisont…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Vinkel som skyms av terrängen i alla riktningar, med berg upp till 100 km bort, och hur mycket det tar bort mot varje område i världen
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	”Utbredningskvalitet”: vad som går igenom på bandet valt överst med 100 W och en isotrop antenn. ”Vart jag når”: hur långt min station räcker med antenn, höjd, effekt och trafiksätt som anges i ”Min station”. Utan valt band visas 20 m; med 6 m sannolikheten för Es-skiktet.
+Previsione	Prognos
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spotar från närheten på {0}: uppmätt {1} dB, förutsagt {2} dB ({3} par)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	korrigerad med det viktade medelvärdet av {0} FT8-par hörda från närheten

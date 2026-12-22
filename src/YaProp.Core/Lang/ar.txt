@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR في 2500 H
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN يدوي (يُستخدم أيضًا إذا كانت المؤشرات على الإنترنت غير متاحة)
 Correggi con gli spot	التصحيح بالسبوتات
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	يقارن التنبؤ بسبوتات الساعة الأخيرة ويصحح الساعات القريبة من الآن
-Mia antenna	هوائيي
 File VOACAP…	ملف VOACAP…
 Rotativa (punta la stazione)	دوّار (موجّه نحو المحطة)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	لملفات النوع 13 فقط (الكسب حسب السمت): عند الإيقاف يُستخدم الاتجاه الثابت المجاور
@@ -566,8 +565,6 @@ Quota del sito (m)	ارتفاع الموقع (م)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	اسحب لتوسيع الخيارات أو تضييقها؛ نقرة مزدوجة: العرض الافتراضي
 Attività FT8	نشاط FT8
 Mappe per banda	خرائط لكل نطاق
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	هوائيي. يُختار الملف وهوائيات VOACAP والهوائيات لكل نطاق والتربة والاتجاه والتضاريس في تبويب الانتشار.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	توجد هوائيات مختلفة لكل نطاق: لتلك النطاقات يُغيَّر الهوائي والارتفاع في تبويب الانتشار، «لكل نطاق…».
 La mia stazione	محطتي
 Anima 24 ore	تحريك 24 ساعة
 Quadrati WWL (locatori)	مربعات WWL (المحددات)
@@ -580,7 +577,6 @@ Isole IOTA	جزر IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	مرجع كل مجموعة IOTA عند تكبير الخريطة؛ وفي السطر السفلي المجموعات التي قد تشمل النقطة تحت المؤشر
 Elenco IOTA…	قائمة IOTA…
 Mappa della previsione	خريطة التنبؤ
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«جودة الانتشار»: ما الذي يمر على النطاق المختار في الأعلى بقدرة 100 W وهوائي متناحٍ. «إلى أين أصل»: إلى أي مدى تكفي محطتي، بالهوائي والارتفاع والقدرة والنمط المكتوبة أدناه. إن لم يُختر نطاق يُعرض 20 م؛ ومع 6 م يُعرض احتمال طبقة Es.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	ساعة UTC للخريطة: يسري التنبؤ على كل ساعات اليوم. عند اختيار ساعة أخرى يتبعها خط greyline وتُخفى البيانات المباشرة.
 Ionosonde GIRO (foEs, foF2)	مسابير GIRO (foEs، foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	محطات شبكة GIRO (lgdc.uml.edu)، تُحدَّث كل 15 دقيقة: مثلث بلون foEs، مع foF2 وMUF(3000) في التلميح. تصحح foEs المتوقعة، وإن غاب KC2G تعطي SSN الفعال.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	الأفق 360°
 Orizzonte…	الأفق…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	الزاوية التي تحجبها التضاريس في كل الاتجاهات، مع الجبال حتى 100 كم، ومقدار الفقد نحو كل منطقة في العالم
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	«جودة الانتشار»: ما الذي يمر على النطاق المختار في الأعلى بقدرة 100 W وهوائي متناحٍ. «إلى أين أصل»: إلى أي مدى تكفي محطتي، بالهوائي والارتفاع والقدرة والنمط المكتوبة في «محطتي». إن لم يُختر نطاق يُعرض 20 م؛ ومع 6 م يُعرض احتمال طبقة Es.
+Previsione	التنبؤ
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	سبوتات FT8 من الجوار على {0}: المقيس {1} dB، المتوقع {2} dB (الأزواج: {3})
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	مصحح بالمتوسط المرجح لأزواج FT8 المسموعة من الجوار ({0})

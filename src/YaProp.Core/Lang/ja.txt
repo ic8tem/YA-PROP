@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz での 
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	手動の SSN（オンライン指数に接続できない場合にも使用）
 Correggi con gli spot	スポットで補正
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	予報を直近1時間のスポットと比較し、現在前後の時間を補正します
-Mia antenna	自分のアンテナ
 File VOACAP…	VOACAP ファイル…
 Rotativa (punta la stazione)	回転式（相手局に向ける）
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	タイプ 13 のファイル（方位別利得）のみ：オフにすると横の固定方向を使用
@@ -566,8 +565,6 @@ Quota del sito (m)	設置場所の標高 (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	ドラッグでオプション欄の幅を変更。ダブルクリック：標準の幅
 Attività FT8	FT8 アクティビティ
 Mappe per banda	バンド別地図
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	自分のアンテナ。ファイル、VOACAP のアンテナ、バンド別アンテナ、地面、方向、地形は「伝搬」タブで選びます。
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	バンドごとに異なるアンテナが設定されています：それらのバンドのアンテナと高さは「伝搬」タブの「バンド別…」で変更します。
 La mia stazione	自分の局
 Anima 24 ore	24 時間再生
 Quadrati WWL (locatori)	WWL グリッド（ロケーター）
@@ -580,7 +577,6 @@ Isole IOTA	IOTA の島
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	地図を拡大すると各 IOTA グループの番号を表示。下の行には、マウス位置の地点を含む可能性のあるグループを表示
 Elenco IOTA…	IOTA 一覧…
 Mappa della previsione	予報マップ
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	「伝搬状況」：上で選んだバンドで、100 W と等方性アンテナならどこまで届くか。「自分の電波が届く範囲」：下に入力したアンテナ、高さ、出力、モードで自分の局がどこまで届くか。バンドを選んでいないときは 20 m を表示。6 m では Es 層の確率を表示。
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	地図の UTC 時刻：予報は 1 日のどの時刻でも有効です。別の時刻にするとグレイラインも追従し、リアルタイムデータは非表示になります。
 Ionosonde GIRO (foEs, foF2)	GIRO イオノゾンデ (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO ネットワークの局（lgdc.uml.edu）、15 分ごとに更新：foEs の色の三角形、ツールチップに foF2 と MUF(3000)。予測 foEs を補正し、KC2G がない場合は実効 SSN を提供します。
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° の地平線
 Orizzonte…	地平線…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	100 km 先までの山を含め、全方向で地形に遮られる角度と、世界の各地域に対する損失
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	「伝搬状況」：上で選んだバンドで、100 W と等方性アンテナならどこまで届くか。「自分の電波が届く範囲」：「自分の局」に入力したアンテナ、高さ、出力、モードで自分の局がどこまで届くか。バンドを選んでいないときは 20 m を表示。6 m では Es 層の確率を表示。
+Previsione	予報
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} の周辺局の FT8 スポット：実測 {1} dB、予測 {2} dB（{3} ペア）
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	周辺局の FT8 スポット {0} ペアの加重平均で補正

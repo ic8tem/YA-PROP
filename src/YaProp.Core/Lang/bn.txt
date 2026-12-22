@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz-এ SNR
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	ম্যানুয়াল SSN (অনলাইন সূচক না পেলেও ব্যবহৃত হয়)
 Correggi con gli spot	স্পট দিয়ে সংশোধন
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	পূর্বাভাসকে শেষ ঘণ্টার স্পটের সাথে তুলনা করে এবং এখনকার কাছাকাছি ঘণ্টাগুলো সংশোধন করে
-Mia antenna	আমার অ্যান্টেনা
 File VOACAP…	VOACAP ফাইল…
 Rotativa (punta la stazione)	ঘূর্ণনশীল (স্টেশনের দিকে)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	শুধু প্রকার 13 ফাইলের জন্য (দিগংশ অনুযায়ী গেইন): বন্ধ থাকলে পাশের স্থির দিক প্রযোজ্য
@@ -566,8 +565,6 @@ Quota del sito (m)	স্থানের উচ্চতা (মি)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	বিকল্পের প্যানেল চওড়া বা সরু করতে টানুন; ডাবল ক্লিক: ডিফল্ট প্রস্থ
 Attività FT8	FT8 কার্যকলাপ
 Mappe per banda	প্রতি ব্যান্ডের মানচিত্র
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	আমার অ্যান্টেনা। ফাইল, VOACAP অ্যান্টেনা, প্রতি ব্যান্ডের অ্যান্টেনা, মাটি, দিক ও ভূখণ্ড প্রসারণ ট্যাবে বাছাই করা হয়।
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	ব্যান্ডভেদে আলাদা অ্যান্টেনা আছে: ঐ ব্যান্ডগুলোর অ্যান্টেনা ও উচ্চতা প্রসারণ ট্যাবে "প্রতি ব্যান্ডে…" থেকে বদলানো যায়।
 La mia stazione	আমার স্টেশন
 Anima 24 ore	24 ঘণ্টা চালান
 Quadrati WWL (locatori)	WWL বর্গ (লোকেটর)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA দ্বীপ
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	মানচিত্র জুম করলে প্রতিটি IOTA গ্রুপের রেফারেন্স; নিচের লাইনে, মাউসের নিচের বিন্দুটি যেসব গ্রুপে থাকতে পারে
 Elenco IOTA…	IOTA তালিকা…
 Mappa della previsione	পূর্বাভাসের মানচিত্র
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"প্রসারণের মান": উপরে বাছাই করা ব্যান্ডে 100 W ও আইসোট্রপিক অ্যান্টেনায় কোথায় পৌঁছানো যায়। "আমি কোথায় পৌঁছাই": নিচে লেখা অ্যান্টেনা, উচ্চতা, শক্তি ও মোডে আমার স্টেশন কত দূর যায়। ব্যান্ড বাছাই না থাকলে 20 m দেখা যায়; 6 m-এ Es স্তরের সম্ভাবনা।
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	মানচিত্রের UTC সময়: পূর্বাভাস দিনের প্রতিটি ঘণ্টার জন্য প্রযোজ্য। অন্য সময় বাছলে গ্রেলাইন তা অনুসরণ করে এবং লাইভ ডেটা লুকানো হয়।
 Ionosonde GIRO (foEs, foF2)	GIRO আয়নোসোন্ড (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO নেটওয়ার্কের স্টেশন (lgdc.uml.edu), প্রতি 15 মিনিটে হালনাগাদ: foEs-এর রঙের ত্রিভুজ, টুলটিপে foF2 ও MUF(3000)। এগুলো প্রত্যাশিত foEs সংশোধন করে এবং KC2G না থাকলে কার্যকর SSN দেয়।
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360° দিগন্ত
 Orizzonte…	দিগন্ত…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	সব দিকে ভূখণ্ডে ঢাকা কোণ, 100 km পর্যন্ত পাহাড়সহ, এবং বিশ্বের প্রতিটি অঞ্চলের দিকে এতে কতটা ক্ষয় হয়
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"প্রসারণের মান": উপরে বাছাই করা ব্যান্ডে 100 W ও আইসোট্রপিক অ্যান্টেনায় কোথায় পৌঁছানো যায়। "আমি কোথায় পৌঁছাই": "আমার স্টেশন"-এ লেখা অ্যান্টেনা, উচ্চতা, শক্তি ও মোডে আমার স্টেশন কত দূর যায়। ব্যান্ড বাছাই না থাকলে 20 m দেখা যায়; 6 m-এ Es স্তরের সম্ভাবনা।
+Previsione	পূর্বাভাস
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0}-এ কাছাকাছি স্টেশনের FT8 স্পট: পরিমাপ করা {1} dB, প্রত্যাশিত {2} dB ({3} জোড়া)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	কাছাকাছি স্টেশন থেকে শোনা {0} জোড়া FT8-এর ভারযুক্ত গড় দিয়ে সংশোধিত

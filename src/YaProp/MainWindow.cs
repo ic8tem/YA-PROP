@@ -50,6 +50,7 @@ public sealed class MainWindow : Window
             Child = new StackPanel { Children = { _hover, new DockPanel { Children = { Docked(_clock, Avalonia.Controls.Dock.Right), Docked(ReconnectButton(st), Avalonia.Controls.Dock.Right), _conn } }, _status } }
         };
         DockPanel.SetDock(bottom, Avalonia.Controls.Dock.Bottom); root.Children.Add(bottom);
+        _propView = new PropView(st, YaProp.Core.Theme.Get(st.ThemeKey));   // prima del fascione, che ne ospita le opzioni
         // fascione delle opzioni: si allarga e si stringe trascinando il bordo, e la larghezza si ricorda
         var left = new Border
         {
@@ -64,7 +65,7 @@ public sealed class MainWindow : Window
         Grid.SetColumn(split, 1); body.Children.Add(left); body.Children.Add(split);
         root.Children.Add(body);
         // al centro due linguette: la mappa e la previsione verso la destinazione (sperimentale)
-        var prop = _propView = new PropView(st, YaProp.Core.Theme.Get(st.ThemeKey));
+        var prop = _propView;
         var tabs = _tabs = new TabControl { Padding = new Thickness(0), Margin = new Thickness(0) };
         tabs.Items.Add(new TabItem { Header = L.T("Mappa"), FontSize = 13, Content = new Border { Child = _map, BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0) } });
         tabs.Items.Add(new TabItem { Header = L.T("Propagazione (sperimentale)"), FontSize = 13, Content = prop });
@@ -220,51 +221,6 @@ public sealed class MainWindow : Window
 
     PropControl _atlas; ComboBox _bandCombo;
 
-    /// <summary>La mia stazione per "Dove arrivo io": antenna, altezza, potenza e modo, gli stessi della linguetta Propagazione.</summary>
-    Control StationBox()
-    {
-        var ci = System.Globalization.CultureInfo.InvariantCulture;
-        var pr = _st.Prop;
-        double Num(string t, double def) => double.TryParse((t ?? "").Trim().Replace(',', '.'), System.Globalization.NumberStyles.Float, ci, out var v) ? v : def;
-        TextBox Box(Func<double> get, Action<double> set)
-        {
-            var b = new TextBox { Text = get().ToString("0.#", ci), Width = 50, FontSize = 12, Margin = new Thickness(2), VerticalAlignment = VerticalAlignment.Center };
-            void Commit() { double v = Num(b.Text, get()); if (v != get()) { set(v); _st.StationEdited(); } b.Text = get().ToString("0.#", ci); }
-            b.LostFocus += (_, _) => Commit();
-            b.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Enter) Commit(); };
-            return b;
-        }
-        TextBlock Lb(string t) { var l = Ui.Label(t, 11, false, Ui.Th.Muted); l.VerticalAlignment = VerticalAlignment.Center; l.Margin = new Thickness(0, 0, 2, 0); return l; }
-        var ant = Ui.Combo(YaProp.Core.Prop.AntModels.Names, pr.AntModel, i => { if (i == pr.AntModel) return; pr.AntModel = i; _st.StationEdited(); }, 158);
-        var mode = Ui.Combo(PropSettings.Modes, pr.Mode, i => { if (i == pr.Mode) return; pr.Mode = i; pr.ReqSnr = PropSettings.ModeSnr[i]; _st.StationEdited(); }, 72);
-        var h = Box(() => pr.AntHeight, v => pr.AntHeight = Math.Max(0, Math.Min(300, v)));
-        var w = Box(() => pr.PowerW, v => pr.PowerW = Math.Max(0.1, v));
-        ToolTip.SetTip(ant, "La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.");
-        var per = Ui.Label("Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».", 11, false, 0xFFB45309);
-        per.IsVisible = pr.PerBand;
-        _st.StationChanged += () => Dispatcher.UIThread.Post(() =>
-        {
-            per.IsVisible = pr.PerBand;
-            ant.SelectedIndex = pr.AntModel; mode.SelectedIndex = pr.Mode;
-            h.Text = pr.AntHeight.ToString("0.#", ci); w.Text = pr.PowerW.ToString("0.#", ci);
-        });
-        return new Border
-        {
-            BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4), Padding = new Thickness(6, 3), Margin = new Thickness(0, 4),
-            Child = new StackPanel
-            {
-                Children =
-                {
-                    Ui.Label("La mia stazione", 11, true),
-                    new StackPanel { Orientation = Orientation.Horizontal, Children = { Lb("Antenna"), ant } },
-                    new StackPanel { Orientation = Orientation.Horizontal, Children = { Lb("altezza (m)"), h, Lb("Modo"), mode } },
-                    new StackPanel { Orientation = Orientation.Horizontal, Children = { Lb("Potenza (W)"), w } },
-                    per,
-                }
-            }
-        };
-    }
-
     TextBlock _hourText; Slider _hour; Button _play; bool _hourSync;
 
     /// <summary>Cursore dell'ora, scritta e pulsante secondo lo stato (l'animazione li muove da sola).</summary>
@@ -301,11 +257,12 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Isole IOTA", _st.LayerIota, v => { _st.LayerIota = v; Redraw(); if (v && _st.Iota.Groups.Count == 0) IotaDialog(); }, "Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse"));
         p.Children.Add(Indent(Ui.Button("Elenco IOTA…", IotaDialog)));
 
+        p.Children.Add(_propView.Station);
+
         p.Children.Add(Ui.Section("Livelli della mappa"));
         p.Children.Add(_cover = Ui.Check("Mappa della previsione", _st.LayerCoverage, v => { _st.LayerCoverage = v; if (!v) _st.SetCoveragePlay(false); _st.SaveSettings(); _st.RequestCoverage(); _map.InvalidateVisual(); },
-            "«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es."));
+            "«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es."));
         p.Children.Add(Indent(_kind = Ui.Combo(YaProp.Core.Prop.CoverageKind.Names, Array.IndexOf(YaProp.Core.Prop.CoverageKind.All, _st.CoverageKindSel), i => { _st.CoverageKindSel = YaProp.Core.Prop.CoverageKind.All[i]; _st.SaveSettings(); _st.RequestCoverage(); }, 215)));
-        p.Children.Add(StationBox());
         // ora: cursore, animazione, ritorno all'adesso
         _hourText = Ui.Label("", 12, true); _hourText.Width = 62;
         _hour = new Slider { Minimum = 0, Maximum = 23, Width = 128, TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(2, -6, 2, -6), Value = _st.CoverageHourNow };

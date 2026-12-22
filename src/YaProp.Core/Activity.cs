@@ -214,7 +214,8 @@ public sealed class ActivityRenderer : IPageRenderer
                     (c.Hour == 0 ? L.T("nessuno spot nell'ultima ora") : L.F("{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km", c.Now, c.Before, c.Hour, c.MaxKm)
                         + (c.BestSnr.HasValue ? L.F("; migliore {0} dB ({1})", SnrScale.Text(c.BestSnr), c.BestPair) : ""))
                     + (double.IsNaN(r) ? "" : ". " + (b == nb - 1 ? L.F("Probabilità dell'Es prevista: {0}%", (r * 100).ToString("0", Ci)) : L.F("Affidabilità prevista per te in FT8: {0}%", (r * 100).ToString("0", Ci))))
-                    + (surprise ? " " + L.T("Si sente anche se il modello la dava chiusa.") : "");
+                    + (b < nb - 1 && st.Field != null && st.Field.Near(b, WorldZones.Points[z][0]).N > 0 ? "; " + st.Field.Text(b, WorldZones.Points[z][0]) : "")
+                    + (surprise ? ". " + L.T("Si sente anche se il modello la dava chiusa.") : "");
                 Hits.Add(new HitArea { X = cx, Y = ry, W = colW, H = rowH, Text = tip });
             }
         }

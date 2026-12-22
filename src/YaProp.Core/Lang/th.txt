@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR ใน 2500
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN ด้วยตนเอง (ใช้เมื่อเข้าถึงดัชนีออนไลน์ไม่ได้ด้วย)
 Correggi con gli spot	แก้ไขด้วยสปอต
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	เปรียบเทียบการพยากรณ์กับสปอตของชั่วโมงล่าสุดและแก้ไขชั่วโมงรอบ ๆ ตอนนี้
-Mia antenna	สายอากาศของฉัน
 File VOACAP…	ไฟล์ VOACAP…
 Rotativa (punta la stazione)	หมุนได้ (ชี้ไปที่สถานี)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	เฉพาะไฟล์ชนิด 13 (อัตราขยายตามมุมทิศ): เมื่อปิด จะใช้ทิศคงที่ที่อยู่ข้าง ๆ
@@ -566,8 +565,6 @@ Quota del sito (m)	ความสูงของที่ตั้ง (ม.)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	ลากเพื่อขยายหรือย่อแผงตัวเลือก; ดับเบิลคลิก: ความกว้างเริ่มต้น
 Attività FT8	กิจกรรม FT8
 Mappe per banda	แผนที่ต่อย่าน
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	สายอากาศของฉัน ไฟล์ สายอากาศ VOACAP สายอากาศต่อย่าน พื้นดิน ทิศทาง และภูมิประเทศ เลือกได้ในแท็บการแพร่กระจาย
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	มีสายอากาศต่างกันในแต่ละย่าน: สำหรับย่านเหล่านั้น เปลี่ยนสายอากาศและความสูงได้ในแท็บการแพร่กระจาย "ต่อย่าน…"
 La mia stazione	สถานีของฉัน
 Anima 24 ore	เล่น 24 ชั่วโมง
 Quadrati WWL (locatori)	ช่อง WWL (โลเคเตอร์)
@@ -580,7 +577,6 @@ Isole IOTA	เกาะ IOTA
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	หมายเลขอ้างอิงของแต่ละกลุ่ม IOTA เมื่อซูมแผนที่เข้า; ในบรรทัดล่าง แสดงกลุ่มที่อาจครอบคลุมจุดใต้เมาส์
 Elenco IOTA…	รายการ IOTA…
 Mappa della previsione	แผนที่พยากรณ์
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"คุณภาพการแพร่กระจาย": ไปได้ถึงไหนบนย่านที่เลือกด้านบนด้วย 100 W และสายอากาศไอโซทรอปิก "ฉันไปถึงไหน": สถานีของฉันไปได้ไกลแค่ไหน ด้วยสายอากาศ ความสูง กำลัง และโหมดที่ใส่ด้านล่าง หากไม่ได้เลือกย่านจะแสดง 20 m; สำหรับ 6 m แสดงความน่าจะเป็นของชั้น Es
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	เวลา UTC ของแผนที่: การพยากรณ์ใช้ได้กับทุกชั่วโมงของวัน เมื่อเลือกเวลาอื่น เกรย์ไลน์จะเลื่อนตามและข้อมูลสดจะถูกซ่อน
 Ionosonde GIRO (foEs, foF2)	ไอโอโนซอนด์ GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	สถานีของเครือข่าย GIRO (lgdc.uml.edu) อัปเดตทุก 15 นาที: สามเหลี่ยมสีตาม foEs พร้อม foF2 และ MUF(3000) ในคำแนะนำ ใช้แก้ไข foEs ที่คาดการณ์ และให้ SSN ยังผลเมื่อไม่มี KC2G
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	ขอบฟ้า 360°
 Orizzonte…	ขอบฟ้า…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	มุมที่ภูมิประเทศบังในทุกทิศทาง รวมภูเขาในระยะถึง 100 km และการสูญเสียไปยังแต่ละโซนของโลก
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	"คุณภาพการแพร่กระจาย": ไปได้ถึงไหนบนย่านที่เลือกด้านบนด้วย 100 W และสายอากาศไอโซทรอปิก "ฉันไปถึงไหน": สถานีของฉันไปได้ไกลแค่ไหน ด้วยสายอากาศ ความสูง กำลัง และโหมดที่ใส่ใน "สถานีของฉัน" หากไม่ได้เลือกย่านจะแสดง 20 m; สำหรับ 6 m แสดงความน่าจะเป็นของชั้น Es
+Previsione	การพยากรณ์
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	สปอต FT8 จากสถานีใกล้เคียงที่ {0}: วัดได้ {1} dB, คาดการณ์ {2} dB ({3} คู่)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	แก้ไขด้วยค่าเฉลี่ยถ่วงน้ำหนักของ FT8 {0} คู่ที่ได้ยินจากสถานีใกล้เคียง

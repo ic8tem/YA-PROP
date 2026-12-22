@@ -340,7 +340,6 @@ SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz-en,
 SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Kézi SSN (akkor is ezt használja, ha az online indexek nem érhetők el)
 Correggi con gli spot	Javítás spotokkal
 Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Összeveti az előrejelzést az utolsó óra spotjaival, és javítja a most körüli órákat
-Mia antenna	Saját antenna
 File VOACAP…	VOACAP fájl…
 Rotativa (punta la stazione)	Forgatható (az állomásra mutat)
 Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Csak 13-as típusú fájlokhoz (nyereség irányszög szerint): kikapcsolva a mellette lévő rögzített irány érvényes
@@ -566,8 +565,6 @@ Quota del sito (m)	A helyszín magassága (m)
 Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie	Húzással szélesítheted vagy keskenyítheted a beállításokat; dupla kattintás: alapszélesség
 Attività FT8	FT8-aktivitás
 Mappe per banda	Térképek sávonként
-La mia antenna. File, antenne di VOACAP, antenne per banda, suolo, direzione e terreno si scelgono nella linguetta Propagazione.	Saját antenna. A fájl, a VOACAP-antennák, a sávonkénti antennák, a talaj, az irány és a terep a Terjedés lapon választható ki.
-Ci sono antenne diverse per banda: per quelle bande antenna e altezza si cambiano nella linguetta Propagazione, «Per banda…».	Sávonként eltérő antennák vannak: ezeknél a sávoknál az antenna és a magasság a Terjedés lapon, a „Sávonként…” gombbal módosítható.
 La mia stazione	Saját állomás
 Anima 24 ore	24 óra animálása
 Quadrati WWL (locatori)	WWL-négyzetek (lokátorok)
@@ -580,7 +577,6 @@ Isole IOTA	IOTA-szigetek
 Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse	Minden IOTA-csoport hivatkozása a térképet nagyítva; az alsó sorban azok a csoportok, amelyekhez az egér alatti pont tartozhat
 Elenco IOTA…	IOTA-lista…
 Mappa della previsione	Előrejelzési térkép
-«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti qui sotto. Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Terjedés minősége”: mi megy át a fent választott sávon 100 W-tal és izotróp antennával. „Hová jutok el”: meddig ér el az állomásom az alább megadott antennával, magassággal, teljesítménnyel és üzemmóddal. Kiválasztott sáv nélkül a 20 m látható; 6 m-nél az Es-réteg valószínűsége.
 Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.	A térkép UTC-órája: az előrejelzés a nap minden órájára érvényes. Másik óránál a greyline követi, az élő adatok pedig elrejtőznek.
 Ionosonde GIRO (foEs, foF2)	GIRO ionoszondák (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	A GIRO-hálózat állomásai (lgdc.uml.edu), 15 percenként frissítve: a foEs színét viselő háromszög, a súgóbuborékban a foF2 és az MUF(3000). Javítják az előre jelzett foEs-t, és ha a KC2G hiányzik, megadják az effektív SSN-t.
@@ -642,3 +638,7 @@ Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte 
 Orizzonte a 360°	360°-os horizont
 Orizzonte…	Horizont…
 Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	A terep által minden irányban kitakart szög, a legfeljebb 100 km-re lévő hegyekkel, és hogy ez mennyit vesz el a világ egyes körzetei felé
+«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es.	„Terjedés minősége”: mi megy át a fent választott sávon 100 W-tal és izotróp antennával. „Hová jutok el”: meddig ér el az állomásom a „Saját állomás” részben megadott antennával, magassággal, teljesítménnyel és üzemmóddal. Kiválasztott sáv nélkül a 20 m látható; 6 m-nél az Es-réteg valószínűsége.
+Previsione	Előrejelzés
+spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spotok a környékről, {0}: mért {1} dB, előre jelzett {2} dB ({3} pár)
+corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	a környékről hallott {0} FT8-pár súlyozott átlagával javítva
