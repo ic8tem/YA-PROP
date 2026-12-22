@@ -273,9 +273,9 @@ public sealed class MainForm : Form
         Controls.Add(left);
         Controls.Add(BuildToolbar());
         Controls.Add(bottom);
-        FitLeft();
-        ClientSizeChanged += (_, _) => FitLeft();
         W.Translate(this);
+        FitLeft();   // dopo la traduzione: conta la lunghezza dei testi
+        ClientSizeChanged += (_, _) => FitLeft();
 
         st.Updated += () => { try { BeginInvoke((Action)(() => { _map.Invalidate(); SyncHour(); if (_activity.Visible) _activity.Invalidate(); if (_atlas.Visible) _atlas.Invalidate(); _status.Text = st.StatusText(); })); } catch { } };
         st.ConnectionsChanged += () => { try { BeginInvoke((Action)(() => _conn.Text = st.ConnectionsText())); } catch { } };
@@ -328,7 +328,18 @@ public sealed class MainForm : Form
         // le caselle con il testo lungo vanno a capo: niente barra di scorrimento orizzontale
         int room = w - SystemInformation.VerticalScrollBarWidth - _left.Padding.Horizontal - 4;
         foreach (Control c in _left.Controls)
-            if (c is CheckBox || c is Label || c is FlowLayoutPanel fp && fp.WrapContents) c.MaximumSize = new Size(Math.Max(120, room - c.Margin.Horizontal), 0);
+        {
+            int mw = Math.Max(120, room - c.Margin.Horizontal);
+            if (c is CheckBox cb)
+            {
+                // da sola la casella si stringe ma non si alza: l'altezza del testo a capo va data a mano
+                cb.MaximumSize = Size.Empty; cb.AutoSize = true;
+                if (cb.PreferredSize.Width <= mw) continue;
+                var ts = TextRenderer.MeasureText(cb.Text, cb.Font, new Size(mw - 22, 0), TextFormatFlags.WordBreak);
+                cb.AutoSize = false; cb.Size = new Size(mw, ts.Height + 6);
+            }
+            else if (c is Label || c is FlowLayoutPanel fp && fp.WrapContents) c.MaximumSize = new Size(mw, 0);
+        }
     }
 
     void Tick()

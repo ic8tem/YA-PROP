@@ -125,7 +125,7 @@ jobs:
           Start-Sleep 14; Shot "07-copertura-40m"
           Start-Sleep 14; Shot "08-mappe-per-banda"
           Start-Sleep 14; Shot "09-attivita-ft8"
-          Start-Sleep 18; Shot "10-orizzonte"
+          Start-Sleep 50; Shot "10-orizzonte"
           $alive = -not $p.HasExited
           foreach ($f in @("errore-avvio.txt", "Dati\errori.txt")) { if (Test-Path "$d\$f") { Copy-Item "$d\$f" ("shots\" + (Split-Path $f -Leaf)) } }
           Set-Content shots\stato.txt "in esecuzione: $alive"
@@ -225,7 +225,7 @@ jobs:
           sleep 15; import -window root shots/07-copertura-40m.png
           sleep 15; import -window root shots/08-mappe-per-banda.png
           sleep 15; import -window root shots/09-attivita-ft8.png
-          sleep 18; import -window root shots/10-orizzonte.png
+          sleep 50; import -window root shots/10-orizzonte.png
           ALIVE=0; if kill -0 $PID 2>/dev/null; then ALIVE=1; echo "in esecuzione: True" > shots/stato.txt; kill $PID; else echo "in esecuzione: False" > shots/stato.txt; fi
           for f in errore-avvio.txt Dati/errori.txt; do [ -f "$D/$f" ] && cp "$D/$f" shots/ || true; done
           git config user.name "IC8TEM"; git config user.email "ic8tem@users.noreply.github.com"
@@ -307,7 +307,7 @@ jobs:
           sleep 15; screencapture -x shots/07-copertura-40m.png || true
           sleep 15; screencapture -x shots/08-mappe-per-banda.png || true
           sleep 15; screencapture -x shots/09-attivita-ft8.png || true
-          sleep 18; screencapture -x shots/10-orizzonte.png || true
+          sleep 50; screencapture -x shots/10-orizzonte.png || true
           ALIVE=0; if kill -0 $PID 2>/dev/null; then ALIVE=1; echo "in esecuzione: True" > shots/stato.txt; kill $PID; else echo "in esecuzione: False" > shots/stato.txt; fi
           ls $D > shots/cartella.txt
           for f in errore-avvio.txt Dati/errori.txt; do [ -f "$D/$f" ] && cp "$D/$f" shots/ || true; done
