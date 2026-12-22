@@ -461,7 +461,7 @@ public sealed class MainWindow : Window
                 // le decodifiche e i quadrati di esempio
                 case 3: _st.Proj = ProjKind.Mercator; _st.LayerAurora = false; _st.LayerCoverage = false; _st.UdpEnabled = true; _st.LayerDecodes = true; _st.LayerLotw = true; _st.Rebuild(); break;
                 // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
-                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
+                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.StationEdited(); _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
                 case 5: _tourWin = _propView.TourBandDialog(); break;
                 // mappa con la copertura VOACAP dei 20 m e la destinazione
                 case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;

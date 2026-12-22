@@ -229,10 +229,10 @@ public sealed class MainForm : Form
         _map.CallRequested += t => { _hover.Text = t; try { _tips.Show(t, _map, 20, 20, 4000); } catch { } };
 
         // la riga del mouse (locatore, coordinate, distanza) sta in cima alla barra, con margine sotto: non finisce sotto il bordo
-        var bottom = new Panel { Dock = DockStyle.Bottom, Height = 70, BackColor = W.C(W.Th.Bar), Padding = new Padding(8, 3, 8, 10) };
-        var row1 = new Panel { Dock = DockStyle.Top, Height = 18 };
+        var bottom = new Panel { Dock = DockStyle.Bottom, Height = 76, BackColor = W.C(W.Th.Bar), Padding = new Padding(8, 3, 8, 10) };
+        var row1 = new Panel { Dock = DockStyle.Top, Height = 24 };
         var reconnect = W.Button("Riconnetti", () => st.ReconnectAll());
-        reconnect.Dock = DockStyle.Right; reconnect.AutoSize = false; reconnect.Height = 18; reconnect.Width = (int)(90 * W.Factor); reconnect.Margin = new Padding(0);
+        reconnect.Dock = DockStyle.Right; reconnect.AutoSize = false; reconnect.Height = 24; reconnect.Padding = new Padding(0); reconnect.Width = (int)(90 * W.Factor); reconnect.Margin = new Padding(0);
         reconnect.Font = W.MakeFont(7.5f, FontStyle.Regular);
         _tips.SetToolTip(reconnect, L.T("Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)"));
         row1.Controls.Add(_conn); row1.Controls.Add(reconnect); row1.Controls.Add(_clock);
@@ -325,6 +325,10 @@ public sealed class MainForm : Form
         _split.MinExtra = (int)Math.Max(TabsMin * W.Factor, ClientSize.Width - _split.Width - PanelMax * W.Factor);
         int w = LeftWidth();
         if (_left.Width != w) _left.Width = w;
+        // le caselle con il testo lungo vanno a capo: niente barra di scorrimento orizzontale
+        int room = w - SystemInformation.VerticalScrollBarWidth - _left.Padding.Horizontal - 4;
+        foreach (Control c in _left.Controls)
+            if (c is CheckBox || c is Label || c is FlowLayoutPanel fp && fp.WrapContents) c.MaximumSize = new Size(Math.Max(120, room - c.Margin.Horizontal), 0);
     }
 
     void Tick()
@@ -528,7 +532,7 @@ public sealed class MainForm : Form
         _lotwTag.SelectedIndexChanged += (_, _) => { if (_lotwTag.SelectedIndex >= 0 && _lotwTag.SelectedIndex < _lotwTags.Count) { _st.LotwTag = _lotwTags[_lotwTag.SelectedIndex]; Rebuild(); } };
         p.Controls.Add(Ind(_lotwTag));
         p.Controls.Add(Ind(W.Check("Solo confermati", _st.LotwOnlyConfirmed, v => { _st.LotwOnlyConfirmed = v; Rebuild(); })));
-        var lb = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
+        var lb = new FlowLayoutPanel { AutoSize = true, WrapContents = true };
         lb.Controls.Add(W.Button("Scarica da LoTW…", () => { using (var f = new LotwForm(_st)) f.ShowDialog(this); FillLotwTags(); _st.Rebuild(); }));
         lb.Controls.Add(W.Button("Apri ADIF…", OpenAdif));
         p.Controls.Add(Ind(lb));
@@ -616,7 +620,7 @@ public sealed class MainForm : Form
                 // le decodifiche e i quadrati di esempio
                 case 3: _st.Proj = ProjKind.Mercator; _st.LayerAurora = false; _st.LayerCoverage = false; _st.UdpEnabled = true; _st.LayerDecodes = true; _st.LayerLotw = true; _st.Rebuild(); break;
                 // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
-                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
+                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.StationEdited(); _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
                 case 5: _tourWin = _prop.TourBandDialog(); break;
                 // mappa con la copertura VOACAP dei 20 m e la destinazione
                 case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
@@ -1171,7 +1175,7 @@ public sealed class PropPage : Panel
             Font = W.Ui, Padding = new Padding(10), ShowInTaskbar = false,
         };
         {
-            var tl = new TableLayoutPanel { ColumnCount = 4, AutoSize = true, Dock = DockStyle.Top };
+            var tl = new TableLayoutPanel { ColumnCount = 4, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
             var combos = new ComboBox[nb]; var boxes = new TextBox[nb];
             for (int b = 0; b < nb; b++)
             {
@@ -1187,9 +1191,9 @@ public sealed class PropPage : Panel
             var note = new Label
             {
                 Text = L.T("Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con \"File VOACAP…\"; il suolo, la direzione e il terreno reale valgono per tutte."),
-                AutoSize = true, MaximumSize = new Size(Math.Max(380, tl.PreferredSize.Width), 0), Font = W.Ui, ForeColor = W.C(W.Th.Muted), Dock = DockStyle.Top, Padding = new Padding(0, 0, 0, 6),
+                AutoSize = true, MaximumSize = new Size(Math.Max(380, tl.PreferredSize.Width), 0), Font = W.Ui, ForeColor = W.C(W.Th.Muted), Padding = new Padding(0, 0, 0, 6),
             };
-            var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(0, 6, 0, 0) };
+            var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, WrapContents = false, Anchor = AnchorStyles.Right, Padding = new Padding(0, 6, 0, 0) };
             buttons.Controls.Add(W.Button("OK", () =>
             {
                 for (int b = 0; b < nb; b++)
@@ -1202,9 +1206,10 @@ public sealed class PropPage : Panel
             }, true));
             buttons.Controls.Add(W.Button(L.T("Annulla"), () => f.DialogResult = DialogResult.Cancel));
             buttons.Controls.Add(W.Button(L.T("Tutte come la mia antenna"), () => { foreach (var c in combos) c.SelectedIndex = 0; }));
-            f.Controls.Add(buttons);
-            f.Controls.Add(tl);
-            f.Controls.Add(note);
+            // una colonna sola: con i pannelli ancorati in alto la finestra automatica non ne contava la larghezza e usciva stretta e tagliata
+            var col = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new Point(10, 10) };
+            col.Controls.Add(note); col.Controls.Add(tl); col.Controls.Add(buttons);
+            f.Controls.Add(col);
             if (!modal) { f.Show(this); return f; }
             if (f.ShowDialog(this) == DialogResult.OK)
             {
