@@ -174,8 +174,7 @@ public sealed class PropView : DockPanel
         _warn = Ui.Label("⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.", 11, false, 0xFFB45309);
         _warn.TextWrapping = TextWrapping.Wrap; _warn.Margin = new Thickness(8, 0, 4, 2);
         Station.Children.Add(_warn);
-        void Terrain(bool horizon) { if (TopLevel.GetTopLevel(Station) is Window o) new TerrainWindow(st, _table.Th, Changed, horizon).Show(o); }
-        Row(Ui.Button("Terreno e lobi…", () => Terrain(false)), Ui.Button("Orizzonte…", () => Terrain(true)));
+        Row(Ui.Button("Terreno e lobi…", () => ShowTerrain(false)), Ui.Button("Orizzonte…", () => ShowTerrain(true)));
 
         // --- previsione
         Station.Children.Add(Ui.Section("Previsione"));
@@ -196,6 +195,12 @@ public sealed class PropView : DockPanel
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         _timer.Tick += (_, _) => { if (Active) { st.RequestProp(); _table.InvalidateVisual(); } };
         _timer.Start();
+    }
+
+    /// <summary>Finestra del terreno: profilo e lobo, oppure l'orizzonte a 360 gradi.</summary>
+    public void ShowTerrain(bool horizon)
+    {
+        if (TopLevel.GetTopLevel(Station) is Window o) new TerrainWindow(_st, _table.Th, () => { _st.StationEdited(); _table.InvalidateVisual(); }, horizon).Show(o);
     }
 
     void ShowAnt()

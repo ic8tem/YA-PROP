@@ -579,11 +579,12 @@ public sealed class MainForm : Form
                 // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
                 case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.StationEdited(); _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
                 case 5: _tourWin = _prop.TourBandDialog(); break;
-                // mappa con la copertura VOACAP dei 20 m e la destinazione
-                case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
+                // mappa con la copertura VOACAP dei 40 m e la destinazione
+                case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "40m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
                 // mappe per banda e attività FT8
                 case 7: _tabs.SelectedIndex = 3; break;
                 case 8: _tabs.SelectedIndex = 2; break;
+                case 9: _st.Prop.TerrainLoc = "JN70cn55"; _prop.ShowTerrain(true); break;
                 default: t.Stop(); break;
             }
             _map.Invalidate();
@@ -1086,7 +1087,7 @@ public sealed class PropPage : Panel
         // con il locatore corto il terreno parte dal centro di un rettangolo di chilometri: si dice (Claude, 22/12/2026)
         _warn = W.Label("⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.", false, 0xFFB45309);
         Station.Add(_warn);
-        Station.Add(Row(W.Button("Terreno e lobi…", () => new TerrainForm(st, _table.Theme, Changed).Show(FindForm())), W.Button("Orizzonte…", () => new TerrainForm(st, _table.Theme, Changed, true).Show(FindForm()))));
+        Station.Add(Row(W.Button("Terreno e lobi…", () => ShowTerrain(false)), W.Button("Orizzonte…", () => ShowTerrain(true))));
         Calc.Add(Row(W.Label("SSN"), W.Combo(new[] { "Automatico (eSSN KC2G o GIRO)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 150),
             Box(F(p.SsnManual, "0"), 40, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); }, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)")));
         Calc.Add(W.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, _tips, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
@@ -1100,6 +1101,9 @@ public sealed class PropPage : Panel
         _timer.Tick += (_, _) => { if (Active) { st.RequestProp(); _table.Invalidate(); } };
         _timer.Start();
     }
+
+    /// <summary>Finestra del terreno: profilo e lobo, oppure l'orizzonte a 360 gradi.</summary>
+    public void ShowTerrain(bool horizon) => new TerrainForm(_st, _table.Theme, () => { _st.StationEdited(); _table.Invalidate(); }, horizon).Show(FindForm());
 
     void ShowAnt()
     {

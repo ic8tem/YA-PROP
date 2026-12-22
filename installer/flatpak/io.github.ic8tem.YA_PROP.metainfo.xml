@@ -42,8 +42,9 @@
   <releases>
     <release version="@VER@" date="@DATE@">
       <description>
-        <p>First release.</p>
+        <p>Maps corrected with the weighted mean of nearby FT8 spots, 360 degree horizon up to 100 km, station options shared by the whole program.</p>
       </description>
     </release>
+    <release version="1.0.0" date="2026-12-22"/>
   </releases>
 </component>
