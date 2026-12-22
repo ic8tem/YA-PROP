@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Kiek laiko dekodavimai lieka
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF sklidimas: VOACAP prognozė, MUF, greyline ir pašvaistė sluoksniuotame žemėlapyje
 locatore o nominativo	lokatorius arba šaukinys
 {0} spot dell'ultima ora per la correzione	{0} paskutinės valandos spotai pataisai
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Skaičiuojamas horizontas… (pirmą kartą atsisiunčiami Copernicus aukščiai iki 100 km atstumu)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizontas nuo antenos: aukštis {0:0} m virš j. l., antena {1:0.#} m aukštyje, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Įrašykite tikslų antenos lokatorių iš 8 arba 10 ženklų: su 6 taškas gali atsidurti už kelių kilometrų, net jūroje.
+entro 5 km	iki 5 km
+libero (mare o pianura)	atviras (jūra arba lyguma)
+libero	atviras
+Zona	Zona
+Azimut	Azimutas
+Orizzonte	Horizontas
+Angoli d'arrivo in {0}	Atėjimo kampai, {0}
+Perdita	Nuostoliai
+banda chiusa	juosta uždara
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP prognozuojami kampai per 24 valandas, trumpas kelias. Nuostoliai = kiek horizontas atima tais kampais; artimi namai ir medžiai gali būti neįtraukti.
+Orizzonte a 360°	360° horizontas
+Orizzonte…	Horizontas…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Reljefo dengiamas kampas visomis kryptimis, su kalnais iki 100 km atstumu, ir kiek jis atima kiekvienos pasaulio zonos kryptimi

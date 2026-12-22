@@ -236,34 +236,31 @@ public static class Glo30
     static readonly Dictionary<string, DemTile> _tiles = new Dictionary<string, DemTile>();
     static readonly HashSet<string> _missing = new HashSet<string>();
 
-    public static string TileName(int la, int lo) =>
-        "Copernicus_DSM_COG_10_" + (la >= 0 ? "N" : "S") + Math.Abs(la).ToString("00") + "_00_" +
+    /// <summary>coarse = GLO-90 (maglia di 90 m, file di pochi MB): per i monti lontani dell'orizzonte.</summary>
+    public static string TileName(int la, int lo, bool coarse = false) =>
+        "Copernicus_DSM_COG_" + (coarse ? "30_" : "10_") + (la >= 0 ? "N" : "S") + Math.Abs(la).ToString("00") + "_00_" +
         (lo >= 0 ? "E" : "W") + Math.Abs(lo).ToString("000") + "_00_DEM";
 
     /// <summary>Mattonella gia' in memoria (null se non caricata o mare aperto).</summary>
-    public static DemTile Cached(double lat, double lon)
+    public static DemTile Cached(double lat, double lon, bool coarse = false)
     {
-        string name = TileName((int)Math.Floor(lat), (int)Math.Floor(lon));
+        string name = TileName((int)Math.Floor(lat), (int)Math.Floor(lon < -180 ? lon + 360 : lon >= 180 ? lon - 360 : lon), coarse);
         lock (_tiles) return _tiles.TryGetValue(name, out var t) ? t : null;
     }
 
     /// <summary>Carica (scaricandole al primo uso) le mattonelle entro radiusKm dal punto.</summary>
-    public static async Task PrepareAsync(HttpClient http, LatLon c, double radiusKm, CancellationToken ct)
+    public static async Task PrepareAsync(HttpClient http, LatLon c, double radiusKm, CancellationToken ct, bool coarse = false)
     {
         double dla = radiusKm / 111.2, dlo = radiusKm / (111.2 * Math.Max(0.05, Math.Cos(c.Lat * Math.PI / 180)));
-        var done = new HashSet<string>();
-        foreach (var la in new[] { c.Lat - dla, c.Lat, c.Lat + dla })
-            foreach (var lo in new[] { c.Lon - dlo, c.Lon, c.Lon + dlo })
-            {
-                string n = TileName((int)Math.Floor(la), (int)Math.Floor(lo));
-                if (done.Add(n)) await TileAsync(http, la, lo, ct);
-            }
+        for (int la = Math.Max(-90, (int)Math.Floor(c.Lat - dla)); la <= Math.Min(89, (int)Math.Floor(c.Lat + dla)); la++)
+            for (int lo = (int)Math.Floor(c.Lon - dlo); lo <= (int)Math.Floor(c.Lon + dlo); lo++)
+                await TileAsync(http, la + 0.5, (lo + 540) % 360 - 180 + 0.5, ct, coarse);
     }
 
-    public static async Task<DemTile> TileAsync(HttpClient http, double lat, double lon, CancellationToken ct)
+    public static async Task<DemTile> TileAsync(HttpClient http, double lat, double lon, CancellationToken ct, bool coarse = false)
     {
         int la = (int)Math.Floor(lat), lo = (int)Math.Floor(lon);
-        string name = TileName(la, lo);
+        string name = TileName(la, lo, coarse);
         lock (_tiles)
         {
             if (_tiles.TryGetValue(name, out var t)) return t;
@@ -275,7 +272,7 @@ public static class Glo30
         if (File.Exists(miss)) { lock (_tiles) _missing.Add(name); return null; }
         if (!File.Exists(f))
         {
-            string url = "https://copernicus-dem-30m.s3.amazonaws.com/" + name + "/" + name + ".tif";
+            string url = "https://copernicus-dem-" + (coarse ? "90m" : "30m") + ".s3.amazonaws.com/" + name + "/" + name + ".tif";
             using (var resp = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct))
             {
                 // mattonella che non esiste: mare aperto (Copernicus non pubblica le mattonelle senza terra)
@@ -309,6 +306,17 @@ public sealed class TerrainProfile
     public bool[] Sea;
     public double BaseHeight;
     public string Source = "";
+    /// <summary>Monte più alto oltre la fine del profilo (quota sopra la base meno la curvatura, distanza in m); NaN = non calcolato.</summary>
+    public double FarZ = double.NaN, FarD = double.NaN;
+
+    /// <summary>Il profilo di 5 km usato dalla previsione, con il monte lontano dell'orizzonte se è già stato calcolato.</summary>
+    public static TerrainProfile Site(LatLon from, double azDeg, double siteM)
+    {
+        var p = Sample(from, azDeg, HorizonData.NearM, 20, siteM);
+        var h = HorizonData.Cached(from, siteM);
+        if (h != null) { int az = ((int)Math.Round(azDeg) % 360 + 360) % 360; p.FarZ = h.FarZ[az]; p.FarD = h.FarD[az]; }
+        return p;
+    }
 
     /// <summary>Profilo dalle mattonelle gia' caricate (vedi Glo30.PrepareAsync); fuori dalle mattonelle = mare.</summary>
     /// <param name="siteM">Quota del sito scritta a mano (NaN = quella del modello): serve su un tetto, un ciglio o dove il DEM sbaglia.</param>
@@ -406,6 +414,9 @@ public static class TerrainGain
         return new Complex(0.5, 0.5) * new Complex(0.5 - c, -(0.5 - s));
     }
 
+    /// <summary>Ampiezza dietro (o sopra) la lama di coltello, rispetto allo spazio libero.</summary>
+    public static double KnifeEdge(double nu) => nu < -0.78 ? 1 : Fresnel(nu).Magnitude;
+
     static void FresnelCS(double x, out double c, out double s)
     {
         double ax = Math.Abs(x);
@@ -465,6 +476,10 @@ public static class TerrainGain
         double om = -90;
         for (int i = 1; i < m; i++) om = Math.Max(om, Math.Atan2(Z[i] - za, X[i]) * 180 / Math.PI);
         r.Horizon = om;
+        // monti oltre il profilo: contano solo se sporgono sopra l'orizzonte vicino
+        double far = double.IsNaN(p.FarD) ? -90 : Math.Atan2(p.FarZ - za, p.FarD) * 180 / Math.PI;
+        bool useFar = far > Math.Max(om, 0.2);
+        if (useFar) r.Horizon = far;
 
         for (int q = 0; q <= 360; q++)
         {
@@ -542,6 +557,7 @@ public static class TerrainGain
             }
             double gl = (tot * Complex.Conjugate(tot)).Real;
             r.Gain[q] = gl > 1e-20 ? 10 * Math.Log10(gl) : -99;
+            if (useFar) r.Gain[q] -= HorizonData.LossDb(far, p.FarD, el, fMHz);
         }
         // primo lobo: il primo massimo locale sopra l'orizzonte che arriva entro 3 dB dal massimo assoluto (le increspature no)
         r.FirstLobeEl = double.NaN;

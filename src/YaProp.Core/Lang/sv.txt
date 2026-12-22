@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Hur länge avkodningarna lig
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-utbredning: VOACAP-prognos, MUF, greyline och norrsken på en karta med lager
 locatore o nominativo	lokator eller anropssignal
 {0} spot dell'ultima ora per la correzione	{0} spotar från senaste timmen för korrigeringen
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Beräknar horisonten… (första gången hämtas Copernicus-höjderna upp till 100 km bort)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horisont från antennen: höjd {0:0} m ö.h., antenn på {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Skriv antennens exakta lokator med 8 eller 10 tecken: med 6 kan punkten hamna flera kilometer fel, till och med i havet.
+entro 5 km	inom 5 km
+libero (mare o pianura)	fri (hav eller slätt)
+libero	fri
+Zona	Område
+Azimut	Azimut
+Orizzonte	Horisont
+Angoli d'arrivo in {0}	Infallsvinklar på {0}
+Perdita	Förlust
+banda chiusa	bandet stängt
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Vinklar förutsagda av VOACAP under dygnet, kort väg. Förlust = vad horisonten tar bort vid de vinklarna; hus och träd i närheten kanske inte är med.
+Orizzonte a 360°	360° horisont
+Orizzonte…	Horisont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Vinkel som skyms av terrängen i alla riktningar, med berg upp till 100 km bort, och hur mycket det tar bort mot varje område i världen

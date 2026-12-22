@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Hve lengi afkóðanir haldas
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-útbreiðsla: VOACAP-spá, MUF, greyline og norðurljós á lagskiptu korti
 locatore o nominativo	staðsetningarkóði eða kallmerki
 {0} spot dell'ultima ora per la correzione	{0} spot síðustu klukkustundar fyrir leiðréttinguna
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Reikna sjóndeildarhring… (í fyrsta sinn eru Copernicus-hæðir sóttar, allt að 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Sjóndeildarhringur frá loftnetinu: hæð {0:0} m y.s., loftnet í {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Skrifaðu nákvæman staðsetningarkóða loftnetsins, 8 eða 10 stafi: með 6 getur punkturinn lent marga kílómetra frá, jafnvel úti í sjó.
+entro 5 km	innan 5 km
+libero (mare o pianura)	opinn (sjór eða slétta)
+libero	opinn
+Zona	Svæði
+Azimut	Stefna
+Orizzonte	Sjóndeildarhringur
+Angoli d'arrivo in {0}	Komuhorn á {0}
+Perdita	Tap
+banda chiusa	band lokað
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Horn sem VOACAP spáir á 24 klst., stutta leið. Tap = það sem sjóndeildarhringurinn tekur af við þau horn; hús og tré í grenndinni eru hugsanlega ekki með.
+Orizzonte a 360°	360° sjóndeildarhringur
+Orizzonte…	Sjóndeildarhringur…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Hornið sem landslagið skyggir á í allar áttir, með fjöllum í allt að 100 km fjarlægð, og hve mikið það tekur af til hvers svæðis heimsins

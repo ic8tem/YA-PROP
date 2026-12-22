@@ -179,6 +179,10 @@ public sealed class PropView : DockPanel
         {
             if (TopLevel.GetTopLevel(this) is Window o) new TerrainWindow(st, _table.Th, Changed).Show(o);
         }));
+        bar3.Children.Add(Ui.Button("Orizzonte…", () =>
+        {
+            if (TopLevel.GetTopLevel(this) is Window o) new TerrainWindow(st, _table.Th, Changed, true).Show(o);
+        }));
         bar3.Children.Add(Ui.Button("Lobi di YA-NEC…", NecDialog));
         bar3.Children.Add(Ui.Button("Esporta per voacapl…", async () => await Export()));
         bar2.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));

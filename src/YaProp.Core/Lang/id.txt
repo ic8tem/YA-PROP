@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Berapa lama dekode tetap ada
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagasi HF: prakiraan VOACAP, MUF, greyline, dan aurora pada peta berlapis
 locatore o nominativo	lokator atau callsign
 {0} spot dell'ultima ora per la correzione	{0} spot satu jam terakhir untuk koreksi
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Menghitung cakrawala… (pertama kali, data ketinggian Copernicus hingga 100 km diunduh)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Cakrawala dari antena: ketinggian {0:0} m dpl, antena pada {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Isi lokator tepat antena, 8 atau 10 karakter: dengan 6 karakter titiknya bisa meleset beberapa kilometer, bahkan jatuh di laut.
+entro 5 km	dalam 5 km
+libero (mare o pianura)	bebas (laut atau dataran)
+libero	bebas
+Zona	Wilayah
+Azimut	Azimut
+Orizzonte	Cakrawala
+Angoli d'arrivo in {0}	Sudut datang di {0}
+Perdita	Rugi
+banda chiusa	band tertutup
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Sudut prakiraan VOACAP selama 24 jam, jalur pendek. Rugi = seberapa banyak cakrawala mengurangi pada sudut-sudut itu; rumah dan pohon di dekatnya mungkin tidak termasuk.
+Orizzonte a 360°	Cakrawala 360°
+Orizzonte…	Cakrawala…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Sudut yang tertutup medan ke segala arah, termasuk gunung hingga 100 km, dan rugi yang ditimbulkannya ke setiap wilayah dunia

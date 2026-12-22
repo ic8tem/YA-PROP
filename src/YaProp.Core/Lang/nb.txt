@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Hvor lenge dekodingene blir 
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-utbredelse: VOACAP-prognose, MUF, greyline og nordlys på et kart med lag
 locatore o nominativo	lokator eller kallesignal
 {0} spot dell'ultima ora per la correzione	{0} spotter fra siste time til korreksjonen
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Beregner horisonten… (første gang lastes Copernicus-høydene ned, opptil 100 km unna)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horisont fra antennen: høyde {0:0} m o.h., antenne på {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Skriv antennens nøyaktige lokator med 8 eller 10 tegn: med 6 kan punktet havne flere kilometer unna, til og med i sjøen.
+entro 5 km	innenfor 5 km
+libero (mare o pianura)	fri (hav eller slette)
+libero	fri
+Zona	Område
+Azimut	Asimut
+Orizzonte	Horisont
+Angoli d'arrivo in {0}	Innfallsvinkler på {0}
+Perdita	Tap
+banda chiusa	båndet stengt
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Vinkler forventet av VOACAP gjennom døgnet, kort vei. Tap = det horisonten tar bort ved de vinklene; hus og trær i nærheten er kanskje ikke med.
+Orizzonte a 360°	360° horisont
+Orizzonte…	Horisont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Vinkel dekket av terrenget i alle retninger, med fjell opptil 100 km unna, og hvor mye det tar bort mot hvert område i verden

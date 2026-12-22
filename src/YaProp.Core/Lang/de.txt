@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Wie lange die Dekodierungen 
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-Ausbreitung: VOACAP-Vorhersage, MUF, Greyline und Aurora auf einer Karte mit Ebenen
 locatore o nominativo	Locator oder Rufzeichen
 {0} spot dell'ultima ora per la correzione	{0} Spots der letzten Stunde für die Korrektur
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Horizont wird berechnet… (beim ersten Mal werden die Copernicus-Höhen bis 100 km heruntergeladen)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizont von der Antenne aus: Höhe {0:0} m, Antenne auf {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Gib den genauen Locator der Antenne mit 8 oder 10 Zeichen ein: Mit 6 kann der Punkt Kilometer entfernt liegen, sogar im Meer.
+entro 5 km	innerhalb 5 km
+libero (mare o pianura)	frei (Meer oder Ebene)
+libero	frei
+Zona	Zone
+Azimut	Azimut
+Orizzonte	Horizont
+Angoli d'arrivo in {0}	Einfallswinkel auf {0}
+Perdita	Verlust
+banda chiusa	Band geschlossen
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Von VOACAP über 24 Stunden vorhergesagte Winkel, kurzer Weg. Verlust = wie viel der Horizont bei diesen Winkeln wegnimmt; nahe Häuser und Bäume sind eventuell nicht enthalten.
+Orizzonte a 360°	360°-Horizont
+Orizzonte…	Horizont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Vom Gelände verdeckter Winkel in allen Richtungen, mit Bergen bis 100 km, und wie viel er zu jeder Zone der Welt wegnimmt

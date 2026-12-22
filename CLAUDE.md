@@ -24,7 +24,9 @@ Passaggio da una chat di Claude a Claude Code, 22/12/2026. Il programma è di Co
 
 Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACAP con cursore dell'ora e 24 ore, MUF, banda migliore, SNR e affidabilità; HFTA importato da YA-NEC e, per chi non lo usa, calcolo del terreno con Copernicus GLO-30.
 
-**Tutte e otto sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
+9. «per la mia posizione riesci a calcolare anche le occlusioni dell'orizzonte?» e, alla proposta di un grafico a 360°, «si»: fatto (`Prop/Horizon.cs`), dopo la 1.0.0.
+
+**Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
 ## Che cosa è stato fatto
 
@@ -42,8 +44,9 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 ## Verificato e non verificato
 
 - Verificato il 22/12/2026 su Linux, versione Avalonia, a schermo: mappe qualità, dove arrivo e MUF per zone, mappe per banda, attività FT8 (dati di esempio), tabella, terreno, finestre IOTA e lobi, azimutale, tema notte, fascione. Con dati veri: KC2G, NOAA, ionosonde tramite KC2G. Motore VOACAP 240 righe su 240.
-- La versione Windows 7 **compila ma non è mai stata avviata**: serve Windows. Da guardare: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
-- Non provati: collegamento ai cluster e flusso di PSKReporter (rete chiusa), `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, pacchetti e workflow, grandezza 80-150 %.
+- **1.0.0 pubblicata il 22/12/2026** («compila e pubblica») dal ramo `release`, commit 72044b3, tutti i sistemi. Le macchine Mac di GitHub a volte mancano: in quel caso si rilanciano i soli lavori falliti.
+- La versione Windows 7 è stata avviata solo nella prova di GitHub (Windows Server, giro di 8 passi): a posto. Da guardare a mano: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
+- PSKReporter arriva dal vivo (prova di GitHub). Non provati: collegamento ai cluster, `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, grandezza 80% e 150 %.
 - Call area: le mappe di EI8IC sono in gran parte del 2004 e i punti sono approssimati; Kazakistan, Finlandia e Cile seguono divisioni vecchie.
 
 ## Limiti da tenere presenti

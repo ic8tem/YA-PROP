@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Gaano katagal nananatili ang
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagasyon sa HF: hula ng VOACAP, MUF, greyline at aurora sa mapang may mga layer
 locatore o nominativo	locator o callsign
 {0} spot dell'ultima ora per la correzione	{0} spot ng huling oras para sa pagwawasto
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Kinakalkula ang horizon… (sa unang pagkakataon, dina-download ang mga elevation ng Copernicus hanggang 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizon mula sa antena: elevation {0:0} m, antena sa {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Isulat ang eksaktong locator ng antena, na may 8 o 10 karakter: kung 6 lang, maaaring ilang kilometro ang layo ng punto, pati sa dagat.
+entro 5 km	sa loob ng 5 km
+libero (mare o pianura)	walang harang (dagat o kapatagan)
+libero	walang harang
+Zona	Sona
+Azimut	Azimuth
+Orizzonte	Horizon
+Angoli d'arrivo in {0}	Mga anggulo ng pagdating sa {0}
+Perdita	Pagkawala
+banda chiusa	sarado ang band
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Mga anggulong inaasahan ng VOACAP sa loob ng 24 oras, maikling daan. Pagkawala = kung gaano ang binabawas ng horizon sa mga anggulong iyon; maaaring hindi kasama ang mga kalapit na bahay at puno.
+Orizzonte a 360°	360° na horizon
+Orizzonte…	Horizon…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Anggulong natatakpan ng lupain sa lahat ng direksyon, kasama ang mga bundok hanggang 100 km, at kung gaano ang binabawas nito patungo sa bawat sona ng mundo

@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Mennyi ideig maradnak a dek�
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-terjedés: VOACAP-előrejelzés, MUF, greyline és sarki fény réteges térképen
 locatore o nominativo	lokátor vagy hívójel
 {0} spot dell'ultima ora per la correzione	{0} spot az utolsó órából a javításhoz
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Horizontszámítás… (első alkalommal letölti a Copernicus-magasságokat 100 km-es távolságig)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizont az antennától: {0:0} m tszf., antenna {1:0.#} m magasan, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Írd be az antenna pontos, 8 vagy 10 karakteres lokátorát: 6 karakterrel a pont kilométerekkel arrébb, akár a tengerbe is eshet.
+entro 5 km	5 km-en belül
+libero (mare o pianura)	szabad (tenger vagy síkság)
+libero	szabad
+Zona	Körzet
+Azimut	Irány
+Orizzonte	Horizont
+Angoli d'arrivo in {0}	Beérkezési szögek, {0}
+Perdita	Veszteség
+banda chiusa	sáv zárva
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	A VOACAP által 24 órára előre jelzett szögek, rövid út. Veszteség = amennyit a horizont ezeknél a szögeknél elvesz; a közeli házak és fák hiányozhatnak belőle.
+Orizzonte a 360°	360°-os horizont
+Orizzonte…	Horizont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	A terep által minden irányban kitakart szög, a legfeljebb 100 km-re lévő hegyekkel, és hogy ez mennyit vesz el a világ egyes körzetei felé

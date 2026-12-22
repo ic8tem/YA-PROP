@@ -131,25 +131,33 @@ public sealed class TerrainWindow : Window
 {
     sealed class Plot : Control
     {
-        public TerrainView View; public bool Busy; public Theme Th;
+        public TerrainView View; public HorizonView Around; public bool Horizon, Busy; public Theme Th;
         public override void Render(DrawingContext c)
         {
-            try { TerrainRenderer.Draw(new AvaloniaCanvas(c), View, Busy, Th, Bounds.Width, Bounds.Height); } catch (Exception ex) { ErrorLog.Write("disegno del terreno", ex); }
+            try { if (Horizon) HorizonRenderer.Draw(new AvaloniaCanvas(c), Around, Busy, Th, Bounds.Width, Bounds.Height); else TerrainRenderer.Draw(new AvaloniaCanvas(c), View, Busy, Th, Bounds.Width, Bounds.Height); } catch (Exception ex) { ErrorLog.Write("disegno del terreno", ex); }
         }
     }
 
-    public TerrainWindow(AppState st, Theme th, Action changed)
+    public TerrainWindow(AppState st, Theme th, Action changed, bool horizon = false)
     {
         Title = "Terreno e lobi"; Width = 860; Height = 640; Icon = Ui.WindowIcon();
         WindowStartupLocation = WindowStartupLocation.CenterOwner; Background = Ui.B(Ui.Th.Page);
         var ci = CultureInfo.InvariantCulture;
-        var plot = new Plot { Th = th, ClipToBounds = true };
+        var plot = new Plot { Th = th, ClipToBounds = true, Horizon = horizon };
         int band = st.CoverageBand < 0 ? 5 : st.CoverageBand; double az = double.NaN; int run = 0;
         var bAz = new TextBox { Width = 56, FontSize = 12, Margin = new Thickness(2) };
         var bSite = new TextBox { Width = 60, FontSize = 12, Margin = new Thickness(2), Watermark = "auto", Text = double.IsNaN(st.Prop.TerrainSite) ? "" : st.Prop.TerrainSite.ToString("0", ci) };
         async void Go()
         {
             int me = ++run; plot.Busy = true; plot.InvalidateVisual();
+            if (plot.Horizon)
+            {
+                HorizonView o;
+                try { o = await HorizonView.ComputeAsync(st, band, CancellationToken.None); } catch (Exception ex) { ErrorLog.Write("orizzonte", ex); o = new HorizonView { Error = ex.Message }; }
+                if (me != run) return;
+                plot.Around = o; plot.Busy = false; plot.InvalidateVisual();
+                return;
+            }
             TerrainView v = null;
             try { v = await TerrainView.ComputeAsync(st, band, az, CancellationToken.None); } catch (Exception ex) { ErrorLog.Write("terreno e lobi", ex); v = new TerrainView { Error = ex.Message }; }
             if (me != run) return;
@@ -172,6 +180,7 @@ public sealed class TerrainWindow : Window
             {
                 Lb("Banda"), Ui.Combo(PropTable.BandNames, band, i => { band = i; Apply(); }, 90), Lb("Azimut (°)"), bAz,
                 Ui.Button("Verso la destinazione", () => { bAz.Text = ""; Apply(); }), Lb("Quota del sito (m)"), bSite, Ui.Button("Calcola", Apply, true),
+                Ui.Check("Orizzonte a 360°", horizon, v => { plot.Horizon = v; Go(); }, "Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo"),
             }
         };
         var top = new Border { Background = Ui.B(Ui.Th.Bar), Padding = new Thickness(6, 4), Child = bar };

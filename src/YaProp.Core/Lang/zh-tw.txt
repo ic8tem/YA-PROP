@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	解碼在地圖上保留多�
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF 傳播：在分層地圖上顯示 VOACAP 預報、MUF、晨昏線和極光
 locatore o nominativo	網格定位或呼號
 {0} spot dell'ultima ora per la correzione	用於修正的最近一小時回報：{0} 筆
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	正在計算地平線…（首次需下載 100 km 範圍內的 Copernicus 高程）
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	從天線看到的地平線：海拔 {0:0} 公尺，天線高 {1:0.#} 公尺，{2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ 請填寫天線的精確網格定位（8 或 10 位）：只用 6 位時，位置可能偏差數公里，甚至落在海上。
+entro 5 km	5 km 以內
+libero (mare o pianura)	無遮擋（海面或平原）
+libero	無遮擋
+Zona	區域
+Azimut	方位角
+Orizzonte	地平線
+Angoli d'arrivo in {0}	{0} 到達角
+Perdita	損耗
+banda chiusa	波段關閉
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP 預測的 24 小時內的角度，短路徑。損耗 = 地平線在這些角度上造成的衰減；附近的房屋和樹木可能未計入。
+Orizzonte a 360°	360° 地平線
+Orizzonte…	地平線…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	各個方向被地形遮擋的角度（含 100 km 內的山脈），以及對世界各區域造成的損耗

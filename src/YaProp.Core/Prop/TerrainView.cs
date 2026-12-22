@@ -28,6 +28,7 @@ public sealed class TerrainView
         {
             Glo30.Folder = Settings.DataDir;
             await Glo30.PrepareAsync(st.Http, pos, 6, ct);
+            try { await HorizonData.PrepareAsync(st.Http, pos, s.TerrainSite, ct); } catch (Exception ex) when (!(ex is OperationCanceledException)) { ErrorLog.Write("orizzonte", ex); }
         }
         catch (Exception ex) { v.Error = L.F("⚠ terreno non disponibile ({0})", ex.Message); return v; }
         await Task.Run(() =>
@@ -39,7 +40,7 @@ public sealed class TerrainView
             s.Terrain = true;
             if (m == AntModels.Nec && NecLobes.All.Any(n => n.Band == band))
             {
-                var on = new NecAntenna(NecLobes.All, a => TerrainProfile.Sample(pos, a, 5000, 20, s.TerrainSite), s.Ground, 1);
+                var on = new NecAntenna(NecLobes.All, a => TerrainProfile.Site(pos, a, s.TerrainSite), s.Ground, 1);
                 var lobe = on.Lobe(f, v.Az);
                 v.Real = on.Pattern(f, v.Az); v.HeightM = lobe.HeightM; v.AntName = lobe.Title;
                 v.Flat = Enumerable.Range(0, 361).Select(q => Math.Max(-40, NecLobe.At(lobe.El, lobe.Flat, q * 0.25))).ToArray();

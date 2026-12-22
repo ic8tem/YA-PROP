@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	ڈی کوڈ نقشے پر ک
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF پھیلاؤ: تہوں والے نقشے پر VOACAP پیش گوئی، MUF، گرے لائن اور قطبی روشنی
 locatore o nominativo	لوکیٹر یا کال سائن
 {0} spot dell'ultima ora per la correzione	درستگی کے لیے آخری گھنٹے کے {0} اسپاٹس
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	افق کا حساب… (پہلی بار 100 km تک کا Copernicus بلندی ڈیٹا ڈاؤن لوڈ ہوتا ہے)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	اینٹینا سے افق: سطح سمندر سے بلندی {0:0} میٹر، اینٹینا {1:0.#} میٹر پر، {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ اینٹینا کا درست لوکیٹر لکھیں، 8 یا 10 حروف کا: 6 سے مقام کئی کلومیٹر دور، بلکہ سمندر میں بھی جا سکتا ہے۔
+entro 5 km	5 km کے اندر
+libero (mare o pianura)	کھلا (سمندر یا میدان)
+libero	کھلا
+Zona	علاقہ
+Azimut	سمت
+Orizzonte	افق
+Angoli d'arrivo in {0}	{0} پر آمد کے زاویے
+Perdita	نقصان
+banda chiusa	بینڈ بند
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	24 گھنٹوں میں VOACAP کے متوقع زاویے، چھوٹا راستہ۔ نقصان = ان زاویوں پر افق جتنا کم کرتا ہے؛ قریبی مکان اور درخت شاید شامل نہ ہوں۔
+Orizzonte a 360°	360° افق
+Orizzonte…	افق…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	تمام سمتوں میں زمین سے ڈھکا زاویہ، 100 km تک کے پہاڑوں سمیت، اور دنیا کے ہر علاقے کی طرف اس سے ہونے والا نقصان

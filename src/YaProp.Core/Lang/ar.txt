@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	مدة بقاء فك الت�
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	انتشار HF: تنبؤ VOACAP وMUF وgreyline والشفق على خريطة متعددة الطبقات
 locatore o nominativo	محدد موقع أو نداء
 {0} spot dell'ultima ora per la correzione	سبوتات الساعة الأخيرة للتصحيح: {0}
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	جارٍ حساب الأفق… (في المرة الأولى تُنزَّل ارتفاعات Copernicus حتى 100 كم)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	الأفق من الهوائي: الارتفاع {0:0} م فوق سطح البحر، الهوائي على {1:0.#} م، {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ اكتب محدد الموقع الدقيق للهوائي من 8 أو 10 محارف: مع 6 قد تقع النقطة على بعد كيلومترات، وحتى في البحر.
+entro 5 km	ضمن 5 كم
+libero (mare o pianura)	مكشوف (بحر أو سهل)
+libero	مكشوف
+Zona	المنطقة
+Azimut	السمت
+Orizzonte	الأفق
+Angoli d'arrivo in {0}	زوايا الوصول على {0}
+Perdita	الفقد
+banda chiusa	النطاق مغلق
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	الزوايا التي يتوقعها VOACAP على مدى 24 ساعة، المسار القصير. الفقد = مقدار ما يحجبه الأفق عند تلك الزوايا؛ وقد لا تُحتسب المنازل والأشجار القريبة.
+Orizzonte a 360°	الأفق 360°
+Orizzonte…	الأفق…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	الزاوية التي تحجبها التضاريس في كل الاتجاهات، مع الجبال حتى 100 كم، ومقدار الفقد نحو كل منطقة في العالم

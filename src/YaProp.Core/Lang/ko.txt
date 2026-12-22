@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	디코드를 지도에 유�
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF 전파: VOACAP 예보, MUF, 그레이라인, 오로라를 레이어 지도에 표시
 locatore o nominativo	로케이터 또는 호출부호
 {0} spot dell'ultima ora per la correzione	보정에 쓰는 최근 1시간 스팟 {0}개
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	수평선 계산 중… (처음에는 100 km까지의 Copernicus 고도 자료를 다운로드합니다)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	안테나에서 본 수평선: 해발 {0:0} m, 안테나 높이 {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ 안테나의 정확한 로케이터를 8자리 또는 10자리로 입력하세요: 6자리로는 지점이 몇 km나 벗어나 바다 위가 될 수도 있습니다.
+entro 5 km	5 km 이내
+libero (mare o pianura)	트임 (바다 또는 평지)
+libero	트임
+Zona	지역
+Azimut	방위각
+Orizzonte	수평선
+Angoli d'arrivo in {0}	{0} 도래각
+Perdita	손실
+banda chiusa	밴드 닫힘
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP이 예측한 24시간 동안의 각도, 쇼트 패스. 손실 = 그 각도에서 수평선이 깎는 양; 가까운 집과 나무는 반영되지 않을 수 있습니다.
+Orizzonte a 360°	360° 수평선
+Orizzonte…	수평선…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	100 km까지의 산을 포함해 모든 방향에서 지형이 가리는 각도와 세계 각 지역 방향의 손실

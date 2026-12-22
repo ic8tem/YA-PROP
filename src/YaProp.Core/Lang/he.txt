@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	כמה זמן הפענוחי
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	התפשטות HF: תחזית VOACAP, MUF, greyline וזוהר קוטבי על מפה בשכבות
 locatore o nominativo	לוקייטור או אות קריאה
 {0} spot dell'ultima ora per la correzione	{0} ספוטים מהשעה האחרונה לתיקון
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	מחשב אופק… (בפעם הראשונה מורידים את גובהי Copernicus עד 100 ק"מ)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	האופק מהאנטנה: גובה {0:0} מ' מעל פני הים, אנטנה בגובה {1:0.#} מ', {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ הקלד את הלוקייטור המדויק של האנטנה, בן 8 או 10 תווים: עם 6 הנקודה עלולה ליפול במרחק קילומטרים, אפילו בים.
+entro 5 km	עד 5 ק"מ
+libero (mare o pianura)	פתוח (ים או מישור)
+libero	פתוח
+Zona	אזור
+Azimut	אזימוט
+Orizzonte	אופק
+Angoli d'arrivo in {0}	זוויות הגעה ב-{0}
+Perdita	הפסד
+banda chiusa	התחום סגור
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	זוויות ש-VOACAP חוזה לאורך 24 שעות, מסלול קצר. הפסד = כמה האופק גורע בזוויות אלה; ייתכן שבתים ועצים קרובים אינם נכללים.
+Orizzonte a 360°	אופק 360°
+Orizzonte…	אופק…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	הזווית שפני השטח מסתירים בכל הכיוונים, כולל הרים עד 100 ק"מ, וכמה היא גורעת לכיוון כל אזור בעולם

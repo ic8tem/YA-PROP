@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	डिकोड मानच
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF प्रसार: परतों वाले मानचित्र पर VOACAP पूर्वानुमान, MUF, ग्रेलाइन और ध्रुवीय ज्योति
 locatore o nominativo	लोकेटर या कॉल साइन
 {0} spot dell'ultima ora per la correzione	सुधार के लिए पिछले घंटे के {0} स्पॉट
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	क्षितिज की गणना… (पहली बार 100 km तक का Copernicus ऊँचाई डेटा डाउनलोड होता है)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	एंटीना से क्षितिज: समुद्र तल से ऊँचाई {0:0} मी, एंटीना {1:0.#} मी पर, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ एंटीना का सटीक लोकेटर लिखें, 8 या 10 अक्षरों का: 6 से बिंदु कई किलोमीटर दूर, यहाँ तक कि समुद्र में भी पड़ सकता है।
+entro 5 km	5 km के भीतर
+libero (mare o pianura)	खुला (समुद्र या मैदान)
+libero	खुला
+Zona	क्षेत्र
+Azimut	दिगंश
+Orizzonte	क्षितिज
+Angoli d'arrivo in {0}	{0} पर आगमन कोण
+Perdita	हानि
+banda chiusa	बैंड बंद
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	24 घंटों में VOACAP द्वारा अनुमानित कोण, छोटा पथ। हानि = उन कोणों पर क्षितिज जितना घटाता है; पास के घर और पेड़ शामिल न हों, ऐसा हो सकता है।
+Orizzonte a 360°	360° क्षितिज
+Orizzonte…	क्षितिज…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	सभी दिशाओं में भूभाग से ढका कोण, 100 km तक के पहाड़ों सहित, और दुनिया के हर क्षेत्र की ओर इससे होने वाली हानि

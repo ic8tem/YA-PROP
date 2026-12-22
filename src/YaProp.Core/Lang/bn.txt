@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	ডিকোডগুলো 
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF প্রসারণ: স্তরযুক্ত মানচিত্রে VOACAP পূর্বাভাস, MUF, গ্রেলাইন ও মেরুজ্যোতি
 locatore o nominativo	লোকেটর বা কল সাইন
 {0} spot dell'ultima ora per la correzione	সংশোধনের জন্য শেষ ঘণ্টার {0}টি স্পট
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	দিগন্ত গণনা হচ্ছে… (প্রথমবার 100 km পর্যন্ত Copernicus উচ্চতার ডেটা ডাউনলোড হয়)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	অ্যান্টেনা থেকে দিগন্ত: সমুদ্রপৃষ্ঠ থেকে উচ্চতা {0:0} মি, অ্যান্টেনা {1:0.#} মি উঁচুতে, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ অ্যান্টেনার সঠিক লোকেটর লিখুন, 8 বা 10 অক্ষরের: 6 অক্ষরে বিন্দুটি কয়েক কিলোমিটার দূরে, এমনকি সমুদ্রেও পড়তে পারে।
+entro 5 km	5 km-এর মধ্যে
+libero (mare o pianura)	উন্মুক্ত (সমুদ্র বা সমভূমি)
+libero	উন্মুক্ত
+Zona	অঞ্চল
+Azimut	দিগংশ
+Orizzonte	দিগন্ত
+Angoli d'arrivo in {0}	{0}-এ আগমন কোণ
+Perdita	ক্ষয়
+banda chiusa	ব্যান্ড বন্ধ
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	24 ঘণ্টায় VOACAP-এর প্রত্যাশিত কোণ, সংক্ষিপ্ত পথ। ক্ষয় = ঐ কোণগুলোতে দিগন্ত যতটা কমায়; কাছের বাড়ি ও গাছ ধরা না-ও থাকতে পারে।
+Orizzonte a 360°	360° দিগন্ত
+Orizzonte…	দিগন্ত…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	সব দিকে ভূখণ্ডে ঢাকা কোণ, 100 km পর্যন্ত পাহাড়সহ, এবং বিশ্বের প্রতিটি অঞ্চলের দিকে এতে কতটা ক্ষয় হয়

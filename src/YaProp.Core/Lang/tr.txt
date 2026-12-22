@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Çözümlemelerin haritada n
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF yayılımı: katmanlı bir haritada VOACAP tahmini, MUF, greyline ve kutup ışığı
 locatore o nominativo	lokatör veya çağrı işareti
 {0} spot dell'ultima ora per la correzione	düzeltme için son saatin {0} spotu
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Ufuk hesaplanıyor… (ilk seferde 100 km'ye kadar Copernicus yükseklikleri indirilir)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Antenden ufuk: rakım {0:0} m, anten {1:0.#} m yükseklikte, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Antenin tam lokatörünü 8 veya 10 karakterle yazın: 6 karakterle nokta kilometrelerce uzağa, hatta denize düşebilir.
+entro 5 km	5 km içinde
+libero (mare o pianura)	açık (deniz veya ova)
+libero	açık
+Zona	Bölge
+Azimut	Azimut
+Orizzonte	Ufuk
+Angoli d'arrivo in {0}	{0} bandında varış açıları
+Perdita	Kayıp
+banda chiusa	bant kapalı
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP'ın 24 saat için öngördüğü açılar, kısa yol. Kayıp = ufkun bu açılarda götürdüğü miktar; yakındaki evler ve ağaçlar hesaba katılmamış olabilir.
+Orizzonte a 360°	360° ufuk
+Orizzonte…	Ufuk…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	100 km'ye kadar dağlarla birlikte, arazinin her yönde kapattığı açı ve dünyanın her bölgesine doğru kayıp

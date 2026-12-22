@@ -1132,6 +1132,7 @@ public sealed class PropPage : Panel
         bar.Controls.Add(W.Label("locatore preciso dell'antenna"));
         bar.Controls.Add(Box(p.TerrainLoc, 95, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); }, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione"));
         bar.Controls.Add(W.Button("Terreno e lobi…", () => new TerrainForm(st, _table.Theme, Changed).Show(FindForm())));
+        bar.Controls.Add(W.Button("Orizzonte…", () => new TerrainForm(st, _table.Theme, Changed, true).Show(FindForm())));
         bar.Controls.Add(W.Button("Lobi di YA-NEC…", NecDialog));
         bar.Controls.Add(W.Button("Esporta per voacapl…", Export));
 

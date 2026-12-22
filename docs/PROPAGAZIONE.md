@@ -207,6 +207,16 @@ Copernicus GLO-30 ha una maglia di circa 30 m e descrive la superficie, compresi
 
 «Terreno e lobi…» mostra il profilo e il lobo sul terreno vero contro quello sul suolo piatto. Se c'è una destinazione e l'azimut è puntato verso di lei, mostra anche gli angoli d'arrivo previsti da VOACAP nelle 24 ore, e quanti dB si guadagnano o si perdono proprio a quegli angoli.
 
+### Orizzonte a 360°
+
+Con «Orizzonte…» nella linguetta Propagazione (o la casella «Orizzonte a 360°» in «Terreno e lobi…») si vede quanto cielo copre il terreno in ogni direzione, un grado alla volta, fino a **100 km**. Entro i 5 km le quote sono quelle di Copernicus GLO-30, più lontano quelle di GLO-90 (maglia di 90 m). Si tiene conto della curvatura terrestre, con il raggio di 4/3 usato per le onde radio.
+
+La tabella dice, per ogni zona del mondo e per la banda scelta: l'azimut per la via corta, l'angolo dell'orizzonte e la distanza dell'ostacolo, gli angoli d'arrivo che VOACAP prevede nelle 24 ore e quanti dB toglie l'orizzonte a quegli angoli. Il calcolo è quello della lama di coltello: un segnale che sfiora la cresta perde 6 dB, sotto la cresta di più. La perdita riguarda solo l'ostacolo; il guadagno o la perdita del lobo sul terreno si vedono in «Terreno e lobi…».
+
+Con il terreno reale acceso, anche i monti oltre i 5 km entrano nella previsione, quando sporgono sopra l'orizzonte vicino. La prima volta si scaricano di solito 10-40 MB; se manca la rete, la previsione si ferma ai 5 km.
+
+**Limiti.** Serve il locatore preciso. Case, muri e alberi vicini possono non esserci o risultare spostati. Ogni zona è rappresentata da un punto solo. Con ostacoli in fila si conta quello più alto entro i 5 km e quello più alto oltre.
+
 ### Lobi di YA-NEC
 
 Per usare il diagramma della tua antenna calcolato con il NEC:

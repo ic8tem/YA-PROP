@@ -237,7 +237,10 @@ public sealed class AppState
         try
         {
             Glo30.Folder = Settings.DataDir;
-            await Glo30.PrepareAsync(Http, PropForecast.TerrainPos(s, home), 6, CancellationToken.None);
+            var pos = PropForecast.TerrainPos(s, home);
+            await Glo30.PrepareAsync(Http, pos, 6, CancellationToken.None);
+            // i monti lontani: se non si scaricano, la previsione si ferma ai 5 km come prima
+            try { await HorizonData.PrepareAsync(Http, pos, s.TerrainSite, CancellationToken.None); } catch (Exception ex) { ErrorLog.Write("orizzonte", ex); }
             return "";
         }
         catch (Exception ex) { s.Terrain = false; return ex.Message; }

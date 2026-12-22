@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Ako dlho zostávajú dekódo
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Šírenie HF: predpoveď VOACAP, MUF, greyline a polárna žiara na mape vo vrstvách
 locatore o nominativo	lokátor alebo značka
 {0} spot dell'ultima ora per la correzione	spoty z poslednej hodiny na opravu: {0}
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Výpočet horizontu… (prvýkrát sa sťahujú výšky Copernicus do 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizont od antény: nadmorská výška {0:0} m, anténa vo výške {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Zadajte presný lokátor antény s 8 alebo 10 znakmi: pri 6 znakoch môže bod padnúť kilometre ďaleko, aj do mora.
+entro 5 km	do 5 km
+libero (mare o pianura)	voľný (more alebo rovina)
+libero	voľný
+Zona	Oblasť
+Azimut	Azimut
+Orizzonte	Horizont
+Angoli d'arrivo in {0}	Uhly príchodu v pásme {0}
+Perdita	Strata
+banda chiusa	pásmo zatvorené
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Uhly predpovedané VOACAP počas 24 hodín, krátka cesta. Strata = koľko horizont pri týchto uhloch uberie; blízke domy a stromy nemusia byť zahrnuté.
+Orizzonte a 360°	Horizont 360°
+Orizzonte…	Horizont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Uhol zakrytý terénom vo všetkých smeroch, s horami do 100 km, a strata smerom ku každej oblasti sveta

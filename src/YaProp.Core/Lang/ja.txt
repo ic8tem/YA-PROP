@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	デコードを地図に残�
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF 伝搬：VOACAP 予報、MUF、グレイライン、オーロラをレイヤー地図に表示
 locatore o nominativo	ロケーターまたはコールサイン
 {0} spot dell'ultima ora per la correzione	補正用の直近1時間のスポット {0} 件
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	地平線を計算中…（初回は 100 km 先までの Copernicus 標高データをダウンロードします）
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	アンテナから見た地平線：標高 {0:0} m、アンテナ高 {1:0.#} m、{2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ アンテナの正確なロケーターを 8 桁または 10 桁で入力してください：6 桁では地点が数 km ずれ、海上になることもあります。
+entro 5 km	5 km 以内
+libero (mare o pianura)	開けている（海または平地）
+libero	開けている
+Zona	地域
+Azimut	方位
+Orizzonte	地平線
+Angoli d'arrivo in {0}	{0} の到来角
+Perdita	損失
+banda chiusa	バンド閉
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP が予測する 24 時間の角度、ショートパス。損失 = それらの角度で地平線が奪う分。近くの建物や木は含まれないことがあります。
+Orizzonte a 360°	360° の地平線
+Orizzonte…	地平線…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	100 km 先までの山を含め、全方向で地形に遮られる角度と、世界の各地域に対する損失

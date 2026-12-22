@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli
 locatore o nominativo
 {0} spot dell'ultima ora per la correzione
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.
+entro 5 km
+libero (mare o pianura)
+libero
+Zona
+Azimut
+Orizzonte
+Angoli d'arrivo in {0}
+Perdita
+banda chiusa
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.
+Orizzonte a 360°
+Orizzonte…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo

@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Πόση ώρα μένουν
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Διάδοση HF: πρόγνωση VOACAP, MUF, greyline και σέλας σε χάρτη με επίπεδα
 locatore o nominativo	λοκάτορας ή διακριτικό
 {0} spot dell'ultima ora per la correzione	{0} spot της τελευταίας ώρας για τη διόρθωση
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Υπολογισμός ορίζοντα… (την πρώτη φορά κατεβαίνουν τα υψόμετρα Copernicus έως 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Ορίζοντας από την κεραία: υψόμετρο {0:0} m, κεραία στα {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Γράψε τον ακριβή λοκάτορα της κεραίας, με 8 ή 10 χαρακτήρες: με 6 το σημείο μπορεί να πέσει χιλιόμετρα μακριά, ακόμα και στη θάλασσα.
+entro 5 km	έως 5 km
+libero (mare o pianura)	ελεύθερος (θάλασσα ή πεδιάδα)
+libero	ελεύθερος
+Zona	Ζώνη
+Azimut	Αζιμούθιο
+Orizzonte	Ορίζοντας
+Angoli d'arrivo in {0}	Γωνίες άφιξης στα {0}
+Perdita	Απώλεια
+banda chiusa	μπάντα κλειστή
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Γωνίες που προβλέπει το VOACAP στο 24ωρο, σύντομη διαδρομή. Απώλεια = πόσο αφαιρεί ο ορίζοντας σε αυτές τις γωνίες· κοντινά σπίτια και δέντρα μπορεί να λείπουν.
+Orizzonte a 360°	Ορίζοντας 360°
+Orizzonte…	Ορίζοντας…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Γωνία που καλύπτει το ανάγλυφο προς όλες τις κατευθύνσεις, με τα βουνά έως 100 km, και πόσο αφαιρεί προς κάθε ζώνη του κόσμου

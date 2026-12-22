@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Як довго декоди
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Поширення на КХ: прогноз VOACAP, MUF, greyline і полярне сяйво на багатошаровій карті
 locatore o nominativo	локатор або позивний
 {0} spot dell'ultima ora per la correzione	споти останньої години для поправки: {0}
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Розрахунок горизонту… (першого разу завантажуються висоти Copernicus до 100 км)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Горизонт від антени: висота {0:0} м над р. м., антена на {1:0.#} м, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Введіть точний локатор антени з 8 або 10 знаків: із 6 знаками точка може опинитися за кілометри від місця, навіть у морі.
+entro 5 km	до 5 км
+libero (mare o pianura)	відкритий (море або рівнина)
+libero	відкритий
+Zona	Зона
+Azimut	Азимут
+Orizzonte	Горизонт
+Angoli d'arrivo in {0}	Кути приходу на {0}
+Perdita	Втрати
+banda chiusa	діапазон закритий
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Кути за прогнозом VOACAP за 24 години, короткий шлях. Втрати = скільки горизонт забирає під цими кутами; близькі будинки й дерева можуть бути не враховані.
+Orizzonte a 360°	Горизонт 360°
+Orizzonte…	Горизонт…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Кут, закритий рельєфом, в усіх напрямках, з горами до 100 км, і втрати в бік кожної зони світу

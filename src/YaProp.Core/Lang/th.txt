@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	ระยะเวลาท�
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	การแพร่กระจาย HF: การพยากรณ์ VOACAP, MUF, เกรย์ไลน์ และแสงออโรราบนแผนที่แบบชั้น
 locatore o nominativo	โลเคเตอร์หรือนามเรียกขาน
 {0} spot dell'ultima ora per la correzione	{0} สปอตของชั่วโมงล่าสุดสำหรับการแก้ไข
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	กำลังคำนวณขอบฟ้า… (ครั้งแรกจะดาวน์โหลดข้อมูลความสูง Copernicus ในระยะถึง 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	ขอบฟ้าจากสายอากาศ: ความสูง {0:0} ม. จากระดับทะเล, สายอากาศสูง {1:0.#} ม., {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ ใส่โลเคเตอร์ที่แม่นยำของสายอากาศ 8 หรือ 10 ตัวอักษร: ถ้าใช้ 6 ตัว จุดอาจคลาดเคลื่อนหลายกิโลเมตร หรือไปอยู่ในทะเล
+entro 5 km	ภายใน 5 km
+libero (mare o pianura)	โล่ง (ทะเลหรือที่ราบ)
+libero	โล่ง
+Zona	โซน
+Azimut	แอซิมัท
+Orizzonte	ขอบฟ้า
+Angoli d'arrivo in {0}	มุมรับที่ {0}
+Perdita	การสูญเสีย
+banda chiusa	ย่านปิด
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	มุมที่ VOACAP คาดการณ์ตลอด 24 ชั่วโมง เส้นทางสั้น การสูญเสีย = ส่วนที่ขอบฟ้าลดทอนที่มุมเหล่านั้น; อาจไม่รวมบ้านและต้นไม้ใกล้เคียง
+Orizzonte a 360°	ขอบฟ้า 360°
+Orizzonte…	ขอบฟ้า…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	มุมที่ภูมิประเทศบังในทุกทิศทาง รวมภูเขาในระยะถึง 100 km และการสูญเสียไปยังแต่ละโซนของโลก

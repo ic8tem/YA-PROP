@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	How long the decodes stay on
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF propagation: VOACAP forecast, MUF, greyline and aurora on a layered map
 locatore o nominativo	locator or callsign
 {0} spot dell'ultima ora per la correzione	{0} last-hour spots for the correction
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Computing the horizon… (the first time, the Copernicus elevations up to 100 km are downloaded)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizon from the antenna: elevation {0:0} m, antenna at {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Enter the exact antenna locator, with 8 or 10 characters: with 6 the point may be kilometres away, even in the sea.
+entro 5 km	within 5 km
+libero (mare o pianura)	clear (sea or plain)
+libero	clear
+Zona	Area
+Azimut	Azimuth
+Orizzonte	Horizon
+Angoli d'arrivo in {0}	Arrival angles on {0}
+Perdita	Loss
+banda chiusa	band closed
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Angles predicted by VOACAP over 24 hours, short path. Loss = how much the horizon takes away at those angles; nearby houses and trees may not be included.
+Orizzonte a 360°	360° horizon
+Orizzonte…	Horizon…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Angle blocked by the terrain in all directions, with mountains up to 100 km away, and how much it takes away towards each area of the world

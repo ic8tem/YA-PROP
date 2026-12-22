@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Cik ilgi dekodējumi paliek 
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF izplatīšanās: VOACAP prognoze, MUF, greyline un polārblāzma kartē ar slāņiem
 locatore o nominativo	lokators vai izsaukuma signāls
 {0} spot dell'ultima ora per la correzione	{0} pēdējās stundas spoti korekcijai
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Aprēķina horizontu… (pirmajā reizē tiek lejupielādēti Copernicus augstumi līdz 100 km attālumam)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horizonts no antenas: augstums {0:0} m v.j.l., antena {1:0.#} m augstumā, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Ieraksti precīzo antenas lokatoru ar 8 vai 10 rakstzīmēm: ar 6 punkts var nonākt kilometriem tālu, pat jūrā.
+entro 5 km	līdz 5 km
+libero (mare o pianura)	brīvs (jūra vai līdzenums)
+libero	brīvs
+Zona	Apgabals
+Azimut	Azimuts
+Orizzonte	Horizonts
+Angoli d'arrivo in {0}	Pienākšanas leņķi, {0}
+Perdita	Zudumi
+banda chiusa	josla slēgta
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP prognozētie leņķi 24 stundās, īsais ceļš. Zudumi = cik horizonts atņem šajos leņķos; tuvējās mājas un koki var nebūt ietverti.
+Orizzonte a 360°	360° horizonts
+Orizzonte…	Horizonts…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Reljefa aizsegtais leņķis visos virzienos, ar kalniem līdz 100 km attālumā, un cik tas atņem katra pasaules apgabala virzienā

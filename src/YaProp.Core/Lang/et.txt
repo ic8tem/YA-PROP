@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Kui kaua dekodeeringud kaard
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-levi: VOACAP-i prognoos, MUF, greyline ja virmalised kihilisel kaardil
 locatore o nominativo	lokaator või kutsung
 {0} spot dell'ultima ora per la correzione	{0} viimase tunni spotti paranduse jaoks
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Horisondi arvutamine… (esimesel korral laaditakse alla Copernicuse kõrgused kuni 100 km kauguseni)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horisont antenni juurest: kõrgus {0:0} m ü.m.p., antenn {1:0.#} m kõrgusel, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Kirjuta antenni täpne lokaator, 8 või 10 märki: 6 märgiga võib punkt sattuda kilomeetrite kaugusele, isegi merre.
+entro 5 km	kuni 5 km
+libero (mare o pianura)	vaba (meri või tasandik)
+libero	vaba
+Zona	Piirkond
+Azimut	Asimuut
+Orizzonte	Horisont
+Angoli d'arrivo in {0}	Saabumisnurgad, {0}
+Perdita	Kadu
+banda chiusa	bänd suletud
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	VOACAP-i prognoositud nurgad 24 tunni jooksul, lühike tee. Kadu = kui palju horisont neil nurkadel ära võtab; lähedased majad ja puud võivad puududa.
+Orizzonte a 360°	360° horisont
+Orizzonte…	Horisont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Maastiku varjatud nurk kõigis suundades, koos kuni 100 km kaugusel olevate mägedega, ja kui palju see iga maailma piirkonna suunas ära võtab

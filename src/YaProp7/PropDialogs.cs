@@ -118,26 +118,34 @@ public sealed class TerrainForm : Form
 {
     sealed class Plot : Control
     {
-        public TerrainView View; public bool Busy; public Theme Th;
+        public TerrainView View; public HorizonView Around; public bool Horizon, Busy; public Theme Th;
         public Plot() { SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true); }
         protected override void OnPaint(PaintEventArgs e)
         {
-            try { TerrainRenderer.Draw(new GdiCanvas(e.Graphics), View, Busy, Th, ClientSize.Width, ClientSize.Height); } catch (Exception ex) { ErrorLog.Write("disegno del terreno", ex); }
+            try { if (Horizon) HorizonRenderer.Draw(new GdiCanvas(e.Graphics), Around, Busy, Th, ClientSize.Width, ClientSize.Height); else TerrainRenderer.Draw(new GdiCanvas(e.Graphics), View, Busy, Th, ClientSize.Width, ClientSize.Height); } catch (Exception ex) { ErrorLog.Write("disegno del terreno", ex); }
         }
     }
 
-    public TerrainForm(AppState st, Theme th, Action changed)
+    public TerrainForm(AppState st, Theme th, Action changed, bool horizon = false)
     {
         Text = "Terreno e lobi"; Icon = W.AppIcon(); Font = W.Ui; BackColor = W.C(W.Th.Page);
         StartPosition = FormStartPosition.CenterParent; ClientSize = new Size(860, 600); MinimumSize = new Size(560, 460); ShowInTaskbar = false;
         var ci = CultureInfo.InvariantCulture;
-        var plot = new Plot { Th = th, Dock = DockStyle.Fill };
+        var plot = new Plot { Th = th, Dock = DockStyle.Fill, Horizon = horizon };
         int band = st.CoverageBand < 0 ? 5 : st.CoverageBand; double az = double.NaN; int run = 0;
         var bAz = new TextBox { Width = 50, Font = W.Ui, Margin = new Padding(3, 4, 3, 3) };
         var bSite = new TextBox { Width = 56, Font = W.Ui, Margin = new Padding(3, 4, 3, 3), Text = double.IsNaN(st.Prop.TerrainSite) ? "" : st.Prop.TerrainSite.ToString("0", ci) };
         async void Go()
         {
             int me = ++run; plot.Busy = true; plot.Invalidate();
+            if (plot.Horizon)
+            {
+                HorizonView o;
+                try { o = await HorizonView.ComputeAsync(st, band, CancellationToken.None); } catch (Exception ex) { ErrorLog.Write("orizzonte", ex); o = new HorizonView { Error = ex.Message }; }
+                if (me != run || IsDisposed) return;
+                plot.Around = o; plot.Busy = false; plot.Invalidate();
+                return;
+            }
             TerrainView v;
             try { v = await TerrainView.ComputeAsync(st, band, az, CancellationToken.None); } catch (Exception ex) { ErrorLog.Write("terreno e lobi", ex); v = new TerrainView { Error = ex.Message }; }
             if (me != run || IsDisposed) return;
@@ -160,6 +168,7 @@ public sealed class TerrainForm : Form
         bar.Controls.Add(W.Button("Verso la destinazione", () => { bAz.Text = ""; Apply(); }));
         bar.Controls.Add(W.Label("Quota del sito (m)")); bar.Controls.Add(bSite);
         bar.Controls.Add(W.Button("Calcola", Apply, true));
+        bar.Controls.Add(W.Check("Orizzonte a 360°", horizon, v => { plot.Horizon = v; Go(); }, tip, "Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo"));
         Controls.Add(plot); Controls.Add(bar);
         W.Translate(this);
         Shown += (_, _) => Go();

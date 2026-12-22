@@ -389,14 +389,14 @@ public static class PropForecast
     public static TerrainAntenna Terrain(PropSettings s, LatLon home, int model, double heightM, double stepDeg = 2)
     {
         var pos = TerrainPos(s, home);
-        string key = string.Join("|", pos, s.TerrainSite, model, heightM.ToString(CultureInfo.InvariantCulture), s.Ground, s.AntRotating, s.AntBearing.ToString(CultureInfo.InvariantCulture),
+        string key = string.Join("|", pos, HorizonData.Cached(pos, s.TerrainSite) != null, s.TerrainSite, model, heightM.ToString(CultureInfo.InvariantCulture), s.Ground, s.AntRotating, s.AntBearing.ToString(CultureInfo.InvariantCulture),
                                  stepDeg.ToString(CultureInfo.InvariantCulture));
         lock (_terr)
         {
             if (!_terr.TryGetValue(key, out var a))
             {
                 if (_terr.Count > 40) _terr.Clear();
-                a = new TerrainAntenna(az => TerrainProfile.Sample(pos, az, 5000, 20, s.TerrainSite), model, heightM, s.Ground, s.AntRotating, s.AntBearing, stepDeg);
+                a = new TerrainAntenna(az => TerrainProfile.Site(pos, az, s.TerrainSite), model, heightM, s.Ground, s.AntRotating, s.AntBearing, stepDeg);
                 _terr[key] = a;
             }
             return a;
@@ -410,13 +410,13 @@ public static class PropForecast
     {
         if (NecLobes.All.Count == 0) return null;
         var pos = TerrainPos(s, home);
-        string key = string.Join("|", NecLobes.Version, s.Terrain, pos, s.TerrainSite, s.Ground, stepDeg);
+        string key = string.Join("|", NecLobes.Version, s.Terrain, pos, HorizonData.Cached(pos, s.TerrainSite) != null, s.TerrainSite, s.Ground, stepDeg);
         lock (_models)
         {
             if (key != _necKey)
             {
                 double site = s.TerrainSite;
-                _nec = new NecAntenna(NecLobes.All, s.Terrain ? az => TerrainProfile.Sample(pos, az, 5000, 20, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg);
+                _nec = new NecAntenna(NecLobes.All, s.Terrain ? az => TerrainProfile.Site(pos, az, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg);
                 _necKey = key;
             }
             return _nec;

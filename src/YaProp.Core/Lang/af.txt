@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Hoe lank die dekoderings op 
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	HF-voortplanting: VOACAP-voorspelling, MUF, greyline en aurora op 'n kaart met lae
 locatore o nominativo	lokaliseerder of roepsein
 {0} spot dell'ultima ora per la correzione	{0} spots uit die laaste uur vir die regstelling
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Bereken die horison… (die eerste keer word die Copernicus-hoogtes tot 100 km ver afgelaai)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Horison vanaf die antenna: hoogte {0:0} m bo seevlak, antenna op {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Tik die presiese lokaliseerder van die antenna, met 8 of 10 karakters: met 6 kan die punt kilometers ver val, selfs in die see.
+entro 5 km	binne 5 km
+libero (mare o pianura)	oop (see of vlakte)
+libero	oop
+Zona	Gebied
+Azimut	Azimut
+Orizzonte	Horison
+Angoli d'arrivo in {0}	Aankomshoeke op {0}
+Perdita	Verlies
+banda chiusa	band gesluit
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Hoeke wat VOACAP oor 24 uur voorspel, kort pad. Verlies = wat die horison by daardie hoeke wegneem; huise en bome naby is dalk nie ingesluit nie.
+Orizzonte a 360°	360°-horison
+Orizzonte…	Horison…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Hoek wat die terrein in alle rigtings bedek, met berge tot 100 km ver, en hoeveel dit na elke gebied van die wêreld wegneem

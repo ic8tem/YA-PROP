@@ -626,3 +626,19 @@ Per quanto tempo le decodifiche restano sulla mappa	Cât timp rămân decodăril
 Propagazione HF: previsione VOACAP, MUF, greyline e aurora su una mappa a livelli	Propagare HF: prognoză VOACAP, MUF, greyline și auroră pe o hartă pe straturi
 locatore o nominativo	locator sau indicativ
 {0} spot dell'ultima ora per la correzione	{0} spoturi din ultima oră pentru corecție
+Calcolo dell'orizzonte… (la prima volta si scaricano le quote Copernicus fino a 100 km)	Se calculează orizontul… (prima dată se descarcă altitudinile Copernicus până la 100 km)
+Orizzonte dall'antenna: quota {0:0} m, antenna a {1:0.#} m, {2}	Orizontul de la antenă: altitudine {0:0} m, antenă la {1:0.#} m, {2}
+⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.	⚠ Scrie locatorul exact al antenei, cu 8 sau 10 caractere: cu 6, punctul poate cădea la kilometri distanță, chiar și în mare.
+entro 5 km	sub 5 km
+libero (mare o pianura)	liber (mare sau câmpie)
+libero	liber
+Zona	Zonă
+Azimut	Azimut
+Orizzonte	Orizont
+Angoli d'arrivo in {0}	Unghiuri de sosire în {0}
+Perdita	Pierdere
+banda chiusa	bandă închisă
+Angoli previsti da VOACAP nelle 24 ore, via corta. Perdita = quanto l'orizzonte toglie a quegli angoli; case e alberi vicini possono non esserci.	Unghiuri prevăzute de VOACAP în 24 de ore, calea scurtă. Pierdere = cât ia orizontul la acele unghiuri; casele și copacii din apropiere pot să nu fie incluși.
+Orizzonte a 360°	Orizont la 360°
+Orizzonte…	Orizont…
+Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e quanto toglie verso ogni zona del mondo	Unghiul acoperit de teren în toate direcțiile, cu munții până la 100 km, și cât ia spre fiecare zonă a lumii
