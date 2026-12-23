@@ -27,6 +27,8 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 9. «per la mia posizione riesci a calcolare anche le occlusioni dell'orizzonte?» e, alla proposta di un grafico a 360°, «si»: fatto (`Prop/Horizon.cs`), dopo la 1.0.0.
 10. «queste non possono essere opzioni generali per il programma?» (le opzioni della linguetta Propagazione): spostate nel fascione, «La mia stazione» e «Previsione»; si costruiscono in `PropView`/`PropPage`.
 11. «mi aspetto che la mappa tenga conto di quanto si arrivi negli usa. magari fai una media», «media pesata con gli spot pskreporter»: `Prop/SpotField.cs`.
+12. (23/12/2026) «meno opzioni qua, più nella finestra di impostazioni», «poi la finestra di impostazioni con linguette»: fascione corto, `SettingsWindow` a linguette. «sì, aggiungi Esporta per YA-PROP a YA-NEC», col nome dell'antenna: `NecPattern`, `AntChoices` in `Prop/NecLobe.cs`; il formato del file è in `src/Engine/EsportaYaProp.cs` di YA-NEC.
+13. (23/12/2026) «mi spieghi come secondo te io possa trasmettere in 14mhz e farmi ascoltare da sudamerica, se sono chiuso?»: l'orizzonte vale per ogni antenna (`HorizonAntenna`). «non si capisce niente delle iota»: nel groups.json min e max sono in valore assoluto; in risalto i gruppi di dxcc_matches_one_iota.json.
 
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
@@ -54,7 +56,8 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 ## Limiti da tenere presenti
 
 - Il segnale VOACAP non comprende l'Es: i 10-12 m possono risultare chiusi con un'apertura Es in corso. Idee in `hfcast-engine` (Apache-2.0).
-- Con i lobi di YA-NEC il guadagno non cala fuori dall'azimut del file.
+- Con i vecchi CSV di una direzione il guadagno non cala fuori dall'azimut del file; con «Esporta per YA-PROP» sì.
+- Fino alla 1.1.0 le 71 antenne di VOACAP non si caricavano (sigla del file cambiata per errore nel passaggio da YA-GT).
 
 ## Da fare: completare la 1.0.0
 

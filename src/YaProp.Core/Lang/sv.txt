@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Bortom tre h
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-skikt med {1} hopp: foEs {2:0.0} MHz i den svagaste punkten, MUF {3:0.0} MHz; sannolikhet för öppning på 10 m {4:0}%, på 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Förutsäger inte scatter, norrsken, TEP eller greyline-förbättring; ser inte aktuella stormar och solutbrott. Kant = timmens bästa band.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es separat: sannolikhet från månadskartorna över foEs, korrigerad med GIRO-jonosonderna för timmarna kring nu. Anger om skiktet bär frekvensen, inte hur stark signalen är.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Det är inte en YA-NEC-fil (Verklig terräng, ”Exportera CSV”).
 Nella prima riga manca la frequenza.	Frekvensen saknas på första raden.
 Il diagramma nel file è incompleto.	Diagrammet i filen är ofullständigt.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz ligger inte i något band mellan 160 och 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Ogiltig adress: {0}
 Elenco IOTA	IOTA-lista
 Elenco caricato: {0} gruppi	Lista inläst: {0} grupper
 Nessun elenco caricato	Ingen lista inläst
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Den officiella listan tillhör iota-world.org och är för personligt, icke-kommersiellt bruk: därför följer den inte med programmet. Hämta filen med grupperna (groups.json) från sidan och välj här var du har sparat den.
 Apri la pagina	Öppna sidan
-Scegli groups.json…	Välj groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	I YA-NEC: Verklig terräng, Beräkna, ”Exportera CSV”. En fil per band; för en fast antenn är det bäst med en fil för varje riktning av intresse. Vid filens azimut används loben som den är; vid andra azimuter, med verklig terräng påslagen, beräknas terrängen på nytt utifrån loben i fri rymd.
-Polarizzazione dei file da importare	Polarisation för filerna som ska importeras
 Importa CSV…	Importera CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lober exporterade från YA-NEC (Verklig terräng, ”Exportera CSV”)
 Terreno e lobi	Terräng och lober
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Höjden på platsen där antennen står, i meter över havet: skriv in den om Copernicus har fel (tak, kanten av en klippa). Tomt = höjden från Copernicus. Gäller för alla beräkningar.
 Azimut (°)	Azimut (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Prognos
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spotar från närheten på {0}: uppmätt {1} dB, förutsagt {2} dB ({3} par)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	korrigerad med det viktade medelvärdet av {0} FT8-par hörda från närheten
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Det är inte en YA-NEC-fil: det behövs filen från ”Exportera för YA-PROP” eller från ”Exportera CSV” i Verklig terräng.
+senza nome	utan namn
+tutte le direzioni	alla riktningar
+polarizzazione mista	blandad polarisation
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	Beräkna modellen i YA-NEC och tryck på ”Exportera för YA-PROP” i raden Diagram: filen innehåller antennens namn och diagrammet i alla riktningar. En fil per band; med samma namn bildar de en enda antenn. Även filer från ”Exportera CSV” i Verklig terräng kan importeras; de gäller för en riktning.
+altezza del modello {0} m	modellens höjd {0} m
+isotropa: manca il lobo dei {0}	isotrop: loben för {0} saknas
+dietro l'orizzonte vero (Copernicus)	bakom den verkliga horisonten (Copernicus)
+Lobi esportati da YA-NEC	Lober exporterade från YA-NEC
+Polarizzazione (solo per i file vecchi)	Polarisation (endast för gamla filer)
+Nome dell'antenna	Antennens namn
+Dai il nome	Ange namn
+Altre opzioni…	Fler alternativ…
+Spot e cluster	Spotar och kluster
+Decodifiche e log	Avkodningar och logg
+Opacità della previsione	Prognosens opacitet
+Opacità dell'aurora	Norrskenets opacitet
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Valen gäller direkt. Adresser, portar, loggfiler, språk och uppdateringar bekräftas med ”Spara”.
+Stazione	Station
+Programma	Program
+Suolo	Mark
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Den officiella listan tillhör iota-world.org och är för personligt, icke-kommersiellt bruk: därför följer den inte med programmet. Hämta groups.json (grupperna) från sidan och, om du vill, dxcc_matches_one_iota.json (DXCC-länder som motsvarar en enda grupp: de är markerade på kartan), och välj sedan filerna här.
+Scegli i file…	Välj filerna…
+{0} valgono per un intero paese DXCC	{0} gäller för ett helt DXCC-land
+Tutto il paese DXCC vale questo riferimento.	Hela DXCC-landet räknas för denna referens.

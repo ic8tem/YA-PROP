@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # YA-PROP - raccoglie le tabelle prodotte da "tabella" per tutte le antenne di VOACAP e scrive voacap-antenne.gz:
-#   "YAPROPANT1", numero di antenne (int32), poi per ogni antenna: nome (percorso in antennas), descrizione (prima riga del file),
+#   "YAGTANT1", numero di antenne (int32), poi per ogni antenna: nome (percorso in antennas), descrizione (prima riga del file),
 #   tipo (int32) e 30 frequenze (1..30 MHz; la 1 copia la 2) x [efficienza float32, 36 azimut x 91 elevazioni int16 in 0,1 dB].
 # Uso: genera.py <cartella itshfbc> <eseguibile tabella> <uscita .gz>
 import gzip, os, struct, subprocess, sys
@@ -37,7 +37,7 @@ for sub in ('default', 'samples'):
         mx = max(max(max(row) for row in v[1]) for v in freqs.values())
         print('%-22s tipo %2d  max %6.2f dBi  %s' % (rel, typ, mx, desc[:50]))
         ants.append((rel, desc, typ, freqs))
-buf = bytearray(b'YAPROPANT1')
+buf = bytearray(b'YAGTANT1')
 buf += struct.pack('<i', len(ants))
 for rel, desc, typ, freqs in ants:
     for s in (rel, desc):

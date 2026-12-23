@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Három ugrá
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-réteg {1} ugrással: foEs {2:0.0} MHz a leggyengébb ponton, MUF {3:0.0} MHz; a nyitás valószínűsége 10 m-en {4:0}%, 6 m-en {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nem jelzi előre a szórt terjedést, a sarki fényt, a TEP-et és a greyline-javulást; nem látja a pillanatnyi viharokat és napkitöréseket. Szegély = az óra legjobb sávja.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Az Es külön: a foEs havi térképeiből vett valószínűség, a most körüli órákban a GIRO ionoszondákkal javítva. Azt mondja meg, hogy a réteg bírja-e a frekvenciát, nem azt, hogy milyen erős a jel.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Ez nem YA-NEC-fájl (Valós terep, „CSV exportálása”).
 Nella prima riga manca la frequenza.	Az első sorból hiányzik a frekvencia.
 Il diagramma nel file è incompleto.	A fájlban lévő diagram hiányos.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nincs benne egyetlen sávban sem 160 és 10 m között.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Érvénytelen cím: {0}
 Elenco IOTA	IOTA-lista
 Elenco caricato: {0} gruppi	Lista betöltve: {0} csoport
 Nessun elenco caricato	Nincs betöltött lista
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	A hivatalos lista az iota-world.org tulajdona, személyes, nem kereskedelmi használatra: ezért nincs a programban. Töltsd le az oldalról a csoportok fájlját (groups.json), és válaszd ki itt, hová mentetted.
 Apri la pagina	Oldal megnyitása
-Scegli groups.json…	groups.json kiválasztása…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	A YA-NEC-ben: Valós terep, Számítás, „CSV exportálása”. Sávonként egy fájl; rögzített antennánál érdemes minden fontos irányhoz külön fájlt készíteni. A fájl irányában a nyalábot változtatás nélkül használja; más irányokban, bekapcsolt valós terepnél, a szabadtéri nyalábból kiindulva újraszámolja a terepet.
-Polarizzazione dei file da importare	Az importálandó fájlok polarizációja
 Importa CSV…	CSV importálása…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	A YA-NEC-ből exportált nyalábok (Valós terep, „CSV exportálása”)
 Terreno e lobi	Terep és nyalábok
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Az antenna helyének tengerszint feletti magassága méterben: írd be, ha a Copernicus téved (tető, sziklaperem). Üres = a Copernicus értéke. Minden számításra érvényes.
 Azimut (°)	Irány (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Előrejelzés
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spotok a környékről, {0}: mért {1} dB, előre jelzett {2} dB ({3} pár)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	a környékről hallott {0} FT8-pár súlyozott átlagával javítva
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Ez nem YA-NEC-fájl: az „Exportálás a YA-PROP-ba” vagy a Valós terep „CSV exportálása” gombjával készült fájl kell.
+senza nome	névtelen
+tutte le direzioni	minden irány
+polarizzazione mista	vegyes polarizáció
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	A YA-NEC-ben számold ki a modellt, és az Iránykarakterisztikák sávban nyomd meg az „Exportálás a YA-PROP-ba” gombot: a fájl tartalmazza az antenna nevét és a karakterisztikát minden irányban. Sávonként egy fájl; azonos névvel egyetlen antennát alkotnak. A Valós terep „CSV exportálása” fájljai is importálhatók, ezek egy irányra érvényesek.
+altezza del modello {0} m	a modell magassága {0} m
+isotropa: manca il lobo dei {0}	izotróp: hiányzik a nyaláb, {0}
+dietro l'orizzonte vero (Copernicus)	a valós horizont mögött (Copernicus)
+Lobi esportati da YA-NEC	A YA-NEC-ből exportált nyalábok
+Polarizzazione (solo per i file vecchi)	Polarizáció (csak régi fájlokhoz)
+Nome dell'antenna	Az antenna neve
+Dai il nome	Elnevezés
+Altre opzioni…	További beállítások…
+Spot e cluster	Spotok és klaszterek
+Decodifiche e log	Dekódolások és napló
+Opacità della previsione	Az előrejelzés átlátszatlansága
+Opacità dell'aurora	A sarki fény átlátszatlansága
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	A választások azonnal érvénybe lépnek. A címeket, portokat, naplófájlokat, a nyelvet és a frissítéseket a „Mentés” gombbal kell megerősíteni.
+Stazione	Állomás
+Programma	Program
+Suolo	Talaj
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	A hivatalos lista az iota-world.org tulajdona, személyes, nem kereskedelmi használatra: ezért nincs a programban. Töltsd le az oldalról a groups.json fájlt (a csoportok) és, ha szeretnéd, a dxcc_matches_one_iota.json fájlt (az egyetlen csoportnak megfelelő DXCC-országok: a térképen kiemelve láthatók), majd válaszd ki itt a fájlokat.
+Scegli i file…	Fájlok kiválasztása…
+{0} valgono per un intero paese DXCC	{0} egy teljes DXCC-országra érvényes
+Tutto il paese DXCC vale questo riferimento.	Az egész DXCC-ország ehhez a hivatkozáshoz számít.

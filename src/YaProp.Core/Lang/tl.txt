@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Kapag lampas
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es layer na may {1} hop: foEs {2:0.0} MHz sa pinakamahinang punto, MUF {3:0.0} MHz; posibilidad na buksan ang 10 m {4:0}%, ang 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Hindi hinuhulaan ang scatter, aurora, TEP o ang paglakas sa greyline; hindi nakikita ang mga kasalukuyang bagyong geomagnetic at solar flare. Gilid = pinakamahusay na band sa oras na iyon.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es nang hiwalay: posibilidad mula sa mga buwanang mapa ng foEs, itinama gamit ang mga GIRO ionosonde sa mga oras na malapit sa ngayon. Sinasabi nito kung kaya ng layer ang frequency, hindi kung gaano kalakas ang signal.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Hindi ito file ng YA-NEC (Tunay na lupain, "I-export ang CSV").
 Nella prima riga manca la frequenza.	Walang frequency sa unang linya.
 Il diagramma nel file è incompleto.	Hindi kumpleto ang pattern sa file.
 {0} MHz non è in una banda fra i 160 e i 10 m.	Ang {0} MHz ay wala sa band sa pagitan ng 160 at 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Hindi wastong address: {0}
 Elenco IOTA	Listahan ng IOTA
 Elenco caricato: {0} gruppi	Na-load ang listahan: {0} grupo
 Nessun elenco caricato	Walang na-load na listahan
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Ang opisyal na listahan ay sa iota-world.org, para sa personal at di-komersyal na gamit: kaya hindi ito kasama sa programa. I-download mula sa pahina ang file ng mga grupo (groups.json) at piliin dito kung saan mo ito na-save.
 Apri la pagina	Buksan ang pahina
-Scegli groups.json…	Piliin ang groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	Sa YA-NEC: Tunay na lupain, Kalkulahin, "I-export ang CSV". Isang file bawat band; para sa nakapirming antena, mas mabuti ang isang file sa bawat direksyong mahalaga sa iyo. Sa azimuth ng file, ginagamit ang lobe nang walang pagbabago; sa ibang azimuth, kapag nakabukas ang tunay na lupain, inuulit ang kalkulasyon ng lupain mula sa free-space na lobe.
-Polarizzazione dei file da importare	Polarization ng mga file na ii-import
 Importa CSV…	I-import ang CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Mga lobe na na-export mula sa YA-NEC (Tunay na lupain, "I-export ang CSV")
 Terreno e lobi	Lupain at mga lobe
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Elevation ng puntong kinatatayuan ng antena, sa metro mula sa dagat: isulat kung mali ang Copernicus (bubong, gilid ng bangin). Walang laman = ang sa Copernicus. Para sa lahat ng kalkulasyon.
 Azimut (°)	Azimuth (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Hula
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	mga FT8 spot mula sa paligid mo sa {0}: nasukat {1} dB, inaasahan {2} dB ({3} pares)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	itinama gamit ang weighted average ng {0} pares ng FT8 na narinig mula sa paligid mo
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Hindi ito file ng YA-NEC: kailangan ang mula sa "I-export para sa YA-PROP" o sa "I-export ang CSV" ng Totoong lupain.
+senza nome	walang pangalan
+tutte le direzioni	lahat ng direksyon
+polarizzazione mista	halong polarization
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	Sa YA-NEC, kalkulahin ang modelo at pindutin ang "I-export para sa YA-PROP" sa bahaging Mga pattern: dala ng file ang pangalan ng antena at ang pattern sa lahat ng direksyon. Isang file bawat band; kapag pareho ang pangalan, iisang antena ang mga ito. Maaari ding i-import ang mga file ng "I-export ang CSV" ng Totoong lupain, na para sa isang direksyon lamang.
+altezza del modello {0} m	taas ng modelo {0} m
+isotropa: manca il lobo dei {0}	isotropic: walang lobe para sa {0}
+dietro l'orizzonte vero (Copernicus)	sa likod ng tunay na horizon (Copernicus)
+Lobi esportati da YA-NEC	Mga lobe na na-export mula sa YA-NEC
+Polarizzazione (solo per i file vecchi)	Polarization (para sa mga lumang file lamang)
+Nome dell'antenna	Pangalan ng antena
+Dai il nome	Pangalanan
+Altre opzioni…	Iba pang opsyon…
+Spot e cluster	Mga spot at cluster
+Decodifiche e log	Mga decode at log
+Opacità della previsione	Opacity ng hula
+Opacità dell'aurora	Opacity ng aurora
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Agad na nagkakabisa ang mga pinili. Ang mga address, port, log file, wika at update ay kinukumpirma gamit ang "I-save".
+Stazione	Istasyon
+Programma	Programa
+Suolo	Lupa
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Ang opisyal na listahan ay sa iota-world.org, para sa personal at di-komersyal na gamit: kaya hindi ito kasama sa programa. I-download mula sa pahina ang groups.json (ang mga grupo) at, kung gusto mo, ang dxcc_matches_one_iota.json (ang mga bansang DXCC na katumbas ng iisang grupo: naka-highlight ang mga ito sa mapa), pagkatapos ay piliin dito ang mga file.
+Scegli i file…	Piliin ang mga file…
+{0} valgono per un intero paese DXCC	{0} ang sumasaklaw sa isang buong bansang DXCC
+Tutto il paese DXCC vale questo riferimento.	Ang buong bansang DXCC ay bilang para sa reference na ito.

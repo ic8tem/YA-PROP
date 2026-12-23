@@ -88,7 +88,7 @@ public static class VoaLibrary
                 gz.CopyTo(ms);
                 var b = ms.ToArray();
                 int p = 0;
-                if (b.Length < 12 || Encoding.ASCII.GetString(b, 0, 8) != "YAPROPANT1") return;
+                if (b.Length < 12 || Encoding.ASCII.GetString(b, 0, 8) != "YAGTANT1") throw new InvalidDataException("sigla");   // la sigla del file è rimasta quella di YA-GT
                 p = 8;
                 int I() { int v = BitConverter.ToInt32(b, p); p += 4; return v; }
                 string S() { int n = I(); var r = Encoding.UTF8.GetString(b, p, n); p += n; return r; }

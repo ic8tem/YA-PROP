@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Umfram þrj�
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-lag, fjöldi hoppa {1}: foEs {2:0.0} MHz í veikasta punktinum, MUF {3:0.0} MHz; líkur á opnun á 10 m {4:0}%, á 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Spáir ekki scatter, norðurljósum, TEP né bættum skilyrðum við greyline; sér ekki yfirstandandi storma og sólblossa. Rammi = besta band stundarinnar.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es sér á parti: líkur úr mánaðarkortum foEs, leiðréttar með GIRO-jónóskynjurum fyrir stundirnar kringum núna. Segir hvort lagið ber tíðnina, ekki hve sterkt merkið er.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Þetta er ekki YA-NEC-skrá (Raunverulegt landslag, „Flytja út CSV“).
 Nella prima riga manca la frequenza.	Tíðnina vantar í fyrstu línu.
 Il diagramma nel file è incompleto.	Geislunarmyndin í skránni er ófullkomin.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz er ekki á neinu bandi milli 160 og 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Ógilt vistfang: {0}
 Elenco IOTA	IOTA-listi
 Elenco caricato: {0} gruppi	Listi hlaðinn: {0} hópar
 Nessun elenco caricato	Enginn listi hlaðinn
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Opinberi listinn er eign iota-world.org og ætlaður til einkanota án hagnaðar: þess vegna fylgir hann ekki forritinu. Sæktu hópaskrána (groups.json) af síðunni og veldu hér hvar þú vistaðir hana.
 Apri la pagina	Opna síðuna
-Scegli groups.json…	Velja groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	Í YA-NEC: Raunverulegt landslag, Reikna, „Flytja út CSV“. Ein skrá fyrir hvert band; fyrir fast loftnet er best að hafa skrá fyrir hverja stefnu sem skiptir máli. Við stefnu skrárinnar er geislinn notaður óbreyttur; við aðrar stefnur, þegar kveikt er á raunverulegu landslagi, er landslagið reiknað aftur út frá geislanum í frjálsu rými.
-Polarizzazione dei file da importare	Skautun skránna sem á að flytja inn
 Importa CSV…	Flytja inn CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Geislar fluttir út úr YA-NEC (Raunverulegt landslag, „Flytja út CSV“)
 Terreno e lobi	Landslag og geislar
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Hæð staðarins þar sem loftnetið stendur, í metrum yfir sjó: skráðu hana ef Copernicus fer rangt með (þak, bjargbrún). Autt = hæð Copernicus. Gildir fyrir alla útreikninga.
 Azimut (°)	Stefna (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Spá
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spot úr grenndinni á {0}: mælt {1} dB, spáð {2} dB ({3} pör)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	leiðrétt með vegnu meðaltali {0} FT8-para sem heyrðust úr grenndinni
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Þetta er ekki YA-NEC-skrá: það þarf skrána úr „Flytja út fyrir YA-PROP“ eða úr „Flytja út CSV“ í Raunverulegt landslag.
+senza nome	án nafns
+tutte le direzioni	allar áttir
+polarizzazione mista	blönduð skautun
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	Reiknaðu líkanið í YA-NEC og smelltu á „Flytja út fyrir YA-PROP“ í stikunni Stefnurit: skráin geymir nafn loftnetsins og stefnuritið í allar áttir. Ein skrá fyrir hvert band; með sama nafni mynda þær eitt loftnet. Einnig má flytja inn skrár úr „Flytja út CSV“ í Raunverulegt landslag, sem gilda fyrir eina stefnu.
+altezza del modello {0} m	hæð líkansins {0} m
+isotropa: manca il lobo dei {0}	jafnátta: geisla vantar fyrir {0}
+dietro l'orizzonte vero (Copernicus)	handan raunverulega sjóndeildarhringsins (Copernicus)
+Lobi esportati da YA-NEC	Geislar fluttir út úr YA-NEC
+Polarizzazione (solo per i file vecchi)	Skautun (aðeins fyrir gamlar skrár)
+Nome dell'antenna	Nafn loftnetsins
+Dai il nome	Gefa nafn
+Altre opzioni…	Fleiri valkostir…
+Spot e cluster	Spot og klasar
+Decodifiche e log	Afkóðanir og logg
+Opacità della previsione	Ógegnsæi spárinnar
+Opacità dell'aurora	Ógegnsæi norðurljósanna
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Valið tekur gildi strax. Vistföng, gáttir, loggskrár, tungumál og uppfærslur eru staðfest með „Vista“.
+Stazione	Stöð
+Programma	Forrit
+Suolo	Jörð
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Opinberi listinn er eign iota-world.org og ætlaður til einkanota án hagnaðar: þess vegna fylgir hann ekki forritinu. Sæktu groups.json (hópana) af síðunni og, ef þú vilt, dxcc_matches_one_iota.json (DXCC-lönd sem svara til eins hóps: þau eru auðkennd á kortinu), og veldu síðan skrárnar hér.
+Scegli i file…	Velja skrárnar…
+{0} valgono per un intero paese DXCC	{0} gilda fyrir heilt DXCC-land
+Tutto il paese DXCC vale questo riferimento.	Allt DXCC-landið gildir fyrir þessa tilvísun.

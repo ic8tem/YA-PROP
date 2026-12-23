@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Verder as dr
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-laag, spronge: {1}; foEs {2:0.0} MHz by die swakste punt, MUF {3:0.0} MHz; waarskynlikheid van 'n opening op 10 m {4:0}%, op 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Voorspel nie scatter, aurora, TEP of greyline-verbetering nie; sien nie huidige storms en sonvlamme nie. Rand = beste band van die uur.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es apart: waarskynlikheid uit die maandelikse foEs-kaarte, reggestel met die GIRO-ionosondes vir die ure rondom nou. Dit sê of die laag die frekwensie dra, nie hoe sterk die sein is nie.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Dit is nie 'n YA-NEC-lêer nie (Werklike terrein, "Voer CSV uit").
 Nella prima riga manca la frequenza.	Die frekwensie ontbreek in die eerste reël.
 Il diagramma nel file è incompleto.	Die diagram in die lêer is onvolledig.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz is nie in 'n band tussen 160 en 10 m nie.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Ongeldige adres: {0}
 Elenco IOTA	IOTA-lys
 Elenco caricato: {0} gruppi	Lys gelaai: {0} groepe
 Nessun elenco caricato	Geen lys gelaai nie
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Die amptelike lys behoort aan iota-world.org, vir persoonlike, nie-kommersiële gebruik: daarom is dit nie in die program ingesluit nie. Laai die lêer met die groepe (groups.json) van die bladsy af en kies hier waar jy dit gestoor het.
 Apri la pagina	Maak die bladsy oop
-Scegli groups.json…	Kies groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	In YA-NEC: Werklike terrein, Bereken, "Voer CSV uit". Een lêer per band; vir 'n vaste antenna is 'n lêer vir elke rigting van belang die beste. By die lêer se azimut word die lob gebruik soos dit is; by ander azimutte, met werklike terrein aan, word die terrein herbereken vanaf die lob in vrye ruimte.
-Polarizzazione dei file da importare	Polarisasie van die lêers wat ingevoer word
 Importa CSV…	Voer CSV in…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lobbe uit YA-NEC uitgevoer (Werklike terrein, "Voer CSV uit")
 Terreno e lobi	Terrein en lobbe
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Hoogte van die plek waar die antenna staan, in meter bo seevlak: vul dit in as Copernicus verkeerd is (dak, rand van 'n krans). Leeg = dié van Copernicus. Geld vir alle berekeninge.
 Azimut (°)	Azimut (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Voorspelling
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-spots uit die omgewing op {0}: gemeet {1} dB, voorspel {2} dB ({3} pare)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	reggestel met die geweegde gemiddelde van {0} FT8-pare wat uit die omgewing gehoor is
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Dit is nie 'n YA-NEC-lêer nie: die lêer van "Voer uit vir YA-PROP" of van "Voer CSV uit" by Werklike terrein is nodig.
+senza nome	sonder naam
+tutte le direzioni	alle rigtings
+polarizzazione mista	gemengde polarisasie
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	Bereken die model in YA-NEC en druk "Voer uit vir YA-PROP" in die strook Patrone: die lêer bevat die antenna se naam en die patroon in alle rigtings. Een lêer per band; met dieselfde naam vorm hulle een antenna. Lêers van "Voer CSV uit" by Werklike terrein kan ook ingevoer word; hulle geld vir een rigting.
+altezza del modello {0} m	hoogte van die model {0} m
+isotropa: manca il lobo dei {0}	isotropies: die lob vir {0} ontbreek
+dietro l'orizzonte vero (Copernicus)	agter die werklike horison (Copernicus)
+Lobi esportati da YA-NEC	Lobbe uit YA-NEC uitgevoer
+Polarizzazione (solo per i file vecchi)	Polarisasie (slegs vir ou lêers)
+Nome dell'antenna	Naam van die antenna
+Dai il nome	Gee naam
+Altre opzioni…	Meer opsies…
+Spot e cluster	Spots en klusters
+Decodifiche e log	Dekoderings en log
+Opacità della previsione	Ondeursigtigheid van die voorspelling
+Opacità dell'aurora	Ondeursigtigheid van die aurora
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Die keuses geld dadelik. Adresse, poorte, loglêers, taal en bywerkings word met "Stoor" bevestig.
+Stazione	Stasie
+Programma	Program
+Suolo	Grond
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Die amptelike lys behoort aan iota-world.org, vir persoonlike, nie-kommersiële gebruik: daarom is dit nie in die program ingesluit nie. Laai groups.json (die groepe) van die bladsy af en, as jy wil, dxcc_matches_one_iota.json (die DXCC-lande wat met net een groep ooreenstem: hulle is op die kaart uitgelig), en kies dan die lêers hier.
+Scegli i file…	Kies die lêers…
+{0} valgono per un intero paese DXCC	{0} geld vir 'n hele DXCC-land
+Tutto il paese DXCC vale questo riferimento.	Die hele DXCC-land tel vir hierdie verwysing.

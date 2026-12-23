@@ -30,6 +30,8 @@ public sealed class PropSettings
     public string AntFile = "";
     /// <summary>Antenna della raccolta di VOACAP (nome come default/ccir.017), per il modello AntModels.VoaLib.</summary>
     public string VoaLibName = "";
+    /// <summary>Nome dell'antenna importata da YA-NEC, per il modello AntModels.Nec.</summary>
+    public string NecName = "";
     public bool AntRotating = true;
     public double AntBearing;
     public bool Nowcast = true;
@@ -63,7 +65,12 @@ public sealed class PropSettings
     }
 
     /// <summary>L'antenna della banda in parole ("dipolo a 10 m").</summary>
-    public string AntText(int b) { var (m, h) = BandAnt(b); return AntModels.Describe(m, h); }
+    public string AntText(int b) { var (m, h) = BandAnt(b); 
+        if (m != AntModels.Nec) return AntModels.Describe(m, h);
+        // banda senza lobo: lo si dice, perché lì si calcola con l'isotropa
+        if (b >= 0 && NecLobes.Of(NecName).All(n => n.Band != b)) return L.F("isotropa: manca il lobo dei {0}", PropTable.BandNames[b]);
+        return NecName != "" ? NecName : AntModels.Describe(m, h);
+    }
 
     public bool PerBand => BandAnts.Any(v => !string.IsNullOrWhiteSpace(v));
 
@@ -79,6 +86,7 @@ public sealed class PropSettings
         SsnMode = s.Get("prop_ssn_mode", "auto");
         SsnManual = s.GetDouble("prop_ssn", 100);
         AntFile = s.Get("prop_ant", "");
+        NecName = s.Get("prop_nec_name", "");
         AntRotating = s.GetBool("prop_ant_rot", true);
         AntBearing = s.GetDouble("prop_ant_bearing", 0);
         Nowcast = s.GetBool("prop_nowcast", true);
@@ -104,7 +112,7 @@ public sealed class PropSettings
         s.SetBool("prop_nowcast", Nowcast);
         s.SetBool("prop_terrain", Terrain); s.Set("prop_terrain_loc", TerrainLoc);
         s.Set("prop_terrain_site", double.IsNaN(TerrainSite) ? "" : TerrainSite.ToString("0.#", CultureInfo.InvariantCulture));
-        s.Set("prop_voa_ant", VoaLibName ?? "");
+        s.Set("prop_voa_ant", VoaLibName ?? ""); s.Set("prop_nec_name", NecName ?? "");
         s.SetInt("prop_ant_model", AntModel); s.SetDouble("prop_ant_h", AntHeight); s.SetInt("prop_ground", Ground);
         s.Set("prop_band_ant", string.Join("|", BandAnts.Select(v => v ?? "")));
     }
@@ -410,13 +418,13 @@ public static class PropForecast
     {
         if (NecLobes.All.Count == 0) return null;
         var pos = TerrainPos(s, home);
-        string key = string.Join("|", NecLobes.Version, s.Terrain, pos, HorizonData.Cached(pos, s.TerrainSite) != null, s.TerrainSite, s.Ground, stepDeg);
+        string key = string.Join("|", NecLobes.Version, s.NecName, s.Terrain, pos, HorizonData.Cached(pos, s.TerrainSite) != null, s.TerrainSite, s.Ground, stepDeg, s.AntRotating, s.AntBearing, s.AntHeight);
         lock (_models)
         {
             if (key != _necKey)
             {
                 double site = s.TerrainSite;
-                _nec = new NecAntenna(NecLobes.All, s.Terrain ? az => TerrainProfile.Site(pos, az, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg);
+                _nec = new NecAntenna(NecLobes.Of(s.NecName), s.Terrain ? az => TerrainProfile.Site(pos, az, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg, s.AntRotating, s.AntBearing, s.AntHeight);
                 _necKey = key;
             }
             return _nec;
@@ -447,17 +455,21 @@ public static class PropForecast
     public static IVoaAntenna MyAntenna(PropSettings s, LatLon home, double stepDeg, out string name)
     {
         string fileErr = "";
+        bool behind = false;
+        // col terreno acceso l'orizzonte vale per tutte le antenne, anche per quelle che non hanno il calcolo del lobo sul terreno
+        var hz = s.Terrain ? HorizonData.Cached(TerrainPos(s, home), s.TerrainSite) : null;
+        IVoaAntenna Behind(IVoaAntenna a, double h) { if (hz == null) return a; behind = true; return new HorizonAntenna(a, hz, h); }
         IVoaAntenna One(int m, double h)
         {
-            if (m == AntModels.File) { var f = Antenna(s, out var e); if (f == null && e != "") fileErr = e; return f; }
+            if (m == AntModels.File) { var f = Antenna(s, out var e); if (f == null && e != "") fileErr = e; return Behind(f, h); }
             if (m == AntModels.VoaLib)
             {
                 var a = VoaLibrary.Find(s.VoaLibName);
                 if (a == null) { fileErr = L.T("antenna di VOACAP non scelta"); return null; }
-                return new VoaLibUse(a) { Rotating = s.AntRotating, BearingDeg = s.AntBearing };
+                return Behind(new VoaLibUse(a) { Rotating = s.AntRotating, BearingDeg = s.AntBearing }, h);
             }
-            if (m == AntModels.Nec) { var n = Nec(s, home, stepDeg); if (n == null) fileErr = L.T("nessun lobo di YA-NEC importato"); return n; }
-            if (!AntModels.IsModel(m)) return null;
+            if (m == AntModels.Nec) { var n = Nec(s, home, stepDeg); if (n == null) fileErr = L.T("nessun lobo di YA-NEC importato"); if (n != null) n.NoLobe = Behind(null, h); return n ?? Behind(null, h); }
+            if (!AntModels.IsModel(m)) return Behind(null, h);
             if (s.Terrain) return Terrain(s, home, m, h, stepDeg);
             return Model(s, m, h);
         }
@@ -473,7 +485,7 @@ public static class PropForecast
                 var a = VoaLibrary.Find(s.VoaLibName);
                 return a == null ? L.T("antenna di VOACAP") : "VOACAP " + a.Name + " (" + a.Description + ")";
             }
-            return AntModels.Describe(m, h);
+            return m == AntModels.Nec && s.NecName != "" ? s.NecName : AntModels.Describe(m, h);
         }
         string tail = "";
         bool anyModel = false, anyTerr = false, anyFlat = false;
@@ -508,6 +520,7 @@ public static class PropForecast
         if (anyTerr) tail += " " + L.T("sul terreno vero (HFTA, Copernicus GLO-30)");
         if (anyFlat) tail += " " + L.F("su {0}", L.T(AntModels.GroundNames[s.Ground]).ToLowerInvariant());
         if (anyModel) name += tail;
+        else if (behind) name += " " + L.T("dietro l'orizzonte vero (Copernicus)");
         if (fileErr != "" && !name.Contains("⚠")) name += " ⚠ " + fileErr;
         return res;
     }
@@ -597,6 +610,8 @@ public static class PropForecast
                     t.TerrainLobeEl[b] = el; t.TerrainLobeGain[b] = g;
                 }
             }
+            var hzn = s.Terrain ? HorizonData.Cached(tp, s.TerrainSite) : null;
+            if (hzn != null) for (int b = 0; b < nb; b++) if (double.IsNaN(hor[b])) { hor[b] = hzn.At(az, Math.Max(0.5, s.BandAnt(b).Height)).Angle; terr = true; }
             if (terr)
             {
                 t.TerrainHorizon = hor;

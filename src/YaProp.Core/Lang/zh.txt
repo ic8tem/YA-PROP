@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	超过三跳
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC，Es 层 {1} 跳：最弱点 foEs {2:0.0} MHz，MUF {3:0.0} MHz；打开 10 m 的概率 {4:0}%，6 m 的概率 {5:0}%。
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	不预测散射、极光、TEP，也不预测晨昏线增强；看不到当时的磁暴和耀斑。边框 = 该小时的最佳波段。
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es 单独处理：概率来自 foEs 月度图，当前前后的小时用 GIRO 电离层探测站修正。它表示该层能否支持该频率，而不表示信号有多强。
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	不是 YA-NEC 文件（真实地形，“导出 CSV”）。
 Nella prima riga manca la frequenza.	第一行缺少频率。
 Il diagramma nel file è incompleto.	文件中的方向图不完整。
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz 不在 160 至 10 m 的任何波段内。
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	地址无效：{0}
 Elenco IOTA	IOTA 列表
 Elenco caricato: {0} gruppi	列表已加载：{0} 个组
 Nessun elenco caricato	未加载列表
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	官方列表来自 iota-world.org，仅供个人非商业使用，因此未包含在程序中。请从该页面下载组文件 (groups.json)，然后在此选择保存位置。
 Apri la pagina	打开页面
-Scegli groups.json…	选择 groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	在 YA-NEC 中：真实地形、计算、“导出 CSV”。每个波段一个文件；固定天线最好为每个关心的方向各导出一个文件。在文件的方位角上直接使用该波瓣；在其他方位角上，若开启真实地形，则从自由空间波瓣重新进行地形计算。
-Polarizzazione dei file da importare	待导入文件的极化
 Importa CSV…	导入 CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	从 YA-NEC 导出的波瓣（真实地形，“导出 CSV”）
 Terreno e lobi	地形和波瓣
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	天线所在点的海拔高度（米）：当 Copernicus 有误时（屋顶、悬崖边）填写。留空 = 使用 Copernicus 的值。对所有计算有效。
 Azimut (°)	方位角 (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	预报
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} 上周边电台的 FT8 报告：实测 {1} dB，预测 {2} dB（{3} 对）
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	已用周边电台 {0} 对 FT8 报告的加权平均修正
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	不是 YA-NEC 文件：需要“导出到 YA-PROP”或真实地形的“导出 CSV”生成的文件。
+senza nome	未命名
+tutte le direzioni	所有方向
+polarizzazione mista	混合极化
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	在 YA-NEC 中计算模型，然后按方向图栏中的“导出到 YA-PROP”：文件包含天线名称和所有方向的方向图。每个波段一个文件；名称相同的文件合为一副天线。也可以导入真实地形的“导出 CSV”文件，它们只对一个方向有效。
+altezza del modello {0} m	模型高度 {0} 米
+isotropa: manca il lobo dei {0}	各向同性：缺少 {0} 的波瓣
+dietro l'orizzonte vero (Copernicus)	在真实地平线之后（Copernicus）
+Lobi esportati da YA-NEC	从 YA-NEC 导出的波瓣
+Polarizzazione (solo per i file vecchi)	极化（仅用于旧文件）
+Nome dell'antenna	天线名称
+Dai il nome	设置名称
+Altre opzioni…	其他选项…
+Spot e cluster	报告和集群
+Decodifiche e log	解码和日志
+Opacità della previsione	预报不透明度
+Opacità dell'aurora	极光不透明度
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	选择立即生效。地址、端口、日志文件、语言和更新需按“保存”确认。
+Stazione	电台
+Programma	程序
+Suolo	地面
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	官方列表来自 iota-world.org，仅供个人非商业使用，因此未包含在程序中。请从该页面下载 groups.json（各组），如有需要再下载 dxcc_matches_one_iota.json（只对应一个组的 DXCC 国家：在地图上突出显示），然后在此选择文件。
+Scegli i file…	选择文件…
+{0} valgono per un intero paese DXCC	{0} 个对应整个 DXCC 国家
+Tutto il paese DXCC vale questo riferimento.	整个 DXCC 国家都算作此编号。

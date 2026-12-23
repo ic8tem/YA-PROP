@@ -241,6 +241,9 @@ public sealed class MainForm : Form
         var left = _left = new FlowLayoutPanel { Dock = DockStyle.Left, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
         _prop = new PropPage(st, Theme.Get(st.ThemeKey)) { Dock = DockStyle.Fill };   // prima del fascione, che ne ospita le opzioni
         BuildLayers(left);
+        // linguette «vive» delle Impostazioni: si costruiscono una volta e la finestra delle impostazioni le ospita quando è aperta
+        _live = new (string, FlowLayoutPanel)[] { ("Stazione", StationOptions()), ("Previsione", CalcOptions()), ("Mappa", MapOptions()), ("Spot e cluster", SpotOptions()), ("Decodifiche e log", LogOptions()) };
+        foreach (var (_, c) in _live) W.Translate(c);
         // fascione delle opzioni: si allarga e si stringe trascinando il bordo, e la larghezza si ricorda
         _split = new Splitter { Dock = DockStyle.Left, Width = 5, BackColor = W.C(W.Th.Line) };
         _tips.SetToolTip(_split, L.T("Trascina per allargare o stringere le opzioni; doppio clic: larghezza di serie"));
@@ -287,7 +290,7 @@ public sealed class MainForm : Form
             st.Start(); _conn.Text = st.ConnectionsText(); StartTour();
             if (!string.IsNullOrEmpty(st.UpdateMessage)) _hover.Text = "YA-PROP " + st.UpdateMessage;
         };
-        st.UdpProblems += r => { try { BeginInvoke((Action)(() => { using (var f = new UdpCheckForm(st, r)) f.ShowDialog(this); })); } catch { } };
+        st.UdpProblems += r => { try { BeginInvoke((Action)(() => { using (var f = new UdpCheckForm(st, r)) f.ShowDialog(Front); })); } catch { } };
         // Windows: setup della versione nuova scaricato e controllato con la firma: si chiede se installarlo subito
         // avviso del setup pronto: dal controllo automatico non ruba la tastiera e Invio vale "Più tardi";
         // dal pulsante "Controlla adesso" viene davanti (base comune IC8TEM, V2)
@@ -299,12 +302,12 @@ public sealed class MainForm : Form
                 {
                     var f = new UpdateAskForm(L.F("È pronta la versione {0} di YA-PROP (setup scaricato e controllato con la firma).\nChiudo YA-PROP e la installo adesso? Impostazioni e dati restano.", v), manual);
                     f.Install += () => { if (Updater.RunSetup(pkg)) Close(); };
-                    if (manual) f.ShowDialog(this); else f.Show(this);
+                    if (manual) f.ShowDialog(Front); else f.Show(this);
                 }));
             }
             catch { }
         };
-        Updater.Ready += v => { try { BeginInvoke((Action)(() => MessageBox.Show(this, L.F("È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.", v), L.T("YA-PROP — aggiornamento"), MessageBoxButtons.OK, MessageBoxIcon.Information))); } catch { } };
+        Updater.Ready += v => { try { BeginInvoke((Action)(() => MessageBox.Show(Front, L.F("È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.", v), L.T("YA-PROP — aggiornamento"), MessageBoxButtons.OK, MessageBoxIcon.Information))); } catch { } };
     }
 
     // larghezza delle opzioni, nelle stesse unità della versione Avalonia (pixel prima della grandezza dell'interfaccia)
@@ -327,19 +330,7 @@ public sealed class MainForm : Form
         if (_left.Width != w) _left.Width = w;
         // le caselle con il testo lungo vanno a capo: niente barra di scorrimento orizzontale
         int room = w - SystemInformation.VerticalScrollBarWidth - _left.Padding.Horizontal - 4;
-        foreach (Control c in _left.Controls)
-        {
-            int mw = Math.Max(120, room - c.Margin.Horizontal);
-            if (c is CheckBox cb)
-            {
-                // da sola la casella si stringe ma non si alza: l'altezza del testo a capo va data a mano
-                cb.MaximumSize = Size.Empty; cb.AutoSize = true;
-                if (cb.PreferredSize.Width <= mw) continue;
-                var ts = TextRenderer.MeasureText(cb.Text, cb.Font, new Size(mw - 22, 0), TextFormatFlags.WordBreak);
-                cb.AutoSize = false; cb.Size = new Size(mw, ts.Height + 6);
-            }
-            else if (c is Label || c is FlowLayoutPanel fp && fp.WrapContents) c.MaximumSize = new Size(mw, 0);
-        }
+        W.Fit(_left, room);
     }
 
     void Tick()
@@ -365,10 +356,13 @@ public sealed class MainForm : Form
             foreach (Control k in c.Controls) Walk(k);
         }
         Walk(this);
+        // le linguette delle Impostazioni di solito sono staccate dalla finestra: si cambiano lo stesso, i caratteri restano per la prossima apertura
+        if (_set != null) Walk(_set); else foreach (var (_, c) in _live) Walk(c);
         SuspendLayout();
         foreach (var (c, size, style) in list) c.Font = new Font(W.Family, (float)Math.Max(5, size * newF / oldF), style);
         FitLeft();
         ResumeLayout(true);
+        _set?.FitPages();
         _map.Invalidate();
         _prop?.Invalidate(true);
         _activity?.Invalidate(); _atlas?.Invalidate();
@@ -384,10 +378,10 @@ public sealed class MainForm : Form
         bar.Controls.Add(W.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 70));
         bar.Controls.Add(L("Banda"));
         var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
-        bar.Controls.Add(_bandCombo = W.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); }, 70));
+        bar.Controls.Add(_bandCombo = W.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); _prop?.ShowAnt(); }, 70));
         bar.Controls.Add(W.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Controls.Add(W.Button("Vista intera", () => _map.ResetView()));
-        bar.Controls.Add(W.Button("Impostazioni", () => { using (var f = new SettingsForm(_st)) f.ShowDialog(this); _map.Invalidate(); }));
+        bar.Controls.Add(W.Button("Impostazioni", () => OpenSettings()));
         bar.Controls.Add(W.Button("About", () => { using (var f = new AboutForm()) f.ShowDialog(this); }));
         // grandezza dell'interfaccia 80-150% (carattere Inter, 8 punti al 100%), come in YA-NEC
         var gl = new Label { Text = YaProp.Core.L.F("Grandezza {0} %", _st.UiScale), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(14, 8, 2, 2) };
@@ -413,7 +407,7 @@ public sealed class MainForm : Form
     Label _hourText; TrackBar _hour; Button _play; bool _hourSync;
     PropPanel _activity, _atlas;
     ComboBox _kind, _bandCombo; CheckBox _cover;
-    void IotaDialog() { using (var f = new IotaForm(_st)) f.ShowDialog(this); _map.Invalidate(); }
+    void IotaDialog() { using (var f = new IotaForm(_st)) f.ShowDialog(Front); _map.Invalidate(); }
 
     void SelectKind() => _kind.SelectedIndex = Array.IndexOf(YaProp.Core.Prop.CoverageKind.All, _st.CoverageKindSel);
 
@@ -432,29 +426,18 @@ public sealed class MainForm : Form
     void BuildLayers(FlowLayoutPanel p)
     {
         void Redraw() { _st.SaveSettings(); _map.Invalidate(); }
-        void Rebuild() { _st.SaveSettings(); _st.Rebuild(); }
-        Label Sec(string t) => new Label { Text = t, Font = W.UiBold, ForeColor = W.C(W.Th.Accent), AutoSize = true, Margin = new Padding(3, 10, 3, 2) };
-        Control Ind(Control c) { c.Margin = new Padding(22, c.Margin.Top, 3, c.Margin.Bottom); return c; }
+        Control Ind(Control c) => Indent(c);
 
-        // prima la propagazione, poi (sotto) le decodifiche e i log: qui non ci sono i livelli "Chi mi sente" e "Chi sento io" di YA-GT
-        p.Controls.Add(Sec("Mappa"));
+        // nel fascione solo quello che si cambia guardando la mappa; il resto sta nelle Impostazioni (richiesta di IC8TEM, 23/12/2026)
+        p.Controls.Add(W.Section("Mappa"));
         var pj = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
         pj.Controls.Add(W.Label("Proiezione"));
         pj.Controls.Add(W.Combo(new[] { "Mercatore", "Azimutale" }, _st.Proj == ProjKind.Azimuthal ? 1 : 0, i => { _st.Proj = i == 1 ? ProjKind.Azimuthal : ProjKind.Mercator; Redraw(); }, 120));
         p.Controls.Add(pj);
-        p.Controls.Add(W.Check("Quadrati WWL (locatori)", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }, _tips, "Griglia Maidenhead: campi, e quadrati quando si ingrandisce"));
-        p.Controls.Add(W.Check("Paesi DXCC", _st.LayerDxcc, v => { _st.LayerDxcc = v; Redraw(); }, _tips, "Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome"));
-        p.Controls.Add(W.Check("Call area", _st.LayerAreas, v => { _st.LayerAreas = v; Redraw(); }, _tips, "Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa"));
-        p.Controls.Add(W.Check("Isole IOTA", _st.LayerIota, v => { _st.LayerIota = v; Redraw(); if (v && _st.Iota.Groups.Count == 0) IotaDialog(); }, _tips, "Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse"));
-        p.Controls.Add(Ind(W.Button("Elenco IOTA…", IotaDialog)));
-
-        // le opzioni della stazione e del calcolo valgono per tutto il programma (richiesta di IC8TEM, 22/12/2026)
-        p.Controls.Add(Sec("La mia stazione"));
+        p.Controls.Add(W.Section("La mia stazione"));
         foreach (var c in _prop.Station) p.Controls.Add(c);
-        p.Controls.Add(Sec("Previsione"));
-        foreach (var c in _prop.Calc) p.Controls.Add(c);
 
-        p.Controls.Add(Sec("Livelli della mappa"));
+        p.Controls.Add(W.Section("Livelli della mappa"));
         p.Controls.Add(_cover = W.Check("Mappa della previsione", _st.LayerCoverage, v => { _st.LayerCoverage = v; if (!v) _st.SetCoveragePlay(false); _st.SaveSettings(); _st.RequestCoverage(); _map.Invalidate(); }, _tips,
             "«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es."));
         p.Controls.Add(Ind(_kind = W.Combo(YaProp.Core.Prop.CoverageKind.Names, Array.IndexOf(YaProp.Core.Prop.CoverageKind.All, _st.CoverageKindSel), i => { _st.CoverageKindSel = YaProp.Core.Prop.CoverageKind.All[i]; _st.SaveSettings(); _st.RequestCoverage(); }, 205)));
@@ -471,58 +454,101 @@ public sealed class MainForm : Form
         _play = W.Button("Anima 24 ore", () => { _st.SetCoveragePlay(!_st.CoveragePlay); SyncHour(); });
         hb.Controls.Add(_play); hb.Controls.Add(W.Button("Adesso", () => { _st.SetCoveragePlay(false); _st.SetCoverageHour(-1); SyncHour(); }));
         p.Controls.Add(Ind(hb));
-        p.Controls.Add(Ind(Track(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); })));
         p.Controls.Add(W.Check("Ionosonde GIRO (foEs, foF2)", _st.LayerGiro, v => { _st.LayerGiro = v; Redraw(); }, _tips, "Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo."));
-        p.Controls.Add(W.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "prop.kc2g.com: curve della MUF(3000) o della foF2"));
-        p.Controls.Add(Ind(W.Combo(new[] { "MUF(3000)", "foF2" }, _st.Kc2gMetric == "fof2" ? 1 : 0, i => { _st.Kc2gMetric = i == 1 ? "fof2" : "mufd"; _st.SaveSettings(); if (_st.LayerKc2g) _st.RefreshNow(); }, 110)));
-        p.Controls.Add(Ind(Track(_st.Kc2gAlpha, v => { _st.Kc2gAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde"));
         p.Controls.Add(W.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
-        p.Controls.Add(W.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }));
-        p.Controls.Add(Ind(Track(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale"));
+        var more = W.Button("Altre opzioni…", () => OpenSettings()); more.Margin = new Padding(3, 12, 3, 3);
+        p.Controls.Add(more);
+    }
+
+    static Control Indent(Control c) { c.Margin = new Padding(22, c.Margin.Top, 3, c.Margin.Bottom); return c; }
+
+    // ------------------------------------------------------------------ linguette delle Impostazioni
+
+    (string Title, FlowLayoutPanel Content)[] _live;
+    /// <summary>La finestra delle impostazioni, se è aperta.</summary>
+    SettingsForm _set;
+    Label _qlogInfo; bool _tagsFill;
+
+    /// <summary>La finestra che sta davanti: le finestrelle aperte dalle Impostazioni si appoggiano a quella.</summary>
+    Form Front => _set ?? (Form)this;
+
+    /// <summary>Impostazioni a linguette: quelle vive valgono subito; indirizzi, porte e log si salvano nella finestra.</summary>
+    void OpenSettings(bool tour = false)
+    {
+        if (_set != null) { _set.Activate(); return; }
+        _tagsFill = true; FillLotwTags(); _tagsFill = false;   // nel log possono esserci bande nuove
+        int logs = StationLogs.Lines(_st.LogSources).Count();
+        _qlogInfo.Text = (string.IsNullOrEmpty(_st.QLogPath) ? L.T("qlog.db: posizione standard di QLog") : _st.QLogPath) + (logs > 0 ? $" · altri log: {logs}" : "");
+        _set = new SettingsForm(_st, _live);
+        if (tour)
+        {
+            // prova automatica: senza bloccare, al centro della finestra principale (CenterParent vale solo per le finestre modali)
+            _set.StartPosition = FormStartPosition.Manual;
+            _set.Location = new Point(Left + Math.Max(0, (Width - _set.Width) / 2), Top + Math.Max(0, (Height - _set.Height) / 2));
+            _set.FormClosed += (_, _) => { _set = null; _map.Invalidate(); };
+            _set.Show(this);
+            return;
+        }
+        try { _set.ShowDialog(this); }
+        finally { _set.Dispose(); _set = null; }   // Dispose stacca prima le linguette vive
+        _map.Invalidate();
+    }
+
+    FlowLayoutPanel StationOptions()
+    {
+        var p = W.Column();
+        foreach (var c in _prop.More) p.Controls.Add(c);
+        return p;
+    }
+
+    FlowLayoutPanel CalcOptions()
+    {
+        var p = W.Column();
+        foreach (var c in _prop.Calc) p.Controls.Add(c);
+        p.Controls.Add(W.Row(W.Label("Opacità della previsione", false, W.Th.Muted), Track(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; _st.SaveSettings(); _map.Invalidate(); })));
+        return p;
+    }
+
+    FlowLayoutPanel MapOptions()
+    {
+        var p = W.Column();
+        void Redraw() { _st.SaveSettings(); _map.Invalidate(); }
+        p.Controls.Add(W.Check("Quadrati WWL (locatori)", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }, "Griglia Maidenhead: campi, e quadrati quando si ingrandisce"));
+        p.Controls.Add(W.Check("Paesi DXCC", _st.LayerDxcc, v => { _st.LayerDxcc = v; Redraw(); }, "Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome"));
+        p.Controls.Add(W.Check("Call area", _st.LayerAreas, v => { _st.LayerAreas = v; Redraw(); }, "Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa"));
+        p.Controls.Add(W.Check("Isole IOTA", _st.LayerIota, v => { _st.LayerIota = v; Redraw(); if (v && _st.Iota.Groups.Count == 0) IotaDialog(); }, "Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse"));
+        p.Controls.Add(Indent(W.Button("Elenco IOTA…", IotaDialog)));
         p.Controls.Add(W.Check("Clic sulla mappa: destinazione, traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Controls.Add(W.Check("Indici e destinazione (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
-        p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v =>
-        {
-            _st.LayerDecodes = v;
-            if (v && !_st.UdpEnabled && _udpBox != null) _udpBox.Checked = true;   // di serie l'ascolto UDP è spento: il livello lo accende
-            Rebuild();
-        }, _tips, "Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale"));
-        _udpBox = W.Check("Ascolto UDP (WSJT-X, JTDX, MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.ApplySources(); Rebuild(); }, _tips, "Porta e inoltro UDP in Impostazioni");
-        p.Controls.Add(Ind(_udpBox));
-        var age = W.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; Rebuild(); }, 70);
-        _tips.SetToolTip(age, L.T("Per quanto tempo le decodifiche restano sulla mappa"));
-        p.Controls.Add(Ind(age));
-        p.Controls.Add(Ind(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); })));
-        p.Controls.Add(Ind(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); })));
-        p.Controls.Add(W.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, _tips, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
-        _lotwTag = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
-        FillLotwTags();
-        _lotwTag.SelectedIndexChanged += (_, _) => { if (_lotwTag.SelectedIndex >= 0 && _lotwTag.SelectedIndex < _lotwTags.Count) { _st.LotwTag = _lotwTags[_lotwTag.SelectedIndex]; Rebuild(); } };
-        p.Controls.Add(Ind(_lotwTag));
-        p.Controls.Add(Ind(W.Check("Solo confermati", _st.LotwOnlyConfirmed, v => { _st.LotwOnlyConfirmed = v; Rebuild(); })));
-        var lb = new FlowLayoutPanel { AutoSize = true, WrapContents = true };
-        lb.Controls.Add(W.Button("Scarica da LoTW…", () => { using (var f = new LotwForm(_st)) f.ShowDialog(this); FillLotwTags(); _st.Rebuild(); }));
-        lb.Controls.Add(W.Button("Apri ADIF…", OpenAdif));
-        p.Controls.Add(Ind(lb));
-        p.Controls.Add(W.Check("QSO dei log (QLog e altri)", _st.LayerQLog, v => { _st.LayerQLog = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)"));
+        p.Controls.Add(W.Row(W.Label("Propagazione KC2G"),
+            W.Combo(new[] { "MUF(3000)", "foF2" }, _st.Kc2gMetric == "fof2" ? 1 : 0, i => { _st.Kc2gMetric = i == 1 ? "fof2" : "mufd"; _st.SaveSettings(); if (_st.LayerKc2g) _st.RefreshNow(); }, 110),
+            Track(_st.Kc2gAlpha, v => { _st.Kc2gAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Row(W.Label("Opacità dell'aurora", false, W.Th.Muted), Track(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Section("Tema"));
+        p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); _prop?.SetTheme(_map.Theme); _activity.Theme = _map.Theme; _atlas.Theme = _map.Theme; _atlas.Invalidate(); _activity.Invalidate(); Redraw(); }, 170));
+        return p;
+    }
 
+    FlowLayoutPanel SpotOptions()
+    {
+        var p = W.Column();
         // gli spot sono solo un dato per la correzione: di serie basta PSKReporter
-        var sec = Sec("Spot: correzione e attività FT8");
-        _tips.SetToolTip(sec, L.T("Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni."));
-        p.Controls.Add(sec);
-        p.Controls.Add(W.Check("Attività FT8 delle stazioni vicine", _st.ActivityOn, v => _st.SetActivity(v, _st.ActivityKm), _tips, "Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio."));
+        p.Controls.Add(W.Label("Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.", false, W.Th.Muted));
+        p.Controls.Add(W.Check("Attività FT8 delle stazioni vicine", _st.ActivityOn, v => _st.SetActivity(v, _st.ActivityKm), "Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio."));
         var rr = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
         rr.Controls.Add(W.Label("Raggio", false, W.Th.Muted));
         rr.Controls.Add(W.Combo(AppState.ActivityKmChoices.Select(k => k + " km"), Array.IndexOf(AppState.ActivityKmChoices, _st.ActivityKm), i => _st.SetActivity(_st.ActivityOn, AppState.ActivityKmChoices[i]), 80));
-        p.Controls.Add(Ind(rr));
-        p.Controls.Add(W.Check("PSKReporter (MQTT)", _st.SrcPsk, v => { _st.SrcPsk = v; _st.SaveSettings(); _st.ApplySources(); }));
-        p.Controls.Add(W.Check("Reverse Beacon Network", _st.SrcRbn, v => { _st.SrcRbn = v; _st.SaveSettings(); _st.ApplySources(); }));
-        p.Controls.Add(W.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }, _tips, "Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento."));
-        p.Controls.Add(W.Check("Cluster DX, a scelta:", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }, _tips, "I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8."));
+        p.Controls.Add(Indent(rr));
+        p.Controls.Add(W.Check("PSKReporter (MQTT)", _st.SrcPsk, v => { _st.SrcPsk = v; _st.SaveSettings(); _st.ApplySources(); }, "mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP"));
+        p.Controls.Add(W.Check("Reverse Beacon Network", _st.SrcRbn, v => { _st.SrcRbn = v; _st.SaveSettings(); _st.ApplySources(); }, "telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)"));
+        p.Controls.Add(W.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }, "Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento."));
+        p.Controls.Add(W.Check("Cluster DX, a scelta:", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }, "I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8."));
         var cl = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = W.Ui, Width = 205, DropDownWidth = 360 };
         W.GuardWheel(cl);
         var nodes = new List<ClusterNode>();
-        void ClusterTip() { var n = _st.Cluster; _tips.SetToolTip(cl, (n.Address + "  " + n.Software + (n.Note != "" ? "\n" + n.Note : "")).Trim()); }
+        void ClusterTip() { var n = _st.Cluster; W.LiveTip(cl, (n.Address + "  " + n.Software + (n.Note != "" ? "\n" + n.Note : "")).Trim()); }
         void FillClusters()
         {
             nodes = _st.ClusterNodes();
@@ -533,18 +559,52 @@ public sealed class MainForm : Form
         }
         FillClusters();
         cl.SelectedIndexChanged += (_, _) => { if (cl.SelectedIndex >= 0 && nodes[cl.SelectedIndex].Id != _st.ClusterId) { _st.SetCluster(nodes[cl.SelectedIndex].Id); ClusterTip(); } };
-        p.Controls.Add(Ind(cl));
-        p.Controls.Add(Ind(W.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v), _tips, "Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)")));
-        p.Controls.Add(Ind(W.Button("Indirizzi miei…", () => { using (var f = new OwnClusterForm(_st)) f.ShowDialog(this); FillClusters(); })));
-        p.Controls.Add(Sec("Tema"));
-        p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); _prop?.SetTheme(_map.Theme); _activity.Theme = _map.Theme; _atlas.Theme = _map.Theme; _atlas.Invalidate(); _activity.Invalidate(); Redraw(); }, 170));
+        p.Controls.Add(Indent(cl));
+        p.Controls.Add(Indent(W.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v), "Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)")));
+        p.Controls.Add(Indent(W.Button("Indirizzi miei…", () => { using (var f = new OwnClusterForm(_st)) f.ShowDialog(Front); FillClusters(); })));
+        return p;
+    }
+
+    FlowLayoutPanel LogOptions()
+    {
+        var p = W.Column();
+        void Redraw() { _st.SaveSettings(); _map.Invalidate(); }
+        void Rebuild() { _st.SaveSettings(); _st.Rebuild(); }
+        p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v =>
+        {
+            _st.LayerDecodes = v;
+            if (v && !_st.UdpEnabled && _udpBox != null) _udpBox.Checked = true;   // di serie l'ascolto UDP è spento: il livello lo accende
+            Rebuild();
+        }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
+        _udpBox = W.Check("Ascolto UDP (WSJT-X, JTDX, MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.ApplySources(); Rebuild(); }, "Porta e inoltro UDP in Impostazioni");
+        p.Controls.Add(Indent(_udpBox));
+        var age = W.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; Rebuild(); }, 70);
+        W.LiveTip(age, L.T("Per quanto tempo le decodifiche restano sulla mappa"));
+        p.Controls.Add(Indent(age));
+        p.Controls.Add(Indent(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); })));
+        p.Controls.Add(Indent(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); })));
+        p.Controls.Add(W.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
+        _lotwTag = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = W.Ui, Width = 190 };
+        W.GuardWheel(_lotwTag);
+        FillLotwTags();
+        _lotwTag.SelectedIndexChanged += (_, _) => { if (!_tagsFill && _lotwTag.SelectedIndex >= 0 && _lotwTag.SelectedIndex < _lotwTags.Count) { _st.LotwTag = _lotwTags[_lotwTag.SelectedIndex]; Rebuild(); } };
+        p.Controls.Add(Indent(_lotwTag));
+        p.Controls.Add(Indent(W.Check("Solo confermati", _st.LotwOnlyConfirmed, v => { _st.LotwOnlyConfirmed = v; Rebuild(); })));
+        var lb = new FlowLayoutPanel { AutoSize = true, WrapContents = true };
+        lb.Controls.Add(W.Button("Scarica da LoTW…", () => { using (var f = new LotwForm(_st)) f.ShowDialog(Front); FillLotwTags(); _st.Rebuild(); }));
+        lb.Controls.Add(W.Button("Apri ADIF…", OpenAdif));
+        p.Controls.Add(Indent(lb));
+        p.Controls.Add(W.Check("QSO dei log (QLog e altri)", _st.LayerQLog, v => { _st.LayerQLog = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, "Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato"));
+        p.Controls.Add(Indent(_qlogInfo = W.Label("", false, W.Th.Muted)));
+        _qlogInfo.UseMnemonic = false;
+        return p;
     }
 
     TrackBar Track(int value, Action<int> changed)
     {
         var t = new TrackBar { Minimum = 10, Maximum = 100, TickFrequency = 10, Value = Math.Max(10, Math.Min(100, value)), Width = 170, Height = 30, AutoSize = false };
         W.GuardWheel(t);
-        _tips.SetToolTip(t, L.T("Opacità"));
+        W.LiveTip(t, L.T("Opacità"));
         t.ValueChanged += (_, _) => changed(t.Value);
         return t;
     }
@@ -564,7 +624,7 @@ public sealed class MainForm : Form
     {
         using (var d = new OpenFileDialog { Title = L.T("Apri file ADIF del log"), Filter = "ADIF (*.adi;*.adif)|*.adi;*.adif|" + L.T("Tutti i file") + "|*.*", Multiselect = true })
         {
-            if (d.ShowDialog(this) != DialogResult.OK) return;
+            if (d.ShowDialog(Front) != DialogResult.OK) return;
             foreach (var f in d.FileNames)
                 try { _st.Lotw.Merge(File.ReadAllBytes(f), false, Path.GetFileName(f)); } catch (Exception ex) { _status.Text = "ADIF: " + ex.Message; }
         }
@@ -596,6 +656,7 @@ public sealed class MainForm : Form
                 case 7: _tabs.SelectedIndex = 3; break;
                 case 8: _tabs.SelectedIndex = 2; break;
                 case 9: _st.Prop.TerrainLoc = "JN70cn55"; _prop.ShowTerrain(true); break;
+                case 10: foreach (var o in OwnedForms) o.Close(); OpenSettings(true); break;
                 default: t.Stop(); break;
             }
             _map.Invalidate();
@@ -630,105 +691,101 @@ public sealed class UpdateAskForm : Form
     }
 }
 
-/// <summary>Impostazioni: UDP e QLog.</summary>
+/// <summary>
+/// Impostazioni a linguette. Le prime vengono dalla finestra principale, valgono subito e si riusano a ogni apertura; UDP, log, lingua e
+/// aggiornamenti si confermano con «Salva».
+/// </summary>
 public sealed class SettingsForm : Form
 {
-    public SettingsForm(AppState st)
+    readonly TabControl _pages;
+    readonly List<FlowLayoutPanel> _hosts = new List<FlowLayoutPanel>();
+    readonly List<Control> _live = new List<Control>(), _tipped = new List<Control>();
+    readonly ToolTip _tip = new ToolTip { AutoPopDelay = 20000 };
+    readonly Panel _foot;
+    readonly Label _hint, _err;
+    readonly FlowLayoutPanel _buttons;
+
+    public SettingsForm(AppState st, (string Title, FlowLayoutPanel Content)[] live)
     {
         Text = "YA-PROP — impostazioni";
         Icon = W.AppIcon();
-        FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false;
+        FormBorderStyle = FormBorderStyle.Sizable; MaximizeBox = false; MinimizeBox = false; ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(580, 600);
-        AutoScroll = true;
+        AutoScaleMode = AutoScaleMode.None;   // le linguette vive passano da una finestra all'altra: non vanno ingrandite ogni volta
         Font = W.Ui;
         BackColor = W.C(W.Th.Page);
-        int y = 12;
-        Label Lab(string t, int x, int yy, bool bold = false, int w = 0) { var l = new Label { Text = t, Location = new Point(x, yy), AutoSize = w == 0, Font = bold ? W.UiBold : W.Ui }; if (w > 0) l.Size = new Size(w, 32); Controls.Add(l); return l; }
-        Lab("Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)", 14, y, true).ForeColor = W.C(W.Th.Accent); y += 26;
-        Lab("Ricezione su", 14, y + 3);
-        var addr = new TextBox { Text = st.Udp.ListenAddress, Location = new Point(130, y), Width = 140 }; Controls.Add(addr);
-        Lab("porta", 282, y + 3);
-        var port = new TextBox { Text = st.Udp.ListenPort.ToString(CultureInfo.InvariantCulture), Location = new Point(330, y), Width = 70 }; Controls.Add(port);
-        y += 32;
-        var fwd = new CheckBox { Text = "Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte", Checked = st.Udp.Forward, Location = new Point(14, y), AutoSize = true }; Controls.Add(fwd);
-        y += 28;
-        Lab("Ritrasmetti a", 14, y + 3);
-        var fwdHost = new TextBox { Text = st.Udp.ForwardHost, Location = new Point(130, y), Width = 140 }; Controls.Add(fwdHost);
-        Lab("porta", 282, y + 3);
-        var fwdPort = new TextBox { Text = st.Udp.ForwardPort.ToString(CultureInfo.InvariantCulture), Location = new Point(330, y), Width = 70 }; Controls.Add(fwdPort);
-        y += 28;
-        Lab("Altre (facolt.)", 14, y + 3);
-        var fwdTo = new TextBox { Text = st.Udp.ForwardTo, Location = new Point(130, y), Width = 390 }; Controls.Add(fwdTo);
-        y += 28;
-        var hint = Lab("La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.", 14, y, false, 520);
-        hint.ForeColor = W.C(W.Th.Muted); hint.Size = new Size(520, 48);
-        y += 56;
-        Lab("Log di QLog", 14, y, true).ForeColor = W.C(W.Th.Accent); y += 26;
-        var qlog = new TextBox { Text = st.QLogPath, Location = new Point(14, y), Width = 420 }; Controls.Add(qlog);
-        var browse = new Button { Text = "Sfoglia…", Location = new Point(442, y - 2), Size = new Size(90, 26) }; Controls.Add(browse);
-        browse.Click += (_, _) => { using (var d = new OpenFileDialog { Filter = "qlog.db|*.db|" + L.T("Tutti i file") + "|*.*" }) if (d.ShowDialog(this) == DialogResult.OK) qlog.Text = d.FileName; };
-        y += 30;
-        Lab("Vuoto = posizione standard di QLog (%LOCALAPPDATA%\\hamradio\\QLog\\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.", 14, y, false, 520).ForeColor = W.C(W.Th.Muted);
-        y += 40;
-        var bUdp = new Button { Text = "Verifica UDP…", Location = new Point(14, y), Size = new Size(110, 26) }; Controls.Add(bUdp);
-        bUdp.Click += (_, _) => { using (var f = new UdpCheckForm(st)) f.ShowDialog(this); };
-        var udpStart = new CheckBox { Text = "Controlla all'avvio le impostazioni UDP degli altri programmi", Checked = st.UdpCheckAtStart, Location = new Point(132, y + 4), AutoSize = true }; Controls.Add(udpStart);
-        y += 32;
-        Lab("UDP secondaria (ADIF)", 14, y + 3);
-        var u2 = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Location = new Point(150, y), Width = 170 }; Controls.Add(u2);
-        u2.Items.AddRange(new object[] { L.T("non toccarla, solo avvisi"), L.T("mandala a"), L.T("spegnila") });
-        u2.SelectedIndex = st.Udp2Mode == "set" ? 1 : st.Udp2Mode == "off" ? 2 : 0;
-        var u2h = new TextBox { Text = st.Udp2Host, Location = new Point(326, y), Width = 110 }; Controls.Add(u2h);
-        Lab("porta", 442, y + 3);
-        var u2p = new TextBox { Text = st.Udp2Port.ToString(CultureInfo.InvariantCulture), Location = new Point(484, y), Width = 56 }; Controls.Add(u2p);
-        y += 26;
-        var u2hint = Lab("Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.", 14, y, false, 530);
-        u2hint.ForeColor = W.C(W.Th.Muted);
-        y += 36;
-        Lab("Altri log di stazione", 14, y, true).ForeColor = W.C(W.Th.Accent); y += 24;
-        var logs = new TextBox { Text = st.LogSources.Replace("\n", "\r\n"), Location = new Point(14, y), Size = new Size(530, 84), Multiline = true, ScrollBars = ScrollBars.Both, WordWrap = false, Font = new Font("Consolas", 8.5f) }; Controls.Add(logs);
+        double k = st.UiScale / 100.0;
+        var area = Screen.PrimaryScreen.WorkingArea;
+        ClientSize = new Size(Math.Min((int)(640 * k), area.Width - 40), Math.Min((int)(580 * k), area.Height - 60));
+        MinimumSize = new Size(420, 340);
+
+        TextBox Box(string text, int w) => new TextBox { Text = text, Width = (int)(w * Math.Max(1, k)), Font = W.Ui, Margin = new Padding(3, 4, 3, 3) };
+        CheckBox Chk(string t, bool on) => W.Check(t, on, _ => { });
+        Label Muted(string t) => W.Label(t, false, W.Th.Muted);
+        var ci = CultureInfo.InvariantCulture;
+        FlowLayoutPanel udp = Host(), log = Host(), prog = Host();
+        _err = W.Label("", false, 0xFFB22222); _err.UseMnemonic = false;
+        var err = _err;
+
+        // --- UDP
+        var addr = Box(st.Udp.ListenAddress, 140); var port = Box(st.Udp.ListenPort.ToString(ci), 70);
+        var fwd = Chk("Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte", st.Udp.Forward);
+        var fwdHost = Box(st.Udp.ForwardHost, 140); var fwdPort = Box(st.Udp.ForwardPort.ToString(ci), 70);
+        var fwdTo = Box(st.Udp.ForwardTo, 330);
+        SetTip(fwdTo, L.T("facoltative: 127.0.0.1:2333, 192.168.1.20:2237"));
+        udp.Controls.Add(W.Section("Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)"));
+        udp.Controls.Add(W.Row(W.Label("Ricezione: ascolta su"), addr, W.Label("porta"), port));
+        udp.Controls.Add(Muted("Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto."));
+        udp.Controls.Add(fwd);
+        udp.Controls.Add(W.Row(W.Label("Ritrasmissione: verso"), fwdHost, W.Label("porta"), fwdPort));
+        udp.Controls.Add(W.Row(W.Label("Altre destinazioni"), fwdTo));
+        udp.Controls.Add(Muted("La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione."));
+        udp.Controls.Add(W.Button("Verifica UDP…", () => { using (var f = new UdpCheckForm(st)) f.ShowDialog(this); }));
+        var udpStart = Chk("Controlla all'avvio le impostazioni UDP degli altri programmi", st.UdpCheckAtStart);
+        udp.Controls.Add(udpStart);
+        var u2 = W.Combo(new[] { "non toccarla, solo avvisi", "mandala a", "spegnila" }, st.Udp2Mode == "set" ? 1 : st.Udp2Mode == "off" ? 2 : 0, _ => { }, (int)(170 * Math.Max(1, k)));
+        var u2h = Box(st.Udp2Host, 110); var u2p = Box(st.Udp2Port.ToString(ci), 56);
+        udp.Controls.Add(W.Row(W.Label("UDP secondaria (ADIF)"), u2, u2h, W.Label("porta"), u2p));
+        udp.Controls.Add(Muted("Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti."));
+
+        // --- log (sotto le scelte vive di «Decodifiche e log»)
+        var qlog = Box(st.QLogPath, 380);
+        log.Controls.Add(W.Section("Log di QLog"));
+        log.Controls.Add(W.Row(qlog, W.Button("Sfoglia…", () => { using (var d = new OpenFileDialog { Title = L.T("Database di QLog (qlog.db)"), Filter = "qlog.db|*.db|" + L.T("Tutti i file") + "|*.*" }) if (d.ShowDialog(this) == DialogResult.OK) qlog.Text = d.FileName; })));
+        log.Controls.Add(Muted("Vuoto = posizione standard di QLog (%LOCALAPPDATA%\\hamradio\\QLog\\qlog.db). Il file di QLog non viene mai modificato: si legge una copia."));
+        log.Controls.Add(W.Section("Altri log di stazione"));
+        var logs = new TextBox { Text = st.LogSources.Replace("\n", "\r\n"), Size = new Size(530, (int)(100 * Math.Max(1, k))), Multiline = true, AcceptsReturn = true, ScrollBars = ScrollBars.Both, WordWrap = false, Font = new Font("Consolas", (float)(8.5 * k)) };
         void AddLine(string l) { var t = logs.Text.TrimEnd(); if (!StationLogs.Lines(t).Contains(l)) logs.Text = (t == "" ? "" : t + "\r\n") + l; }
-        y += 90;
-        var bFile = new Button { Text = "Aggiungi file…", Location = new Point(14, y), Size = new Size(110, 26) }; Controls.Add(bFile);
-        var bFind = new Button { Text = "Trova i log sul computer", Location = new Point(128, y), Size = new Size(150, 26) }; Controls.Add(bFind);
-        var bMy = new Button { Text = "+ MySQL", Location = new Point(282, y), Size = new Size(76, 26) }; Controls.Add(bMy);
-        var bWl = new Button { Text = "+ Wavelog", Location = new Point(362, y), Size = new Size(84, 26) }; Controls.Add(bWl);
-        var bQrz = new Button { Text = "+ QRZ", Location = new Point(450, y), Size = new Size(64, 26) }; Controls.Add(bQrz);
-        bFile.Click += (_, _) => { using (var d = new OpenFileDialog { Multiselect = true, Filter = "Log (ADIF, Cabrillo, SQLite, Access)|*.adi;*.adif;*.adx;*.log;*.cbr;*.SQLite;*.s3db;*.db;*.dat;*.sql;*.mdb;*.accdb|Tutti i file|*.*" }) if (d.ShowDialog(this) == DialogResult.OK) foreach (var f in d.FileNames) AddLine(f); };
-        bMy.Click += (_, _) => AddLine("mysql: server=localhost;port=3306;database=NOME;user=UTENTE;password=PASSWORD");
-        bWl.Click += (_, _) => AddLine("wavelog: https://INDIRIZZO CHIAVE_API ID_STAZIONE");
-        bQrz.Click += (_, _) => AddLine("qrz: CHIAVE_API_LOGBOOK");
-        y += 30;
-        var logHint = Lab("Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.", 14, y, false, 530);
-        logHint.ForeColor = W.C(W.Th.Muted); logHint.Size = new Size(530, 46);
-        y += 50;
-        Lab("Aggiornamento automatico", 14, y, true).ForeColor = W.C(W.Th.Accent); y += 24;
-        var auto = new CheckBox { Text = L.F("Aggiornamento automatico dal GitHub (ogni {0} minuti)", Updater.IntervalMinutes), Checked = Updater.Enabled, Location = new Point(14, y), AutoSize = true }; Controls.Add(auto);
-        var now = new Button { Text = "Controlla adesso", Location = new Point(400, y - 3), Size = new Size(130, 26) }; Controls.Add(now);
-        y += 28;
-        var upd = Lab(L.F("Stato: {0}", L.T(Updater.Status)), 14, y, false, 520); upd.ForeColor = W.C(W.Th.Muted);
-        Action<string> onChange = m => { try { if (!upd.IsDisposed) upd.BeginInvoke((Action)(() => upd.Text = L.F("Stato: {0}", L.T(m)))); } catch { } };
+        log.Controls.Add(logs);
+        log.Controls.Add(W.Row(
+            W.Button("Aggiungi file…", () => { using (var d = new OpenFileDialog { Multiselect = true, Filter = L.T("Log (ADIF, Cabrillo, SQLite, Access)") + "|*.adi;*.adif;*.adx;*.log;*.cbr;*.SQLite;*.s3db;*.db;*.dat;*.sql;*.mdb;*.accdb|" + L.T("Tutti i file") + "|*.*" }) if (d.ShowDialog(this) == DialogResult.OK) foreach (var f in d.FileNames) AddLine(f); }),
+            W.Button("Trova i log sul computer", () => { var found = StationLogs.FindKnown(); foreach (var f in found) AddLine(f); if (found.Count == 0) err.Text = L.T("Nessun log trovato nelle cartelle abituali."); }),
+            W.Button("+ MySQL", () => AddLine("mysql: server=localhost;port=3306;database=NOME;user=UTENTE;password=PASSWORD")),
+            W.Button("+ Wavelog / Cloudlog", () => AddLine("wavelog: https://INDIRIZZO CHIAVE_API ID_STAZIONE")),
+            W.Button("+ QRZ", () => AddLine("qrz: CHIAVE_API_LOGBOOK"))));
+        log.Controls.Add(Muted("Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati."));
+
+        // --- programma
+        prog.Controls.Add(W.Section("Aggiornamento automatico"));
+        var auto = Chk(L.F("Aggiornamento automatico dal GitHub (ogni {0} minuti)", Updater.IntervalMinutes), Updater.Enabled);
+        prog.Controls.Add(auto);
+        prog.Controls.Add(W.Button("Controlla adesso", async () => await Updater.CheckAsync(true)));
+        var upd = Muted(L.F("Stato: {0}", L.T(Updater.Status)));
+        // si passa dalla finestra e non dalla scritta, che non ha handle finché la linguetta non è stata aperta
+        Action<string> onChange = t => { try { if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => upd.Text = L.F("Stato: {0}", L.T(t)))); } catch { } };
         Updater.Changed += onChange;
-        FormClosed += (_, _) => Updater.Changed -= onChange;
-        now.Click += async (_, _) => await Updater.CheckAsync(true);
-        y += 36;
-        Lab("Lingua", 14, y, true).ForeColor = W.C(W.Th.Accent); y += 24;
-        var lang = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Location = new Point(14, y), Width = 220 };
+        Disposed += (_, _) => Updater.Changed -= onChange;
+        prog.Controls.Add(upd);
+        prog.Controls.Add(W.Section("Lingua"));
+        var lang = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 220, Font = W.Ui };
         foreach (var n in L.All) lang.Items.Add(n[1]);
         lang.SelectedIndex = Math.Max(0, L.IndexOf(L.Code));
-        Controls.Add(lang);
-        Lab("La nuova lingua vale dal prossimo avvio del programma.", 244, y + 3).ForeColor = W.C(W.Th.Muted);
-        y += 30;
-        var err = Lab("", 14, y, false, 520); err.ForeColor = Color.Firebrick;
-        bFind.Click += (_, _) => { var k = StationLogs.FindKnown(); foreach (var f in k) AddLine(f); if (k.Count == 0) err.Text = L.T("Nessun log trovato nelle cartelle abituali."); };
-        var ok = new Button { Text = "Salva", Location = new Point(452, y + 30), Size = new Size(90, 30), BackColor = W.C(W.Th.Accent), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
-        var cancel = new Button { Text = "Annulla", Location = new Point(354, y + 30), Size = new Size(90, 30), DialogResult = DialogResult.Cancel };
-        Controls.Add(ok); Controls.Add(cancel);
-        ClientSize = new Size(600, Math.Min(y + 80, Screen.PrimaryScreen.WorkingArea.Height - 60));
-        AcceptButton = ok; CancelButton = cancel;
-        ok.Click += (_, _) =>
+        W.GuardWheel(lang);
+        prog.Controls.Add(lang);
+        prog.Controls.Add(Muted("La nuova lingua vale dal prossimo avvio del programma."));
+
+        // --- in basso: errori, spiegazione, pulsanti
+        var ok = W.Button("Salva", () =>
         {
             if (!int.TryParse(port.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var pr) || pr <= 0 || pr > 65535) { err.Text = L.T("Porta UDP non valida."); return; }
             if (!System.Net.IPAddress.TryParse(addr.Text.Trim(), out _)) { err.Text = L.T("Indirizzo d'ascolto non valido."); return; }
@@ -755,8 +812,127 @@ public sealed class SettingsForm : Form
             if (st.LayerQLog || st.LayerLotw) st.RefreshNow();
             DialogResult = DialogResult.OK;
             Close();
-        };
+        }, true);
+        var close = W.Button("Chiudi", Close);
+        _hint = Muted("Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».");
+        _buttons = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false };
+        _buttons.Controls.Add(close); _buttons.Controls.Add(ok);
+        _foot = new Panel { Dock = DockStyle.Bottom, Height = 60, BackColor = W.C(W.Th.Page) };
+        _foot.Controls.Add(_hint); _foot.Controls.Add(_buttons); _foot.Controls.Add(_err);
+        // niente AcceptButton: Invio in una casella delle linguette vive applica il valore, non salva e non chiude
+        CancelButton = close;
+
+        _pages = new TabControl { Dock = DockStyle.Fill, Font = W.Ui };
+        foreach (var (title, _) in live)
+        {
+            var host = title == "Decodifiche e log" ? log : Host();
+            AddPage(title, host);
+        }
+        AddPage("UDP", udp); AddPage("Programma", prog);
+        // l'ultimo aggiunto si aggancia per primo: la fascia in basso, poi le linguette nel resto
+        Controls.Add(_pages); Controls.Add(_foot);
         W.Translate(this);
+
+        // le linguette vive si agganciano dopo la traduzione: sono già tradotte
+        for (int i = 0; i < live.Length; i++)
+        {
+            var c = live[i].Content;
+            _live.Add(c);
+            _hosts[i].Controls.Add(c); _hosts[i].Controls.SetChildIndex(c, 0);
+            Hint(c);
+        }
+
+        foreach (var h in _hosts) { var host = h; host.SizeChanged += (_, _) => FitHost(host); }
+        _foot.SizeChanged += (_, _) => FitFoot();
+        _err.TextChanged += (_, _) => FitFoot();
+        _pages.SelectedIndexChanged += (_, _) => FitPages();
+        Load += (_, _) => FitPages();
+        FitPages();
+    }
+
+    void AddPage(string title, FlowLayoutPanel host)
+    {
+        var page = new TabPage(title);
+        page.Controls.Add(host);
+        _pages.TabPages.Add(page);
+        _hosts.Add(host);
+    }
+
+    /// <summary>Pagina che scorre in verticale.</summary>
+    static FlowLayoutPanel Host() => new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Page), Padding = new Padding(12, 6, 6, 8) };
+
+    void Hint(Control c)
+    {
+        if (W.Tips.TryGetValue(c, out var t)) SetTip(c, t);
+        foreach (Control x in c.Controls) Hint(x);
+    }
+
+    public void SetTip(Control c, string text)
+    {
+        if (!_tipped.Contains(c)) _tipped.Add(c);
+        _tip.SetToolTip(c, text);
+    }
+
+    public void FitPages()
+    {
+        foreach (var h in _hosts) FitHost(h);
+        FitFoot();
+    }
+
+    static void FitHost(FlowLayoutPanel h)
+    {
+        // si conta sempre il posto della barra verticale: la larghezza non cambia quando compare
+        int room = h.Width - SystemInformation.VerticalScrollBarWidth - h.Padding.Horizontal - 4;
+        if (room < 120) return;
+        h.SuspendLayout();
+        W.Fit(h, room);
+        h.ResumeLayout(true);
+    }
+
+    void FitFoot()
+    {
+        int w = _foot.ClientSize.Width, y = 6;
+        if (w < 100) return;
+        _err.Visible = _err.Text != "";
+        if (_err.Text != "")
+        {
+            _err.MaximumSize = new Size(w - 28, 0);
+            _err.Location = new Point(14, y);
+            y += _err.GetPreferredSize(new Size(w - 28, 0)).Height + 4;
+        }
+        var bs = _buttons.PreferredSize;
+        int tw = Math.Max(120, w - bs.Width - 34);
+        _hint.MaximumSize = new Size(tw, 0);
+        int th = _hint.GetPreferredSize(new Size(tw, 0)).Height, h = Math.Max(th, bs.Height);
+        _hint.Location = new Point(14, y + (h - th) / 2);
+        _buttons.Location = new Point(w - bs.Width - 12, y + (h - bs.Height) / 2);
+        if (_foot.Height != y + h + 8) _foot.Height = y + h + 8;
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        ActiveControl = null;   // la casella in cui si stava scrivendo riceve Leave e applica il valore
+        base.OnFormClosing(e);
+    }
+
+    protected override void OnFormClosed(FormClosedEventArgs e)
+    {
+        foreach (var o in OwnedForms) o.Close();   // «Terreno e lobi» aperta da qui
+        base.OnFormClosed(e);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            // prima di tutto si staccano le linguette vive (e i loro suggerimenti), altrimenti verrebbero distrutte con la finestra
+            foreach (var c in _tipped) _tip.SetToolTip(c, null);
+            _tipped.Clear();
+            foreach (var c in _live) c.Parent?.Controls.Remove(c);
+            _live.Clear();
+            _tip.Dispose();
+        }
+        base.Dispose(disposing);
     }
 }
 
@@ -981,8 +1157,12 @@ public sealed class PropPage : Panel
     readonly AppState _st;
     readonly PropPanel _table;
     readonly Label _ant, _msg, _warn;
-    /// <summary>Righe di "La mia stazione" e di "Previsione", da mettere nel fascione delle opzioni.</summary>
-    public readonly List<Control> Station = new List<Control>(), Calc = new List<Control>();
+    /// <summary>Station = l'essenziale, nel fascione; More e Calc = il resto, nelle linguette «Stazione» e «Previsione» delle Impostazioni.</summary>
+    public readonly List<Control> Station = new List<Control>(), More = new List<Control>(), Calc = new List<Control>();
+    readonly TextBox _height;
+    readonly Action _fillModels;
+    /// <summary>La finestra che sta davanti: quella delle Impostazioni, se è aperta (More sta lì), altrimenti la principale.</summary>
+    Form Front => More[0].FindForm() ?? FindForm();
     readonly Timer _timer = new Timer { Interval = 2000 };
     readonly ToolTip _tips = new ToolTip();
     public bool Active;
@@ -998,21 +1178,16 @@ public sealed class PropPage : Panel
         var p = st.Prop;
         _table = new PropPanel { State = st, Theme = th, Dock = DockStyle.Fill };
         void Changed() { st.StationEdited(); _table.Invalidate(); }
-        TextBox Box(string text, int w, Action<string> set, string tip = null)
+        TextBox Box(string text, int w, Action<string> set, string tip = null, bool live = false)
         {
             var b = new TextBox { Text = text, Width = w, Font = W.Ui, Margin = new Padding(3, 4, 3, 3) };
             b.Leave += (_, _) => set(b.Text);
             b.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { set(b.Text); e.SuppressKeyPress = true; } };
-            if (tip != null) _tips.SetToolTip(b, L.T(tip));
+            if (tip != null) { if (live) W.LiveTip(b, L.T(tip)); else _tips.SetToolTip(b, L.T(tip)); }
             return b;
         }
 
-        FlowLayoutPanel Row(params Control[] cs)
-        {
-            var r = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Margin = new Padding(0) };
-            r.Controls.AddRange(cs);
-            return r;
-        }
+        FlowLayoutPanel Row(params Control[] cs) => W.Row(cs);
 
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, BackColor = W.C(W.Th.Bar), Padding = new Padding(4, 2, 4, 2) };
         bar.Controls.Add(W.Label("Verso"));
@@ -1042,22 +1217,26 @@ public sealed class PropPage : Panel
 
         TextBox req = null;
         var mode = W.Combo(PropSettings.Modes, p.Mode, i => { if (i == p.Mode) return; p.Mode = i; p.ReqSnr = PropSettings.ModeSnr[i]; if (req != null) req.Text = F(p.ReqSnr, "0.#"); Changed(); }, 60);
-        req = Box(F(p.ReqSnr, "0.#"), 40, v => { p.ReqSnr = Num(v, p.ReqSnr); Changed(); }, "SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3");
+        req = Box(F(p.ReqSnr, "0.#"), 40, v => { p.ReqSnr = Num(v, p.ReqSnr); Changed(); }, "SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3", true);
         var power = Box(F(p.PowerW, "0.#"), 50, v => { p.PowerW = Math.Max(0.1, Num(v, p.PowerW)); Changed(); });
-        var model = W.Combo(YaProp.Core.Prop.AntModels.Names, p.AntModel, i =>
+        ComboBox model = null; bool fill = false;
+        model = W.Combo(YaProp.Core.Prop.AntChoices.List(), YaProp.Core.Prop.AntChoices.Index(p), i =>
         {
-            if (i == p.AntModel) return;
-            p.AntModel = i;
-            if (i == YaProp.Core.Prop.AntModels.File && string.IsNullOrWhiteSpace(p.AntFile)) PickAntenna();
-            if (i == YaProp.Core.Prop.AntModels.Nec && YaProp.Core.Prop.NecLobes.All.Count == 0) NecDialog();
+            if (fill || !YaProp.Core.Prop.AntChoices.Set(p, i)) return;
+            if (p.AntModel == YaProp.Core.Prop.AntModels.File && string.IsNullOrWhiteSpace(p.AntFile)) PickAntenna();
+            if (p.AntModel == YaProp.Core.Prop.AntModels.Nec && YaProp.Core.Prop.NecLobes.All.Count == 0) NecDialog();
             ShowAnt(); Changed();
-        }, 125);
+        }, 155);
+        model.DropDownWidth = 260;   // i nomi delle antenne di YA-NEC possono essere lunghi
+        _fillModels = () => { fill = true; try { W.Refill(model, YaProp.Core.Prop.AntChoices.List(), YaProp.Core.Prop.AntChoices.Index(p)); } finally { fill = false; } };
         _tips.SetToolTip(model, L.T("Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati."));
         Station.Add(Row(W.Label("Antenna"), model));
-        var height = Box(F(p.AntHeight, "0.#"), 40, v => { p.AntHeight = Math.Max(0, Math.Min(300, Num(v, p.AntHeight))); Changed(); },
+        var height = _height = Box(F(p.AntHeight, "0.#"), 40, v => { p.AntHeight = Math.Max(0, Math.Min(300, Num(v, p.AntHeight))); Changed(); },
             "Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)");
-        Station.Add(Row(W.Label("altezza (m)"), height, W.Combo(YaProp.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 105)));
-        Station.Add(Row(W.Button("Per banda…", BandDialog), W.Button("File VOACAP…", PickAntenna), W.Button("Lobi di YA-NEC…", NecDialog)));
+        Station.Add(Row(W.Label("altezza (m)"), height, W.Label("Modo"), mode));
+        Station.Add(Row(W.Label("Potenza (W)"), power));
+        More.Add(Row(W.Label("Suolo"), W.Combo(YaProp.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 120)));
+        More.Add(Row(W.Button("Per banda…", BandDialog), W.Button("File VOACAP…", PickAntenna), W.Button("Lobi di YA-NEC…", NecDialog)));
         // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro il programma
         var lib = YaProp.Core.Prop.VoaLibrary.All;
         if (lib.Count > 0)
@@ -1068,40 +1247,40 @@ public sealed class PropPage : Panel
             {
                 if (i <= 0) return;
                 p.VoaLibName = lib[i - 1].Name;
-                if (model.SelectedIndex != YaProp.Core.Prop.AntModels.VoaLib) model.SelectedIndex = YaProp.Core.Prop.AntModels.VoaLib;
+                if (p.AntModel != YaProp.Core.Prop.AntModels.VoaLib) model.SelectedIndex = YaProp.Core.Prop.AntModels.VoaLib;
                 else { ShowAnt(); Changed(); }
             }, 210);
             libCombo.DropDownWidth = 420;
-            _tips.SetToolTip(libCombo, L.T("Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30"));
-            Station.Add(libCombo);
+            W.LiveTip(libCombo, L.T("Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30"));
+            More.Add(libCombo);
         }
         st.StationChanged += () =>
         {
             Action a = () =>
             {
-                mode.SelectedIndex = p.Mode; model.SelectedIndex = p.AntModel;
+                mode.SelectedIndex = p.Mode; _fillModels();
                 req.Text = F(p.ReqSnr, "0.#"); power.Text = F(p.PowerW, "0.#"); height.Text = F(p.AntHeight, "0.#");
                 ShowAnt();
             };
             try { if (IsHandleCreated) BeginInvoke(a); else a(); } catch { }
         };
         _ant = W.Label("", false, W.Th.Muted);
+        _ant.UseMnemonic = false;
         Station.Add(_ant);
-        Station.Add(W.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, _tips, "Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto"));
-        Station.Add(Row(W.Label("direzione fissa (°)"), Box(F(p.AntBearing, "0"), 40, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); })));
-        Station.Add(Row(W.Label("Modo"), mode, W.Label("Potenza (W)"), power));
-        Station.Add(Row(W.Label("SNR richiesto (dB)"), req));
-        Station.Add(Row(W.Label("Rumore"), W.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 105)));
-        Station.Add(W.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); }, _tips,
+        More.Add(W.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, "Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto"));
+        More.Add(Row(W.Label("direzione fissa (°)"), Box(F(p.AntBearing, "0"), 40, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); })));
+        More.Add(Row(W.Label("SNR richiesto (dB)"), req));
+        More.Add(Row(W.Label("Rumore"), W.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 105)));
+        More.Add(W.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); },
             "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per tutte le antenne pronte e per i lobi di YA-NEC"));
-        Station.Add(Row(W.Label("locatore preciso dell'antenna"), Box(p.TerrainLoc, 95, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); }, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione")));
+        More.Add(Row(W.Label("locatore preciso dell'antenna"), Box(p.TerrainLoc, 95, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); }, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione", true)));
         // con il locatore corto il terreno parte dal centro di un rettangolo di chilometri: si dice (Claude, 22/12/2026)
         _warn = W.Label("⚠ Scrivi il locatore preciso dell'antenna, a 8 o 10 caratteri: con 6 il punto può cadere a chilometri di distanza, anche in mare.", false, 0xFFB45309);
         Station.Add(_warn);
-        Station.Add(Row(W.Button("Terreno e lobi…", () => ShowTerrain(false)), W.Button("Orizzonte…", () => ShowTerrain(true))));
-        Calc.Add(Row(W.Label("SSN"), W.Combo(new[] { "Automatico (eSSN KC2G o GIRO)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 150),
-            Box(F(p.SsnManual, "0"), 40, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); }, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)")));
-        Calc.Add(W.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, _tips, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
+        More.Add(Row(W.Button("Terreno e lobi…", () => ShowTerrain(false)), W.Button("Orizzonte…", () => ShowTerrain(true))));
+        Calc.Add(Row(W.Label("SSN"), W.Combo(new[] { "Automatico (eSSN KC2G o GIRO)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 200),
+            Box(F(p.SsnManual, "0"), 40, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); }, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)", true)));
+        Calc.Add(W.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
         ShowAnt();
 
         Controls.Add(_table);
@@ -1114,11 +1293,15 @@ public sealed class PropPage : Panel
     }
 
     /// <summary>Finestra del terreno: profilo e lobo, oppure l'orizzonte a 360 gradi.</summary>
-    public void ShowTerrain(bool horizon) => new TerrainForm(_st, _table.Theme, () => { _st.StationEdited(); _table.Invalidate(); }, horizon).Show(FindForm());
+    public void ShowTerrain(bool horizon) => new TerrainForm(_st, _table.Theme, () => { _st.StationEdited(); _table.Invalidate(); }, horizon).Show(Front);
 
-    void ShowAnt()
+    public void ShowAnt()
     {
-        _ant.Text = AntText(); _ant.Visible = _ant.Text != "";
+        var t = AntText();
+        // lobi di YA-NEC importati, ma non per la banda che si guarda
+        if (_st.Prop.AntModel == YaProp.Core.Prop.AntModels.Nec && _st.CoverageBand >= 0 && YaProp.Core.Prop.NecLobes.Of(_st.Prop.NecName).All(n => n.Band != _st.CoverageBand)) t += (t == "" ? "" : " · ") + "⚠ " + _st.Prop.AntText(_st.CoverageBand);
+        _ant.Text = t; _ant.Visible = t != "";
+        _height.Enabled = !YaProp.Core.Prop.NecText.FixedHeight(_st.Prop);
         _warn.Visible = _st.Prop.Terrain && (_st.Prop.TerrainLoc ?? "").Trim().Length < 8;
     }
 
@@ -1130,7 +1313,7 @@ public sealed class PropPage : Panel
         var parts = new List<string>();
         if (p.AntModel == YaProp.Core.Prop.AntModels.File) parts.Add(string.IsNullOrWhiteSpace(p.AntFile) ? L.T("nessun file scelto") : Path.GetFileName(p.AntFile));
         if (p.AntModel == YaProp.Core.Prop.AntModels.VoaLib) parts.Add(YaProp.Core.Prop.VoaLibrary.Find(p.VoaLibName)?.Name ?? L.T("scegli l'antenna di VOACAP"));
-        if (p.AntModel == YaProp.Core.Prop.AntModels.Nec) parts.Add(YaProp.Core.Prop.NecLobes.All.Count == 0 ? L.T("nessun lobo di YA-NEC importato") : YaProp.Core.Prop.NecLobes.Bands);
+        if (p.AntModel == YaProp.Core.Prop.AntModels.Nec) parts.Add(YaProp.Core.Prop.NecLobes.All.Count == 0 ? L.T("nessun lobo di YA-NEC importato") : YaProp.Core.Prop.NecText.Bands(p));
         if (p.PerBand) parts.Add(L.T("antenne per banda"));
         return string.Join(" · ", parts);
     }
@@ -1188,8 +1371,8 @@ public sealed class PropPage : Panel
             var col = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new Point(10, 10) };
             col.Controls.Add(note); col.Controls.Add(tl); col.Controls.Add(buttons);
             f.Controls.Add(col);
-            if (!modal) { f.Show(this); return f; }
-            if (f.ShowDialog(this) == DialogResult.OK)
+            if (!modal) { f.Show(Front); return f; }
+            if (f.ShowDialog(Front) == DialogResult.OK)
             {
                 ShowAnt();
                 _st.StationEdited(); _table.Invalidate();
@@ -1201,7 +1384,7 @@ public sealed class PropPage : Panel
 
     void NecDialog()
     {
-        using (var f = new NecForm(() => { ShowAnt(); _st.StationEdited(); _table.Invalidate(); })) f.ShowDialog(this);
+        using (var f = new NecForm(() => { _fillModels(); ShowAnt(); _st.StationEdited(); _table.Invalidate(); })) f.ShowDialog(Front);
     }
 
     void Export()
@@ -1234,7 +1417,7 @@ public sealed class PropPage : Panel
     {
         using (var d = new OpenFileDialog { Title = L.T("File d'antenna VOACAP (tipo 11, 13 o 14)"), Filter = "*.*|*.*" })
         {
-            if (d.ShowDialog(this) != DialogResult.OK) return;
+            if (d.ShowDialog(Front) != DialogResult.OK) return;
             _st.Prop.AntFile = d.FileName;
             _st.Prop.AntModel = YaProp.Core.Prop.AntModels.File;
             ShowAnt();

@@ -125,14 +125,14 @@ Il cursore sceglie l'ora UTC. «Anima 24 ore» le fa scorrere una dopo l'altra, 
 
 ## Confini, paesi, call area e IOTA
 
-Il fascione a sinistra si allarga e si stringe trascinando il bordo; con un doppio clic sul bordo torna alla larghezza di serie. In cima ci sono le opzioni della mappa:
+Il fascione a sinistra si allarga e si stringe trascinando il bordo; con un doppio clic sul bordo torna alla larghezza di serie. Nel fascione c'è solo quello che si cambia guardando la mappa; il resto è in Impostazioni, divisa in linguette (Stazione, Previsione, Mappa, Spot e cluster, Decodifiche e log, UDP, Programma). Le opzioni della mappa:
 
 - **Proiezione**: Mercatore o Azimutale, centrata sulla tua stazione.
 - **Confini geografici**: sempre visibili, sopra i colori della previsione.
 - **Quadrati WWL**: a scelta, spenti di serie.
 - **Paesi DXCC**: il prefisso di ogni paese, da cty.dat; ingrandendo compare anche il nome. Dove non c'è posto si mostrano prima i paesi con più prefissi. I paesi validi solo per il WAE non ci sono.
 - **Call area**: compaiono ingrandendo. Quale area copre quale regione viene dal sito di EI8IC, in gran parte da mappe del 2004: dove le regioni sono cambiate dopo, i nomi sono indicativi. Il punto dell'etichetta è rappresentativo, non è il centro esatto. La cifra del nominativo non sempre dice da dove si trasmette: negli Stati Uniti si può tenere quella vecchia dopo un trasloco.
-- **Isole IOTA**: serve l'elenco ufficiale dei gruppi (groups.json), che è per uso personale non commerciale e per questo non è nel programma: con «Elenco IOTA…» si apre la pagina da cui scaricarlo e si sceglie il file. Ingrandendo si vedono i riferimenti; nella riga in basso, con «IOTA?», i gruppi che possono comprendere il punto sotto il mouse, al massimo tre. È un tentativo: ogni gruppo è un riquadro che contiene anche mare e terraferma, quindi va sempre verificato sull'elenco delle isole valide.
+- **Isole IOTA**: serve l'elenco ufficiale dei gruppi (groups.json), che è per uso personale non commerciale e per questo non è nel programma: con «Elenco IOTA…» si apre la pagina da cui scaricarlo e si sceglie il file. Si può aggiungere dxcc_matches_one_iota.json: i gruppi che comprendono un intero paese DXCC compaiono **in risalto**, perché lì il riferimento è certo. Ingrandendo si vedono prima i riferimenti, poi i nomi, infine i riquadri ufficiali. Nella riga in basso, con «IOTA?», i gruppi che possono comprendere il punto sotto il mouse: il riquadro contiene anche mare e terraferma, quindi va verificato sull'elenco delle isole valide.
 
 ## Mappe per banda
 
@@ -232,24 +232,25 @@ Con il terreno reale acceso, anche i monti oltre i 5 km entrano nella previsione
 
 **Limiti.** Serve il locatore preciso. Case, muri e alberi vicini possono non esserci o risultare spostati. Ogni zona è rappresentata da un punto solo. Con ostacoli in fila si conta quello più alto entro i 5 km e quello più alto oltre.
 
-### Lobi di YA-NEC
+### Orizzonte e antenne senza lobo
 
-Per usare il diagramma della tua antenna calcolato con il NEC:
+Con «Terreno reale» acceso l'orizzonte vale per **tutte** le antenne. Le antenne pronte e quelle di YA-NEC hanno il calcolo completo del lobo sul terreno; all'isotropa, ai file e alle antenne di VOACAP e alle bande per cui manca il lobo si toglie la perdita dell'ostacolo, come nella tabella dell'orizzonte. La mappa «Qualità della propagazione» resta senza terreno, perché non dipende dalla mia stazione.
 
-1. in YA-NEC aprire Terreno reale, premere Calcola, poi «Esporta CSV»;
-2. in YA-PROP, nel fascione, «Lobi di YA-NEC…»;
-3. scegliere la polarizzazione (il file non la contiene) e premere «Importa CSV…»;
-4. come antenna scegliere «Lobi di YA-NEC».
+### Antenne di YA-NEC
 
-Serve un file per banda, dai 160 ai 10 m. Per un'antenna fissa conviene un file per ogni direzione che interessa. Un file nuovo con la stessa banda e lo stesso azimut prende il posto del vecchio.
+Per usare il diagramma vero della tua antenna:
 
-Come si usano le tre curve del file:
+1. in YA-NEC aprire il modello, calcolarlo sulla banda che interessa e premere **«Esporta per YA-PROP»**, nella fascia dei Diagrammi; scrivere il nome dell'antenna;
+2. in YA-PROP: Impostazioni, Stazione, «Lobi di YA-NEC…», «Importa CSV…»;
+3. nel fascione scegliere l'antenna **con il suo nome**.
 
-- entro 5 gradi dall'azimut del file vale la curva sul terreno reale, così com'è;
-- agli altri azimut, con il terreno reale acceso, il terreno si ricalcola partendo dal lobo in spazio libero;
-- agli altri azimut, con il terreno reale spento, vale la curva sul suolo piatto.
+Serve un file per ogni banda. I file con lo stesso nome fanno un'antenna sola. Nella finestra dei lobi il nome si può cambiare.
 
-**Limiti.** Agli altri azimut si usa sempre il lobo del file più vicino in direzione: il guadagno non cala di lato né dietro. Quindi con un solo file una direttiva è trattata come se girasse sempre verso il punto calcolato. Il file non contiene la fase, e verso il basso si suppone lo stesso diagramma che verso l'alto: va bene per dipoli e Yagi orizzontali, è meno sicuro per le altre antenne. Una banda senza file vale 0 dBi.
+Il file contiene il campo dell'antenna in tutte le direzioni, sopra e sotto l'orizzonte, con le due polarizzazioni e la fase. YA-PROP aggiunge il suolo o il terreno vero. Sul suolo piatto il guadagno coincide con quello del NEC entro 0,01 dB nelle prove fatte (Yagi, verticale con radiali, sloper). Se «Rotativa» è spenta, di lato e dietro vale il guadagno vero dell'antenna. L'altezza è quella del modello; se il modello è in spazio libero vale quella scritta nel fascione.
+
+Si possono importare anche i file di «Esporta CSV» del Terreno reale, che portano una direzione sola e non dicono la polarizzazione. Entro 5 gradi dall'azimut del file vale la curva sul terreno reale così com'è; agli altri azimut si usa sempre lo stesso lobo, quindi il guadagno non cala di lato né dietro. Conviene il file nuovo.
+
+Se sulla banda scelta manca il lobo, il fascione lo dice («isotropa: manca il lobo dei 20m») e lì si calcola con un'antenna isotropa.
 
 ## Attività FT8
 

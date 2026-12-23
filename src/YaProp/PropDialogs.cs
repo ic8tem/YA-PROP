@@ -54,14 +54,14 @@ public sealed class IotaWindow : Window
         Title = "Elenco IOTA"; Width = 500; SizeToContent = SizeToContent.Height; CanResize = false; Icon = Ui.WindowIcon();
         WindowStartupLocation = WindowStartupLocation.CenterOwner; Background = Ui.B(Ui.Th.Page);
         var state = Ui.Label("", 12, true); var err = Ui.Label("", 12, true, 0xFFB22222);
-        void Show() => state.Text = st.Iota.Groups.Count > 0 ? L.F("Elenco caricato: {0} gruppi", st.Iota.Groups.Count) : L.T("Nessun elenco caricato");
+        void Show() => state.Text = st.Iota.State;
         Show();
         Content = new StackPanel
         {
             Margin = new Thickness(16), Spacing = 8,
             Children =
             {
-                Ui.Label("L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.", 12, false, Ui.Th.Muted),
+                Ui.Label("L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.", 12, false, Ui.Th.Muted),
                 state, err,
                 new StackPanel
                 {
@@ -69,11 +69,11 @@ public sealed class IotaWindow : Window
                     Children =
                     {
                         Ui.Button("Apri la pagina", async () => { try { await Launcher.LaunchUriAsync(new Uri(IotaDb.DownloadPage)); } catch (Exception ex) { err.Text = ex.Message; } }),
-                        Ui.Button("Scegli groups.json…", async () =>
+                        Ui.Button("Scegli i file…", async () =>
                         {
-                            var f = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "groups.json", FileTypeFilter = new[] { new FilePickerFileType("JSON") { Patterns = new[] { "*.json" } }, FilePickerFileTypes.All } });
-                            var path = f.FirstOrDefault()?.TryGetLocalPath();
-                            if (path != null) { err.Text = st.Iota.Import(path); Show(); }
+                            var f = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "IOTA", AllowMultiple = true, FileTypeFilter = new[] { new FilePickerFileType("JSON") { Patterns = new[] { "*.json" } }, FilePickerFileTypes.All } });
+                            err.Text = string.Join("\n", f.Select(x => x.TryGetLocalPath()).Where(x => x != null).Select(x => { var e = st.Iota.Import(x); return e == "" ? "" : Path.GetFileName(x) + ": " + e; }).Where(x => x != ""));
+                            Show();
                         }, true),
                         Ui.Button("Chiudi", Close),
                     }
@@ -97,12 +97,14 @@ public sealed class NecWindow : Window
         void Fill()
         {
             list.Items.Clear();
-            foreach (var n in NecLobes.All) list.Items.Add(new ListBoxItem { Content = NecText(n), Tag = n, Padding = new Thickness(6, 3) });
+            foreach (var n in NecLobes.All) list.Items.Add(new ListBoxItem { Content = n.Text, Tag = n, Padding = new Thickness(6, 3) });
         }
         Fill();
+        var name = new TextBox { Width = 260, FontSize = 12, Margin = new Thickness(6, 2) };
+        list.SelectionChanged += (_, _) => { if (list.SelectedItem is ListBoxItem { Tag: NecLobe n }) name.Text = n.Name; };
         var imp = Ui.Button("Importa CSV…", async () =>
         {
-            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = L.T("Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)"), AllowMultiple = true, FileTypeFilter = new[] { new FilePickerFileType("CSV") { Patterns = new[] { "*.csv", "*.CSV" } }, FilePickerFileTypes.All } });
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = L.T("Lobi esportati da YA-NEC"), AllowMultiple = true, FileTypeFilter = new[] { new FilePickerFileType("CSV") { Patterns = new[] { "*.csv", "*.CSV" } }, FilePickerFileTypes.All } });
             var errs = new List<string>();
             foreach (var f in files) { var path = f.TryGetLocalPath(); if (path == null) continue; var e = NecLobes.Import(path, pol == 1); if (e != "") errs.Add(Path.GetFileName(path) + ": " + e); }
             msg.Text = string.Join("\n", errs);
@@ -114,16 +116,17 @@ public sealed class NecWindow : Window
             Margin = new Thickness(16), Spacing = 8,
             Children =
             {
-                Ui.Label("In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.", 11, false, Ui.Th.Muted),
-                new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Polarizzazione dei file da importare", 12), Ui.Combo(new[] { "Orizzontale", "Verticale" }, 0, i => pol = i, 130), imp, del } },
-                list, msg,
+                Ui.Label(NecText.Help, 11, false, Ui.Th.Muted),
+                new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Polarizzazione (solo per i file vecchi)", 12), Ui.Combo(new[] { "Orizzontale", "Verticale" }, 0, i => pol = i, 130), imp, del } },
+                list,
+                new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Nome dell'antenna", 12), name, Ui.Button("Dai il nome", () => { if (list.SelectedItem is ListBoxItem { Tag: NecLobe n }) { msg.Text = NecLobes.Rename(n, name.Text); Fill(); changed(); } }) } },
+                msg,
                 new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Children = { Ui.Button("Chiudi", Close) } },
             }
         };
         Ui.Translate(this);
     }
 
-    static string NecText(NecLobe n) => PropTable.BandNames[n.Band] + "  ·  " + (double.IsNaN(n.AzDeg) ? "" : n.AzDeg.ToString("0", CultureInfo.InvariantCulture) + "°  ·  ") + L.T(n.Vertical ? "Verticale" : "Orizzontale") + "  ·  " + n.Title;
 }
 
 /// <summary>Terreno e lobi: profilo Copernicus e diagramma verticale verso un azimut.</summary>

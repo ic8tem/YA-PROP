@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Peste trei s
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, strat Es cu {1} salturi: foEs {2:0.0} MHz în punctul cel mai slab, MUF {3:0.0} MHz; probabilitatea să deschidă 10 m {4:0}%, 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nu prevede scatter, auroră, TEP și nici îmbunătățirea din greyline; nu vede furtunile și erupțiile de moment. Chenar = cea mai bună bandă a orei.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es separat: probabilitate din hărțile lunare foEs, corectate cu ionosondele GIRO în orele din jurul momentului. Arată dacă stratul susține frecvența, nu cât de puternic este semnalul.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Nu este un fișier YA-NEC (Teren real, „Exportă CSV”).
 Nella prima riga manca la frequenza.	În primul rând lipsește frecvența.
 Il diagramma nel file è incompleto.	Diagrama din fișier este incompletă.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nu este într-o bandă între 160 și 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Adresă nevalidă: {0}
 Elenco IOTA	Lista IOTA
 Elenco caricato: {0} gruppi	Listă încărcată: {0} grupuri
 Nessun elenco caricato	Nicio listă încărcată
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Lista oficială aparține iota-world.org și este pentru uz personal necomercial: de aceea nu este inclusă în program. Descarcă din pagină fișierul grupurilor (groups.json) și alege aici unde l-ai salvat.
 Apri la pagina	Deschide pagina
-Scegli groups.json…	Alege groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	În YA-NEC: Teren real, Calculează, „Exportă CSV”. Un fișier pe bandă; pentru o antenă fixă e bine să ai câte un fișier pentru fiecare direcție care te interesează. La azimutul fișierului lobul se folosește așa cum este; la celelalte azimuturi, cu terenul real activat, calculul terenului se reface pornind de la lobul în spațiu liber.
-Polarizzazione dei file da importare	Polarizarea fișierelor de importat
 Importa CSV…	Importă CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lobi exportați din YA-NEC (Teren real, „Exportă CSV”)
 Terreno e lobi	Teren și lobi
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Altitudinea punctului unde se află antena, în metri deasupra mării: de completat dacă Copernicus greșește (acoperiș, margine de faleză). Gol = cea din Copernicus. Este valabilă pentru toate calculele.
 Azimut (°)	Azimut (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Prognoză
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spoturi FT8 din împrejurimi în {0}: măsurat {1} dB, prevăzut {2} dB ({3} perechi)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	corectat cu media ponderată a {0} perechi FT8 auzite din împrejurimi
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Nu este un fișier YA-NEC: este nevoie de cel din „Exportă pentru YA-PROP” sau din „Exportă CSV” de la Teren real.
+senza nome	fără nume
+tutte le direzioni	toate direcțiile
+polarizzazione mista	polarizare mixtă
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	În YA-NEC calculează modelul și apasă „Exportă pentru YA-PROP”, în banda Diagrame: fișierul conține numele antenei și diagrama în toate direcțiile. Câte un fișier pentru fiecare bandă; cu același nume formează o singură antenă. Se pot importa și fișierele din „Exportă CSV” de la Teren real, care sunt valabile pentru o singură direcție.
+altezza del modello {0} m	înălțimea modelului {0} m
+isotropa: manca il lobo dei {0}	izotropă: lipsește lobul pentru {0}
+dietro l'orizzonte vero (Copernicus)	în spatele orizontului real (Copernicus)
+Lobi esportati da YA-NEC	Lobi exportați din YA-NEC
+Polarizzazione (solo per i file vecchi)	Polarizare (numai pentru fișierele vechi)
+Nome dell'antenna	Numele antenei
+Dai il nome	Dă numele
+Altre opzioni…	Alte opțiuni…
+Spot e cluster	Spoturi și clustere
+Decodifiche e log	Decodări și log
+Opacità della previsione	Opacitatea prognozei
+Opacità dell'aurora	Opacitatea aurorei
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Opțiunile se aplică imediat. Adresele, porturile, fișierele de log, limba și actualizările se confirmă cu „Salvează”.
+Stazione	Stație
+Programma	Program
+Suolo	Sol
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Lista oficială aparține iota-world.org și este pentru uz personal necomercial: de aceea nu este inclusă în program. Descarcă din pagină groups.json (grupurile) și, dacă vrei, dxcc_matches_one_iota.json (țările DXCC care contează pentru un singur grup: pe hartă sunt evidențiate), apoi alege aici fișierele.
+Scegli i file…	Alege fișierele…
+{0} valgono per un intero paese DXCC	{0} sunt valabile pentru o țară DXCC întreagă
+Tutto il paese DXCC vale questo riferimento.	Toată țara DXCC contează pentru această referință.

@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Além de tr�
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, camada Es com {1} saltos: foEs {2:0.0} MHz no ponto mais fraco, MUF {3:0.0} MHz; probabilidade de abrir os 10 m {4:0}%, os 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Não prevê scatter, aurora, TEP nem a melhoria em greyline; não vê as tempestades e erupções do momento. Contorno = melhor banda da hora.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es à parte: probabilidade a partir dos mapas mensais da foEs, corrigidos com as ionossondas GIRO nas horas próximas de agora. Diz se a camada suporta a frequência, não a força do sinal.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Não é um ficheiro do YA-NEC (Terreno real, «Exportar CSV»).
 Nella prima riga manca la frequenza.	Falta a frequência na primeira linha.
 Il diagramma nel file è incompleto.	O diagrama no ficheiro está incompleto.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz não está numa banda entre os 160 e os 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Endereço inválido: {0}
 Elenco IOTA	Lista IOTA
 Elenco caricato: {0} gruppi	Lista carregada: {0} grupos
 Nessun elenco caricato	Nenhuma lista carregada
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	A lista oficial é de iota-world.org, para uso pessoal não comercial: por isso não está incluída no programa. Descarregue da página o ficheiro dos grupos (groups.json) e escolha aqui onde o guardou.
 Apri la pagina	Abrir a página
-Scegli groups.json…	Escolher groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	No YA-NEC: Terreno real, Calcular, «Exportar CSV». Um ficheiro por banda; para uma antena fixa convém um ficheiro para cada direção de interesse. No azimute do ficheiro usa-se o lóbulo tal como está; nos outros azimutes, com o terreno real ligado, refaz-se o cálculo do terreno a partir do lóbulo em espaço livre.
-Polarizzazione dei file da importare	Polarização dos ficheiros a importar
 Importa CSV…	Importar CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Lóbulos exportados do YA-NEC (Terreno real, «Exportar CSV»)
 Terreno e lobi	Terreno e lóbulos
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Altitude do ponto onde está a antena, em metros acima do mar: a escrever se o Copernicus errar (telhado, beira de uma falésia). Vazio = a do Copernicus. Vale para todos os cálculos.
 Azimut (°)	Azimute (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Previsão
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	spots FT8 dos arredores em {0}: medidos {1} dB, previstos {2} dB ({3} pares)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	corrigido com a média ponderada de {0} pares FT8 ouvidos a partir dos arredores
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Não é um ficheiro do YA-NEC: é preciso o de «Exportar para YA-PROP» ou o de «Exportar CSV» do Terreno real.
+senza nome	sem nome
+tutte le direzioni	todas as direções
+polarizzazione mista	polarização mista
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	No YA-NEC calcule o modelo e carregue em «Exportar para YA-PROP», na faixa Diagramas: o ficheiro leva o nome da antena e o diagrama em todas as direções. Um ficheiro por banda; com o mesmo nome formam uma só antena. Também se podem importar os ficheiros de «Exportar CSV» do Terreno real, que valem para uma direção.
+altezza del modello {0} m	altura do modelo {0} m
+isotropa: manca il lobo dei {0}	isotrópica: falta o lóbulo de {0}
+dietro l'orizzonte vero (Copernicus)	atrás do horizonte real (Copernicus)
+Lobi esportati da YA-NEC	Lóbulos exportados do YA-NEC
+Polarizzazione (solo per i file vecchi)	Polarização (só para ficheiros antigos)
+Nome dell'antenna	Nome da antena
+Dai il nome	Dar nome
+Altre opzioni…	Mais opções…
+Spot e cluster	Spots e clusters
+Decodifiche e log	Descodificações e log
+Opacità della previsione	Opacidade da previsão
+Opacità dell'aurora	Opacidade da aurora
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	As escolhas aplicam-se de imediato. Endereços, portas, ficheiros de log, idioma e atualizações confirmam-se com «Guardar».
+Stazione	Estação
+Programma	Programa
+Suolo	Solo
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	A lista oficial é de iota-world.org, para uso pessoal não comercial: por isso não está incluída no programa. Descarregue da página o groups.json (os grupos) e, se quiser, o dxcc_matches_one_iota.json (os países DXCC que valem por um só grupo: no mapa aparecem em destaque), depois escolha aqui os ficheiros.
+Scegli i file…	Escolher os ficheiros…
+{0} valgono per un intero paese DXCC	{0} valem por um país DXCC inteiro
+Tutto il paese DXCC vale questo riferimento.	Todo o país DXCC vale para esta referência.

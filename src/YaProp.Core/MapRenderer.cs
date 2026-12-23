@@ -454,6 +454,28 @@ public sealed class MapRenderer
     /// <summary>Pixel per grado di longitudine al centro della vista, per decidere quante etichette mostrare.</summary>
     double PxPerDeg => Proj.Scale / 180;
 
+    void DrawBox(ICanvas g, IotaGroup b, List<double> offs, uint col)
+    {
+        // lati spezzati: con la proiezione azimutale non sono dritti
+        const int N = 8; var pts = new List<P2>();
+        LatLon C(double la, double x) { double lo = b.LonMin + x; return new LatLon(la, lo > 180 ? lo - 360 : lo); }
+        var ring = Enumerable.Range(0, N).Select(i => C(b.LatMin, b.Width * i / N)).Concat(Enumerable.Range(0, N).Select(i => C(b.LatMin + (b.LatMax - b.LatMin) * i / N, b.Width)))
+            .Concat(Enumerable.Range(0, N).Select(i => C(b.LatMax, b.Width * (N - i) / N))).Concat(Enumerable.Range(0, N + 1).Select(i => C(b.LatMax - (b.LatMax - b.LatMin) * i / N, 0))).ToArray();
+        double prev = double.NaN;
+        foreach (var p in ring)
+        {
+            Proj.Forward(p.Lat, p.Lon, out var x, out var y);
+            if (!double.IsNaN(prev) && Math.Abs(x - prev) > 1) return;   // a cavallo del bordo della mappa: niente riquadro
+            prev = x; pts.Add(new P2(x, y));
+        }
+        foreach (var off in offs)
+        {
+            var q = pts.Select(p => Proj.ToScreen(p.X + off, p.Y)).ToArray();
+            if (q.Max(p => p.X) < 0 || q.Min(p => p.X) > Proj.Width || q.Max(p => p.Y) < 0 || q.Min(p => p.Y) > Proj.Height) continue;
+            g.DrawPolyline(q, col, 1);
+        }
+    }
+
     void DrawGeoLabels(ICanvas g, AppState st, Theme th, List<double> offs, List<(double x, double y, double w, double h)> placed)
     {
         double ppd = PxPerDeg;
@@ -493,8 +515,22 @@ public sealed class MapRenderer
                     Put(e.Prefix, new LatLon(e.Lat, e.Lon), 10, th.Dark ? 0xFFE5E7EB : 0xFF1F2937, veil, e.Name + " (" + e.Prefix + ")");
             }
         foreach (var a in areas) Put(a.Text, a.Pos, 9, th.Dark ? 0xFF93C5FD : 0xFF1D4ED8, veil, a.Text + ": " + a.Name);
+        // prima i gruppi che valgono per un intero paese DXCC: in risalto, e già da lontano
+        if (st.LayerIota && ppd >= 3)
+            foreach (var i in st.Iota.Groups.Where(x => st.Iota.Sure.Contains(x.Ref)))
+            {
+                string tip = "IOTA " + i.Ref + ": " + i.Name + "\n" + L.T("Tutto il paese DXCC vale questo riferimento.");
+                if (ppd >= 18 && Put(i.Ref + " " + i.Name, i.Center, 9, 0xFFFFFFFF, 0xE6B45309, tip, 3)) continue;
+                Put(i.Ref, i.Center, 9, 0xFFFFFFFF, 0xE6B45309, tip, 3);
+            }
         if (st.LayerIota && ppd >= 6)
-            foreach (var i in st.Iota.Groups) Put(i.Ref, i.Center, 9, th.Dark ? 0xFFFDBA74 : 0xFFB45309, veil, "IOTA " + i.Ref + ": " + i.Name, 5);
+            foreach (var i in st.Iota.Groups.Where(x => !st.Iota.Sure.Contains(x.Ref)))
+            {
+                // il riquadro ufficiale quando è grande abbastanza da leggersi; il nome quando c'è posto, altrimenti solo il riferimento
+                if (ppd >= 60 && i.Width < 40 && i.Width * ppd > 24) DrawBox(g, i, offs, Theme.WithAlpha(th.Dark ? 0xFFFDBA74 : 0xFFB45309, 130));
+                if (ppd >= 18 && Put(i.Ref + " " + i.Name, i.Center, 9, th.Dark ? 0xFFFDBA74 : 0xFFB45309, veil, "IOTA " + i.Ref + ": " + i.Name, 3)) continue;
+                Put(i.Ref, i.Center, 9, th.Dark ? 0xFFFDBA74 : 0xFFB45309, veil, "IOTA " + i.Ref + ": " + i.Name, 3);
+            }
     }
 
     // ------------------------------------------------------------------ raster (notte, aurora)

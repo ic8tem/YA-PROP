@@ -166,7 +166,7 @@ public sealed class AppState
     string _refBase = "", _atlasKey = "";
 
     /// <summary>Antenna della mia stazione in parole; con le antenne per banda si dice solo questo.</summary>
-    public string StationAnt => Prop.PerBand ? L.T("antenne per banda") : AntModels.Describe(Prop.AntModel, Prop.AntHeight);
+    public string StationAnt => Prop.PerBand ? L.T("antenne per banda") : Prop.AntModel == AntModels.Nec && Prop.NecName != "" ? Prop.NecName : AntModels.Describe(Prop.AntModel, Prop.AntHeight);
 
     /// <summary>Cambiati antenna, altezza, potenza o modo: li mostrano sia il riquadro della mappa sia la linguetta Propagazione.</summary>
     public event Action StationChanged;
@@ -203,7 +203,7 @@ public sealed class AppState
 
     /// <summary>Le impostazioni della previsione che cambiano il calcolo, in una riga (per sapere quando rifarlo).</summary>
     static string PropKey(PropSettings s) => string.Join("|", s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.SsnMode, s.SsnManual, s.AntFile, s.AntRotating, s.AntBearing,
-        s.Terrain, s.TerrainLoc, s.TerrainSite, NecLobes.Version, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts), s.VoaLibName);
+        s.Terrain, s.TerrainLoc, s.TerrainSite, NecLobes.Version, s.NecName, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts), s.VoaLibName);
 
     readonly SemaphoreSlim _wxGate = new SemaphoreSlim(1, 1), _terrGate = new SemaphoreSlim(1, 1);
 

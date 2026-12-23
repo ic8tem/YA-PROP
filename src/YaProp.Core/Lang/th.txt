@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	หากเ
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, ชั้น Es {1} ฮอป: foEs {2:0.0} MHz ที่จุดอ่อนที่สุด, MUF {3:0.0} MHz; ความน่าจะเป็นที่จะเปิด 10 m {4:0}%, 6 m {5:0}%
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	ไม่พยากรณ์การกระเจิง (scatter) ออโรรา TEP หรือการดีขึ้นช่วงเกรย์ไลน์; มองไม่เห็นพายุและการลุกจ้าที่เกิดขึ้นขณะนั้น กรอบ = ย่านที่ดีที่สุดของชั่วโมง
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es แยกต่างหาก: ความน่าจะเป็นจากแผนที่ foEs รายเดือน แก้ไขด้วยไอโอโนซอนด์ GIRO ในชั่วโมงรอบ ๆ ตอนนี้ บอกว่าชั้นรองรับความถี่นั้นหรือไม่ ไม่ได้บอกว่าสัญญาณแรงแค่ไหน
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	ไม่ใช่ไฟล์ของ YA-NEC (ภูมิประเทศจริง, "ส่งออก CSV")
 Nella prima riga manca la frequenza.	บรรทัดแรกไม่มีความถี่
 Il diagramma nel file è incompleto.	แพตเทิร์นในไฟล์ไม่สมบูรณ์
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz ไม่อยู่ในย่านระหว่าง 160 ถึง 10 m
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	ที่อยู่ไม่ถูกต้อง: {
 Elenco IOTA	รายการ IOTA
 Elenco caricato: {0} gruppi	โหลดรายการแล้ว: {0} กลุ่ม
 Nessun elenco caricato	ยังไม่ได้โหลดรายการ
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	รายการทางการเป็นของ iota-world.org สำหรับใช้ส่วนตัวที่ไม่ใช่เชิงพาณิชย์ จึงไม่ได้รวมอยู่ในโปรแกรม ดาวน์โหลดไฟล์กลุ่ม (groups.json) จากหน้าเว็บ แล้วเลือกตำแหน่งที่บันทึกไว้ที่นี่
 Apri la pagina	เปิดหน้าเว็บ
-Scegli groups.json…	เลือก groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	ใน YA-NEC: ภูมิประเทศจริง, คำนวณ, "ส่งออก CSV" หนึ่งไฟล์ต่อย่าน; สำหรับสายอากาศแบบคงที่ควรมีหนึ่งไฟล์ต่อทิศที่สนใจ ที่แอซิมัทของไฟล์จะใช้โลบตามเดิม; ที่แอซิมัทอื่น หากเปิดภูมิประเทศจริง จะคำนวณภูมิประเทศใหม่โดยเริ่มจากโลบในอวกาศว่าง
-Polarizzazione dei file da importare	โพลาไรเซชันของไฟล์ที่จะนำเข้า
 Importa CSV…	นำเข้า CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	โลบที่ส่งออกจาก YA-NEC (ภูมิประเทศจริง, "ส่งออก CSV")
 Terreno e lobi	ภูมิประเทศและโลบ
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	ความสูงของจุดที่ตั้งสายอากาศ เป็นเมตรจากระดับทะเล: ใส่เมื่อ Copernicus ผิด (หลังคา ขอบหน้าผา) ว่าง = ค่าจาก Copernicus ใช้กับการคำนวณทั้งหมด
 Azimut (°)	แอซิมัท (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	การพยากรณ์
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	สปอต FT8 จากสถานีใกล้เคียงที่ {0}: วัดได้ {1} dB, คาดการณ์ {2} dB ({3} คู่)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	แก้ไขด้วยค่าเฉลี่ยถ่วงน้ำหนักของ FT8 {0} คู่ที่ได้ยินจากสถานีใกล้เคียง
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	ไม่ใช่ไฟล์ของ YA-NEC: ต้องใช้ไฟล์จาก "ส่งออกสำหรับ YA-PROP" หรือ "ส่งออก CSV" ของภูมิประเทศจริง
+senza nome	ไม่มีชื่อ
+tutte le direzioni	ทุกทิศทาง
+polarizzazione mista	โพลาไรเซชันผสม
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	ใน YA-NEC ให้คำนวณแบบจำลองแล้วกด "ส่งออกสำหรับ YA-PROP" ในแถบแพตเทิร์น: ไฟล์จะมีชื่อสายอากาศและแพตเทิร์นในทุกทิศทาง หนึ่งไฟล์ต่อย่าน; ไฟล์ที่ใช้ชื่อเดียวกันจะรวมเป็นสายอากาศเดียว นำเข้าไฟล์ "ส่งออก CSV" ของภูมิประเทศจริงได้ด้วย ซึ่งใช้ได้กับทิศเดียว
+altezza del modello {0} m	ความสูงของแบบจำลอง {0} ม.
+isotropa: manca il lobo dei {0}	ไอโซทรอปิก: ไม่มีโลบของ {0}
+dietro l'orizzonte vero (Copernicus)	หลังขอบฟ้าจริง (Copernicus)
+Lobi esportati da YA-NEC	โลบที่ส่งออกจาก YA-NEC
+Polarizzazione (solo per i file vecchi)	โพลาไรเซชัน (เฉพาะไฟล์เก่า)
+Nome dell'antenna	ชื่อสายอากาศ
+Dai il nome	ตั้งชื่อ
+Altre opzioni…	ตัวเลือกอื่น…
+Spot e cluster	สปอตและคลัสเตอร์
+Decodifiche e log	การถอดรหัสและล็อก
+Opacità della previsione	ความทึบของการพยากรณ์
+Opacità dell'aurora	ความทึบของแสงออโรรา
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	ตัวเลือกมีผลทันที ส่วนที่อยู่ พอร์ต ไฟล์ล็อก ภาษา และการอัปเดต ยืนยันด้วย "บันทึก"
+Stazione	สถานี
+Programma	โปรแกรม
+Suolo	พื้นดิน
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	รายการทางการเป็นของ iota-world.org สำหรับใช้ส่วนตัวที่ไม่ใช่เชิงพาณิชย์ จึงไม่ได้รวมอยู่ในโปรแกรม ดาวน์โหลด groups.json (กลุ่ม) จากหน้าเว็บ และหากต้องการ dxcc_matches_one_iota.json (ประเทศ DXCC ที่ตรงกับกลุ่มเดียว: เน้นให้เห็นบนแผนที่) แล้วเลือกไฟล์ที่นี่
+Scegli i file…	เลือกไฟล์…
+{0} valgono per un intero paese DXCC	{0} กลุ่มใช้ได้กับทั้งประเทศ DXCC
+Tutto il paese DXCC vale questo riferimento.	ทั้งประเทศ DXCC นับเป็นหมายเลขอ้างอิงนี้

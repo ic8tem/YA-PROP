@@ -55,10 +55,13 @@ public sealed class IotaDb
     public const string DownloadPage = "https://www.iota-world.org/islands-on-the-air/downloads.html";
     static readonly Regex RefRx = new Regex(@"^(AF|AN|AS|EU|NA|OC|SA)-?(\d{1,3})$", RegexOptions.Compiled);
     static string FilePath => Path.Combine(Settings.DataDir, "iota", "groups.json");
+    static string SurePath => Path.Combine(Settings.DataDir, "iota", "dxcc_matches_one_iota.json");
+    /// <summary>Gruppi che comprendono un intero paese DXCC (dxcc_matches_one_iota.json): chi è di quel paese vale di sicuro quel riferimento.</summary>
+    public HashSet<string> Sure { get; private set; } = new HashSet<string>();
     /// <summary>I gruppi, dal riquadro più piccolo; vuoto se l'elenco non c'è.</summary>
     public List<IotaGroup> Groups { get; private set; } = new List<IotaGroup>();
 
-    public void Load() { try { if (File.Exists(FilePath)) Groups = Parse(File.ReadAllText(FilePath)); } catch (Exception ex) { ErrorLog.Write("elenco IOTA", ex); } }
+    public void Load() { try { if (File.Exists(FilePath)) Groups = Parse(File.ReadAllText(FilePath)); if (File.Exists(SurePath)) Sure = ParseSure(File.ReadAllText(SurePath)); } catch (Exception ex) { ErrorLog.Write("elenco IOTA", ex); } }
 
     /// <summary>Copia l'elenco scaricato dall'utente fra i dati; restituisce l'errore (vuoto = fatto).</summary>
     public string Import(string path)
@@ -66,6 +69,13 @@ public sealed class IotaDb
         try
         {
             var txt = File.ReadAllText(path);
+            var sure = ParseSure(txt);
+            if (sure.Count >= 20)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(SurePath));
+                File.WriteAllText(SurePath, txt); Sure = sure;
+                return "";
+            }
             var l = Parse(txt);
             if (l.Count < 100) return L.T("Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org.");
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
@@ -76,6 +86,29 @@ public sealed class IotaDb
         catch (JsonException) { return L.T("Non è l'elenco dei gruppi IOTA: serve il file groups.json di iota-world.org."); }
         catch (Exception ex) { return ex.Message; }
     }
+
+    /// <summary>Riferimenti del file "un DXCC, un solo IOTA": righe con dxcc_num e refno, senza riquadri. Vuoto se il file è un altro.</summary>
+    static HashSet<string> ParseSure(string json)
+    {
+        var h = new HashSet<string>();
+        using (var doc = JsonDocument.Parse(json))
+        {
+            if (doc.RootElement.ValueKind != JsonValueKind.Array) return h;
+            foreach (var e in doc.RootElement.EnumerateArray())
+            {
+                if (e.ValueKind != JsonValueKind.Object || !e.TryGetProperty("refno", out var r) || !e.TryGetProperty("dxcc_num", out _) || e.TryGetProperty("latitude_min", out _)) continue;
+                var m = RefRx.Match(r.ToString().Trim().ToUpperInvariant());
+                if (m.Success) h.Add(m.Groups[1].Value + "-" + int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture).ToString("000"));
+            }
+        }
+        return h;
+    }
+
+    /// <summary>"Elenco caricato: 1178 gruppi · 99 valgono per un intero paese DXCC".</summary>
+    public string State => (Groups.Count > 0 ? L.F("Elenco caricato: {0} gruppi", Groups.Count) : L.T("Nessun elenco caricato")) + (Sure.Count > 0 ? " · " + L.F("{0} valgono per un intero paese DXCC", Sure.Count) : "");
+
+    /// <summary>"Florida State -Dade County- group" → "Florida State (Dade County) group": nel file i trattini stanno per le parentesi.</summary>
+    static string Tidy(string n) => Regex.Replace(Regex.Replace(n.Trim(), @"\s-(?=\S)([^-]+)-(?=\s|$)", " ($1)"), @"\s-(?=\S)([^-]+)$", " ($1)");
 
     public static List<IotaGroup> Parse(string json)
     {
@@ -92,11 +125,16 @@ public sealed class IotaDb
                 if (!m.Success) continue;
                 var g = new IotaGroup
                 {
-                    Ref = m.Groups[1].Value + "-" + int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture).ToString("000"), Name = Str(e, "name"),
+                    Ref = m.Groups[1].Value + "-" + int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture).ToString("000"), Name = Tidy(Str(e, "name")),
                     LatMin = Dbl(Str(e, "latitude_min")), LatMax = Dbl(Str(e, "latitude_max")), LonMin = Dbl(Str(e, "longitude_min")), LonMax = Dbl(Str(e, "longitude_max")),
                 };
                 if (double.IsNaN(g.LatMin + g.LatMax + g.LonMin + g.LonMax)) continue;
                 if (g.LatMin > g.LatMax) { var t = g.LatMin; g.LatMin = g.LatMax; g.LatMax = t; }
+                // nel file "min" e "max" sono in valore assoluto: a ovest e a sud risultano scambiati. Il riquadro è sempre quello stretto,
+                // e passa il 180° solo se i due estremi distano più di mezzo giro (AS-027, OC-016…); AN-016 (Antartide) fa il giro intero
+                double a = Math.Min(g.LonMin, g.LonMax), z = Math.Max(g.LonMin, g.LonMax);
+                bool cross = z - a > 180 && z - a < 359.9;
+                g.LonMin = cross ? z : a; g.LonMax = cross ? a : z;
                 l.Add(g);
             }
         }

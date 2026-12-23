@@ -186,10 +186,10 @@ public sealed class MainWindow : Window
         bar.Children.Add(Ui.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 90));
         bar.Children.Add(L("Banda"));
         var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
-        bar.Children.Add(_bandCombo = Ui.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); }, 90));
+        bar.Children.Add(_bandCombo = Ui.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); _propView?.ShowAnt(); }, 90));
         bar.Children.Add(Ui.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Children.Add(Ui.Button("Vista intera", () => _map.ResetView()));
-        bar.Children.Add(Ui.Button("Impostazioni", () => new SettingsWindow(_st, () => _map.InvalidateVisual()).ShowDialog(this)));
+        bar.Children.Add(Ui.Button("Impostazioni", () => OpenSettings()));
         bar.Children.Add(Ui.Button("About", () => new AboutWindow().ShowDialog(this)));
         // grandezza dell'interfaccia 80-150%, come in YA-NEC
         var gl = L(L_F("Grandezza {0} %", _st.UiScale));
@@ -215,7 +215,7 @@ public sealed class MainWindow : Window
 
     ComboBox _kind; CheckBox _cover;
 
-    async void IotaDialog() { await new IotaWindow(_st).ShowDialog(this); _map.InvalidateVisual(); }
+    async void IotaDialog() { await new IotaWindow(_st).ShowDialog(OwnedWindows.LastOrDefault() ?? this); _map.InvalidateVisual(); }
 
     void SelectKind() => _kind.SelectedIndex = Array.IndexOf(YaProp.Core.Prop.CoverageKind.All, _st.CoverageKindSel);
 
@@ -238,9 +238,8 @@ public sealed class MainWindow : Window
     {
         var p = new StackPanel { Spacing = 2 };
         void Redraw() { _st.SaveSettings(); _map.InvalidateVisual(); }
-        void Rebuild() { _st.SaveSettings(); _st.Rebuild(); }
 
-        // prima la propagazione, poi (sotto) le decodifiche e i log: qui non ci sono i livelli "Chi mi sente" e "Chi sento io" di YA-GT
+        // nel fascione solo quello che si cambia guardando la mappa; il resto sta nelle Impostazioni (richiesta di IC8TEM, 23/12/2026)
         p.Children.Add(Ui.Section("Mappa"));
         p.Children.Add(new StackPanel
         {
@@ -251,12 +250,6 @@ public sealed class MainWindow : Window
                 Ui.Combo(new[] { "Mercatore", "Azimutale" }, _st.Proj == ProjKind.Azimuthal ? 1 : 0, i => { _st.Proj = i == 1 ? ProjKind.Azimuthal : ProjKind.Mercator; Redraw(); }, 130),
             }
         });
-        p.Children.Add(Ui.Check("Quadrati WWL (locatori)", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }, "Griglia Maidenhead: campi, e quadrati quando si ingrandisce"));
-        p.Children.Add(Ui.Check("Paesi DXCC", _st.LayerDxcc, v => { _st.LayerDxcc = v; Redraw(); }, "Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome"));
-        p.Children.Add(Ui.Check("Call area", _st.LayerAreas, v => { _st.LayerAreas = v; Redraw(); }, "Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa"));
-        p.Children.Add(Ui.Check("Isole IOTA", _st.LayerIota, v => { _st.LayerIota = v; Redraw(); if (v && _st.Iota.Groups.Count == 0) IotaDialog(); }, "Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse"));
-        p.Children.Add(Indent(Ui.Button("Elenco IOTA…", IotaDialog)));
-
         p.Children.Add(_propView.Station);
 
         p.Children.Add(Ui.Section("Livelli della mappa"));
@@ -271,59 +264,76 @@ public sealed class MainWindow : Window
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { _hourText, _hour } }));
         _play = Ui.Button("Anima 24 ore", () => { _st.SetCoveragePlay(!_st.CoveragePlay); SyncHour(); });
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { _play, Ui.Button("Adesso", () => { _st.SetCoveragePlay(false); _st.SetCoverageHour(-1); SyncHour(); }) } }));
-        p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); }) } }));
         p.Children.Add(Ui.Check("Ionosonde GIRO (foEs, foF2)", _st.LayerGiro, v => { _st.LayerGiro = v; Redraw(); }, "Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo."));
         p.Children.Add(Ui.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde"));
-        p.Children.Add(Indent(new StackPanel
+        p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale"));
+        var more = Ui.Button("Altre opzioni…", OpenSettings); more.Margin = new Thickness(2, 10, 2, 2);
+        p.Children.Add(more);
+        return p;
+    }
+
+    // ------------------------------------------------------------------ linguette delle Impostazioni
+
+    (string Title, Control Content)[] _tabsSet;
+
+    /// <summary>Impostazioni a linguette: queste si costruiscono una volta e valgono subito; indirizzi, porte e log si salvano nella finestra.</summary>
+    void OpenSettings() => OpenSettings(false);
+
+    void OpenSettings(bool tour)
+    {
+        _tabsSet ??= new (string, Control)[] { ("Stazione", _propView.More), ("Previsione", CalcOptions()), ("Mappa", MapOptions()), ("Spot e cluster", SpotOptions()), ("Decodifiche e log", LogOptions()) };
+        var w = new SettingsWindow(_st, _tabsSet, () => _map.InvalidateVisual());
+        if (tour) w.Show(this); else w.ShowDialog(this);
+    }
+
+    /// <summary>La finestra che sta davanti: le finestrelle aperte dalle Impostazioni si appoggiano a quella.</summary>
+    Window Front(Control c) => TopLevel.GetTopLevel(c) as Window ?? this;
+
+    Control CalcOptions()
+    {
+        var p = new StackPanel { Spacing = 4 };
+        void Redraw() { _st.SaveSettings(); _map.InvalidateVisual(); }
+        p.Children.Add(_propView.Calc);
+        p.Children.Add((new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità della previsione", 12, false, Ui.Th.Muted), Slider(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); }) } }));
+        return p;
+    }
+
+    Control MapOptions()
+    {
+        var p = new StackPanel { Spacing = 4 };
+        void Redraw() { _st.SaveSettings(); _map.InvalidateVisual(); }
+        p.Children.Add(Ui.Check("Quadrati WWL (locatori)", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }, "Griglia Maidenhead: campi, e quadrati quando si ingrandisce"));
+        p.Children.Add(Ui.Check("Paesi DXCC", _st.LayerDxcc, v => { _st.LayerDxcc = v; Redraw(); }, "Prefisso di ogni paese DXCC, da cty.dat; ingrandendo compare anche il nome"));
+        p.Children.Add(Ui.Check("Call area", _st.LayerAreas, v => { _st.LayerAreas = v; Redraw(); }, "Le call area dei paesi in cui la cifra dice la zona (W6, JA8, I8…): si vedono ingrandendo la mappa"));
+        p.Children.Add(Ui.Check("Isole IOTA", _st.LayerIota, v => { _st.LayerIota = v; Redraw(); if (v && _st.Iota.Groups.Count == 0) IotaDialog(); }, "Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse"));
+        p.Children.Add(Indent(Ui.Button("Elenco IOTA…", IotaDialog)));
+
+        p.Children.Add(Ui.Check("Clic sulla mappa: destinazione, traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Indici e destinazione (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
+
+        p.Children.Add((new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Children =
             {
+                Ui.Label("Propagazione KC2G", 12),
                 Ui.Combo(new[] { "MUF(3000)", "foF2" }, _st.Kc2gMetric == "fof2" ? 1 : 0, i => { _st.Kc2gMetric = i == 1 ? "fof2" : "mufd"; _st.SaveSettings(); if (_st.LayerKc2g) _st.RefreshNow(); }, 125),
                 Slider(_st.Kc2gAlpha, v => { _st.Kc2gAlpha = v; Redraw(); }),
             }
         }));
-        p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale"));
-        p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); }) } }));
-        p.Children.Add(Ui.Check("Clic sulla mappa: destinazione, traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Indici e destinazione (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
+        p.Children.Add((new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità dell'aurora", 12, false, Ui.Th.Muted), Slider(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); }) } }));
+        p.Children.Add(Ui.Section("Tema"));
+        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaProp.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); _activity.Th = _map.MapTheme; _atlas.Th = _map.MapTheme; _atlas.InvalidateVisual(); _activity.InvalidateVisual(); Redraw(); }, 170));
+        return p;
+    }
 
-        p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v =>
-        {
-            _st.LayerDecodes = v;
-            if (v && !_st.UdpEnabled && _udpBox != null) _udpBox.IsChecked = true;   // di serie l'ascolto UDP è spento: il livello lo accende
-            Rebuild();
-        }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
-        _udpBox = Ui.Check("Ascolto UDP (WSJT-X, JTDX, MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.ApplySources(); Rebuild(); }, "Porta e inoltro UDP in Impostazioni");
-        p.Children.Add(Indent(_udpBox));
-        var age = Ui.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; Rebuild(); }, 85);
-        ToolTip.SetTip(age, "Per quanto tempo le decodifiche restano sulla mappa");
-        p.Children.Add(Indent(age));
-        p.Children.Add(Indent(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); })));
-        p.Children.Add(Indent(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); })));
-
-        p.Children.Add(Ui.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
-        _lotwTag = new ComboBox { FontSize = 12, Width = 190, Margin = new Thickness(2) };
-        FillLotwTags();
-        _lotwTag.SelectionChanged += (_, _) => { if (_lotwTag.SelectedItem is ComboBoxItem it && it.Tag is string tag) { _st.LotwTag = tag; Rebuild(); } };
-        p.Children.Add(Indent(_lotwTag));
-        p.Children.Add(Indent(Ui.Check("Solo confermati", _st.LotwOnlyConfirmed, v => { _st.LotwOnlyConfirmed = v; Rebuild(); })));
-        p.Children.Add(Indent(new WrapPanel
-        {
-            Children =
-            {
-                Ui.Button("Scarica da LoTW…", async () => { await new LotwWindow(_st).ShowDialog(this); FillLotwTags(); _st.Rebuild(); }),
-                Ui.Button("Apri ADIF…", async () => await OpenAdif()),
-            }
-        }));
-
-        p.Children.Add(Ui.Check("QSO dei log (QLog e altri)", _st.LayerQLog, v => { _st.LayerQLog = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato"));
-        p.Children.Add(Indent(Ui.Label((string.IsNullOrEmpty(_st.QLogPath) ? "qlog.db: posizione standard di QLog" : _st.QLogPath) + (StationLogs.Lines(_st.LogSources).Any() ? $" · altri log: {StationLogs.Lines(_st.LogSources).Count()}" : ""), 10, false, Ui.Th.Muted)));
-
+    Control SpotOptions()
+    {
+        var p = new StackPanel { Spacing = 4 };
         // gli spot sono solo un dato per la correzione: di serie basta PSKReporter
-        var sec = Ui.Section("Spot: correzione e attività FT8");
-        ToolTip.SetTip(sec, "Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.");
+        var sec = Ui.Label("Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.", 11, false, Ui.Th.Muted);
+        sec.TextWrapping = TextWrapping.Wrap;
         p.Children.Add(sec);
         p.Children.Add(Ui.Check("Attività FT8 delle stazioni vicine", _st.ActivityOn, v => _st.SetActivity(v, _st.ActivityKm), "Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio."));
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Raggio", 11, false, Ui.Th.Muted), Ui.Combo(AppState.ActivityKmChoices.Select(k => k + " km"), Array.IndexOf(AppState.ActivityKmChoices, _st.ActivityKm), i => _st.SetActivity(_st.ActivityOn, AppState.ActivityKmChoices[i]), 95) } }));
@@ -353,12 +363,50 @@ public sealed class MainWindow : Window
             Children =
             {
                 Ui.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v), "Accende o spegne gli spot automatici del cluster scelto, con i comandi del suo programma (DX Spider, CC Cluster, AR-Cluster)"),
-                Ui.Button("Indirizzi miei…", async () => { await new OwnClusterWindow(_st).ShowDialog(this); FillClusters(); }),
+                Ui.Button("Indirizzi miei…", async () => { await new OwnClusterWindow(_st).ShowDialog(Front(cl)); FillClusters(); }),
             }
         }));
 
-        p.Children.Add(Ui.Section("Tema"));
-        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaProp.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); _activity.Th = _map.MapTheme; _atlas.Th = _map.MapTheme; _atlas.InvalidateVisual(); _activity.InvalidateVisual(); Redraw(); }, 170));
+        return p;
+    }
+
+    Control LogOptions()
+    {
+        var p = new StackPanel { Spacing = 4 };
+        void Redraw() { _st.SaveSettings(); _map.InvalidateVisual(); }
+        void Rebuild() { _st.SaveSettings(); _st.Rebuild(); }
+        p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v =>
+        {
+            _st.LayerDecodes = v;
+            if (v && !_st.UdpEnabled && _udpBox != null) _udpBox.IsChecked = true;   // di serie l'ascolto UDP è spento: il livello lo accende
+            Rebuild();
+        }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
+        _udpBox = Ui.Check("Ascolto UDP (WSJT-X, JTDX, MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.ApplySources(); Rebuild(); }, "Porta e inoltro UDP in Impostazioni");
+        p.Children.Add(Indent(_udpBox));
+        var age = Ui.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; Rebuild(); }, 85);
+        ToolTip.SetTip(age, "Per quanto tempo le decodifiche restano sulla mappa");
+        p.Children.Add(Indent(age));
+        p.Children.Add(Indent(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); })));
+        p.Children.Add(Indent(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); })));
+
+        p.Children.Add(Ui.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
+        _lotwTag = new ComboBox { FontSize = 12, Width = 190, Margin = new Thickness(2) };
+        FillLotwTags();
+        _lotwTag.SelectionChanged += (_, _) => { if (_lotwTag.SelectedItem is ComboBoxItem it && it.Tag is string tag) { _st.LotwTag = tag; Rebuild(); } };
+        p.Children.Add(Indent(_lotwTag));
+        p.Children.Add(Indent(Ui.Check("Solo confermati", _st.LotwOnlyConfirmed, v => { _st.LotwOnlyConfirmed = v; Rebuild(); })));
+        p.Children.Add(Indent(new WrapPanel
+        {
+            Children =
+            {
+                Ui.Button("Scarica da LoTW…", async () => { await new LotwWindow(_st).ShowDialog(Front(_lotwTag)); FillLotwTags(); _st.Rebuild(); }),
+                Ui.Button("Apri ADIF…", async () => await OpenAdif()),
+            }
+        }));
+
+        p.Children.Add(Ui.Check("QSO dei log (QLog e altri)", _st.LayerQLog, v => { _st.LayerQLog = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato"));
+        p.Children.Add(Indent(Ui.Label((string.IsNullOrEmpty(_st.QLogPath) ? "qlog.db: posizione standard di QLog" : _st.QLogPath) + (StationLogs.Lines(_st.LogSources).Any() ? $" · altri log: {StationLogs.Lines(_st.LogSources).Count()}" : ""), 10, false, Ui.Th.Muted)));
+
         return p;
     }
 
@@ -426,6 +474,7 @@ public sealed class MainWindow : Window
                 case 7: _tabs.SelectedIndex = 3; break;
                 case 8: _tabs.SelectedIndex = 2; break;
                 case 9: _st.Prop.TerrainLoc = "JN70cn55"; _propView.ShowTerrain(true); break;
+                case 10: foreach (var o in OwnedWindows.ToList()) o.Close(); OpenSettings(true); break;
                 default: t.Stop(); break;
             }
             _map.InvalidateVisual();

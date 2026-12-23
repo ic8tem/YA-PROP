@@ -76,6 +76,32 @@ public sealed class HorizonData
     }
 }
 
+/// <summary>
+/// Un'antenna senza calcolo del terreno (isotropa, file VOACAP, banda senza lobo di YA-NEC) dietro l'orizzonte vero: al suo guadagno si
+/// toglie la perdita dell'ostacolo. Prima, con «Terreno reale» acceso, queste antenne vedevano un orizzonte libero e la mappa dava aperte
+/// direzioni chiuse da un monte (segnalato da IC8TEM il 23/12/2026).
+/// </summary>
+public sealed class HorizonAntenna : IVoaAntenna
+{
+    public readonly IVoaAntenna Inner;
+    readonly HorizonData _h; readonly double _heightM;
+    readonly System.Collections.Concurrent.ConcurrentDictionary<(int, int), float[]> _cache = new System.Collections.Concurrent.ConcurrentDictionary<(int, int), float[]>();
+
+    public HorizonAntenna(IVoaAntenna inner, HorizonData h, double heightM) { Inner = inner ?? IsotropicAntenna.Instance; _h = h; _heightM = Math.Max(0.5, heightM); }
+
+    public double GainDb(double freqMHz, double elevRad, double azimuthRad)
+    {
+        int az = ((int)Math.Round(azimuthRad * 180 / Math.PI) % 360 + 360) % 360;
+        var loss = _cache.GetOrAdd(((int)Math.Round(freqMHz * 100), az), _ =>
+        {
+            var (a, d) = _h.At(az, _heightM);
+            return Enumerable.Range(0, 181).Select(i => (float)HorizonData.LossDb(a, d, i * 0.5, freqMHz)).ToArray();
+        });
+        double x = Math.Max(0, Math.Min(90, elevRad * 180 / Math.PI)) * 2; int k = Math.Min(179, (int)x);
+        return Inner.GainDb(freqMHz, elevRad, azimuthRad) - (loss[k] + (loss[k + 1] - loss[k]) * (x - k));
+    }
+}
+
 /// <summary>Quello che serve al disegno dell'orizzonte: angoli e, per ogni zona del mondo, quanto l'orizzonte toglie agli angoli d'arrivo.</summary>
 public sealed class HorizonView
 {

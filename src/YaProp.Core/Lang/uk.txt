@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Понад �
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, шар Es, стрибків: {1}: foEs {2:0.0} МГц у найслабшій точці, MUF {3:0.0} МГц; імовірність відкриття 10 м {4:0}%, 6 м {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Не передбачає розсіювання (scatter), полярного сяйва, TEP і покращення на greyline; не бачить поточних бур і спалахів. Рамка = найкращий діапазон години.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es окремо: імовірність за місячними картами foEs, виправленими за іонозондами GIRO для годин біля поточного моменту. Показує, чи відбиває шар цю частоту, а не силу сигналу.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Це не файл YA-NEC (Реальний рельєф, «Експорт CSV»).
 Nella prima riga manca la frequenza.	У першому рядку немає частоти.
 Il diagramma nel file è incompleto.	Діаграма у файлі неповна.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} МГц не належить до жодного діапазону від 160 до 10 м.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Неправильна адреса: {0}
 Elenco IOTA	Список IOTA
 Elenco caricato: {0} gruppi	Список завантажено, груп: {0}
 Nessun elenco caricato	Список не завантажено
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Офіційний список належить iota-world.org і призначений для особистого некомерційного використання, тому в програмі його немає. Завантажте зі сторінки файл груп (groups.json) і вкажіть тут, де ви його зберегли.
 Apri la pagina	Відкрити сторінку
-Scegli groups.json…	Вибрати groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	У YA-NEC: Реальний рельєф, Розрахувати, «Експорт CSV». Один файл на діапазон; для нерухомої антени краще мати окремий файл для кожного потрібного напрямку. На азимуті з файлу діаграма використовується як є; на інших азимутах, якщо ввімкнено реальний рельєф, розрахунок рельєфу виконується заново за діаграмою у вільному просторі.
-Polarizzazione dei file da importare	Поляризація файлів для імпорту
 Importa CSV…	Імпорт CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Діаграми, експортовані з YA-NEC (Реальний рельєф, «Експорт CSV»)
 Terreno e lobi	Рельєф і діаграми
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Висота місця, де стоїть антена, у метрах над рівнем моря: вкажіть, якщо Copernicus помиляється (дах, край урвища). Порожньо = висота за Copernicus. Діє для всіх розрахунків.
 Azimut (°)	Азимут (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Прогноз
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	споти FT8 з околиць на {0}: виміряно {1} дБ, прогноз {2} дБ (пар: {3})
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	виправлено за середньозваженим значенням пар FT8, почутих з околиць ({0})
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Це не файл YA-NEC: потрібен файл із «Експорт для YA-PROP» або з «Експорт CSV» у розділі Реальний рельєф.
+senza nome	без імені
+tutte le direzioni	усі напрямки
+polarizzazione mista	змішана поляризація
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	У YA-NEC розрахуйте модель і натисніть «Експорт для YA-PROP» на панелі Діаграми: файл містить ім'я антени й діаграму в усіх напрямках. Один файл на кожен діапазон; файли з однаковим ім'ям утворюють одну антену. Можна імпортувати й файли з «Експорт CSV» розділу Реальний рельєф, вони діють для одного напрямку.
+altezza del modello {0} m	висота моделі {0} м
+isotropa: manca il lobo dei {0}	ізотропна: немає діаграми для {0}
+dietro l'orizzonte vero (Copernicus)	за реальним горизонтом (Copernicus)
+Lobi esportati da YA-NEC	Діаграми, експортовані з YA-NEC
+Polarizzazione (solo per i file vecchi)	Поляризація (лише для старих файлів)
+Nome dell'antenna	Ім'я антени
+Dai il nome	Задати ім'я
+Altre opzioni…	Інші параметри…
+Spot e cluster	Споти й кластер
+Decodifiche e log	Декоди й лог
+Opacità della previsione	Непрозорість прогнозу
+Opacità dell'aurora	Непрозорість сяйва
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Зміни діють одразу. Адреси, порти, файли логу, мова й оновлення підтверджуються кнопкою «Зберегти».
+Stazione	Станція
+Programma	Програма
+Suolo	Ґрунт
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Офіційний список належить iota-world.org і призначений для особистого некомерційного використання, тому в програмі його немає. Завантажте зі сторінки groups.json (групи) і, якщо хочете, dxcc_matches_one_iota.json (країни DXCC, що відповідають одній групі: на карті їх виділено), потім виберіть тут файли.
+Scegli i file…	Вибрати файли…
+{0} valgono per un intero paese DXCC	охоплюють цілу країну DXCC: {0}
+Tutto il paese DXCC vale questo riferimento.	Уся країна DXCC зараховується для цього номера.

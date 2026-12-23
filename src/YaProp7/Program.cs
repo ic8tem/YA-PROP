@@ -143,6 +143,75 @@ public static class W
         return c;
     }
 
+    /// <summary>Casella delle linguette delle Impostazioni: il suggerimento lo mostra la finestra che la ospita.</summary>
+    public static CheckBox Check(string t, bool value, Action<bool> changed, string tipText)
+    {
+        var c = Check(t, value, changed);
+        LiveTip(c, L.T(tipText));
+        return c;
+    }
+
+    /// <summary>
+    /// Suggerimenti dei controlli che passano da una finestra Impostazioni all'altra: qui restano solo i testi, il ToolTip è di ogni finestra
+    /// (uno condiviso resterebbe legato alla prima, già chiusa).
+    /// </summary>
+    public static readonly Dictionary<Control, string> Tips = new Dictionary<Control, string>();
+
+    public static void LiveTip(Control c, string text)
+    {
+        Tips[c] = text;
+        (c.FindForm() as SettingsForm)?.SetTip(c, text);
+    }
+
+    /// <summary>Titolo di una sezione.</summary>
+    public static Label Section(string t) => new Label { Text = t, Font = UiBold, ForeColor = C(Th.Accent), AutoSize = true, Margin = new Padding(3, 10, 3, 2) };
+
+    /// <summary>Riga di controlli che va a capo.</summary>
+    public static FlowLayoutPanel Row(params Control[] cs)
+    {
+        var r = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Margin = new Padding(0) };
+        r.Controls.AddRange(cs);
+        return r;
+    }
+
+    /// <summary>Colonna di controlli, alta quanto serve.</summary>
+    public static FlowLayoutPanel Column() => new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Margin = new Padding(0) };
+
+    /// <summary>Manda a capo scritte, caselle e righe di una colonna nella larghezza data: niente barra di scorrimento orizzontale.</summary>
+    public static void Fit(Control column, int room)
+    {
+        foreach (Control c in column.Controls)
+        {
+            int mw = Math.Max(120, room - c.Margin.Horizontal);
+            if (c is CheckBox cb)
+            {
+                // da sola la casella si stringe ma non si alza: l'altezza del testo a capo va data a mano
+                cb.MaximumSize = Size.Empty; cb.AutoSize = true;
+                if (cb.PreferredSize.Width <= mw) continue;
+                var ts = TextRenderer.MeasureText(cb.Text, cb.Font, new Size(mw - 22, 0), TextFormatFlags.WordBreak);
+                cb.AutoSize = false; cb.Size = new Size(mw, ts.Height + 6);
+            }
+            else if (c is Label) c.MaximumSize = new Size(mw, 0);
+            else if (c is TextBox tb && tb.Multiline) tb.Width = mw;
+            else if (c is FlowLayoutPanel fp)
+            {
+                if (fp.WrapContents) fp.MaximumSize = new Size(mw, 0);
+                else if (fp.FlowDirection == FlowDirection.TopDown) Fit(fp, mw - fp.Padding.Horizontal);
+            }
+        }
+    }
+
+    /// <summary>Cambia le voci di un menu; chi lo chiama deve ignorare la scelta che ne nasce.</summary>
+    public static void Refill(ComboBox c, IList<string> items, int selected)
+    {
+        if (!c.Items.Cast<object>().Select(x => x as string).SequenceEqual(items))
+        {
+            c.Items.Clear();
+            foreach (var i in items) c.Items.Add(i);
+        }
+        c.SelectedIndex = Math.Min(c.Items.Count - 1, Math.Max(0, selected));
+    }
+
     public static ComboBox Combo(IEnumerable<string> items, int selected, Action<int> changed, int width)
     {
         var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Font = Ui, Width = width, Margin = new Padding(3, 3, 3, 3) };

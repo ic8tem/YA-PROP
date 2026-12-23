@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	3홉을 넘�
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es층 {1}홉: 가장 약한 지점의 foEs {2:0.0} MHz, MUF {3:0.0} MHz; 10 m가 열릴 확률 {4:0}%, 6 m는 {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	스캐터, 오로라, TEP, 그레이라인 향상은 예측하지 않으며, 그 순간의 자기 폭풍과 플레어도 보지 못합니다. 테두리 = 해당 시각의 최적 밴드.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es는 별도: foEs 월간 지도에서 구한 확률이며, 현재 전후 시간은 GIRO 이오노존데로 보정합니다. 층이 그 주파수를 지지하는지를 알려 줄 뿐, 신호가 얼마나 강한지는 알려 주지 않습니다.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	YA-NEC 파일이 아닙니다 (실제 지형, "CSV 내보내기").
 Nella prima riga manca la frequenza.	첫 줄에 주파수가 없습니다.
 Il diagramma nel file è incompleto.	파일의 패턴이 불완전합니다.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz는 160~10 m 밴드에 속하지 않습니다.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	올바르지 않은 주소: {0}
 Elenco IOTA	IOTA 목록
 Elenco caricato: {0} gruppi	목록 불러옴: {0}개 그룹
 Nessun elenco caricato	불러온 목록 없음
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	공식 목록은 iota-world.org의 것으로 개인적·비상업적 용도로만 쓸 수 있어 프로그램에 포함되어 있지 않습니다. 페이지에서 그룹 파일(groups.json)을 다운로드한 뒤 저장한 위치를 여기서 선택하세요.
 Apri la pagina	페이지 열기
-Scegli groups.json…	groups.json 선택…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC에서: 실제 지형, 계산, "CSV 내보내기". 밴드마다 파일 하나; 고정 안테나는 필요한 방향마다 파일을 하나씩 만드는 것이 좋습니다. 파일의 방위각에서는 로브를 그대로 쓰고, 다른 방위각에서는 실제 지형이 켜져 있으면 자유 공간 로브에서 지형 계산을 다시 합니다.
-Polarizzazione dei file da importare	가져올 파일의 편파
 Importa CSV…	CSV 가져오기…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC에서 내보낸 로브 (실제 지형, "CSV 내보내기")
 Terreno e lobi	지형과 로브
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	안테나가 있는 지점의 해발 고도(미터): Copernicus가 틀릴 때(옥상, 절벽 가장자리) 입력하세요. 비우면 = Copernicus 값. 모든 계산에 적용됩니다.
 Azimut (°)	방위각 (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	예보
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0} 주변 국의 FT8 스팟: 측정 {1} dB, 예측 {2} dB ({3}쌍)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	주변 국의 FT8 스팟 {0}쌍의 가중 평균으로 보정됨
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	YA-NEC 파일이 아닙니다: "YA-PROP용 내보내기" 또는 실제 지형의 "CSV 내보내기" 파일이 필요합니다.
+senza nome	이름 없음
+tutte le direzioni	모든 방향
+polarizzazione mista	혼합 편파
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	YA-NEC에서 모델을 계산하고 패턴 띠에 있는 "YA-PROP용 내보내기"를 누르세요: 파일에는 안테나 이름과 모든 방향의 패턴이 들어 있습니다. 밴드마다 파일 하나; 이름이 같으면 하나의 안테나가 됩니다. 실제 지형의 "CSV 내보내기" 파일도 가져올 수 있으며, 이 파일은 한 방향에만 유효합니다.
+altezza del modello {0} m	모델 높이 {0} m
+isotropa: manca il lobo dei {0}	등방성: {0} 로브 없음
+dietro l'orizzonte vero (Copernicus)	실제 수평선 뒤 (Copernicus)
+Lobi esportati da YA-NEC	YA-NEC에서 내보낸 로브
+Polarizzazione (solo per i file vecchi)	편파 (이전 파일만)
+Nome dell'antenna	안테나 이름
+Dai il nome	이름 지정
+Altre opzioni…	기타 옵션…
+Spot e cluster	스팟과 클러스터
+Decodifiche e log	디코드와 로그
+Opacità della previsione	예보 불투명도
+Opacità dell'aurora	오로라 불투명도
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	선택은 바로 적용됩니다. 주소, 포트, 로그 파일, 언어, 업데이트는 "저장"으로 확정합니다.
+Stazione	국
+Programma	프로그램
+Suolo	지면
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	공식 목록은 iota-world.org의 것으로 개인적·비상업적 용도로만 쓸 수 있어 프로그램에 포함되어 있지 않습니다. 페이지에서 groups.json(그룹)과, 원하면 dxcc_matches_one_iota.json(그룹 하나에만 해당하는 DXCC 나라: 지도에서 강조 표시)을 다운로드한 뒤 여기서 파일을 선택하세요.
+Scegli i file…	파일 선택…
+{0} valgono per un intero paese DXCC	{0}개는 DXCC 나라 전체에 해당
+Tutto il paese DXCC vale questo riferimento.	이 DXCC 나라 전체가 이 번호에 해당합니다.

@@ -44,26 +44,28 @@ public sealed class OwnClusterForm : Form
     }
 }
 
-/// <summary>L'elenco dei gruppi IOTA: lo scarica l'utente da iota-world.org e lo indica qui.</summary>
+/// <summary>Elenco dei gruppi IOTA: dove si scarica e quali file scegliere.</summary>
 public sealed class IotaForm : Form
 {
     public IotaForm(AppState st)
     {
         W.Dialog(this, "Elenco IOTA");
         var p = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
-        var state = W.Label("", true); var err = W.Label("", true, 0xFFB22222); err.MaximumSize = new Size(460, 0);
-        void Fill() => state.Text = st.Iota.Groups.Count > 0 ? L.F("Elenco caricato: {0} gruppi", st.Iota.Groups.Count) : L.T("Nessun elenco caricato");
+        var state = W.Label("", true); state.MaximumSize = new Size(460, 0); var err = W.Label("", true, 0xFFB22222); err.MaximumSize = new Size(460, 0);
+        void Fill() => state.Text = st.Iota.State;
         Fill();
-        p.Controls.Add(W.Note("L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.", 460));
+        p.Controls.Add(W.Note("L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.", 460));
         p.Controls.Add(state); p.Controls.Add(err);
         var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Anchor = AnchorStyles.Right };
         row.Controls.Add(W.Button("Apri la pagina", () => W.Open(IotaDb.DownloadPage)));
-        row.Controls.Add(W.Button("Scegli groups.json…", () =>
+        row.Controls.Add(W.Button("Scegli i file…", () =>
         {
-            using (var d = new OpenFileDialog { Title = "groups.json", Filter = "JSON (*.json)|*.json|*.*|*.*" })
+            using (var d = new OpenFileDialog { Title = "IOTA", Filter = "JSON (*.json)|*.json|*.*|*.*", Multiselect = true })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
-                err.Text = st.Iota.Import(d.FileName); Fill();
+                var errs = new List<string>();
+                foreach (var f in d.FileNames) { var e = st.Iota.Import(f); if (e != "") errs.Add(Path.GetFileName(f) + ": " + e); }
+                err.Text = string.Join("\n", errs); Fill();
             }
         }, true));
         row.Controls.Add(W.Button("Chiudi", Close));
@@ -86,17 +88,18 @@ public sealed class NecForm : Form
         void Fill()
         {
             list.Items.Clear();
-            foreach (var n in NecLobes.All)
-                list.Items.Add(PropTable.BandNames[n.Band] + "  ·  " + (double.IsNaN(n.AzDeg) ? "" : n.AzDeg.ToString("0", CultureInfo.InvariantCulture) + "°  ·  ") + L.T(n.Vertical ? "Verticale" : "Orizzontale") + "  ·  " + n.Title);
+            foreach (var n in NecLobes.All) list.Items.Add(n.Text);
         }
         Fill();
-        p.Controls.Add(W.Note("In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.", 560));
+        var name = new TextBox { Width = 240, Font = W.Ui, Margin = new Padding(3, 4, 3, 3) };
+        list.SelectedIndexChanged += (_, _) => { int i = list.SelectedIndex; if (i >= 0 && i < NecLobes.All.Count) name.Text = NecLobes.All[i].Name; };
+        p.Controls.Add(W.Note(NecText.Help, 560));
         var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
-        row.Controls.Add(W.Label("Polarizzazione dei file da importare"));
+        row.Controls.Add(W.Label("Polarizzazione (solo per i file vecchi)"));
         row.Controls.Add(W.Combo(new[] { "Orizzontale", "Verticale" }, 0, i => pol = i, 110));
         row.Controls.Add(W.Button("Importa CSV…", () =>
         {
-            using (var d = new OpenFileDialog { Title = L.T("Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)"), Filter = "CSV (*.csv)|*.csv|*.*|*.*", Multiselect = true })
+            using (var d = new OpenFileDialog { Title = L.T("Lobi esportati da YA-NEC"), Filter = "CSV (*.csv)|*.csv|*.*|*.*", Multiselect = true })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 var errs = new List<string>();
@@ -105,8 +108,17 @@ public sealed class NecForm : Form
                 Fill(); changed();
             }
         }, true));
-        row.Controls.Add(W.Button("Togli", () => { int i = list.SelectedIndex; if (i < 0) return; NecLobes.Remove(NecLobes.All[i]); Fill(); changed(); }));
-        p.Controls.Add(row); p.Controls.Add(list); p.Controls.Add(msg);
+        row.Controls.Add(W.Button("Togli", () => { int i = list.SelectedIndex; if (i < 0 || i >= NecLobes.All.Count) return; NecLobes.Remove(NecLobes.All[i]); Fill(); changed(); }));
+        var row2 = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
+        row2.Controls.Add(W.Label("Nome dell'antenna"));
+        row2.Controls.Add(name);
+        row2.Controls.Add(W.Button("Dai il nome", () =>
+        {
+            int i = list.SelectedIndex;
+            if (i < 0 || i >= NecLobes.All.Count) return;
+            msg.Text = NecLobes.Rename(NecLobes.All[i], name.Text); Fill(); changed();
+        }));
+        p.Controls.Add(row); p.Controls.Add(list); p.Controls.Add(row2); p.Controls.Add(msg);
         p.Controls.Add(W.Button("Chiudi", Close));
         Controls.Add(p);
         W.Translate(this);

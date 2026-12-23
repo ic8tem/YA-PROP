@@ -38,12 +38,12 @@ public sealed class TerrainView
             double f = PropTable.BandMHz[band];
             var (m, h) = s.BandAnt(band);
             s.Terrain = true;
-            if (m == AntModels.Nec && NecLobes.All.Any(n => n.Band == band))
+            if (m == AntModels.Nec && NecLobes.Of(s.NecName).Any(n => n.Band == band))
             {
-                var on = new NecAntenna(NecLobes.All, a => TerrainProfile.Site(pos, a, s.TerrainSite), s.Ground, 1);
+                var on = new NecAntenna(NecLobes.Of(s.NecName), a => TerrainProfile.Site(pos, a, s.TerrainSite), s.Ground, 1, s.AntRotating, s.AntBearing, s.AntHeight);
                 var lobe = on.Lobe(f, v.Az);
-                v.Real = on.Pattern(f, v.Az); v.HeightM = lobe.HeightM; v.AntName = lobe.Title;
-                v.Flat = Enumerable.Range(0, 361).Select(q => Math.Max(-40, NecLobe.At(lobe.El, lobe.Flat, q * 0.25))).ToArray();
+                v.Real = on.Pattern(f, v.Az); v.HeightM = on.Height(lobe); v.AntName = lobe.Name != "" ? lobe.Name : lobe.Title;
+                v.Flat = on.FlatPattern(lobe, v.Az);
             }
             else
             {

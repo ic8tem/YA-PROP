@@ -80,6 +80,16 @@ public static class Ui
         return c;
     }
 
+    /// <summary>Cambia le voci di un menu senza far partire la scelta.</summary>
+    public static void Refill(ComboBox c, IEnumerable<string> items, int selected)
+    {
+        var l = items.ToList();
+        if (c.Items.Count == l.Count && c.Items.Cast<object>().Select(x => x as string).SequenceEqual(l)) { c.SelectedIndex = selected; return; }
+        c.SelectedIndex = -1; c.Items.Clear();
+        foreach (var i in l) c.Items.Add(i);
+        c.SelectedIndex = selected;
+    }
+
     public static Bitmap Icon()
     {
         try

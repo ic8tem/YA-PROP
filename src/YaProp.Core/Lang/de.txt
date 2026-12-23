@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Über drei S
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es-Schicht mit {1} Sprüngen: foEs {2:0.0} MHz am schwächsten Punkt, MUF {3:0.0} MHz; Wahrscheinlichkeit einer Öffnung auf 10 m {4:0}%, auf 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Sagt weder Scatter, Aurora, TEP noch die Greyline-Verbesserung voraus; aktuelle Stürme und Flares sieht es nicht. Rand = bestes Band der Stunde.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es gesondert: Wahrscheinlichkeit aus den monatlichen foEs-Karten, in den Stunden um jetzt mit den GIRO-Ionosonden korrigiert. Sie sagt, ob die Schicht die Frequenz trägt, nicht wie stark das Signal ist.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Keine YA-NEC-Datei (Reales Gelände, „CSV exportieren“).
 Nella prima riga manca la frequenza.	In der ersten Zeile fehlt die Frequenz.
 Il diagramma nel file è incompleto.	Das Diagramm in der Datei ist unvollständig.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz liegt in keinem Band zwischen 160 und 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Ungültige Adresse: {0}
 Elenco IOTA	IOTA-Liste
 Elenco caricato: {0} gruppi	Liste geladen: {0} Gruppen
 Nessun elenco caricato	Keine Liste geladen
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Die offizielle Liste stammt von iota-world.org und ist für den persönlichen, nichtkommerziellen Gebrauch: Deshalb ist sie nicht im Programm enthalten. Lade von der Seite die Gruppendatei (groups.json) herunter und wähle hier, wo du sie gespeichert hast.
 Apri la pagina	Seite öffnen
-Scegli groups.json…	groups.json wählen…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	In YA-NEC: Reales Gelände, Berechnen, „CSV exportieren“. Eine Datei pro Band; bei einer festen Antenne empfiehlt sich eine Datei für jede interessante Richtung. Beim Azimut der Datei wird das Diagramm unverändert verwendet; bei den anderen Azimuten wird, wenn das reale Gelände eingeschaltet ist, die Geländeberechnung ausgehend vom Freiraumdiagramm neu durchgeführt.
-Polarizzazione dei file da importare	Polarisation der zu importierenden Dateien
 Importa CSV…	CSV importieren…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	Aus YA-NEC exportierte Diagramme (Reales Gelände, „CSV exportieren“)
 Terreno e lobi	Gelände und Diagramme
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Höhe des Antennenstandorts in Metern über dem Meer: einzutragen, wenn Copernicus falsch liegt (Dach, Klippenrand). Leer = der Copernicus-Wert. Gilt für alle Berechnungen.
 Azimut (°)	Azimut (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Vorhersage
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8-Spots aus deiner Umgebung auf {0}: gemessen {1} dB, vorhergesagt {2} dB ({3} Paare)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	korrigiert mit dem gewichteten Mittel von {0} gehörten FT8-Paaren aus deiner Umgebung
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Keine YA-NEC-Datei: Benötigt wird die Datei von „Für YA-PROP exportieren“ oder von „CSV exportieren“ unter Reales Gelände.
+senza nome	ohne Namen
+tutte le direzioni	alle Richtungen
+polarizzazione mista	gemischte Polarisation
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	Berechne in YA-NEC das Modell und drücke „Für YA-PROP exportieren“ in der Leiste Diagramme: Die Datei enthält den Antennennamen und das Diagramm in allen Richtungen. Eine Datei pro Band; Dateien mit gleichem Namen bilden eine einzige Antenne. Auch die Dateien von „CSV exportieren“ unter Reales Gelände lassen sich importieren, sie gelten für eine Richtung.
+altezza del modello {0} m	Modellhöhe {0} m
+isotropa: manca il lobo dei {0}	isotrop: kein Diagramm für {0}
+dietro l'orizzonte vero (Copernicus)	hinter dem realen Horizont (Copernicus)
+Lobi esportati da YA-NEC	Aus YA-NEC exportierte Diagramme
+Polarizzazione (solo per i file vecchi)	Polarisation (nur für alte Dateien)
+Nome dell'antenna	Antennenname
+Dai il nome	Name setzen
+Altre opzioni…	Weitere Optionen…
+Spot e cluster	Spots und Cluster
+Decodifiche e log	Dekodierungen und Log
+Opacità della previsione	Deckkraft der Vorhersage
+Opacità dell'aurora	Deckkraft der Aurora
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Die Auswahl gilt sofort. Adressen, Ports, Logdateien, Sprache und Aktualisierungen werden mit „Speichern“ bestätigt.
+Stazione	Station
+Programma	Programm
+Suolo	Boden
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Die offizielle Liste stammt von iota-world.org und ist für den persönlichen, nichtkommerziellen Gebrauch: Deshalb ist sie nicht im Programm enthalten. Lade von der Seite groups.json (die Gruppen) und, wenn du möchtest, dxcc_matches_one_iota.json (die DXCC-Länder, die für nur eine Gruppe zählen: auf der Karte hervorgehoben) herunter und wähle dann hier die Dateien.
+Scegli i file…	Dateien wählen…
+{0} valgono per un intero paese DXCC	{0} gelten für ein ganzes DXCC-Land
+Tutto il paese DXCC vale questo riferimento.	Das ganze DXCC-Land zählt für diese Referenz.

@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	তিন �
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, {1} হপে Es স্তর: দুর্বলতম বিন্দুতে foEs {2:0.0} MHz, MUF {3:0.0} MHz; 10 m খোলার সম্ভাবনা {4:0}%, 6 m {5:0}%।
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	স্ক্যাটার, মেরুজ্যোতি, TEP বা গ্রেলাইনের উন্নতির পূর্বাভাস দেয় না; তাৎক্ষণিক ঝড় ও সৌরশিখা দেখে না। সীমানা = ঐ ঘণ্টার সেরা ব্যান্ড।
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es আলাদা: foEs-এর মাসিক মানচিত্র থেকে সম্ভাবনা, এখনকার কাছাকাছি ঘণ্টায় GIRO আয়নোসোন্ড দিয়ে সংশোধিত। এটি বলে স্তরটি ঐ ফ্রিকোয়েন্সি ধরে রাখে কি না, সংকেত কতটা জোরালো তা নয়।
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	এটি YA-NEC-এর ফাইল নয় (প্রকৃত ভূখণ্ড, "CSV রপ্তানি")।
 Nella prima riga manca la frequenza.	প্রথম লাইনে ফ্রিকোয়েন্সি নেই।
 Il diagramma nel file è incompleto.	ফাইলের প্যাটার্ন অসম্পূর্ণ।
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz 160 থেকে 10 m-এর কোনো ব্যান্ডে নেই।
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	অবৈধ ঠিকানা: {0}
 Elenco IOTA	IOTA তালিকা
 Elenco caricato: {0} gruppi	তালিকা লোড হয়েছে: {0}টি গ্রুপ
 Nessun elenco caricato	কোনো তালিকা লোড হয়নি
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	আনুষ্ঠানিক তালিকাটি iota-world.org-এর, ব্যক্তিগত অবাণিজ্যিক ব্যবহারের জন্য: তাই এটি প্রোগ্রামে নেই। পৃষ্ঠা থেকে গ্রুপের ফাইল (groups.json) ডাউনলোড করুন এবং কোথায় সংরক্ষণ করেছেন তা এখানে বাছুন।
 Apri la pagina	পৃষ্ঠা খুলুন
-Scegli groups.json…	groups.json বাছুন…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC-এ: প্রকৃত ভূখণ্ড, গণনা করুন, "CSV রপ্তানি"। প্রতি ব্যান্ডে একটি ফাইল; স্থির অ্যান্টেনার জন্য প্রতিটি প্রয়োজনীয় দিকের একটি করে ফাইল ভালো। ফাইলের দিগংশে লোব যেমন আছে তেমনই ব্যবহৃত হয়; অন্য দিগংশে, প্রকৃত ভূখণ্ড চালু থাকলে, মুক্ত স্থানের লোব থেকে ভূখণ্ডের গণনা আবার করা হয়।
-Polarizzazione dei file da importare	আমদানির ফাইলগুলোর পোলারাইজেশন
 Importa CSV…	CSV আমদানি…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	YA-NEC থেকে রপ্তানি করা লোব (প্রকৃত ভূখণ্ড, "CSV রপ্তানি")
 Terreno e lobi	ভূখণ্ড ও লোব
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	অ্যান্টেনা যেখানে আছে সেই বিন্দুর সমুদ্রপৃষ্ঠ থেকে উচ্চতা, মিটারে: Copernicus ভুল হলে (ছাদ, খাড়া পাহাড়ের কিনারা) লিখুন। ফাঁকা = Copernicus-এর মান। সব গণনায় প্রযোজ্য।
 Azimut (°)	দিগংশ (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	পূর্বাভাস
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	{0}-এ কাছাকাছি স্টেশনের FT8 স্পট: পরিমাপ করা {1} dB, প্রত্যাশিত {2} dB ({3} জোড়া)
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	কাছাকাছি স্টেশন থেকে শোনা {0} জোড়া FT8-এর ভারযুক্ত গড় দিয়ে সংশোধিত
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	এটি YA-NEC-এর ফাইল নয়: "YA-PROP-এর জন্য রপ্তানি করুন" বা প্রকৃত ভূখণ্ডের "CSV রপ্তানি করুন"-এর ফাইল দরকার।
+senza nome	নামহীন
+tutte le direzioni	সব দিক
+polarizzazione mista	মিশ্র পোলারাইজেশন
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	YA-NEC-এ মডেল গণনা করুন এবং প্যাটার্ন অংশে "YA-PROP-এর জন্য রপ্তানি করুন" চাপুন: ফাইলে অ্যান্টেনার নাম ও সব দিকের প্যাটার্ন থাকে। প্রতি ব্যান্ডে একটি ফাইল; একই নামের ফাইলগুলো মিলে একটি অ্যান্টেনা হয়। প্রকৃত ভূখণ্ডের "CSV রপ্তানি করুন"-এর ফাইলও আমদানি করা যায়, যা একটি দিকের জন্য প্রযোজ্য।
+altezza del modello {0} m	মডেলের উচ্চতা {0} মি
+isotropa: manca il lobo dei {0}	আইসোট্রপিক: {0}-এর লোব নেই
+dietro l'orizzonte vero (Copernicus)	প্রকৃত দিগন্তের আড়ালে (Copernicus)
+Lobi esportati da YA-NEC	YA-NEC থেকে রপ্তানি করা লোব
+Polarizzazione (solo per i file vecchi)	পোলারাইজেশন (শুধু পুরনো ফাইলের জন্য)
+Nome dell'antenna	অ্যান্টেনার নাম
+Dai il nome	নাম দিন
+Altre opzioni…	অন্যান্য বিকল্প…
+Spot e cluster	স্পট ও ক্লাস্টার
+Decodifiche e log	ডিকোড ও লগ
+Opacità della previsione	পূর্বাভাসের অস্বচ্ছতা
+Opacità dell'aurora	মেরুজ্যোতির অস্বচ্ছতা
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	বাছাই সঙ্গে সঙ্গে কার্যকর হয়। ঠিকানা, পোর্ট, লগ ফাইল, ভাষা ও আপডেট "সংরক্ষণ" দিয়ে নিশ্চিত করতে হয়।
+Stazione	স্টেশন
+Programma	প্রোগ্রাম
+Suolo	মাটি
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	আনুষ্ঠানিক তালিকাটি iota-world.org-এর, ব্যক্তিগত অবাণিজ্যিক ব্যবহারের জন্য: তাই এটি প্রোগ্রামে নেই। পৃষ্ঠা থেকে groups.json (গ্রুপ) এবং চাইলে dxcc_matches_one_iota.json (যেসব DXCC দেশ একটিমাত্র গ্রুপে গণ্য: মানচিত্রে হাইলাইট করা) ডাউনলোড করুন, তারপর এখানে ফাইলগুলো বাছুন।
+Scegli i file…	ফাইল বাছুন…
+{0} valgono per un intero paese DXCC	{0}টি পুরো একটি DXCC দেশের জন্য প্রযোজ্য
+Tutto il paese DXCC vale questo riferimento.	পুরো DXCC দেশটি এই রেফারেন্সে গণ্য।

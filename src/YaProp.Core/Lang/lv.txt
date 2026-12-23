@@ -537,7 +537,6 @@ Oltre tre salti (o per la via lunga) lo strato Es non si considera.	Vairāk nek�
 {0:00} UTC, strato Es a {1} salti: foEs {2:0.0} MHz nel punto più debole, MUF {3:0.0} MHz; probabilità che apra i 10 m {4:0}%, i 6 m {5:0}%.	{0:00} UTC, Es slānis, lēcieni: {1}; foEs {2:0.0} MHz vājākajā punktā, MUF {3:0.0} MHz; atvēršanās varbūtība 10 m {4:0}%, 6 m {5:0}%.
 Non prevede scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozē izkliedi, polārblāzmu, TEP un greyline uzlabojumu; neredz pašreizējās vētras un Saules uzliesmojumus. Mala = stundas labākā josla.
 Es a parte: probabilità dalle mappe mensili della foEs, corrette con le ionosonde GIRO nelle ore vicine all'adesso. Dice se lo strato regge la frequenza, non quanto è forte il segnale.	Es atsevišķi: varbūtība no foEs mēneša kartēm, stundās ap tagadni koriģēta ar GIRO jonozondēm. Rāda, vai slānis notur frekvenci, nevis cik stiprs ir signāls.
-Non è un file di YA-NEC (Terreno reale, «Esporta CSV»).	Tas nav YA-NEC fails (Reālais reljefs, „Eksportēt CSV”).
 Nella prima riga manca la frequenza.	Pirmajā rindā trūkst frekvences.
 Il diagramma nel file è incompleto.	Diagramma failā ir nepilnīga.
 {0} MHz non è in una banda fra i 160 e i 10 m.	{0} MHz nav nevienā joslā no 160 līdz 10 m.
@@ -550,13 +549,8 @@ Indirizzo non valido: {0}	Nederīga adrese: {0}
 Elenco IOTA	IOTA saraksts
 Elenco caricato: {0} gruppi	Saraksts ielādēts, grupas: {0}
 Nessun elenco caricato	Saraksts nav ielādēts
-L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina il file dei gruppi (groups.json) e scegli qui dove l'hai salvato.	Oficiālais saraksts pieder iota-world.org un ir paredzēts personiskai, nekomerciālai lietošanai, tāpēc tas nav iekļauts programmā. Lejupielādē no lapas grupu failu (groups.json) un norādi šeit, kur to saglabāji.
 Apri la pagina	Atvērt lapu
-Scegli groups.json…	Izvēlēties groups.json…
-In YA-NEC: Terreno reale, Calcola, «Esporta CSV». Un file per banda; per un'antenna fissa conviene un file per ogni direzione che interessa. All'azimut del file si usa il lobo così com'è; agli altri azimut, con il terreno reale acceso, si rifà il calcolo del terreno partendo dal lobo in spazio libero.	YA-NEC programmā: Reālais reljefs, Aprēķināt, „Eksportēt CSV”. Viens fails katrai joslai; fiksētai antenai ieteicams fails katram vajadzīgajam virzienam. Faila azimutā daivu izmanto tādu, kāda tā ir; citos azimutos, ja ieslēgts reālais reljefs, reljefu aprēķina no jauna, sākot no daivas brīvā telpā.
-Polarizzazione dei file da importare	Importējamo failu polarizācija
 Importa CSV…	Importēt CSV…
-Lobi esportati da YA-NEC (Terreno reale, «Esporta CSV»)	No YA-NEC eksportētās daivas (Reālais reljefs, „Eksportēt CSV”)
 Terreno e lobi	Reljefs un daivas
 Quota del punto dove sta l'antenna, in metri sul mare: da scrivere se Copernicus sbaglia (tetto, ciglio di una scogliera). Vuoto = quella di Copernicus. Vale per tutti i calcoli.	Antenas atrašanās vietas augstums metros virs jūras līmeņa: ieraksti, ja Copernicus kļūdās (jumts, klints mala). Tukšs = Copernicus augstums. Attiecas uz visiem aprēķiniem.
 Azimut (°)	Azimuts (°)
@@ -642,3 +636,28 @@ Angolo coperto dal terreno in tutte le direzioni, con i monti fino a 100 km, e q
 Previsione	Prognoze
 spot FT8 dai dintorni in {0}: misurati {1} dB, previsti {2} dB ({3} coppie)	FT8 spoti no apkārtnes, {0}: izmērīts {1} dB, prognozēts {2} dB (pāri: {3})
 corretto con la media pesata di {0} coppie FT8 sentite dai dintorni	koriģēts ar no apkārtnes dzirdēto FT8 pāru vidējo svērto vērtību (pāri: {0})
+Non è un file di YA-NEC: serve quello di «Esporta per YA-PROP» o di «Esporta CSV» del Terreno reale.	Tas nav YA-NEC fails: vajadzīgs fails no „Eksportēt uz YA-PROP” vai no „Eksportēt CSV” sadaļā Reālais reljefs.
+senza nome	bez nosaukuma
+tutte le direzioni	visi virzieni
+polarizzazione mista	jaukta polarizācija
+In YA-NEC calcola il modello e premi «Esporta per YA-PROP», nella fascia dei Diagrammi: il file porta il nome dell'antenna e il diagramma in tutte le direzioni. Un file per ogni banda; con lo stesso nome fanno un'antenna sola. Si possono importare anche i file di «Esporta CSV» del Terreno reale, che valgono per una direzione.	Programmā YA-NEC aprēķini modeli un rindā Diagrammas nospied „Eksportēt uz YA-PROP”: failā ir antenas nosaukums un diagramma visos virzienos. Viens fails katrai joslai; ar vienādu nosaukumu tie veido vienu antenu. Var importēt arī sadaļas Reālais reljefs „Eksportēt CSV” failus, kas attiecas uz vienu virzienu.
+altezza del modello {0} m	modeļa augstums {0} m
+isotropa: manca il lobo dei {0}	izotropa: trūkst daivas, {0}
+dietro l'orizzonte vero (Copernicus)	aiz reālā horizonta (Copernicus)
+Lobi esportati da YA-NEC	No YA-NEC eksportētās daivas
+Polarizzazione (solo per i file vecchi)	Polarizācija (tikai veciem failiem)
+Nome dell'antenna	Antenas nosaukums
+Dai il nome	Piešķirt nosaukumu
+Altre opzioni…	Citas opcijas…
+Spot e cluster	Spoti un klasteri
+Decodifiche e log	Dekodējumi un žurnāls
+Opacità della previsione	Prognozes necaurspīdīgums
+Opacità dell'aurora	Polārblāzmas necaurspīdīgums
+Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».	Izvēles stājas spēkā uzreiz. Adreses, porti, žurnāla faili, valoda un atjauninājumi jāapstiprina ar „Saglabāt”.
+Stazione	Stacija
+Programma	Programma
+Suolo	Grunts
+L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per questo non è dentro il programma. Scarica dalla pagina groups.json (i gruppi) e, se vuoi, dxcc_matches_one_iota.json (i paesi DXCC che valgono un solo gruppo: sulla mappa sono in risalto), poi scegli qui i file.	Oficiālais saraksts pieder iota-world.org un ir paredzēts personiskai, nekomerciālai lietošanai, tāpēc tas nav iekļauts programmā. Lejupielādē no lapas groups.json (grupas) un, ja vēlies, dxcc_matches_one_iota.json (DXCC valstis, kurām atbilst tikai viena grupa: kartē tās ir izceltas), pēc tam izvēlies failus šeit.
+Scegli i file…	Izvēlēties failus…
+{0} valgono per un intero paese DXCC	{0} attiecas uz veselu DXCC valsti
+Tutto il paese DXCC vale questo riferimento.	Visa DXCC valsts der šim apzīmējumam.

@@ -11,11 +11,11 @@ namespace YaProp.Core.Gui;
 /// <summary>Impostazioni: UDP (porta d'ascolto e inoltro), database di QLog e altri log di stazione.</summary>
 public sealed class SettingsWindow : Window
 {
-    public SettingsWindow(AppState st, Action changed)
+    public SettingsWindow(AppState st, (string Title, Control Content)[] live, Action changed)
     {
         Title = "YA-PROP — impostazioni";
         Icon = Ui.WindowIcon();
-        Width = 620; Height = 700; CanResize = true; Ui.FitToScreen(this);
+        Width = 640; Height = 620; CanResize = true; Ui.FitToScreen(this);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Ui.B(Ui.Th.Page);
 
@@ -28,7 +28,8 @@ public sealed class SettingsWindow : Window
         var qlog = new TextBox { Text = st.QLogPath, Width = 380, Watermark = QLogDb.DefaultPath() };
         var err = Ui.Label("", 12, false, 0xFFB22222);
 
-        var p = new StackPanel { Margin = new Thickness(16, 8), Spacing = 6 };
+        StackPanel Page() => new StackPanel { Spacing = 6 };
+        StackPanel udp = Page(), log = Page(), prog = Page(), p = udp;
         p.Children.Add(Ui.Section("Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)"));
         p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Ui.Label("Ricezione: ascolta su"), addr, Ui.Label("porta"), port } });
         p.Children.Add(Ui.Label("Per l'indirizzo multicast (es. 224.0.0.1) YA-PROP si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.", 11, false, Ui.Th.Muted));
@@ -37,6 +38,7 @@ public sealed class SettingsWindow : Window
         p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Ui.Label("Altre destinazioni"), fwdTo } });
         p.Children.Add(Ui.Label("La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.", 11, false, Ui.Th.Muted));
 
+        p = log;
         p.Children.Add(Ui.Section("Log di QLog"));
         p.Children.Add(new StackPanel
         {
@@ -53,6 +55,7 @@ public sealed class SettingsWindow : Window
             }
         });
         p.Children.Add(Ui.Label("Vuoto = posizione standard di QLog (%LOCALAPPDATA%\\hamradio\\QLog\\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.", 11, false, Ui.Th.Muted));
+        p = udp;
         var udpStart = new CheckBox { Content = "Controlla all'avvio le impostazioni UDP degli altri programmi", IsChecked = st.UdpCheckAtStart };
         p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Ui.Button("Verifica UDP…", () => new UdpCheckWindow(st).ShowDialog(this)), udpStart } });
         var u2 = new ComboBox { Width = 230, ItemsSource = new[] { L.T("non toccarla, solo avvisi"), L.T("mandala a"), L.T("spegnila") }, SelectedIndex = st.Udp2Mode == "set" ? 1 : st.Udp2Mode == "off" ? 2 : 0 };
@@ -60,6 +63,7 @@ public sealed class SettingsWindow : Window
         var u2p = new TextBox { Text = st.Udp2Port.ToString(CultureInfo.InvariantCulture), Width = 70 };
         p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { Ui.Label("UDP secondaria (ADIF)"), u2, u2h, Ui.Label("porta"), u2p } });
         p.Children.Add(Ui.Label("Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-PROP non la tocca e segnala solo le scelte fuorvianti.", 11, false, Ui.Th.Muted));
+        p = log;
         p.Children.Add(Ui.Section("Altri log di stazione"));
         var logs = new TextBox { Text = st.LogSources, AcceptsReturn = true, TextWrapping = TextWrapping.NoWrap, Height = 110, Width = 540, FontFamily = new FontFamily("Consolas,DejaVu Sans Mono,monospace"), FontSize = 11 };
         void AddLine(string l) { var t = (logs.Text ?? "").TrimEnd(); if (!StationLogs.Lines(t).Contains(l)) logs.Text = (t == "" ? "" : t + "\n") + l; }
@@ -84,6 +88,7 @@ public sealed class SettingsWindow : Window
             }
         });
         p.Children.Add(Ui.Label("Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.", 11, false, Ui.Th.Muted));
+        p = prog;
         p.Children.Add(Ui.Section("Aggiornamento automatico"));
         var auto = new CheckBox { Content = L.F("Aggiornamento automatico dal GitHub (ogni {0} minuti)", Updater.IntervalMinutes), IsChecked = Updater.Enabled };
         var upd = Ui.Label(L.F("Stato: {0}", L.T(Updater.Status)), 11, false, Ui.Th.Muted);
@@ -96,7 +101,6 @@ public sealed class SettingsWindow : Window
         foreach (var n in langs) lang.Items.Add(n);
         lang.SelectedIndex = Math.Max(0, L.IndexOf(L.Code));
         p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { lang, Ui.Label("La nuova lingua vale dal prossimo avvio del programma.", 11, false, Ui.Th.Muted) } });
-        p.Children.Add(err);
 
         var ok = Ui.Button("Salva", () =>
         {
@@ -127,10 +131,27 @@ public sealed class SettingsWindow : Window
             Close();
         }, true);
         var root = new DockPanel();
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12), Children = { Ui.Button("Annulla", Close), ok } };
-        DockPanel.SetDock(buttons, Dock.Bottom);
-        root.Children.Add(buttons);
-        root.Children.Add(new ScrollViewer { Content = p, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled });
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(12), Children = { Ui.Button("Chiudi", Close), ok } };
+        var foot = new DockPanel();
+        var hint = Ui.Label("Le scelte valgono subito. Indirizzi, porte, file di log, lingua e aggiornamenti si confermano con «Salva».", 11, false, Ui.Th.Muted);
+        hint.TextWrapping = TextWrapping.Wrap; hint.Margin = new Thickness(14, 0, 0, 0); hint.VerticalAlignment = VerticalAlignment.Center;
+        err.Margin = new Thickness(16, 0); err.TextWrapping = TextWrapping.Wrap;
+        DockPanel.SetDock(err, Dock.Top); DockPanel.SetDock(buttons, Dock.Right);
+        foot.Children.Add(err); foot.Children.Add(buttons); foot.Children.Add(hint);
+        DockPanel.SetDock(foot, Dock.Bottom);
+        root.Children.Add(foot);
+        // le linguette "vive" vengono dalla finestra principale: si staccano alla chiusura, per riusarle la volta dopo
+        var tabs = new TabControl { Padding = new Thickness(0) };
+        var hosts = new List<Border>();
+        void Tab(string title, Control content)
+        {
+            var host = new Border { Padding = new Thickness(16, 8), Child = content }; hosts.Add(host);
+            tabs.Items.Add(new TabItem { Header = L.T(title), FontSize = 13, Content = new ScrollViewer { Content = host, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled } });
+        }
+        foreach (var (title, content) in live) { if (title == "Decodifiche e log") { log.Children.Insert(0, content); Tab(title, log); } else Tab(title, content); }
+        Tab("UDP", udp); Tab("Programma", prog);
+        Closed += (_, _) => { foreach (var h in hosts) h.Child = null; log.Children.Clear(); };
+        root.Children.Add(tabs);
         Content = root;
         Ui.Translate(this);
     }
