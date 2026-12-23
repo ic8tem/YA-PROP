@@ -1,17 +1,23 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
-## 1.1.0
+## 1.2.0
 
-- **La mappa tiene conto di come si arriva adesso**: gli SNR misurati dagli spot FT8 fra le stazioni vicine a te e il resto del mondo (PSKReporter e i cluster) correggono la previsione con una media pesata, zona per zona. Se gli spot arrivano dove il modello dava la banda chiusa, la mappa si apre. Passando il mouse si leggono valori misurati e previsti.
-- **Orizzonte a 360°**: quanto cielo copre il terreno in ogni direzione, con i monti fino a 100 km, e quanti dB toglie verso ogni zona del mondo sulla banda scelta. Con il terreno reale acceso, i monti lontani entrano anche nella previsione.
-- **Opzioni della stazione generali**: antenna, altezza, suolo, modo, potenza, rumore, terreno e locatore preciso stanno nel fascione a sinistra e valgono per tutto il programma. Un avviso ricorda di scrivere il locatore a 8 o 10 caratteri quando il terreno reale è acceso.
+**Corretto**
+- **L'orizzonte vale per ogni antenna**: con il terreno reale acceso, la mappa non dà più aperte le direzioni chiuse da un monte quando l'antenna è isotropa, un file di VOACAP o un'antenna di YA-NEC senza il lobo di quella banda. Il fascione avvisa quando il lobo manca.
+- **Isole IOTA al posto giusto**: i gruppi a ovest di Greenwich finivano dall'altra parte del mondo.
+- **Le 71 antenne di VOACAP** tornano nel programma: nella 1.0.0 e nella 1.1.0 non si caricavano.
 
-Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Per tutto il resto vedi le [note della 1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
+**Nuovo**
+- **Impostazioni a linguette**: Stazione, Previsione, Mappa, Spot e cluster, Decodifiche e log, UDP, Programma. Nel fascione resta solo quello che si cambia guardando la mappa.
+- **Antenne di YA-NEC con il loro nome** nel menu «Antenna». Si può dare un nome anche ai file già importati. È pronta l'importazione del file «Esporta per YA-PROP», con il diagramma in tutte le direzioni e le due polarizzazioni: il pulsante arriverà con la prossima versione di YA-NEC.
+- **IOTA in risalto**: con il file dxcc_matches_one_iota.json si evidenziano i gruppi che valgono per un intero paese DXCC. Ingrandendo si vedono i nomi e i riquadri.
+
+Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
 
 ---
 
-*Maps now follow what is really being heard: SNR reports of FT8 spots between stations near you and the rest of the world correct the forecast with a weighted mean, area by area. New 360° horizon view: terrain obstruction in every direction, with mountains up to 100 km, and the loss towards each world area. Station options (antenna, height, ground, mode, power, noise, terrain, exact locator) are now in the left panel and apply to the whole program. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
+*Fixed: with real terrain on, the horizon now applies to every antenna, so the map no longer shows directions blocked by a mountain as open; IOTA groups west of Greenwich are in the right place; the 71 VOACAP antennas load again. New: settings window with tabs and a shorter side panel; YA-NEC antennas listed by name, with import of the new "Export for YA-PROP" file (all directions, both polarisations; the button comes with the next YA-NEC version); IOTA groups covering a whole DXCC entity are highlighted. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
 
 ## Quale file / Which file
 

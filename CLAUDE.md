@@ -48,6 +48,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 ## Verificato e non verificato
 
 - Verificato il 22/12/2026 su Linux, versione Avalonia, a schermo: mappe qualità, dove arrivo e MUF per zone, mappe per banda, attività FT8 (dati di esempio), tabella, terreno, finestre IOTA e lobi, azimutale, tema notte, fascione. Con dati veri: KC2G, NOAA, ionosonde tramite KC2G. Motore VOACAP 240 righe su 240.
+- 1.1.0 pubblicata il 22/12/2026 (commit 3a4126d), 1.2.0 il 23/12/2026 («Pubblica YA-PROP 1.2.0»).
 - **1.0.0 pubblicata il 22/12/2026** («compila e pubblica») dal ramo `release`, commit 72044b3, tutti i sistemi. Le macchine Mac di GitHub a volte mancano: in quel caso si rilanciano i soli lavori falliti.
 - La versione Windows 7 è stata avviata solo nella prova di GitHub (Windows Server, giro di 8 passi): a posto. Da guardare a mano: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
 - PSKReporter arriva dal vivo (prova di GitHub). Non provati: collegamento ai cluster, `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, grandezza 80% e 150 %.
