@@ -240,7 +240,7 @@ Con «Terreno reale» acceso l'orizzonte vale per **tutte** le antenne. Le anten
 
 Per usare il diagramma vero della tua antenna:
 
-1. in YA-NEC aprire il modello, calcolarlo sulla banda che interessa e premere **«Esporta per YA-PROP»**, nella fascia dei Diagrammi (dalla versione di YA-NEC successiva alla 1.11.4); scrivere il nome dell'antenna;
+1. in YA-NEC aprire il modello, calcolarlo sulla banda che interessa e premere **«Esporta per YA-PROP»**, nella fascia dei Diagrammi (YA-NEC 1.11.4 o successiva); scrivere il nome dell'antenna;
 2. in YA-PROP: Impostazioni, Stazione, «Lobi di YA-NEC…», «Importa CSV…»;
 3. nel fascione scegliere l'antenna **con il suo nome**.
 
