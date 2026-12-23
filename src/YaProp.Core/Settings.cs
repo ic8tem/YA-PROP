@@ -27,6 +27,9 @@ public sealed class Settings
     /// <summary>YA-PROP gira nel Flatpak (programma in /app, sola lettura).</summary>
     public static bool Flatpak => !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FLATPAK_ID"));
 
+    /// <summary>YA-PROP installato da un pacchetto di sistema (.pkg.tar.zst di Arch): programma di root in /opt/YA-PROP, dati in /opt/YA-PROP/data.</summary>
+    public static bool FromPackage => File.Exists(Path.Combine(AppDir, "installato-da-pacchetto"));
+
     static string _home;
 
     /// <summary>
@@ -48,6 +51,7 @@ public sealed class Settings
                     if (string.IsNullOrEmpty(xdg)) xdg = Path.Combine(home, ".local", "share");
                     d = Path.Combine(xdg, "YA-PROP");
                 }
+                else if (FromPackage) d = Path.Combine(AppDir, "data");
                 else if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX))
                 {
                     var di = new DirectoryInfo(AppDir);

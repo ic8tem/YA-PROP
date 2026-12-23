@@ -20,6 +20,7 @@ La previsione è la stessa della 1.2.2. Guida: [docs/PROPAGAZIONE.md](https://gi
 | Windows 10/11 | `windows-x64-setup.exe` (o/or `-portatile.zip`) |
 | Windows 7 SP1/8.1 | `windows7-x64-setup.exe`, `windows7-x86-setup.exe` (.NET Framework 4.8) |
 | Linux | `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `.flatpak` |
+| Arch, Manjaro, EndeavourOS | `x86_64.pkg.tar.zst`, `aarch64.pkg.tar.zst` (`sudo pacman -U …`) |
 | Mac (14+) | `mac-apple-silicon.dmg`, `mac-intel.dmg` |
 
 I programmi non sono firmati da Microsoft né da Apple: al primo avvio Windows o macOS possono chiedere conferma.
