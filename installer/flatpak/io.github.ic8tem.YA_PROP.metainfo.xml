@@ -42,9 +42,10 @@
   <releases>
     <release version="@VER@" date="@DATE@">
       <description>
-        <p>More realistic shadow of nearby mountains, computed on the real terrain profile.</p>
+        <p>Distant areas behind a mountain are no longer shown as open; the map box shows how much the horizon takes away.</p>
       </description>
     </release>
+    <release version="1.2.1" date="2026-12-23"/>
     <release version="1.2.0" date="2026-12-23"/>
     <release version="1.1.0" date="2026-12-22"/>
     <release version="1.0.0" date="2026-12-22"/>

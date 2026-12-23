@@ -1,19 +1,20 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
-## 1.2.1
+## 1.2.2
 
 **Corretto**
-- **Ombra dei monti vicini**: con il terreno reale acceso, le direzioni dietro un monte entro 5 km risultavano ancora troppo aperte. Prima il monte contava come una lama sottile; ora il programma segue l'onda lungo il profilo vero, con il pendio e la larghezza della cima. A 14 MHz, con un orizzonte di 15° e un segnale che arriva a 6°, la perdita passa da 15 a circa 24 dB. Dove l'orizzonte è libero non cambia niente.
-- Vale per la mappa, la tabella, «Terreno e lobi…» e la tabella dell'orizzonte. Restano come sono i vecchi CSV di YA-NEC, entro 5° dalla loro direzione: portano già il terreno calcolato da YA-NEC.
+- **Zone lontane dietro un monte**: con il terreno reale acceso, oltre i 7000 km una direzione chiusa da un monte poteva risultare aperta, mentre una zona più vicina nella stessa direzione era chiusa. Il metodo di VOACAP per le grandi distanze prendeva un angolo appena sopra la cresta senza contare tutti i salti necessari. Ora ogni angolo paga tutti i salti e deve essere riflesso lungo tutto il percorso. Dove l'orizzonte è libero non cambia niente.
 
-**YA-NEC**: «Esporta per YA-PROP» è uscito con [YA-NEC 1.11.4](https://github.com/ic8tem/YA-NEC/releases/tag/v1.11.4).
+**Nuovo**
+- **Il riquadro della mappa dice se il terreno è nel conto**: verso la destinazione si legge per esempio «Orizzonte 20°: toglie 30 dB in 15m», oppure «Terreno reale spento».
+- **Antenne multibanda**: con [YA-NEC 1.11.5](https://github.com/ic8tem/YA-NEC/releases/tag/v1.11.5) «Esporta per YA-PROP» calcola insieme tutte le bande scelte, armoniche comprese. Con «Rotativa» accesa si punta il lobo migliore di ogni banda.
 
-Il calcolo resta nel piano verticale verso la stazione: non conta l'onda che gira attorno al monte. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
+Il calcolo del terreno resta nel piano verticale verso la stazione: non conta l'onda che gira attorno al monte. L'antenna si suppone accordata. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.1](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.1), [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
 
 ---
 
-*Fixed: with real terrain on, directions behind a mountain within 5 km were still shown as too open. The mountain was treated as a thin knife edge; the wave is now followed along the real terrain profile, including the slope and the width of the summit. At 14 MHz, with a 15° horizon and a signal arriving at 6°, the loss goes from 15 to about 24 dB. Nothing changes where the horizon is clear. "Export for YA-PROP" is now available in YA-NEC 1.11.4. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
+*Fixed: with real terrain on, areas beyond 7000 km behind a mountain could be shown as open while a nearer area in the same direction was closed. VOACAP's long-path method picked an angle just above the ridge without counting all the hops it needs; now every angle pays for all its hops and must be reflected along the whole path. Nothing changes where the horizon is clear. New: the map box shows how much the horizon takes away towards the destination, or that real terrain is off; with YA-NEC 1.11.5 "Export for YA-PROP" calculates all the chosen bands at once, harmonics included. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
 
 ## Quale file / Which file
 

@@ -248,7 +248,7 @@ Per usare il diagramma vero della tua antenna:
 2. in YA-PROP: Impostazioni, Stazione, «Lobi di YA-NEC…», «Importa CSV…»;
 3. nel fascione scegliere l'antenna **con il suo nome**.
 
-Serve un file per ogni banda: dalla versione di YA-NEC successiva alla 1.11.4 si scelgono le bande nella finestra di esportazione e i file si fanno tutti insieme, armoniche comprese. I file con lo stesso nome fanno un'antenna sola. Nella finestra dei lobi il nome si può cambiare.
+Serve un file per ogni banda: da YA-NEC 1.11.5 si scelgono le bande nella finestra di esportazione e i file si fanno tutti insieme, armoniche comprese. I file con lo stesso nome fanno un'antenna sola. Nella finestra dei lobi il nome si può cambiare.
 
 Il file contiene il campo dell'antenna in tutte le direzioni, sopra e sotto l'orizzonte, con le due polarizzazioni e la fase. YA-PROP aggiunge il suolo o il terreno vero. Sul suolo piatto il guadagno coincide con quello del NEC entro 0,01 dB nelle prove fatte (Yagi, verticale con radiali, sloper). Se «Rotativa» è spenta, di lato e dietro vale il guadagno vero dell'antenna; la direzione da scrivere è quella del massimo sulla banda da cui si è esportato, e sulle armoniche i lobi stanno dove li mette il NEC. Se è accesa, su ogni banda si punta il lobo migliore. L'antenna si suppone accordata: con un ROS alto le perdite di cavo e accordatore non sono contate. L'altezza è quella del modello; se il modello è in spazio libero vale quella scritta nel fascione.
 
