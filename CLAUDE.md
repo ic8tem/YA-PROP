@@ -29,7 +29,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 11. «mi aspetto che la mappa tenga conto di quanto si arrivi negli usa. magari fai una media», «media pesata con gli spot pskreporter»: `Prop/SpotField.cs`.
 12. (23/12/2026) «meno opzioni qua, più nella finestra di impostazioni», «poi la finestra di impostazioni con linguette»: fascione corto, `SettingsWindow` a linguette. «sì, aggiungi Esporta per YA-PROP a YA-NEC», col nome dell'antenna: `NecPattern`, `AntChoices` in `Prop/NecLobe.cs`; il formato del file è in `src/Engine/EsportaYaProp.cs` di YA-NEC.
 13. (23/12/2026) «mi spieghi come secondo te io possa trasmettere in 14mhz e farmi ascoltare da sudamerica, se sono chiuso?»: l'orizzonte vale per ogni antenna (`HorizonAntenna`). «non si capisce niente delle iota»: nel groups.json min e max sono in valore assoluto; in risalto i gruppi di dxcc_matches_one_iota.json.
-14. (23/12/2026, dopo la 1.2.0) «c'è ancora una zona di africa che non ascolto di frequente, vicino 3c0 e tu»: dietro un monte vicino (orizzonte da 3° in su) la lama di coltello era troppo ottimista; ora l'ombra si calcola sul profilo con l'equazione parabolica (`Prop/HillShadow.cs`), usata da `HorizonData.LossCurve` e `TerrainGain.Compute`. Controllata con un calcolo indipendente e con la lama di Fresnel. Lo stesso limite è nel «Terreno reale» di YA-NEC, e quindi nei CSV di una direzione che esporta.
+14. (23/12/2026, nella 1.2.1) «c'è ancora una zona di africa che non ascolto di frequente, vicino 3c0 e tu»: dietro un monte vicino (orizzonte da 3° in su) la lama di coltello era troppo ottimista; ora l'ombra si calcola sul profilo con l'equazione parabolica (`Prop/HillShadow.cs`), usata da `HorizonData.LossCurve` e `TerrainGain.Compute`. Controllata con un calcolo indipendente e con la lama di Fresnel. Lo stesso limite è nel «Terreno reale» di YA-NEC, e quindi nei CSV di una direzione che esporta.
 
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
@@ -49,7 +49,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 ## Verificato e non verificato
 
 - Verificato il 22/12/2026 su Linux, versione Avalonia, a schermo: mappe qualità, dove arrivo e MUF per zone, mappe per banda, attività FT8 (dati di esempio), tabella, terreno, finestre IOTA e lobi, azimutale, tema notte, fascione. Con dati veri: KC2G, NOAA, ionosonde tramite KC2G. Motore VOACAP 240 righe su 240.
-- 1.1.0 pubblicata il 22/12/2026 (commit 3a4126d), 1.2.0 il 23/12/2026 («Pubblica YA-PROP 1.2.0»).
+- 1.1.0 pubblicata il 22/12/2026 (commit 3a4126d), 1.2.0 il 23/12/2026 («Pubblica YA-PROP 1.2.0»), 1.2.1 il 23/12/2026 («Pubblica YA-PROP 1.2.1»).
 - **1.0.0 pubblicata il 22/12/2026** («compila e pubblica») dal ramo `release`, commit 72044b3, tutti i sistemi. Le macchine Mac di GitHub a volte mancano: in quel caso si rilanciano i soli lavori falliti.
 - La versione Windows 7 è stata avviata solo nella prova di GitHub (Windows Server, giro di 8 passi): a posto. Da guardare a mano: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
 - PSKReporter arriva dal vivo (prova di GitHub). Non provati: collegamento ai cluster, `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, grandezza 80% e 150 %.

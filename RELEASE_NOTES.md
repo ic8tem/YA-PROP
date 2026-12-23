@@ -1,23 +1,19 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
-## 1.2.0
+## 1.2.1
 
 **Corretto**
-- **L'orizzonte vale per ogni antenna**: con il terreno reale acceso, la mappa non dà più aperte le direzioni chiuse da un monte quando l'antenna è isotropa, un file di VOACAP o un'antenna di YA-NEC senza il lobo di quella banda. Il fascione avvisa quando il lobo manca.
-- **Isole IOTA al posto giusto**: i gruppi a ovest di Greenwich finivano dall'altra parte del mondo.
-- **Le 71 antenne di VOACAP** tornano nel programma: nella 1.0.0 e nella 1.1.0 non si caricavano.
+- **Ombra dei monti vicini**: con il terreno reale acceso, le direzioni dietro un monte entro 5 km risultavano ancora troppo aperte. Prima il monte contava come una lama sottile; ora il programma segue l'onda lungo il profilo vero, con il pendio e la larghezza della cima. A 14 MHz, con un orizzonte di 15° e un segnale che arriva a 6°, la perdita passa da 15 a circa 24 dB. Dove l'orizzonte è libero non cambia niente.
+- Vale per la mappa, la tabella, «Terreno e lobi…» e la tabella dell'orizzonte. Restano come sono i vecchi CSV di YA-NEC, entro 5° dalla loro direzione: portano già il terreno calcolato da YA-NEC.
 
-**Nuovo**
-- **Impostazioni a linguette**: Stazione, Previsione, Mappa, Spot e cluster, Decodifiche e log, UDP, Programma. Nel fascione resta solo quello che si cambia guardando la mappa.
-- **Antenne di YA-NEC con il loro nome** nel menu «Antenna». Si può dare un nome anche ai file già importati. È pronta l'importazione del file «Esporta per YA-PROP», con il diagramma in tutte le direzioni e le due polarizzazioni: il pulsante arriverà con la prossima versione di YA-NEC.
-- **IOTA in risalto**: con il file dxcc_matches_one_iota.json si evidenziano i gruppi che valgono per un intero paese DXCC. Ingrandendo si vedono i nomi e i riquadri.
+**YA-NEC**: «Esporta per YA-PROP» è uscito con [YA-NEC 1.11.4](https://github.com/ic8tem/YA-NEC/releases/tag/v1.11.4).
 
-Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
+Il calcolo resta nel piano verticale verso la stazione: non conta l'onda che gira attorno al monte. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
 
 ---
 
-*Fixed: with real terrain on, the horizon now applies to every antenna, so the map no longer shows directions blocked by a mountain as open; IOTA groups west of Greenwich are in the right place; the 71 VOACAP antennas load again. New: settings window with tabs and a shorter side panel; YA-NEC antennas listed by name, with import of the new "Export for YA-PROP" file (all directions, both polarisations; the button comes with the next YA-NEC version); IOTA groups covering a whole DXCC entity are highlighted. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
+*Fixed: with real terrain on, directions behind a mountain within 5 km were still shown as too open. The mountain was treated as a thin knife edge; the wave is now followed along the real terrain profile, including the slope and the width of the summit. At 14 MHz, with a 15° horizon and a signal arriving at 6°, the loss goes from 15 to about 24 dB. Nothing changes where the horizon is clear. "Export for YA-PROP" is now available in YA-NEC 1.11.4. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
 
 ## Quale file / Which file
 

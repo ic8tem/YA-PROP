@@ -42,9 +42,10 @@
   <releases>
     <release version="@VER@" date="@DATE@">
       <description>
-        <p>Terrain horizon applied to every antenna, settings window with tabs, antennas imported from YA-NEC with their name, IOTA groups in the right place, the 71 VOACAP antennas available again.</p>
+        <p>More realistic shadow of nearby mountains, computed on the real terrain profile.</p>
       </description>
     </release>
+    <release version="1.2.0" date="2026-12-23"/>
     <release version="1.1.0" date="2026-12-22"/>
     <release version="1.0.0" date="2026-12-22"/>
   </releases>

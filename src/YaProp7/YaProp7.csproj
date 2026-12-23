@@ -14,7 +14,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>YA-PROP</AssemblyName>
     <RootNamespace>YaProp</RootNamespace>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <Product>YA-PROP</Product>
     <Authors>Costantino Cerrotta IC8TEM</Authors>
     <Description>YA-PROP per Windows 7 - propagazione HF su una mappa a livelli</Description>
