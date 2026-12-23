@@ -11,7 +11,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>YA-PROP</AssemblyName>
     <RootNamespace>YaProp</RootNamespace>
-    <Version>1.2.3</Version>
+    <Version>1.2.4</Version>
     <Product>YA-PROP</Product>
     <Authors>Costantino Cerrotta IC8TEM</Authors>
     <Description>YA-PROP - propagazione HF: previsione VOACAP, MUF KC2G, greyline e aurora NOAA su una mappa a livelli</Description>

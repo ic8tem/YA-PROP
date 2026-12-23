@@ -1,17 +1,16 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
-## 1.2.3
+## 1.2.4
 
 **Nuovo**
-- **Lingua slovena** (Slovenščina): l'interfaccia è ora in 38 lingue, italiano compreso.
-- **Avviso nella finestra di avvio**: «Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.» Si vede a ogni avvio, in tutte le lingue.
+- Pacchetti nuovi per Linux: **.deb** (Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit) e **.pkg.tar.zst** (Arch, Manjaro, EndeavourOS). Il programma sta in `/opt/YA-PROP`, impostazioni e dati in `/opt/YA-PROP/data`; YA-PROP avvisa quando esce una versione nuova.
 
-La previsione è la stessa della 1.2.2. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.2](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.2), [1.2.1](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.1), [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
+Il programma è lo stesso della 1.2.3. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.3](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.3), [1.2.2](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.2), [1.2.1](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.1), [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
 
 ---
 
-*New: Slovenian translation (38 languages in all); the start window now reminds you that the calculation is probabilistic and does not account for local weather. The forecast is the same as in 1.2.2. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
+*New: Linux packages: .deb (Debian, Ubuntu, Mint, Raspberry Pi OS 64 bit) and .pkg.tar.zst (Arch, Manjaro, EndeavourOS). The program is the same as 1.2.3. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
 
 ## Quale file / Which file
 
@@ -20,6 +19,7 @@ La previsione è la stessa della 1.2.2. Guida: [docs/PROPAGAZIONE.md](https://gi
 | Windows 10/11 | `windows-x64-setup.exe` (o/or `-portatile.zip`) |
 | Windows 7 SP1/8.1 | `windows7-x64-setup.exe`, `windows7-x86-setup.exe` (.NET Framework 4.8) |
 | Linux | `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `.flatpak` |
+| Debian, Ubuntu, Mint, Raspberry Pi OS 64 bit | `amd64.deb`, `arm64.deb` (`sudo apt install ./…`) |
 | Arch, Manjaro, EndeavourOS | `x86_64.pkg.tar.zst`, `aarch64.pkg.tar.zst` (`sudo pacman -U …`) |
 | Mac (14+) | `mac-apple-silicon.dmg`, `mac-intel.dmg` |
 
