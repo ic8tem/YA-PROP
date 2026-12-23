@@ -306,13 +306,18 @@ public sealed class TerrainProfile
     public bool[] Sea;
     public double BaseHeight;
     public string Source = "";
+    /// <summary>Sito e azimut, per riusare il calcolo dell'ombra; vuota = profilo non di un sito.</summary>
+    public string Key = "";
     /// <summary>Monte più alto oltre la fine del profilo (quota sopra la base meno la curvatura, distanza in m); NaN = non calcolato.</summary>
     public double FarZ = double.NaN, FarD = double.NaN;
+
+    public static string SiteKey(LatLon p, double azDeg, double siteM) => FormattableString.Invariant($"{p.Lat:R}|{p.Lon:R}|{siteM}|{azDeg:0.##}");
 
     /// <summary>Il profilo di 5 km usato dalla previsione, con il monte lontano dell'orizzonte se è già stato calcolato.</summary>
     public static TerrainProfile Site(LatLon from, double azDeg, double siteM)
     {
         var p = Sample(from, azDeg, HorizonData.NearM, 20, siteM);
+        p.Key = SiteKey(from, azDeg, siteM);
         var h = HorizonData.Cached(from, siteM);
         if (h != null) { int az = ((int)Math.Round(azDeg) % 360 + 360) % 360; p.FarZ = h.FarZ[az]; p.FarD = h.FarD[az]; }
         return p;
@@ -481,6 +486,9 @@ public static class TerrainGain
         bool useFar = far > Math.Max(om, 0.2);
         if (useFar) r.Horizon = far;
 
+        // dietro un monte vicino la lama di coltello è troppo ottimista: vale l'ombra calcolata sul profilo (Claude, 23/12/2026)
+        var hill = o.Diffraction && om >= HillShadow.MinHorizon && p.Key != "" ? HillShadow.Get(p.Key, () => p, fMHz, heightM) : null;
+
         for (int q = 0; q <= 360; q++)
         {
             double el = q * 0.25, a = el * Math.PI / 180, ca = Math.Cos(a), sa = Math.Sin(a);
@@ -557,6 +565,17 @@ public static class TerrainGain
             }
             double gl = (tot * Complex.Conjugate(tot)).Real;
             r.Gain[q] = gl > 1e-20 ? 10 * Math.Log10(gl) : -99;
+            if (hill != null && HillShadow.Weight(el, hill.Horizon) is double w8 && w8 > 0)
+            {
+                double gs;
+                if (vert)
+                {
+                    var fl = d0 - Direct(-el) * Gamma(Math.Max(a, 1e-3), o.EpsLand, o.SigmaLand, fMHz, true);
+                    gs = 20 * Math.Log10(Math.Max(1e-5, fl.Magnitude)) - hill.Loss[q];
+                }
+                else gs = 20 * Math.Log10(Math.Max(1e-5, d0.Magnitude)) + hill.Field[q];
+                if (gs < r.Gain[q]) r.Gain[q] += (gs - r.Gain[q]) * w8;
+            }
             if (useFar) r.Gain[q] -= HorizonData.LossDb(far, p.FarD, el, fMHz);
         }
         // primo lobo: il primo massimo locale sopra l'orizzonte che arriva entro 3 dB dal massimo assoluto (le increspature no)

@@ -29,6 +29,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 11. «mi aspetto che la mappa tenga conto di quanto si arrivi negli usa. magari fai una media», «media pesata con gli spot pskreporter»: `Prop/SpotField.cs`.
 12. (23/12/2026) «meno opzioni qua, più nella finestra di impostazioni», «poi la finestra di impostazioni con linguette»: fascione corto, `SettingsWindow` a linguette. «sì, aggiungi Esporta per YA-PROP a YA-NEC», col nome dell'antenna: `NecPattern`, `AntChoices` in `Prop/NecLobe.cs`; il formato del file è in `src/Engine/EsportaYaProp.cs` di YA-NEC.
 13. (23/12/2026) «mi spieghi come secondo te io possa trasmettere in 14mhz e farmi ascoltare da sudamerica, se sono chiuso?»: l'orizzonte vale per ogni antenna (`HorizonAntenna`). «non si capisce niente delle iota»: nel groups.json min e max sono in valore assoluto; in risalto i gruppi di dxcc_matches_one_iota.json.
+14. (23/12/2026, dopo la 1.2.0) «c'è ancora una zona di africa che non ascolto di frequente, vicino 3c0 e tu»: dietro un monte vicino (orizzonte da 3° in su) la lama di coltello era troppo ottimista; ora l'ombra si calcola sul profilo con l'equazione parabolica (`Prop/HillShadow.cs`), usata da `HorizonData.LossCurve` e `TerrainGain.Compute`. Controllata con un calcolo indipendente e con la lama di Fresnel. Lo stesso limite è nel «Terreno reale» di YA-NEC, e quindi nei CSV di una direzione che esporta.
 
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 

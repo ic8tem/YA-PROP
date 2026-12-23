@@ -11,7 +11,7 @@ public sealed class HorizonData
     /// <summary>Per ogni grado: ostacolo più alto entro i 5 km e oltre (quota sopra la base meno la curvatura, e distanza in metri).</summary>
     public readonly double[] NearZ = new double[360], NearD = new double[360], FarZ = new double[360], FarD = new double[360];
     public double Base;
-    public LatLon Pos;
+    public LatLon Pos; public double SiteM = double.NaN;
 
     static double Ang(double z, double d, double heightM) => Math.Atan2(z - heightM, d) * 180 / Math.PI;
     public double NearAngle(int az, double heightM) => Ang(NearZ[az], NearD[az], heightM);
@@ -29,6 +29,23 @@ public sealed class HorizonData
     {
         double nu = (obstDeg - elDeg) * Math.PI / 180 * Math.Sqrt(2 * distM / (299.792458 / fMHz));
         return -20 * Math.Log10(Math.Min(1, Math.Max(1e-3, TerrainGain.KnifeEdge(nu))));
+    }
+
+    /// <summary>
+    /// Perdita (dB, positiva) a 0-90 gradi di elevazione, passi di 0,25: il monte vicino con l'ombra vera (HillShadow), quello lontano,
+    /// se sporge di più, come lama di coltello.
+    /// </summary>
+    public double[] LossCurve(int az, double heightM, double fMHz)
+    {
+        double n = NearAngle(az, heightM), f = FarAngle(az, heightM);
+        var hill = n < HillShadow.MinHorizon ? null : HillShadow.Get(TerrainProfile.SiteKey(Pos, az, SiteM), () => TerrainProfile.Site(Pos, az, SiteM), fMHz, heightM);
+        var r = new double[361];
+        for (int q = 0; q < r.Length; q++)
+        {
+            r[q] = hill != null ? hill.Loss[q] : f > n ? 0 : LossDb(n, NearD[az], q * 0.25, fMHz);
+            if (f > n) r[q] += LossDb(f, FarD[az], q * 0.25, fMHz);
+        }
+        return r;
     }
 
     static HorizonData _last; static string _key = "";
@@ -51,7 +68,7 @@ public sealed class HorizonData
 
     static HorizonData Compute(LatLon pos, double siteM)
     {
-        var r = new HorizonData { Pos = pos, Base = TerrainProfile.Sample(pos, 0, 20, 20, siteM).BaseHeight };
+        var r = new HorizonData { Pos = pos, SiteM = siteM, Base = TerrainProfile.Sample(pos, 0, 20, 20, siteM).BaseHeight };
         double k2 = 2 * 4.0 / 3 * Geo.EarthKm * 1000;
         Parallel.For(0, 360, az =>
         {
@@ -85,19 +102,15 @@ public sealed class HorizonAntenna : IVoaAntenna
 {
     public readonly IVoaAntenna Inner;
     readonly HorizonData _h; readonly double _heightM;
-    readonly System.Collections.Concurrent.ConcurrentDictionary<(int, int), float[]> _cache = new System.Collections.Concurrent.ConcurrentDictionary<(int, int), float[]>();
+    readonly System.Collections.Concurrent.ConcurrentDictionary<(int, int), double[]> _cache = new System.Collections.Concurrent.ConcurrentDictionary<(int, int), double[]>();
 
     public HorizonAntenna(IVoaAntenna inner, HorizonData h, double heightM) { Inner = inner ?? IsotropicAntenna.Instance; _h = h; _heightM = Math.Max(0.5, heightM); }
 
     public double GainDb(double freqMHz, double elevRad, double azimuthRad)
     {
-        int az = ((int)Math.Round(azimuthRad * 180 / Math.PI) % 360 + 360) % 360;
-        var loss = _cache.GetOrAdd(((int)Math.Round(freqMHz * 100), az), _ =>
-        {
-            var (a, d) = _h.At(az, _heightM);
-            return Enumerable.Range(0, 181).Select(i => (float)HorizonData.LossDb(a, d, i * 0.5, freqMHz)).ToArray();
-        });
-        double x = Math.Max(0, Math.Min(90, elevRad * 180 / Math.PI)) * 2; int k = Math.Min(179, (int)x);
+        int az = ((int)Math.Round(azimuthRad * 90 / Math.PI) * 2 % 360 + 360) % 360;   // ogni 2 gradi
+        var loss = _cache.GetOrAdd(((int)Math.Round(freqMHz * 100), az), _ => _h.LossCurve(az, _heightM, freqMHz));
+        double x = Math.Max(0, Math.Min(90, elevRad * 180 / Math.PI)) * 4; int k = Math.Min(359, (int)x);
         return Inner.GainDb(freqMHz, elevRad, azimuthRad) - (loss[k] + (loss[k + 1] - loss[k]) * (x - k));
     }
 }
@@ -148,7 +161,8 @@ public sealed class HorizonView
             {
                 o.ElLo = els.Min(e => e.el); o.ElHi = els.Max(e => e.el);
                 double sw = els.Sum(e => e.w);
-                o.Loss = -10 * Math.Log10(els.Sum(e => e.w * Math.Pow(10, -HorizonData.LossDb(ang, dist, e.el, f) / 10)) / sw);
+                var loss = v.Data.LossCurve(((int)Math.Round(az) % 360 + 360) % 360, v.HeightM, f);
+                o.Loss = -10 * Math.Log10(els.Sum(e => e.w * Math.Pow(10, -loss[Math.Max(0, Math.Min(360, (int)Math.Round(e.el * 4)))] / 10)) / sw);
             }
             res[z] = o;
         }), ct);
