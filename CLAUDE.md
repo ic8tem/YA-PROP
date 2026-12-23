@@ -6,7 +6,7 @@ Passaggio da una chat di Claude a Claude Code, 22/12/2026. Il programma è di Co
 
 - **Compilare su GitHub e pubblicare solo quando lo dice lui, espressamente.** Le compilazioni di controllo in locale finora sono state fatte senza chiedere. Un push su `main` non avvia niente: il workflow parte solo a mano, con un tag `v*` o dal ramo `release`.
 - Due versioni con lo stesso codice comune: `src/YaProp` (Avalonia, .NET 10: Windows 10/11, Linux, Mac) e `src/YaProp7` (WinForms, .NET Framework 4.8: Windows 7/8.1). Ogni modifica va in tutte e due.
-- Testi: la frase italiana nel codice è la chiave; traduzioni in 36 lingue in `src/YaProp.Core/Lang/` (`chiavi.txt` è l'elenco delle chiavi).
+- Testi: la frase italiana nel codice è la chiave; traduzioni in 37 lingue (con lo sloveno, aggiunto il 23/12/2026) in `src/YaProp.Core/Lang/` (`chiavi.txt` è l'elenco delle chiavi).
 - Impostazioni e dati accanto al programma (`YA-PROP.ini`, cartella `Dati`), mai in AppData.
 - Le aggiunte fatte di iniziativa di Claude si segnano nel codice con `(Claude, data)`.
 
@@ -31,7 +31,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 13. (23/12/2026) «mi spieghi come secondo te io possa trasmettere in 14mhz e farmi ascoltare da sudamerica, se sono chiuso?»: l'orizzonte vale per ogni antenna (`HorizonAntenna`). «non si capisce niente delle iota»: nel groups.json min e max sono in valore assoluto; in risalto i gruppi di dxcc_matches_one_iota.json.
 14. (23/12/2026, nella 1.2.1) «c'è ancora una zona di africa che non ascolto di frequente, vicino 3c0 e tu»: dietro un monte vicino (orizzonte da 3° in su) la lama di coltello era troppo ottimista; ora l'ombra si calcola sul profilo con l'equazione parabolica (`Prop/HillShadow.cs`), usata da `HorizonData.LossCurve` e `TerrainGain.Compute`. Controllata con un calcolo indipendente e con la lama di Fresnel. Lo stesso limite è nel «Terreno reale» di YA-NEC, e quindi nei CSV di una direzione che esporta.
 15. (23/12/2026, nella 1.2.2) «mi spieghi io come ci arrivo a zd9? mi sembra che il terreno vicino non lo consideri affatto, a prescindere dal fatto che non consideri i lobi delle armoniche», poi «Correggi entrambe». Oltre i 7000 km il modello lungo di VOACAP sceglieva un angolo appena sopra la cresta: `VoacapEngine.HillCost` fa pagare a ogni angolo tutti i salti e la riflessione lungo tutto il percorso (`AntennaFarm.Hill`, da `PropForecast.Hill`); senza monti il modello resta quello di VOACAP. Nel riquadro della mappa, «Orizzonte 20°: toglie 30 dB in 15m» oppure «Terreno reale spento». In YA-NEC «Esporta per YA-PROP» calcola in una volta le bande scelte, con lo stesso azimut zero; l'antenna girevole usa `NecPattern.BestAz`.
-16. (23/12/2026, dopo la 1.2.2, NON pubblicata) Nella finestra di avvio, «dove chiedere call e locatore, serve scrivere: Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna», e «la frase si deve vedere anche negli avvii successivi»: la finestra si apre a ogni avvio e la frase c'è sempre. Non aggiungere opzioni che la nascondano.
+16. (23/12/2026, nella 1.2.3) Nella finestra di avvio, «dove chiedere call e locatore, serve scrivere: Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna», e «la frase si deve vedere anche negli avvii successivi»: la finestra si apre a ogni avvio e la frase c'è sempre. Non aggiungere opzioni che la nascondano.
 
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
@@ -51,7 +51,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 ## Verificato e non verificato
 
 - Verificato il 22/12/2026 su Linux, versione Avalonia, a schermo: mappe qualità, dove arrivo e MUF per zone, mappe per banda, attività FT8 (dati di esempio), tabella, terreno, finestre IOTA e lobi, azimutale, tema notte, fascione. Con dati veri: KC2G, NOAA, ionosonde tramite KC2G. Motore VOACAP 240 righe su 240.
-- 1.1.0 pubblicata il 22/12/2026 (commit 3a4126d), 1.2.0 il 23/12/2026 («Pubblica YA-PROP 1.2.0»), 1.2.1 il 23/12/2026 («Pubblica YA-PROP 1.2.1»), 1.2.2 il 23/12/2026 («Pubblica entrambi», con YA-NEC 1.11.5).
+- 1.1.0 pubblicata il 22/12/2026 (commit 3a4126d), 1.2.0 il 23/12/2026 («Pubblica YA-PROP 1.2.0»), 1.2.1 il 23/12/2026 («Pubblica YA-PROP 1.2.1»), 1.2.2 il 23/12/2026 («Pubblica entrambi», con YA-NEC 1.11.5), 1.2.3 il 23/12/2026 («abbiamo lo sloveno? penso di no, quindi aggiungi, compila e pubblica»).
 - **1.0.0 pubblicata il 22/12/2026** («compila e pubblica») dal ramo `release`, commit 72044b3, tutti i sistemi. Le macchine Mac di GitHub a volte mancano: in quel caso si rilanciano i soli lavori falliti.
 - La versione Windows 7 è stata avviata solo nella prova di GitHub (Windows Server, giro di 8 passi): a posto. Da guardare a mano: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
 - PSKReporter arriva dal vivo (prova di GitHub). Non provati: collegamento ai cluster, `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, grandezza 80% e 150 %.
