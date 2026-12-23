@@ -474,7 +474,8 @@ public sealed class MainWindow : Window
                 case 7: _tabs.SelectedIndex = 3; break;
                 case 8: _tabs.SelectedIndex = 2; break;
                 case 9: _st.Prop.TerrainLoc = "JN70cn55"; _propView.ShowTerrain(true); break;
-                case 10: foreach (var o in OwnedWindows.ToList()) o.Close(); OpenSettings(true); break;
+                case 10: case 11: case 12: break;   // tempo per scaricare le quote e calcolare
+                case 13: foreach (var o in OwnedWindows.ToList()) o.Close(); OpenSettings(true); break;
                 default: t.Stop(); break;
             }
             _map.InvalidateVisual();

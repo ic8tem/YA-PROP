@@ -656,10 +656,11 @@ public sealed class MainForm : Form
                 case 7: _tabs.SelectedIndex = 3; break;
                 case 8: _tabs.SelectedIndex = 2; break;
                 case 9: _st.Prop.TerrainLoc = "JN70cn55"; _prop.ShowTerrain(true); break;
-                case 10: foreach (var o in OwnedForms) o.Close(); OpenSettings(true); break;
+                case 10: case 11: case 12: break;   // tempo per scaricare le quote e calcolare
+                case 13: foreach (var o in OwnedForms) o.Close(); OpenSettings(true); break;
                 // chiusa e riaperta: le linguette vive devono tornare intere
-                case 11: _set?.Close(); OpenSettings(true); _set.ShowPage(3); break;
-                case 12: _set?.ShowPage(4); break;
+                case 14: _set?.Close(); OpenSettings(true); _set.ShowPage(3); break;
+                case 15: _set?.ShowPage(4); break;
                 default: t.Stop(); break;
             }
             _map.Invalidate();
