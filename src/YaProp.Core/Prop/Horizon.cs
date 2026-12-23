@@ -146,6 +146,8 @@ public sealed class HorizonView
         // angoli d'arrivo del mese per ogni zona, sulla banda: i collegamenti che VOACAP dà almeno al 10%, pesati con l'affidabilità
         double ssn = st.CurrentSsn(s, out var src), f = PropTable.BandMHz[band];
         s.Terrain = false; s.LongPath = false; s.Nowcast = false;
+        var iso = s.Clone(); iso.AntModel = AntModels.Iso; iso.BandAnts = new string[PropTable.BandNames.Length]; iso.AntHeight = v.HeightM; iso.Reverse = false;
+        var isoHill = iso.Clone(); isoHill.Terrain = true;
         var now = DateTime.UtcNow;
         var res = new Zone[WorldZones.Names.Length];
         await Task.Run(() => Parallel.For(0, res.Length, new ParallelOptions { CancellationToken = ct }, z =>
@@ -163,6 +165,14 @@ public sealed class HorizonView
                 double sw = els.Sum(e => e.w);
                 var loss = v.Data.LossCurve(((int)Math.Round(az) % 360 + 360) % 360, v.HeightM, f);
                 o.Loss = -10 * Math.Log10(els.Sum(e => e.w * Math.Pow(10, -loss[Math.Max(0, Math.Min(360, (int)Math.Round(e.el * 4)))] / 10)) / sw);
+                if (Geo.DistKm(pos, p) > 7000)
+                {
+                    // oltre i 7000 km l'angolo di VOACAP è solo indicativo: vale la differenza fra la previsione col monte e senza
+                    var a = PropForecast.Compute(st.Home, p, "", iso, ssn, src, null, now, new List<SpotItem>()); var b = PropForecast.Compute(st.Home, p, "", isoHill, ssn, src, null, now, new List<SpotItem>());
+                    double w = 0, sum = 0;
+                    for (int h = 0; h < 24 && a.Error == "" && b.Error == ""; h++) { var c = a.Cells[h, band]; if (c.Rel >= 0.1) { w += c.Rel; sum += c.Rel * Math.Max(0, c.Snr - b.Cells[h, band].Snr); } }
+                    if (w > 0) o.Loss = sum / w;
+                }
             }
             res[z] = o;
         }), ct);

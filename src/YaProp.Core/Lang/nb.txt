@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Velg filene…
 {0} valgono per un intero paese DXCC	{0} gjelder for et helt DXCC-land
 Tutto il paese DXCC vale questo riferimento.	Hele DXCC-landet teller for denne referansen.
+Terreno reale spento: si suppone l'orizzonte libero	Virkelig terreng av: fri horisont antas
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horisont {0:0}°: koster {1:0} dB på {2}

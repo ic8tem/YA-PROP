@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Alege fișierele…
 {0} valgono per un intero paese DXCC	{0} sunt valabile pentru o țară DXCC întreagă
 Tutto il paese DXCC vale questo riferimento.	Toată țara DXCC contează pentru această referință.
+Terreno reale spento: si suppone l'orizzonte libero	Teren real oprit: se presupune orizontul liber
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Orizont {0:0}°: ia {1:0} dB în {2}

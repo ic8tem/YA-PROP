@@ -53,7 +53,7 @@ public sealed class CoverageHour
         bool myTx = !s.Reverse;
         Rows(i =>
         {
-            var e = PropForecast.Engine(s, ssn, month, ant, myTx);
+            var e = PropForecast.Engine(s, home, ssn, month, ant, myTx);
             e.Pm.LongPath = false;
             for (int k = i * NLon; k < (i + 1) * NLon; k++)
             {

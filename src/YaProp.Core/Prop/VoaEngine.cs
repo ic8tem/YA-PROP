@@ -2,6 +2,7 @@
 // Differenza voluta rispetto all'originale: nel modello "via lunga" (oltre 7000 km) DVOACAP calcola la
 // perdita prima di assegnare i guadagni d'antenna, che così vengono ignorati; qui i guadagni (Tx all'angolo
 // di partenza, Rx all'angolo d'arrivo) entrano nella perdita. Con l'antenna isotropa i risultati non cambiano.
+// Aggiunta (Claude, 23/12/2026): dietro un monte (AntennaFarm.Hill) il modello lungo paga i salti veri, vedi HillCost.
 namespace YaProp.Core.Prop;
 
 using static V;
@@ -34,7 +35,13 @@ public class AntennaFarm
         Current = IsotropicAntenna.Instance;
     }
 
-    public double GainDb(double elev) => Current.GainDb(Freq, elev, Azimuth);
+    /// <summary>Perdita (dB, positiva) che un monte toglie già al guadagno dell'antenna: frequenza MHz, elevazione e azimut in radianti. null = orizzonte libero.</summary>
+    public Func<double, double, double, double> Hill;
+    /// <summary>Vero = l'antenna come se il monte non ci fosse, per sapere quanto toglie.</summary>
+    public bool IgnoreHill;
+    public double HillDb(double elev) => Hill == null ? 0 : Hill(Freq, elev, Azimuth);
+
+    public double GainDb(double elev) => Current.GainDb(Freq, elev, Azimuth) + (IgnoreHill ? HillDb(elev) : 0);
 }
 
 public class VoacapEngine
@@ -353,7 +360,62 @@ public class VoacapEngine
         var txRefl = profiles[0] == currProf ? refl : new Reflectrix(Pm.MinAngle, freq, profiles[0]);
         var last = profiles[profiles.Length - 1];
         var rxRefl = last == currProf ? refl : new Reflectrix(Pm.MinAngle, freq, last);
-        return DoEvaluateLongModel(txRefl, rxRefl);
+        var r = DoEvaluateLongModel(txRefl, rxRefl, 0);
+        double cost = 0, gt = double.NaN, gr = double.NaN, el = r.TxElevation, er = r.RxElevation;
+        if (TxAnts.Hill != null && !TxAnts.IgnoreHill) cost += HillCost(txRefl, TxAnts, ref el, out gt);
+        if (RxAnts.Hill != null && !RxAnts.IgnoreHill) cost += HillCost(rxRefl, RxAnts, ref er, out gr);
+        if (cost < 0.5) return r;
+        // il segnale senza il monte, meno quello che il monte toglie davvero: vale se è più basso di quello trovato scavalcandolo
+        bool t0 = TxAnts.IgnoreHill, r0 = RxAnts.IgnoreHill;
+        TxAnts.IgnoreHill = RxAnts.IgnoreHill = true;
+        var f = DoEvaluateLongModel(txRefl, rxRefl, 0);
+        // il guadagno che VOACAP ha contato all'angolo scelto da lui, oltre quello che i salti veri lasciano usare: pesa quanto il monte
+        double over = (double.IsNaN(gt) ? 0 : Math.Max(0, TxAnts.GainDb(f.TxElevation) - gt)) + (double.IsNaN(gr) ? 0 : Math.Max(0, RxAnts.GainDb(f.RxElevation) - gr));
+        TxAnts.IgnoreHill = t0; RxAnts.IgnoreHill = r0;
+        double extra = Math.Max(0, r.Sig.Power_dBW - (f.Sig.Power_dBW - cost - over * Math.Min(1, cost / 15)));
+        r = DoEvaluateLongModel(txRefl, rxRefl, extra);   // si rifà comunque: "modes" serve a CombineShortAndLong
+        if (extra > 0) { r.TxElevation = el; r.RxElevation = er; }
+        return r;
+    }
+
+    /// <summary>
+    /// Quanto toglie un monte su un percorso oltre i 7000 km. Il modello lungo sceglie l'angolo migliore senza far tornare il numero dei
+    /// salti: dietro un monte prendeva un angolo appena sopra la cresta (22 gradi) contando poche perdite, e una zona lontana risultava
+    /// aperta con quella più vicina, nella stessa direzione, chiusa (ZD9 e ZD7, segnalato da IC8TEM il 23/12/2026). Qui ogni angolo paga
+    /// assorbimento e riflessioni sul suolo di tutti i salti che gli servono, e deve essere riflesso lungo tutto il percorso; il risultato è la differenza fra l'angolo migliore col monte
+    /// e quello senza; gain = guadagno utile dell'antenna senza il monte. Dove non ci sono monti il modello di VOACAP resta com'è.
+    /// </summary>
+    /// <summary>
+    /// Perdita (dB, da 0 a 30) di un angolo alto dove lo strato F2 è debole: 22 gradi a 21 MHz passano sopra il Mediterraneo ma bucano lo
+    /// strato nell'Atlantico del sud. Vale il punto di controllo peggiore, con la stessa probabilità intorno alla MUF che usa VOACAP.
+    /// </summary>
+    double MufPenalty(double elev)
+    {
+        var mi = MufCalc.Info[(int)IonoLayer.F2]; double worst = 1;
+        foreach (var c in ctrlPts)
+        {
+            double muf = c.F2.Fo / PathGeometry.CosOfIncidence(elev, c.F2.Hm);
+            worst = Math.Min(worst, CircuitMuf.CalcMufProb(freq, muf, muf, mi.SigLo, mi.SigHi));
+        }
+        return -ToDb(Math.Max(1e-3, worst));
+    }
+
+    double HillCost(Reflectrix rf, AntennaFarm ants, ref double elev, out double gain)
+    {
+        double iso = double.MaxValue, free = double.MaxValue, hill = double.MaxValue, el = elev;
+        foreach (var m in ListModes(rf))
+        {
+            double hops = Math.Max(1, Path.Dist / m.HopDist), h = ants.HillDb(m.Ref.Elevation);
+            // la parte che dipende dalla MUF vale per il percorso, non per ogni salto
+            double abs = m.AbsorptionLoss + ToDb(m.Sig.MufDay) / PathGeometry.CosOfIncidence(m.Ref.Elevation, m.Ref.TrueHeight);
+            double loss = MufPenalty(m.Ref.Elevation) + hops * (abs + m.DeviationTerm) + (hops - 1) * m.GroundLoss;
+            iso = Math.Min(iso, loss);
+            loss -= ants.GainDb(m.Ref.Elevation) + h;
+            free = Math.Min(free, loss);
+            if (loss + h < hill) { hill = loss + h; el = m.Ref.Elevation; }
+        }
+        elev = el; gain = iso - free;
+        return hill - free;
     }
 
     Prediction CombineShortAndLong(Prediction s, Prediction l)
@@ -537,7 +599,7 @@ public class VoacapEngine
         return r;
     }
 
-    Prediction DoEvaluateLongModel(Reflectrix txRefl, Reflectrix rxRefl)
+    Prediction DoEvaluateLongModel(Reflectrix txRefl, Reflectrix rxRefl, double extraLoss)
     {
         modes = new ModeInfo[1];
         ref var md = ref modes[0];
@@ -564,7 +626,7 @@ public class VoacapEngine
         double hopCnt = Math.Max(1, distF / (0.5 * (bt.HopDist + br.HopDist)));
         md.Sig.TxGain_dB = TxAnts.GainDb(bt.Ref.Elevation);
         md.Sig.RxGain_dB = RxAnts.GainDb(br.Ref.Elevation);
-        md.Sig.TotalLoss_dB = md.FreeSpaceLoss + txEnd + lossM + lossF + rxEnd + (hopCnt - 1) * md.GroundLoss + adjAuroral
+        md.Sig.TotalLoss_dB = md.FreeSpaceLoss + txEnd + lossM + lossF + rxEnd + (hopCnt - 1) * md.GroundLoss + adjAuroral + extraLoss
                               - md.Sig.TxGain_dB - md.Sig.RxGain_dB;
         hopCnt = Math.Max(1, Path.Dist / (bt.HopDist + br.HopDist));
         md.HopCnt = (int)hopCnt;

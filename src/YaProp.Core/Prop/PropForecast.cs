@@ -331,6 +331,8 @@ public sealed class PropTable
     public string AntName = "";
     /// <summary>Terreno vero: orizzonte verso la stazione per banda (null se il terreno non c'e', NaN per le bande senza).</summary>
     public double[] TerrainHorizon;
+    /// <summary>Quanto l'orizzonte toglie adesso al segnale, per banda (dB, NaN = non calcolato).</summary>
+    public double[] HillLoss;
     /// <summary>Primo lobo della mia antenna verso la stazione, per banda (null per l'isotropa, NaN dove non si calcola).</summary>
     public double[] TerrainLobeEl, TerrainLobeGain;
     /// <summary>La mia antenna come l'ha usata il motore (per l'esportazione del file d'antenna).</summary>
@@ -525,7 +527,7 @@ public static class PropForecast
         return res;
     }
 
-    internal static VoacapEngine Engine(PropSettings s, double ssn, int month, IVoaAntenna ant, bool myAntOnTx)
+    internal static VoacapEngine Engine(PropSettings s, LatLon home, double ssn, int month, IVoaAntenna ant, bool myAntOnTx)
     {
         var e = new VoacapEngine();
         e.Pm.Ssn = Math.Max(0, Math.Min(300, ssn));
@@ -539,8 +541,38 @@ public static class PropForecast
         {
             var farm = myAntOnTx ? e.TxAnts : e.RxAnts;
             farm.Ants.Add((0, 1000, ant));
+            farm.Hill = Hill(s, home);
         }
         return e;
+    }
+
+    static Func<double, double, double, double> _hill; static string _hillKey = "";
+
+    /// <summary>Perdita dell'orizzonte per frequenza, elevazione e azimut, all'altezza dell'antenna di ogni banda; null col terreno spento.</summary>
+    static Func<double, double, double, double> Hill(PropSettings s, LatLon home)
+    {
+        var pos = TerrainPos(s, home);
+        var hz = s.Terrain ? HorizonData.Cached(pos, s.TerrainSite) : null;
+        if (hz == null) return null;
+        var hs = Enumerable.Range(0, PropTable.BandMHz.Length).Select(b => MyHeight(s, b)).ToArray();
+        string key = pos + "|" + s.TerrainSite.ToString(CultureInfo.InvariantCulture) + "|" + string.Join("|", hs.Select(h => h.ToString(CultureInfo.InvariantCulture)));
+        lock (_models)
+        {
+            if (key != _hillKey)
+            {
+                var a = new BandAntenna(hs.Select(h => (IVoaAntenna)new HorizonAntenna(null, hz, h)).ToArray());
+                _hill = (f, el, az) => -a.GainDb(f, el, az); _hillKey = key;
+            }
+            return _hill;
+        }
+    }
+
+    /// <summary>Altezza sul suolo dell'antenna della banda: per i lobi di YA-NEC è quella del modello.</summary>
+    public static double MyHeight(PropSettings s, int b)
+    {
+        var (m, h) = s.BandAnt(b);
+        var n = m == AntModels.Nec ? NecLobes.Of(s.NecName).FirstOrDefault(x => x.Band == b) : null;
+        return Math.Max(0.5, n != null && (n.Full == null || n.Full.OnGround) ? n.HeightM : h);
     }
 
     internal static PropCell Cell(VoacapEngine e, Prediction p, bool myTx) => new PropCell
@@ -618,7 +650,7 @@ public static class PropForecast
                 t.TerrainBase = TerrainProfile.Sample(tp, az, 100, 20, s.TerrainSite).BaseHeight;
             }
         }
-        var e = Engine(s, ssn, t.Month, ant, !s.Reverse);
+        var e = Engine(s, home, ssn, t.Month, ant, !s.Reverse);
         e.Pm.LongPath = s.LongPath;
         for (int h = 0; h < 24; h++)
         {
@@ -631,6 +663,16 @@ public static class PropForecast
             for (int b = 0; b < PropTable.BandMHz.Length; b++) t.Cells[h, b] = Cell(e, e.Results[b], !s.Reverse);
             t.Muf[h] = e.MufCalc.Muf;
             t.MaxMagLat[h] = e.ControlPoints.Max(c => Math.Abs(c.MagLat)) * V.DinR;
+        }
+        if ((s.Reverse ? e.RxAnts : e.TxAnts).Hill != null)
+        {
+            var farm = s.Reverse ? e.RxAnts : e.TxAnts;
+            farm.IgnoreHill = true;
+            e.Pm.TxLoc = GeoPoint.FromDeg(t.From.Lat, t.From.Lon); e.RxLoc = GeoPoint.FromDeg(t.To.Lat, t.To.Lon);
+            e.UtcTime = nowUtc.Hour / 24.0; e.Freqs = PropTable.BandMHz.ToArray();
+            e.Predict();
+            t.HillLoss = new double[PropTable.BandMHz.Length];
+            for (int b = 0; b < t.HillLoss.Length; b++) t.HillLoss[b] = Math.Max(0, Cell(e, e.Results[b], !s.Reverse).Snr - t.Cells[nowUtc.Hour, b].Snr);
         }
         // strato Es (solo via corta: per la via lunga i salti sarebbero troppi)
         t.EsStations = esObs?.Count ?? 0;
@@ -685,8 +727,8 @@ public static class PropForecast
         var list = spots.Where(x => x.HasPos && !x.PosApprox && (nowUtc - x.Time).TotalMinutes <= 60 && res.ContainsKey(x.Band))
                         .OrderByDescending(x => x.Time).Take(400).ToList();
         if (list.Count == 0) return res;
-        var engTx = Engine(s, ssn, nowUtc.Month, ant, true);
-        var engRx = Engine(s, ssn, nowUtc.Month, ant, false);
+        var engTx = Engine(s, home, ssn, nowUtc.Month, ant, true);
+        var engRx = Engine(s, home, ssn, nowUtc.Month, ant, false);
         var cache = new Dictionary<string, PropCell>();
         var sumW = new Dictionary<string, double>();
         var sumWD = new Dictionary<string, double>();

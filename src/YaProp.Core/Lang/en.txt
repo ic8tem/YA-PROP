@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Choose the files…
 {0} valgono per un intero paese DXCC	{0} cover a whole DXCC country
 Tutto il paese DXCC vale questo riferimento.	The whole DXCC country counts for this reference.
+Terreno reale spento: si suppone l'orizzonte libero	Real terrain off: a clear horizon is assumed
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizon {0:0}°: takes away {1:0} dB on {2}

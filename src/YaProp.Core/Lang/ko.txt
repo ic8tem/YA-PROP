@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	파일 선택…
 {0} valgono per un intero paese DXCC	{0}개는 DXCC 나라 전체에 해당
 Tutto il paese DXCC vale questo riferimento.	이 DXCC 나라 전체가 이 번호에 해당합니다.
+Terreno reale spento: si suppone l'orizzonte libero	실제 지형 꺼짐: 수평선이 트인 것으로 가정
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	수평선 {0:0}°: {2}에서 {1:0} dB 감소

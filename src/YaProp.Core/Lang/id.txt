@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Pilih berkas…
 {0} valgono per un intero paese DXCC	{0} berlaku untuk seluruh negara DXCC
 Tutto il paese DXCC vale questo riferimento.	Seluruh negara DXCC dihitung untuk referensi ini.
+Terreno reale spento: si suppone l'orizzonte libero	Medan sebenarnya mati: cakrawala dianggap bebas
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Cakrawala {0:0}°: mengurangi {1:0} dB di {2}

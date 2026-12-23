@@ -8,7 +8,8 @@ namespace YaProp.Core.Prop;
 
 /// <summary>
 /// Diagramma intero di un'antenna, dal pulsante «Esporta per YA-PROP» di YA-NEC: campo complesso (theta e phi) in spazio libero per tutte le
-/// direzioni, con la fase riferita al centro dell'antenna. L'azimut è relativo al massimo (0 = avanti, in senso orario).
+/// direzioni, con la fase riferita al centro dell'antenna. L'azimut è relativo a una direzione
+/// comune a tutte le bande dell'antenna (0 = il massimo sulla banda da cui si è esportato, in senso orario).
 /// </summary>
 public sealed class NecPattern
 {
@@ -17,6 +18,8 @@ public sealed class NecPattern
     public bool OnGround = true;
     int _na, _ne; double _da, _de, _e0;
     Complex[,] _t, _p;
+    /// <summary>Azimut del massimo ad angoli bassi: sulle armoniche i lobi non stanno dove stanno sulla fondamentale. Serve all'antenna girevole.</summary>
+    public double BestAz { get; private set; }
     /// <summary>Quota della potenza orizzontale, per dire all'utente che antenna è.</summary>
     public double HorShare { get; private set; }
 
@@ -36,6 +39,12 @@ public sealed class NecPattern
         }
         if (!(all > 0)) return null;
         p.HorShare = h / all;
+        double top = 0;
+        for (int i = 0; i < p._na; i++)
+        {
+            double s = 0; for (double e = 5; e <= 40; e += 5) { double t = p.At(i * p._da, e, true).Magnitude, f = p.At(i * p._da, e, false).Magnitude; s += t * t + f * f; }
+            if (s > top * 1.01) { top = s; p.BestAz = i * p._da; }
+        }
         return p;
     }
 
@@ -343,7 +352,7 @@ public sealed class NecAntenna : IVoaAntenna
 
     /// <summary>Lo stesso lobo sul suolo piatto, per il confronto.</summary>
     public double[] FlatPattern(NecLobe n, double azDeg) => n.Full == null ? Enumerable.Range(0, 361).Select(q => Math.Max(-40, NecLobe.At(n.El, n.Flat, q * 0.25))).ToArray()
-        : n.Full.Gain(FlatProfile, n.FreqMHz, _rot ? 0 : azDeg - _bearing, Height(n), FlatOptions).Select(v => Math.Max(-40, v)).ToArray();
+        : n.Full.Gain(FlatProfile, n.FreqMHz, _rot ? n.Full.BestAz : azDeg - _bearing, Height(n), FlatOptions).Select(v => Math.Max(-40, v)).ToArray();
 
     static double Diff(double a, double b) { double d = Math.Abs(a - b) % 360; return Math.Min(d, 360 - d); }
 
@@ -360,7 +369,7 @@ public sealed class NecAntenna : IVoaAntenna
         if (n.Full != null)
         {
             // diagramma intero: rotativa = sempre il massimo verso la stazione; fissa = il guadagno vero di lato e dietro
-            double rel = _rot ? 0 : az - _bearing;
+            double rel = _rot ? n.Full.BestAz : az - _bearing;
             string fk = n.File + "|" + (_profile == null ? rel.ToString("0", CultureInfo.InvariantCulture) : az.ToString(CultureInfo.InvariantCulture));
             lock (_cache) if (_cache.TryGetValue(fk, out var c0)) return c0;
             var fg = n.Full.Gain((_profile == null ? null : _profile(az)) ?? FlatProfile, n.FreqMHz, rel, Height(n), _profile == null ? FlatOptions : _opt).Select(v => Math.Max(-40, v)).ToArray();

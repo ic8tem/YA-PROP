@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Kies die lêers…
 {0} valgono per un intero paese DXCC	{0} geld vir 'n hele DXCC-land
 Tutto il paese DXCC vale questo riferimento.	Die hele DXCC-land tel vir hierdie verwysing.
+Terreno reale spento: si suppone l'orizzonte libero	Werklike terrein af: 'n oop horison word aanvaar
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horison {0:0}°: neem {1:0} dB weg op {2}

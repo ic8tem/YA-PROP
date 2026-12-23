@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Piliin ang mga file…
 {0} valgono per un intero paese DXCC	{0} ang sumasaklaw sa isang buong bansang DXCC
 Tutto il paese DXCC vale questo riferimento.	Ang buong bansang DXCC ay bilang para sa reference na ito.
+Terreno reale spento: si suppone l'orizzonte libero	Naka-off ang tunay na lupain: ipinapalagay na malinaw ang horizon
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizon {0:0}°: nagbabawas ng {1:0} dB sa {2}

@@ -400,6 +400,11 @@ public sealed class MapRenderer
                 if (sel >= 0 && sel != best) Ln("  " + Cell(sel));
                 var sf = t.LongPath ? "" : st.Field?.Text(sel >= 0 ? sel : best, st.DestPos.Value) ?? "";
                 if (sf != "") Ln("  " + sf, 0xFF1F6FD1);
+                // si deve capire a colpo d'occhio se il terreno entra nel conto (IC8TEM, 23/12/2026)
+                int hb = sel >= 0 ? sel : best;
+                if (!t.Set.Terrain) Ln("  " + L.T("Terreno reale spento: si suppone l'orizzonte libero"), 0xFF6D6D6D);
+                else if (hb >= 0 && t.HillLoss != null && t.TerrainHorizon != null)
+                    Ln("  " + L.F("Orizzonte {0:0}°: toglie {1:0} dB in {2}", Math.Max(0, t.TerrainHorizon[hb]), t.HillLoss[hb], PropTable.BandNames[hb]), t.HillLoss[hb] >= 6 ? 0xFFC0392B : t.HillLoss[hb] >= 3 ? 0xFFD35400 : 0xFF6D6D6D);
                 if (t.EsHops > 0)
                     Ln("  " + L.F("Es: foEs {0:0.0} MHz, MUF {1:0.0} MHz, probabilità 10 m {2:0}%, 6 m {3:0}%", t.EsFo[hour], t.EsMuf[hour], t.EsProb[hour, 0] * 100, t.EsProb[hour, 1] * 100),
                        t.EsProb[hour, 1] >= 0.25 ? 0xFFC0392B : 0xFF111827, t.EsProb[hour, 1] >= 0.25);

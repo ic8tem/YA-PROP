@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Vybrať súbory…
 {0} valgono per un intero paese DXCC	platia pre celú krajinu DXCC: {0}
 Tutto il paese DXCC vale questo riferimento.	Celá krajina DXCC platí pre toto označenie.
+Terreno reale spento: si suppone l'orizzonte libero	Skutočný terén vypnutý: predpokladá sa voľný horizont
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizont {0:0}°: uberá {1:0} dB na {2}

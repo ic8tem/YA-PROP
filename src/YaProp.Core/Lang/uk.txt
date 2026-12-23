@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Вибрати файли…
 {0} valgono per un intero paese DXCC	охоплюють цілу країну DXCC: {0}
 Tutto il paese DXCC vale questo riferimento.	Уся країна DXCC зараховується для цього номера.
+Terreno reale spento: si suppone l'orizzonte libero	Реальний рельєф вимкнено: горизонт вважається відкритим
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Горизонт {0:0}°: забирає {1:0} дБ на {2}

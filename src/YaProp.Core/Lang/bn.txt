@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	ফাইল বাছুন…
 {0} valgono per un intero paese DXCC	{0}টি পুরো একটি DXCC দেশের জন্য প্রযোজ্য
 Tutto il paese DXCC vale questo riferimento.	পুরো DXCC দেশটি এই রেফারেন্সে গণ্য।
+Terreno reale spento: si suppone l'orizzonte libero	প্রকৃত ভূখণ্ড বন্ধ: দিগন্ত খোলা ধরা হয়েছে
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	দিগন্ত {0:0}°: {2}-এ {1:0} dB কমায়

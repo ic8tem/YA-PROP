@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Vali failid…
 {0} valgono per un intero paese DXCC	{0} kehtivad terve DXCC maa kohta
 Tutto il paese DXCC vale questo riferimento.	Kogu DXCC maa kehtib selle tähise jaoks.
+Terreno reale spento: si suppone l'orizzonte libero	Tegelik maastik väljas: eeldatakse vaba horisonti
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horisont {0:0}°: võtab {1:0} dB sagedusalal {2}

@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	اختر الملفات…
 {0} valgono per un intero paese DXCC	تشمل بلد DXCC بأكمله: {0}
 Tutto il paese DXCC vale questo riferimento.	بلد DXCC بأكمله يُحتسب لهذا المرجع.
+Terreno reale spento: si suppone l'orizzonte libero	التضاريس الحقيقية متوقفة: يُفترض أن الأفق مفتوح
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	الأفق {0:0}°: يُنقص {1:0} dB على {2}

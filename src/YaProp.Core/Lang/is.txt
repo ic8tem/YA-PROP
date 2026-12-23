@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Velja skrárnar…
 {0} valgono per un intero paese DXCC	{0} gilda fyrir heilt DXCC-land
 Tutto il paese DXCC vale questo riferimento.	Allt DXCC-landið gildir fyrir þessa tilvísun.
+Terreno reale spento: si suppone l'orizzonte libero	Slökkt á raunverulegu landslagi: gert ráð fyrir opnum sjóndeildarhring
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Sjóndeildarhringur {0:0}°: tekur {1:0} dB á {2}

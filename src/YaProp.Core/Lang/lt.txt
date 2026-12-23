@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Pasirinkti failus…
 {0} valgono per un intero paese DXCC	{0} galioja visai DXCC šaliai
 Tutto il paese DXCC vale questo riferimento.	Visa DXCC šalis tinka šiam žymeniui.
+Terreno reale spento: si suppone l'orizzonte libero	Tikrasis reljefas išjungtas: laikoma, kad horizontas atviras
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizontas {0:0}°: atima {1:0} dB {2} juostoje

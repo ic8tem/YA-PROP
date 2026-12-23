@@ -661,3 +661,5 @@ L'elenco ufficiale è di iota-world.org, per uso personale non commerciale: per 
 Scegli i file…	Dosyaları seç…
 {0} valgono per un intero paese DXCC	{0} tanesi bütün bir DXCC ülkesi için geçerli
 Tutto il paese DXCC vale questo riferimento.	DXCC ülkesinin tamamı bu referans için geçerlidir.
+Terreno reale spento: si suppone l'orizzonte libero	Gerçek arazi kapalı: ufuk açık varsayılıyor
+Orizzonte {0:0}°: toglie {1:0} dB in {2}	Ufuk {0:0}°: {2} bandında {1:0} dB götürür
