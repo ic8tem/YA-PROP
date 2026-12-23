@@ -663,3 +663,4 @@ Scegli i file…	فائلیں چنیں…
 Tutto il paese DXCC vale questo riferimento.	پورا DXCC ملک اس حوالہ نمبر میں شمار ہوتا ہے۔
 Terreno reale spento: si suppone l'orizzonte libero	حقیقی زمین بند: افق کھلا فرض کیا گیا ہے
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	افق {0:0}°: {2} پر {1:0} dB کم کرتا ہے
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	یہ حساب ظاہر ہے کہ امکانی ہے اور اس میں مقامی موسم کے اثرات شامل نہیں، جو اینٹینا پر محسوس ہونے والی حقیقت کو بدل سکتے ہیں۔

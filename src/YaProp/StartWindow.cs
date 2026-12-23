@@ -18,7 +18,7 @@ public sealed class StartWindow : Window
         _st = st;
         Title = "YA-PROP — avvio";
         Icon = Ui.WindowIcon();
-        Width = 460; Height = 330;
+        Width = 460; SizeToContent = SizeToContent.Height;   // le traduzioni hanno lunghezze diverse
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Background = Ui.B(Ui.Th.Page);
@@ -49,13 +49,16 @@ public sealed class StartWindow : Window
                 }
             }
         };
-        var form = new Grid { ColumnDefinitions = new ColumnDefinitions("150,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"), Margin = new Thickness(18, 14) };
+        var form = new Grid { ColumnDefinitions = new ColumnDefinitions("150,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto"), Margin = new Thickness(18, 14) };
         void Row(int r, string t, Control c) { var l = Ui.Label(t, 13); Grid.SetRow(l, r); form.Children.Add(l); Grid.SetRow(c, r); Grid.SetColumn(c, 1); c.Margin = new Thickness(0, 4); form.Children.Add(c); }
         Row(0, "Nominativo", _call);
         Row(1, "Locatore (6 caratteri)", _loc);
         var note = Ui.Label("Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.", 11, false, Ui.Th.Muted);
         Grid.SetRow(note, 2); Grid.SetColumnSpan(note, 2); note.Margin = new Thickness(0, 6, 0, 0); form.Children.Add(note);
-        Grid.SetRow(_err, 3); Grid.SetColumnSpan(_err, 2); form.Children.Add(_err);
+        // avviso voluto da IC8TEM (23/12/2026)
+        var prob = Ui.Label("Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.", 12, false, Ui.Th.Text);
+        Grid.SetRow(prob, 3); Grid.SetColumnSpan(prob, 2); prob.Margin = new Thickness(0, 8, 0, 0); form.Children.Add(prob);
+        Grid.SetRow(_err, 4); Grid.SetColumnSpan(_err, 2); form.Children.Add(_err);
 
         var ok = Ui.Button("Avvia", Accept, true);
         ok.IsDefault = true;

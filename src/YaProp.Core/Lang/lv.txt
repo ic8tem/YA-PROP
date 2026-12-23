@@ -663,3 +663,4 @@ Scegli i file…	Izvēlēties failus…
 Tutto il paese DXCC vale questo riferimento.	Visa DXCC valsts der šim apzīmējumam.
 Terreno reale spento: si suppone l'orizzonte libero	Reālais reljefs izslēgts: pieņemts brīvs horizonts
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizonts {0:0}°: atņem {1:0} dB joslā {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Aprēķins, protams, ir varbūtisks un neņem vērā vietējo laikapstākļu ietekmi, kas var mainīt pie antenas uztverto realitāti.

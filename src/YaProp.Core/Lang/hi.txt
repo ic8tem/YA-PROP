@@ -663,3 +663,4 @@ Scegli i file…	फ़ाइलें चुनें…
 Tutto il paese DXCC vale questo riferimento.	पूरा DXCC देश इस संदर्भ संख्या में गिना जाता है।
 Terreno reale spento: si suppone l'orizzonte libero	वास्तविक भूभाग बंद: क्षितिज खुला माना गया है
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	क्षितिज {0:0}°: {2} पर {1:0} dB घटाता है
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	यह गणना स्वाभाविक रूप से प्रायिकता पर आधारित है और इसमें स्थानीय मौसम के प्रभाव शामिल नहीं हैं, जो एंटेना पर अनुभव होने वाली वास्तविकता को बदल सकते हैं।

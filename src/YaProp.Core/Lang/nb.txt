@@ -663,3 +663,4 @@ Scegli i file…	Velg filene…
 Tutto il paese DXCC vale questo riferimento.	Hele DXCC-landet teller for denne referansen.
 Terreno reale spento: si suppone l'orizzonte libero	Virkelig terreng av: fri horisont antas
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horisont {0:0}°: koster {1:0} dB på {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Beregningen er naturligvis sannsynlighetsbasert og tar ikke hensyn til lokale værforhold, som kan påvirke virkeligheten slik den oppleves ved antennen.

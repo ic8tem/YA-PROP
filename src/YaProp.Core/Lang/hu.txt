@@ -663,3 +663,4 @@ Scegli i file…	Fájlok kiválasztása…
 Tutto il paese DXCC vale questo riferimento.	Az egész DXCC-ország ehhez a hivatkozáshoz számít.
 Terreno reale spento: si suppone l'orizzonte libero	Valós terep kikapcsolva: szabad horizontot feltételezünk
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizont {0:0}°: {1:0} dB-t vesz el itt: {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	A számítás természetesen valószínűségi alapú, és nem veszi figyelembe a helyi időjárás hatásait, amelyek módosíthatják az antennánál tapasztalt valóságot.

@@ -663,3 +663,4 @@ Scegli i file…	ファイルを選択…
 Tutto il paese DXCC vale questo riferimento.	この DXCC エンティティ全体がこの番号に該当します。
 Terreno reale spento: si suppone l'orizzonte libero	実地形オフ：地平線は開けているとみなします
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	地平線 {0:0}°：{2} で {1:0} dB 減
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	計算は当然ながら確率的なもので、アンテナで実際に感じられる状況を変えうる局地的な気象の影響は考慮していません。

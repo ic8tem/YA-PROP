@@ -663,3 +663,4 @@ Scegli i file…	Kies die lêers…
 Tutto il paese DXCC vale questo riferimento.	Die hele DXCC-land tel vir hierdie verwysing.
 Terreno reale spento: si suppone l'orizzonte libero	Werklike terrein af: 'n oop horison word aanvaar
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horison {0:0}°: neem {1:0} dB weg op {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Die berekening is uiteraard probabilisties en neem nie plaaslike weerseffekte in ag nie, wat die werklikheid soos by die antenna waargeneem kan beïnvloed.

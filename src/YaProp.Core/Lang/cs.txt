@@ -663,3 +663,4 @@ Scegli i file…	Vybrat soubory…
 Tutto il paese DXCC vale questo riferimento.	Celá země DXCC platí pro toto označení.
 Terreno reale spento: si suppone l'orizzonte libero	Skutečný terén vypnut: předpokládá se volný horizont
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizont {0:0}°: ubírá {1:0} dB na {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Výpočet je samozřejmě pravděpodobnostní a nezohledňuje vlivy místního počasí, které mohou změnit skutečnost vnímanou na anténě.

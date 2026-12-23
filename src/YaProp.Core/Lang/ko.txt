@@ -663,3 +663,4 @@ Scegli i file…	파일 선택…
 Tutto il paese DXCC vale questo riferimento.	이 DXCC 나라 전체가 이 번호에 해당합니다.
 Terreno reale spento: si suppone l'orizzonte libero	실제 지형 꺼짐: 수평선이 트인 것으로 가정
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	수평선 {0:0}°: {2}에서 {1:0} dB 감소
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	이 계산은 당연히 확률적이며, 안테나에서 실제로 체감되는 상황을 바꿀 수 있는 지역 날씨의 영향은 반영하지 않습니다.

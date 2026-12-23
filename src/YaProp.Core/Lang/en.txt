@@ -663,3 +663,4 @@ Scegli i file…	Choose the files…
 Tutto il paese DXCC vale questo riferimento.	The whole DXCC country counts for this reference.
 Terreno reale spento: si suppone l'orizzonte libero	Real terrain off: a clear horizon is assumed
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizon {0:0}°: takes away {1:0} dB on {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	The calculation is, of course, probabilistic and does not account for local weather effects, which can alter what is actually heard at the antenna.

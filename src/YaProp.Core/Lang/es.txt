@@ -663,3 +663,4 @@ Scegli i file…	Elegir los archivos…
 Tutto il paese DXCC vale questo riferimento.	Todo el país DXCC vale para esta referencia.
 Terreno reale spento: si suppone l'orizzonte libero	Terreno real desactivado: se supone el horizonte libre
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizonte {0:0}°: quita {1:0} dB en {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	El cálculo es evidentemente probabilístico y no tiene en cuenta los efectos de la meteorología local, que pueden alterar la realidad percibida en la antena.

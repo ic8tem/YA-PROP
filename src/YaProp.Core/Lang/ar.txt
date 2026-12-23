@@ -663,3 +663,4 @@ Scegli i file…	اختر الملفات…
 Tutto il paese DXCC vale questo riferimento.	بلد DXCC بأكمله يُحتسب لهذا المرجع.
 Terreno reale spento: si suppone l'orizzonte libero	التضاريس الحقيقية متوقفة: يُفترض أن الأفق مفتوح
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	الأفق {0:0}°: يُنقص {1:0} dB على {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	الحساب احتمالي بطبيعة الحال ولا يأخذ في الاعتبار تأثيرات الطقس المحلي التي قد تغيّر الواقع الملموس عند الهوائي.

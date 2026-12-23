@@ -663,3 +663,4 @@ Scegli i file…
 Tutto il paese DXCC vale questo riferimento.
 Terreno reale spento: si suppone l'orizzonte libero
 Orizzonte {0:0}°: toglie {1:0} dB in {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.

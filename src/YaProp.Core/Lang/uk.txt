@@ -663,3 +663,4 @@ Scegli i file…	Вибрати файли…
 Tutto il paese DXCC vale questo riferimento.	Уся країна DXCC зараховується для цього номера.
 Terreno reale spento: si suppone l'orizzonte libero	Реальний рельєф вимкнено: горизонт вважається відкритим
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Горизонт {0:0}°: забирає {1:0} дБ на {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Розрахунок, звісно, ймовірнісний і не враховує впливу місцевої погоди, який може змінити реальну картину, що спостерігається на антені.

@@ -663,3 +663,4 @@ Scegli i file…	เลือกไฟล์…
 Tutto il paese DXCC vale questo riferimento.	ทั้งประเทศ DXCC นับเป็นหมายเลขอ้างอิงนี้
 Terreno reale spento: si suppone l'orizzonte libero	ปิดภูมิประเทศจริง: ถือว่าขอบฟ้าโล่ง
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	ขอบฟ้า {0:0}°: ลดลง {1:0} dB ที่ {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	การคำนวณนี้เป็นเชิงความน่าจะเป็นอย่างชัดเจน และไม่ได้คำนึงถึงผลของสภาพอากาศในพื้นที่ ซึ่งอาจทำให้สิ่งที่รับได้จริงที่สายอากาศแตกต่างออกไป

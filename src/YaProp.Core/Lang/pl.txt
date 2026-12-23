@@ -663,3 +663,4 @@ Scegli i file…	Wybierz pliki…
 Tutto il paese DXCC vale questo riferimento.	Cały kraj DXCC liczy się do tego oznaczenia.
 Terreno reale spento: si suppone l'orizzonte libero	Rzeczywisty teren wyłączony: przyjęto wolny horyzont
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horyzont {0:0}°: zabiera {1:0} dB na {2}
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Obliczenia mają oczywiście charakter probabilistyczny i nie uwzględniają wpływu lokalnej pogody, który może zmienić rzeczywistość odbieraną na antenie.

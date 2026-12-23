@@ -663,3 +663,4 @@ Scegli i file…	選擇檔案…
 Tutto il paese DXCC vale questo riferimento.	整個 DXCC 國家都算作此編號。
 Terreno reale spento: si suppone l'orizzonte libero	真實地形已關閉：假定地平線開闊
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	地平線 {0:0}°：在 {2} 減少 {1:0} dB
+Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	此計算顯然是機率性的，不考慮當地天氣的影響，而這些影響可能改變天線處的實際感受。

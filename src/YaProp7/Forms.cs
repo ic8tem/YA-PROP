@@ -158,6 +158,9 @@ public sealed class StartForm : Form
         _loc = new TextBox { Text = Locator.IsValid6(st.MyLoc) ? st.MyLoc : "JN70cn", Font = W.MakeFont(12), Location = new Point(190, 124), Width = 120, MaxLength = 6 };
         Controls.Add(_loc);
         Controls.Add(new Label { Text = "Il locatore è il punto di partenza delle previsioni e il centro della mappa azimutale.", ForeColor = W.C(W.Th.Muted), Location = new Point(18, 162), Size = new Size(420, 34) });
+        // avviso voluto da IC8TEM (23/12/2026)
+        var prob = new Label { Text = "Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.", ForeColor = W.C(W.Th.Text), Location = new Point(18, 198), AutoSize = true, MaximumSize = new Size(424, 0) };
+        Controls.Add(prob);
         _err = new Label { ForeColor = Color.Firebrick, Location = new Point(18, 198), Size = new Size(420, 20) };
         Controls.Add(_err);
         var ok = new Button { Text = "Avvia", Location = new Point(352, 240), Size = new Size(90, 30), BackColor = W.C(W.Th.Accent), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
@@ -166,6 +169,9 @@ public sealed class StartForm : Form
         Controls.Add(ok); Controls.Add(cancel);
         AcceptButton = ok; CancelButton = cancel;
         W.Translate(this);
+        // l'avviso va a capo secondo la lingua: quello che sta sotto scende
+        int down = prob.GetPreferredSize(new Size(424, 0)).Height + 8;
+        _err.Top += down; ok.Top += down; cancel.Top += down; ClientSize = new Size(ClientSize.Width, ClientSize.Height + down);
         // il sottotitolo va a capo: secondo la lingua e la grandezza delle scritte la fascia si allunga e il resto scende
         sub.Top = Math.Max(34, title.Top + title.PreferredHeight);
         int more = Math.Max(0, sub.Top + sub.GetPreferredSize(new Size(380, 0)).Height + 6 - head.Height);
