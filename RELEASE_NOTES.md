@@ -1,6 +1,11 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
+## 1.2.6
+
+**Nuovo**
+- Pulsanti **GitHub** (la pagina del programma) e **Ko-fi** nella finestra principale. *New: GitHub and Ko-fi buttons in the main window.*
+
 ## 1.2.5
 
 **Corretto**
