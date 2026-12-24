@@ -1,0 +1,3 @@
+Dati
+YA-PROP.app
+YA-PROP.ini
