@@ -58,8 +58,29 @@ public static class Ui
             Background = B(accent ? Th.Accent : 0xFFFFFFFF), Foreground = B(accent ? Th.AccentFg : Th.Text),
             BorderBrush = B(Th.Line), BorderThickness = new Thickness(1), VerticalAlignment = VerticalAlignment.Center,
         };
+        // (Claude, 24/12/2026) passando sopra col mouse il tema Fluent metteva il suo grigio chiaro e il testo nero:
+        // sulla barra blu notte «Aggiorna ora» non si leggeva piu' (segnalato da IU5HIU Simona). Colori fissati per pulsante.
+        uint fondo = accent ? Th.Accent : 0xFFFFFFFF, testo = accent ? Th.AccentFg : Th.Text;
+        Passaggio(b.Resources, "Button", Mix(fondo, accent ? 0xFFFFFFFF : Th.Accent, 0.14), Mix(fondo, accent ? 0xFF000000 : Th.Accent, 0.24), testo, B(Th.Accent));
         b.Click += (_, _) => click();
         return b;
+    }
+
+    /// <summary>(Claude, 24/12/2026) Colori di passaggio e di pressione che restano leggibili, per pulsanti e tendine.</summary>
+    static void Passaggio(IResourceDictionary r, string tipo, uint sopra, uint premuto, uint testo, IBrush bordo)
+    {
+        r[tipo + "BackgroundPointerOver"] = B(sopra);
+        r[tipo + "BackgroundPressed"] = B(premuto);
+        r[tipo + "ForegroundPointerOver"] = B(testo);
+        r[tipo + "ForegroundPressed"] = B(testo);
+        r[tipo + "BorderBrushPointerOver"] = bordo;
+        r[tipo + "BorderBrushPressed"] = bordo;
+    }
+
+    static uint Mix(uint a, uint b, double t)
+    {
+        uint C(int sh) => (uint)Math.Round(((a >> sh) & 0xFF) + ((((b >> sh) & 0xFF) - (double)((a >> sh) & 0xFF)) * t)) & 0xFF;
+        return 0xFF000000u | (C(16) << 16) | (C(8) << 8) | C(0);
     }
 
     public static CheckBox Check(string t, bool value, Action<bool> changed, string tip = null)
@@ -73,6 +94,7 @@ public static class Ui
     public static ComboBox Combo(IEnumerable<string> items, int selected, Action<int> changed, double width = 0)
     {
         var c = new ComboBox { FontSize = 12, Margin = new Thickness(2), VerticalAlignment = VerticalAlignment.Center };
+        Passaggio(c.Resources, "ComboBox", Mix(0xFFFFFFFF, Th.Accent, 0.10), Mix(0xFFFFFFFF, Th.Accent, 0.20), Th.Text, B(Th.Accent));   // (Claude, 24/12/2026)
         foreach (var i in items) c.Items.Add(L.T(i));
         c.SelectedIndex = Math.Max(0, selected);
         if (width > 0) c.Width = width;

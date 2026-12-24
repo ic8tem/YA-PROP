@@ -33,6 +33,8 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 15. (23/12/2026, nella 1.2.2) «mi spieghi io come ci arrivo a zd9? mi sembra che il terreno vicino non lo consideri affatto, a prescindere dal fatto che non consideri i lobi delle armoniche», poi «Correggi entrambe». Oltre i 7000 km il modello lungo di VOACAP sceglieva un angolo appena sopra la cresta: `VoacapEngine.HillCost` fa pagare a ogni angolo tutti i salti e la riflessione lungo tutto il percorso (`AntennaFarm.Hill`, da `PropForecast.Hill`); senza monti il modello resta quello di VOACAP. Nel riquadro della mappa, «Orizzonte 20°: toglie 30 dB in 15m» oppure «Terreno reale spento». In YA-NEC «Esporta per YA-PROP» calcola in una volta le bande scelte, con lo stesso azimut zero; l'antenna girevole usa `NecPattern.BestAz`.
 16. (23/12/2026, nella 1.2.3) Nella finestra di avvio, «dove chiedere call e locatore, serve scrivere: Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna», e «la frase si deve vedere anche negli avvii successivi»: la finestra si apre a ogni avvio e la frase c'è sempre. Non aggiungere opzioni che la nascondano.
 
+17. (24/12/2026, nella 1.2.5) IU5HIU Simona: «poco leggibile andandoci sopra con il mouse» (pulsanti della barra). Il tema Fluent al passaggio metteva il suo grigio con il testo nero: `Ui.Passaggio` fissa i colori di passaggio e pressione di pulsanti e tendine. La versione WinForms non ne aveva bisogno. «SI COMPILA E PUBBLICA».
+
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
 ## Che cosa è stato fatto

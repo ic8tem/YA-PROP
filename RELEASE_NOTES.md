@@ -1,16 +1,16 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
-## 1.2.4
+## 1.2.5
 
-**Nuovo**
-- Pacchetti nuovi per Linux: **.deb** (Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit) e **.pkg.tar.zst** (Arch, Manjaro, EndeavourOS). Il programma sta in `/opt/YA-PROP`, impostazioni e dati in `/opt/YA-PROP/data`; YA-PROP avvisa quando esce una versione nuova.
+**Corretto**
+- Passando col mouse sui pulsanti della barra («Aggiorna ora», «Vista intera», «Impostazioni»…) e sulle tendine, il testo diventava illeggibile: il tema metteva il suo grigio chiaro con il testo nero. Ora ogni pulsante tiene i suoi colori, un po' più chiari al passaggio e più scuri alla pressione, anche col tema notte. Segnalato da IU5HIU Simona.
 
-Il programma è lo stesso della 1.2.3. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.3](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.3), [1.2.2](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.2), [1.2.1](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.1), [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
+Il resto del programma è lo stesso della 1.2.4. Guida: [docs/PROPAGAZIONE.md](https://github.com/ic8tem/YA-PROP/blob/main/docs/PROPAGAZIONE.md). I dati delle ionosonde GIRO (Lowell GIRO Data Center) hanno licenza CC BY-NC-SA 4.0: solo uso non commerciale. Note precedenti: [1.2.4](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.4), [1.2.3](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.3), [1.2.2](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.2), [1.2.1](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.1), [1.2.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.2.0), [1.1.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.1.0), [1.0.0](https://github.com/ic8tem/YA-PROP/releases/tag/v1.0.0).
 
 ---
 
-*New: Linux packages: .deb (Debian, Ubuntu, Mint, Raspberry Pi OS 64 bit) and .pkg.tar.zst (Arch, Manjaro, EndeavourOS). The program is the same as 1.2.3. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
+*Fixed: hovering over toolbar buttons and drop-downs made their text unreadable; buttons now keep their own colours (also in the night theme). Reported by IU5HIU Simona. The rest is the same as 1.2.4. GIRO data: CC BY-NC-SA 4.0, non-commercial use only.*
 
 ## Quale file / Which file
 
