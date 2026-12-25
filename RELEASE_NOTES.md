@@ -26,6 +26,12 @@ Il resto del programma è lo stesso della 1.2.4. Guida: [docs/PROPAGAZIONE.md](h
 | Linux | `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `.flatpak` |
 | Debian, Ubuntu, Mint, Raspberry Pi OS 64 bit | `amd64.deb`, `arm64.deb` (`sudo apt install ./…`) |
 | Arch, Manjaro, EndeavourOS | `x86_64.pkg.tar.zst`, `aarch64.pkg.tar.zst` (`sudo pacman -U …`) |
+| Windows 10/11 32 bit, Windows 11 ARM | `windows-x86-setup.exe`, `windows-arm64-setup.exe` (o/or `-portatile.zip`) |
+| Fedora, openSUSE | `x86_64.rpm`, `aarch64.rpm`, `armv7hl.rpm` |
+| Slackware | `x86_64-1_ic8tem.txz`, `aarch64-1_ic8tem.txz` |
+| Alpine | `alpine-x64.tar.gz`, `alpine-arm64.tar.gz` |
+| Raspberry Pi OS 32 bit | `armhf.deb`, `linux-armv7l.tar.gz` |
+| Altri Linux / Any other Linux | `x86_64.AppImage`, `aarch64.AppImage` |
 | Mac (14+) | `mac-apple-silicon.dmg`, `mac-intel.dmg` |
 
 I programmi non sono firmati da Microsoft né da Apple: al primo avvio Windows o macOS possono chiedere conferma.
