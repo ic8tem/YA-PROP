@@ -15,7 +15,7 @@ public sealed class SettingsWindow : Window
     {
         Title = "YA-PROP — impostazioni";
         Icon = Ui.WindowIcon();
-        Width = 640; Height = 620; CanResize = true; Ui.FitToScreen(this);
+        Width = 740; Height = 620; CanResize = true; Ui.FitToScreen(this);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Ui.B(Ui.Th.Page);
 

@@ -59,6 +59,7 @@ public sealed class MapRenderer
     }
 
     static bool BlinkOn => DateTime.UtcNow.Millisecond < 500;
+    public const uint ColHeard = 0xFF1F6FD1;   // bordo dei punti di chi mi ha sentito, come in YA-GT
     public static readonly uint ColDecode = 0xFF0F766E;    // bordo delle nuvolette delle mie decodifiche (verde petrolio)
 
     // --- cache delle geometrie in coordinate mondo (cambiano solo con proiezione e stazione)
@@ -136,6 +137,7 @@ public sealed class MapRenderer
     public bool PointAt(double x, double y, out LatLon p)
     {
         Proj.ToWorld(x, y, out var wx, out var wy);
+        if (Proj.OneWorld) { var (l, r) = Proj.WorldEdges(); if (x < l || x > r) { p = default(LatLon); return false; } }
         if (Proj.Kind == ProjKind.Mercator) wx = ((wx + 1) % 2 + 2) % 2 - 1;
         bool ok = Proj.Inverse(wx, wy, out var lat, out var lon);
         p = new LatLon(lat, lon);
@@ -260,9 +262,9 @@ public sealed class MapRenderer
         Hits.Clear();
         Blinking = false;
         Proj.Width = width; Proj.Height = height;
-        if (Proj.Kind != st.Proj || Proj.Home.Lat != st.Home.Lat || Proj.Home.Lon != st.Home.Lon)
+        if (Proj.Kind != st.Proj || Proj.Single != st.SingleWorld || Proj.Home.Lat != st.Home.Lat || Proj.Home.Lon != st.Home.Lon)
         {
-            Proj.Kind = st.Proj;
+            Proj.Kind = st.Proj; Proj.Single = st.SingleWorld;
             Proj.SetHome(st.Home);
             Proj.Fit();
         }
@@ -281,6 +283,13 @@ public sealed class MapRenderer
         {
             g.FillEllipse(c0.X, c0.Y, rad, rad, th.MapSea);
             g.PushClipEllipse(c0.X, c0.Y, rad, rad);
+        }
+        // un mondo solo: fuori dai suoi bordi non si disegna niente
+        var edge = Proj.OneWorld ? Proj.WorldEdges() : (Left: double.MinValue, Right: double.MaxValue);
+        if (Proj.OneWorld)
+        {
+            if (edge.Left > 0 || edge.Right < width) { g.FillRect(0, 0, width, height, th.Page); g.FillRect(edge.Left, 0, edge.Right - edge.Left, height, th.MapSea); }
+            g.PushClipRect(edge.Left, 0, edge.Right - edge.Left, height);
         }
         foreach (var off in offs)
             foreach (var l in _land)
@@ -334,6 +343,7 @@ public sealed class MapRenderer
         placed.Add((home.X - 8, home.Y - 8, 16, 16));
         placed.AddRange(_destBox);   // le etichette non coprono il riquadro della destinazione
         if (st.LayerDecodes) DrawDecodes(g, st, f, offs, placed);
+        if (st.LayerHeard && live) DrawHeard(g, st, f, offs);
 
         // --- 9b. MUF per zona del mondo
         if (st.LayerCoverage && st.Coverage?.Kind == CoverageKind.Muf) DrawMufZones(g, st.Coverage, offs, placed);
@@ -356,6 +366,11 @@ public sealed class MapRenderer
             g.DrawText(lbl, h.X + 13, h.Y - sz.Y / 2, 11, 0xFF111827, true);
         }
 
+        if (Proj.OneWorld)
+        {
+            g.PopClip();
+            Hits.RemoveAll(q => q.X + q.W / 2 < edge.Left || q.X + q.W / 2 > edge.Right);
+        }
         DrawLegend(g, st, th, width, height);
         if (st.LayerStats) DrawStats(g, st, f, width);
     }
@@ -391,8 +406,8 @@ public sealed class MapRenderer
                 int hour = DateTime.UtcNow.Hour, best = t.Best(hour);
                 string Cell(int b)
                 {
-                    var c = t.Cells[hour, b];
-                    return PropTable.BandNames[b] + "  " + (c != null && c.Valid ? Snr(c.Snr) + "  " + (c.Rel * 100).ToString("0", CultureInfo.InvariantCulture) + "%" : "—");
+                    var c = t.Shown(hour, b);
+                    return PropTable.BandNames[b] + (t.Alt == null || c == null || c.Rel < 0.1 ? "" : t.LongWins(hour, b) ? " LP" : " SP") + "  " + (c != null && c.Valid ? Snr(c.Snr) + "  " + (c.Rel * 100).ToString("0", CultureInfo.InvariantCulture) + "%" : "—");
                 }
                 string how = "  (" + PropSettings.Modes[t.Set.Mode] + ", " + t.Set.PowerW.ToString("0.#", CultureInfo.InvariantCulture) + " W)";
                 Ln("  " + L.T("Migliore") + ": " + (best >= 0 ? Cell(best) + how : "—"), best >= 0 ? 0xFF1B7F3A : 0xFF6D6D6D, best >= 0);
@@ -403,6 +418,7 @@ public sealed class MapRenderer
                 // si deve capire a colpo d'occhio se il terreno entra nel conto (IC8TEM, 23/12/2026)
                 int hb = sel >= 0 ? sel : best;
                 if (!t.Set.Terrain) Ln("  " + L.T("Terreno reale spento: si suppone l'orizzonte libero"), 0xFF6D6D6D);
+                else if (hb >= 0 && t.LongWins(hour, hb)) { }   // l'orizzonte qui sotto è quello della via corta
                 else if (hb >= 0 && t.HillLoss != null && t.TerrainHorizon != null)
                     Ln("  " + L.F("Orizzonte {0:0}°: toglie {1:0} dB in {2}", Math.Max(0, t.TerrainHorizon[hb]), t.HillLoss[hb], PropTable.BandNames[hb]), t.HillLoss[hb] >= 6 ? 0xFFC0392B : t.HillLoss[hb] >= 3 ? 0xFFD35400 : 0xFF6D6D6D);
                 if (t.EsHops > 0)
@@ -1010,6 +1026,26 @@ public sealed class MapRenderer
         return new P2(cx, cy);
     }
 
+    /// <summary>Le stazioni che mi hanno sentito nell'ultima ora: solo un punto col colore dell'SNR, il resto nel suggerimento.</summary>
+    void DrawHeard(ICanvas g, AppState st, Frame f, List<double> offs)
+    {
+        foreach (var s in f.Heard.Where(s => s.HasPos))
+            foreach (var off in offs)
+            {
+                Proj.Forward(s.Pos.Lat, s.Pos.Lon, out var x, out var y);
+                var p = Proj.ToScreen(x + off, y);
+                if (p.X < -6 || p.X > Proj.Width + 6 || p.Y < -6 || p.Y > Proj.Height + 6) continue;
+                g.FillEllipse(p.X, p.Y, 5, 5, s.Snr.HasValue ? SnrColor(s.Snr.Value) : 0xFFFFFFFF);
+                g.StrokeEllipse(p.X, p.Y, 5, 5, ColHeard, 1.8);
+                Hits.Add(new HitArea
+                {
+                    X = p.X - 7, Y = p.Y - 7, W = 14, H = 14, Dest = s.Rx, Pos = s.Pos, Approx = s.PosApprox,
+                    Text = L.F("mi sente {0}", s.Rx) + $" — {SnrScale.Text(s.Snr)} dB · {s.Band} {s.Mode} {s.FreqKHz.ToString("0.0", CultureInfo.InvariantCulture)} kHz · {SpotText.Source(s.Source)} · {s.Time:HH:mm} UTC · {s.Km:N0} km, az {s.Az:0}°"
+                        + (s.PosApprox ? " · " + L.T("posizione del paese (cty.dat)") : ""),
+                });
+            }
+    }
+
     /// <summary>Le mie decodifiche: nuvoletta ovale con le bollicine, come in YA-GT.</summary>
     void DrawDecodes(ICanvas g, AppState st, Frame f, List<double> offs, List<(double x, double y, double w, double h)> placed)
     {
@@ -1079,9 +1115,9 @@ public sealed class MapRenderer
         var cv = st.LayerCoverage ? st.Coverage : null;
         // la scala dell'SNR serve con la copertura in SNR o con le decodifiche; le altre grandezze hanno la loro
         bool snrMap = st.LayerCoverage && (cv == null || cv.Kind == CoverageKind.Snr);
-        bool colors = snrMap || st.LayerDecodes;
+        bool heard = st.LayerHeard && !st.MapOtherHour, colors = snrMap || st.LayerDecodes || heard;
         var scale = cv == null ? new List<(uint col, string txt)>() : CoverageScale(cv);
-        if (!st.LayerCoverage && !st.LayerDecodes && !st.LayerLotw) return;
+        if (!st.LayerCoverage && !st.LayerDecodes && !st.LayerLotw && !heard) return;
         var items = new List<(uint col, string txt)>
         {
             (0xFFD62839, "≥ 0"), (0xFFF08A3C, "-1…-6"), (0xFFE8D24A, "-7…-12"), (0xFF5BC07A, "-13…-17"), (0xFF27A08A, "-18…-21"), (0xFF3B82C4, "< -21"),
@@ -1115,7 +1151,7 @@ public sealed class MapRenderer
             if (st.MapOtherHour) covCorr = (covCorr == "" ? "" : covCorr + " · ") + L.T("altra ora: i dati in diretta (KC2G, ionosonde, aurora) sono nascosti");
         }
         // righe: titolo e scala dell'SNR, nuvolette, quadrati, copertura (con la correzione)
-        double boxH = 6 + (scale.Count > 0 ? 32 : 0) + (colors ? 32 : 0) + (st.LayerDecodes ? 16 : 0) + (st.LayerLotw ? 16 : 0) + (covText != "" ? 16 : 0) + (covCorr != "" ? 14 : 0);
+        double boxH = 6 + (scale.Count > 0 ? 32 : 0) + (colors ? 32 : 0) + (st.LayerDecodes || heard ? 16 : 0) + (st.LayerLotw ? 16 : 0) + (covText != "" ? 16 : 0) + (covCorr != "" ? 14 : 0);
         double boxW = 8;
         if (colors) foreach (var it in items) boxW += 14 + g.MeasureText(it.txt, 10, false).X + 8;
         double sw = 8; foreach (var it in scale) sw += 14 + g.MeasureText(it.txt, 10, false).X + 8;
@@ -1143,8 +1179,14 @@ public sealed class MapRenderer
         {
             g.FillEllipse(cx + 7, ly + 6, 7, 5, 0xFFFFFFFF); g.StrokeEllipse(cx + 7, ly + 6, 7, 5, ColDecode, 1.6);
             g.DrawText(L.T("mie decodifiche (UDP)"), cx + 18, ly - 1, 10, 0xFF111827, false);
-            ly += 16;
+            cx += 30 + g.MeasureText(L.T("mie decodifiche (UDP)"), 10, false).X;
         }
+        if (heard)
+        {
+            g.FillEllipse(cx + 6, ly + 6, 5, 5, 0xFFFFFFFF); g.StrokeEllipse(cx + 6, ly + 6, 5, 5, ColHeard, 1.8);
+            g.DrawText(L.T("chi mi ha sentito nell'ultima ora"), cx + 16, ly - 1, 10, 0xFF111827, false);
+        }
+        if (st.LayerDecodes || heard) { ly += 16; cx = x + 6; }
         if (st.LayerLotw)
         {
             void Sq(uint col, string t) { t = L.T(t); g.FillRect(cx, ly + 1, 12, 10, col | 0x60000000); g.DrawText(t, cx + 16, ly - 1, 10, 0xFF111827, false); cx += 16 + g.MeasureText(t, 10, false).X + 10; }

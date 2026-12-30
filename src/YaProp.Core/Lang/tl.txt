@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — update
 Apri file ADIF del log	Buksan ang ADIF file ng log
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Na-install ang bersyon {0} ng YA-PROP.\nMagkakabisa ito sa susunod na pagbukas ng programa.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   susunod na update sa loob ng {1}
 Database di QLog (qlog.db)	Database ng QLog (qlog.db)
 Porta UDP non valida.	Hindi wastong UDP port.
 Indirizzo d'ascolto non valido.	Hindi wastong address na pakikinggan.
@@ -406,7 +405,6 @@ antenne per banda	mga antena bawat banda
 Antenne per banda	Mga antena bawat banda
 come la mia antenna	gaya ng aking antena
 Tutte come la mia antenna	Lahat gaya ng aking antena
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Itinuturing na naka-tune ang bawat antena sa banda nito. Ang file ng VOACAP ay ang pinili gamit ang "File ng VOACAP…"; ang lupa, direksiyon at tunay na lupain ay para sa lahat.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Mga handang antena na kinalkula sa napiling lupa (o tunay na lupain), isang file ng antena ng VOACAP o isotropic. Ang mga Yagi ay gumagamit ng mga kuryente mula sa mutual impedance; ang Moxon, quad at delta ay pinasimpleng modelo.
 altezza (m)	taas (m)
 V invertita	Baligtad na V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Mga GIRO ionosonde (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Mga istasyon ng GIRO network (lgdc.uml.edu), ina-update bawat 15 minuto: tatsulok na kakulay ng foEs, na may foF2 at MUF(3000) sa tooltip. Itinatama nila ang inaasahang foEs at, kung wala ang KC2G, ibinibigay ang epektibong SSN.
 Spot: correzione e attività FT8	Mga spot: pagwawasto at aktibidad ng FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Hindi makikita sa mapa ang mga spot na ito: ginagamit ang mga ito para ihambing ang hula sa kung sino ang nakarinig sa iyo at kung sino ang narinig mo sa huling oras, at para bilangin ang aktibidad ng FT8 sa paligid.
-Attività FT8 delle stazioni vicine	Aktibidad ng FT8 ng mga kalapit na istasyon
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Binibilang ang mga FT8 spot sa pagitan ng mga kalapit na istasyon at ng iba pang bahagi ng mundo, sa tab na "Aktibidad ng FT8". Walang iginuguhit sa mapa. Sa PSKReporter, mas maraming network traffic ang ginagamit, lalo na kapag mas malaki ang radius.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster ng mga PSKReporter spot, na may mga locator ng magkabilang dulo. Isang koneksyon lamang bawat callsign ang tinatanggap ng cluster: kung bukas din ang YA-GT, iwanan itong nakapatay.
 Cluster DX, a scelta:	DX cluster na mapipili:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Ang buong bansang DXCC ay bilang pa
 Terreno reale spento: si suppone l'orizzonte libero	Naka-off ang tunay na lupain: ipinapalagay na malinaw ang horizon
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizon {0:0}°: nagbabawas ng {1:0} dB sa {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Ang kalkulasyon ay malinaw na batay sa probabilidad at hindi isinasaalang-alang ang epekto ng lokal na panahon, na maaaring makapagpabago sa aktuwal na naririnig sa antenna.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= mas mainam ang mahabang daan: azimuth {0:0}°, {1:N0} km. Ang ibang kahon ay para sa maikling daan; nasa tooltip ang dalawa.
+Accendi la Reverse Beacon Network (clic qui)	I-on ang Reverse Beacon Network (mag-click dito)
+Affidabilità prevista per te in CW: {0}%	Inaasahang pagkamaaasahan para sa iyo sa CW: {0}%
+Attività CW	Aktibidad ng CW
+Attività FT8 e CW delle stazioni vicine	Aktibidad ng FT8 at CW ng mga kalapit na istasyon
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: sinusundan ng band ang radyo. Kung saan ito binabasa (digital na programa sa UDP, OmniRig o rigctld) ay pinipili sa Settings › Radyo.
+Banda e modo da	Band at mode mula sa
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW sa pagitan ng mga istasyong nasa loob ng {0} km mula sa iyo at ng iba pang bahagi ng mundo, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Mga nakatanggap sa {0} sa huling oras{1}: {2} istasyon
+Chi mi ha sentito, sulla mappa	Sino ang nakarinig sa akin, sa mapa
+Chi mi sente	Sino ang nakakarinig sa akin
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Mag-click sa istasyon: ito ang magiging destinasyon ng hula. Mag-click sa pamagat ng column: mag-aayos. Ang "Inaasahan" ay ang SNR ng VOACAP sa parehong daan, sa 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Kulay = pagkamaaasahang inaasahan ng VOACAP para sa iyong istasyon sa CW (-15 dB sa 2500 Hz) patungo sa pinakamahusay na punto ng sona, sa kasalukuyang oras; para sa 6 m, ito ang posibilidad ng Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Kapag bukas ang YA-GT o Log4OM, iisa lang ang UDP port: ipapasa sa YA-GT ang mga mensahe at isulat dito ang port ng pagpapasa (Settings › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Sa pagpiling "Auto" sa listahan ng Band, sinusundan ng YA-PROP ang band at mode ng radyo. Nagbabasa lang ito: hindi nito kailanman kinokontrol ang radyo.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Sa "Paghahambing ng SP at LP", ipinapakita ng bawat kahon ang mas paborableng daan; minamarkahan ng maliit na kahel na tatsulok ang mga kahon kung saan mas mainam ang mahabang daan
+Conviene la via corta (SP).	Mas mainam ang maikling daan (SP).
+Conviene la via lunga (LP).	Mas mainam ang mahabang daan (LP).
+Direzione fissa dell'antenna, in gradi da nord	Nakapirming direksiyon ng antena, sa digri mula sa hilaga
+Fonte	Pinagmulan
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Ginagamit ang mga spot para ihambing ang hula sa kung sino ang nakarinig sa iyo at kung sino ang narinig mo sa huling oras, para bilangin ang aktibidad ng FT8 at CW sa paligid, at para sa listahang "Sino ang nakakarinig sa akin".
+I miei spot:	Mga spot ko:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Ang callsign na "DX Call" ng NBMODES, WSJT-X, JTDX o MSHV, na binabasa sa UDP: kinakalkula agad ang hula patungo sa istasyong iyon
+Indirizzo e porta di rigctld	Address at port ng rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Ang istasyong pinili sa digital na programa ang magiging destinasyon
+Locatore	Locator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: kung gumagamit ito ng OmniRig, piliin ang OmniRig; kung gumagamit ito ng Hamlib, subukan ang rigctld sa parehong port.
+Nessuna delle due vie è aperta.	Walang bukas sa dalawang daan.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Walang naka-on na pinagmumulan ng spot: pumili sa Settings › Mga spot at cluster.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Wala pang spot: sa CW, kailangan ang Reverse Beacon Network o isang cluster na may skimmer network, at mga skimmer sa loob ng piniling radius.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Wala pang nag-uulat sa iyo: magpadala ng ilang CQ at maghintay ng ilang minuto.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Itinuturing na naka-tune ang bawat antena sa banda nito. Ang file ng VOACAP ay ang pinili gamit ang "VOACAP file…"; ang lupa at tunay na lupain ay para sa lahat.
+OmniRig c'è solo in Windows	Sa Windows lang mayroong OmniRig
+OmniRig non è installato	Hindi naka-install ang OmniRig
+Ora UTC e ora locale di questo computer	Oras ng UTC at lokal na oras ng computer na ito
+Ordina per questa colonna	Ayusin ayon sa column na ito
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Para sa mga ulat sa CW, i-on ang Reverse Beacon Network (mag-click dito)
+Previsto	Inaasahan
+Radio	Radyo
+Radio di OmniRig	Radyo ng OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Mga hilera {0}-{1} ng {2}: mag-scroll gamit ang gulong ng mouse
+SP e LP a confronto	Paghahambing ng SP at LP
+Segui anche il modo (FT8, FT4, CW, SSB)	Sundan din ang mode (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Mga spot mula sa paligid patungo sa sonang iyon:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Isang tuldok para sa bawat istasyong nakatanggap sa iyo sa huling oras, sa kulay ng SNR. Nasa tab na "Sino ang nakakarinig sa akin" ang buong listahan.
+Un solo mondo	Iisang mundo
+chi mi ha sentito nell'ultima ora	sino ang nakarinig sa akin sa huling oras
+collegamento chiuso da rigctld	isinara ng rigctld ang koneksiyon
+direzione: come la mia	direksiyon: tulad ng sa akin
+fissa a {0:0}°	nakapirmi sa {0:0}°
+fissa, gradi:	nakapirmi, digri:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	sa CW, ibinibigay ng RBN ang SNR sa ibabaw ng ingay ng receiver, hindi sa 2500 Hz: hindi ito maihahambing sa inaasahan
+loc.	lokal
+mi sente {0}	naririnig ako ng {0}
+previsto {0}	inaasahan {0}
+rigctld non risponde su {0}:{1}	hindi sumasagot ang rigctld sa {0}:{1}
+rotativa	naiikot
+sento {0}	naririnig ko ang {0}
+via corta (SP) e via lunga (LP)	maikling daan (SP) at mahabang daan (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} lokal   ·   susunod na update sa loob ng {1}
+{0} min fa	{0} min ang nakalipas
+… e altri {0}	… at {0} pa

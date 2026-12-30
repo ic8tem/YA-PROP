@@ -30,6 +30,7 @@ public sealed class App : Application
     {
         Name = "YA-PROP";   // nome nel menu dell'applicazione sul Mac
         Styles.Add(new FluentTheme());
+        Resources["ToolTipContentMaxWidth"] = 520.0;   // le righe degli spot nel suggerimento stanno in una riga
         RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
     }
 

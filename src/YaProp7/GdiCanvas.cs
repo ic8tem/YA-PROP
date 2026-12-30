@@ -162,5 +162,11 @@ public sealed class GdiCanvas : ICanvas
         }
     }
 
+    public void PushClipRect(double x, double y, double w, double h)
+    {
+        _states.Push(_g.Save());
+        _g.SetClip(new RectangleF((float)x, (float)y, (float)Math.Max(0, w), (float)Math.Max(0, h)), CombineMode.Intersect);
+    }
+
     public void PopClip() { if (_states.Count > 0) _g.Restore(_states.Pop()); }
 }

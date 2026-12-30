@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — frissítés
 Apri file ADIF del log	A napló ADIF-fájljának megnyitása
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	A YA-PROP {0} verziója telepítve.\nA program következő indításakor lép érvénybe.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   következő frissítés {1} múlva
 Database di QLog (qlog.db)	QLog-adatbázis (qlog.db)
 Porta UDP non valida.	Érvénytelen UDP-port.
 Indirizzo d'ascolto non valido.	Érvénytelen figyelési cím.
@@ -406,7 +405,6 @@ antenne per banda	antennák sávonként
 Antenne per banda	Antennák sávonként
 come la mia antenna	mint az antennám
 Tutte come la mia antenna	Mind mint az antennám
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Minden antennát a saját sávjára hangoltnak tekint. A VOACAP-fájl az, amelyet a „VOACAP-fájl…” gombbal választott; a talaj, az irány és a valódi terep mindegyikre érvényes.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Kész antennák a választott talaj (vagy a valódi terep) felett számolva, VOACAP-antennafájl vagy izotróp. A Yagik a kölcsönös impedanciák áramait használják; a Moxon, a quad és a delta egyszerűsített modellek.
 altezza (m)	magasság (m)
 V invertita	Fordított V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO ionoszondák (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	A GIRO-hálózat állomásai (lgdc.uml.edu), 15 percenként frissítve: a foEs színét viselő háromszög, a súgóbuborékban a foF2 és az MUF(3000). Javítják az előre jelzett foEs-t, és ha a KC2G hiányzik, megadják az effektív SSN-t.
 Spot: correzione e attività FT8	Spotok: javítás és FT8-aktivitás
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	A spotok nem látszanak a térképen: arra valók, hogy az előrejelzést összevessék azzal, ki hallott téged és kit hallottál az utolsó órában, és hogy számolják a környék FT8-aktivitását.
-Attività FT8 delle stazioni vicine	A közeli állomások FT8-aktivitása
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	A közeli állomások és a világ többi része közötti FT8-spotokat számolja, az „FT8-aktivitás” lapon. A térképre nem rajzol semmit. PSKReporterrel nagyobb a hálózati forgalom, annál inkább, minél nagyobb a sugár.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter-spotok klasztere, mindkét vég lokátorával. Egy klaszter hívójelenként csak egy kapcsolatot fogad el: ha a YA-GT is nyitva van, hagyd kikapcsolva.
 Cluster DX, a scelta:	Választható DX-klaszter:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Az egész DXCC-ország ehhez a hiva
 Terreno reale spento: si suppone l'orizzonte libero	Valós terep kikapcsolva: szabad horizontot feltételezünk
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizont {0:0}°: {1:0} dB-t vesz el itt: {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	A számítás természetesen valószínűségi alapú, és nem veszi figyelembe a helyi időjárás hatásait, amelyek módosíthatják az antennánál tapasztalt valóságot.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= a hosszú út kedvezőbb: irányszög {0:0}°, {1:N0} km. A többi cella a rövid útra vonatkozik; a súgóbuborékban mindkettő látható.
+Accendi la Reverse Beacon Network (clic qui)	Kapcsold be a Reverse Beacon Networköt (kattints ide)
+Affidabilità prevista per te in CW: {0}%	Előre jelzett megbízhatóság számodra CW-ben: {0}%
+Attività CW	CW-aktivitás
+Attività FT8 e CW delle stazioni vicine	A közeli állomások FT8- és CW-aktivitása
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: a sáv a rádiót követi. Hogy honnan olvassa (digitális program UDP-n, OmniRig vagy rigctld), itt választható ki: Beállítások › Rádió.
+Banda e modo da	Sáv és üzemmód forrása
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW a tőled {0} km-en belüli állomások és a világ többi része között, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kik vették {0} adását az utolsó órában{1}: {2} állomás
+Chi mi ha sentito, sulla mappa	Ki hallott engem, a térképen
+Chi mi sente	Ki hall engem
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Kattintás egy állomásra: az lesz az előrejelzés célja. Kattintás egy fejlécre: rendezés. Az „Előrejelzés” a VOACAP SNR-je ugyanazon az úton, 2500 Hz-en.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Szín = a VOACAP által az állomásodra CW-ben (-15 dB 2500 Hz-en) előre jelzett megbízhatóság a körzet legjobb pontja felé, az aktuális órában; a 6 m-nél az Es valószínűsége.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Ha a YA-GT vagy a Log4OM fut, csak egy UDP-port van: továbbíttasd az üzeneteket a YA-GT-vel, és ide írd be a továbbítás portját (Beállítások › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	A Sáv lista „Auto” elemével a YA-PROP a rádió sávját és üzemmódját követi. Csak olvas: soha nem vezérli a rádiót.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Az „SP és LP összevetése” beállításnál minden cella a kedvezőbb utat mutatja; a kis narancssárga háromszög azokat jelöli, ahol a hosszú út a kedvezőbb
+Conviene la via corta (SP).	A rövid út (SP) kedvezőbb.
+Conviene la via lunga (LP).	A hosszú út (LP) kedvezőbb.
+Direzione fissa dell'antenna, in gradi da nord	Az antenna rögzített iránya, fokban északtól
+Fonte	Forrás
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	A spotok arra valók, hogy az előrejelzést összevessék azzal, ki hallott téged és kit hallottál az utolsó órában, hogy számolják a környék FT8- és CW-aktivitását, és hogy megtöltsék a „Ki hall engem” listát.
+I miei spot:	Saját spotjaim:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Az NBMODES, WSJT-X, JTDX vagy MSHV „DX Call” hívójele, UDP-n olvasva: az előrejelzés azonnal elkészül az adott állomás felé
+Indirizzo e porta di rigctld	A rigctld címe és portja
+La stazione scelta nel programma digitale diventa la destinazione	A digitális programban kiválasztott állomás lesz a cél
+Locatore	Lokátor
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: ha OmniRiget használ, válaszd az OmniRiget; ha Hamlibet használ, próbáld a rigctld-t ugyanazzal a porttal.
+Nessuna delle due vie è aperta.	Egyik út sincs nyitva.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Egyetlen spotforrás sincs bekapcsolva: itt választhatók ki: Beállítások › Spotok és klaszterek.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Még nincs spot: CW-hez a Reverse Beacon Network vagy egy skimmerhálózatos klaszter kell, és skimmerek a választott sugáron belül.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Még senki sem jelentett téged: adj le néhány CQ-t, és várj pár percet.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Minden antennát a saját sávjára hangoltnak tekint. A VOACAP-fájl az, amelyet a „VOACAP fájl…” gombbal választottál; a talaj és a valódi terep mindegyikre érvényes.
+OmniRig c'è solo in Windows	Az OmniRig csak Windowson érhető el
+OmniRig non è installato	Az OmniRig nincs telepítve
+Ora UTC e ora locale di questo computer	UTC-idő és a számítógép helyi ideje
+Ordina per questa colonna	Rendezés eszerint az oszlop szerint
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	A CW-riportokhoz kapcsold be a Reverse Beacon Networköt (kattints ide)
+Previsto	Előrejelzés
+Radio	Rádió
+Radio di OmniRig	OmniRig-rádió
+Righe {0}-{1} di {2}: con la rotella si scorre	{0}-{1}. sor, összesen {2}: görgetés az egérgörgővel
+SP e LP a confronto	SP és LP összevetése
+Segui anche il modo (FT8, FT4, CW, SSB)	Az üzemmódot is kövesse (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	A környék spotjai e körzet felé:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Egy pont minden állomásnak, amely az utolsó órában vett téged, az SNR színével. A teljes lista a „Ki hall engem” lapon van.
+Un solo mondo	Egyetlen világ
+chi mi ha sentito nell'ultima ora	ki hallott engem az utolsó órában
+collegamento chiuso da rigctld	a rigctld lezárta a kapcsolatot
+direzione: come la mia	irány: mint az enyém
+fissa a {0:0}°	rögzített, {0:0}°
+fissa, gradi:	rögzített, fok:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW-ben az RBN a vevő zajához képest adja meg az SNR-t, nem 2500 Hz-en: nem vethető össze az előrejelzéssel
+loc.	helyi
+mi sente {0}	hall engem: {0}
+previsto {0}	előrejelzés: {0}
+rigctld non risponde su {0}:{1}	a rigctld nem válaszol itt: {0}:{1}
+rotativa	forgatható
+sento {0}	hallom: {0}
+via corta (SP) e via lunga (LP)	rövid út (SP) és hosszú út (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} helyi idő   ·   következő frissítés {1} múlva
+{0} min fa	{0} perce
+… e altri {0}	… és még {0}

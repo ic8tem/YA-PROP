@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — עדכון
 Apri file ADIF del log	פתיחת קובץ ה-ADIF של היומן
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	גרסה {0} של YA-PROP הותקנה.\nהיא תיכנס לתוקף בהפעלה הבאה של התוכנה.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   העדכון הבא בעוד {1}
 Database di QLog (qlog.db)	מסד הנתונים של QLog (qlog.db)
 Porta UDP non valida.	יציאת UDP לא תקינה.
 Indirizzo d'ascolto non valido.	כתובת האזנה לא תקינה.
@@ -406,7 +405,6 @@ antenne per banda	אנטנות לפי תחום
 Antenne per banda	אנטנות לפי תחום
 come la mia antenna	כמו האנטנה שלי
 Tutte come la mia antenna	כולן כמו האנטנה שלי
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	כל אנטנה נחשבת מכוונת לתחום שלה. קובץ ה-VOACAP הוא זה שנבחר עם "קובץ VOACAP…"; הקרקע, הכיוון ופני השטח האמיתיים חלים על כולן.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	אנטנות מוכנות המחושבות מעל הקרקע שנבחרה (או פני השטח האמיתיים), קובץ אנטנה VOACAP או איזוטרופית. אנטנות ה-Yagi משתמשות בזרמים מעכבות הדדיות; Moxon, quad ו-delta הם מודלים מפושטים.
 altezza (m)	גובה (מ')
 V invertita	V הפוך
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	יונוסונדות GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	תחנות רשת GIRO (lgdc.uml.edu), מתעדכנות כל 15 דקות: משולש בצבע ה-foEs, עם foF2 ו-MUF(3000) בחלונית המידע. הן מתקנות את ה-foEs החזוי ואם KC2G חסר, נותנות את ה-SSN האפקטיבי.
 Spot: correzione e attività FT8	ספוטים: תיקון ופעילות FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	הספוטים אינם מוצגים במפה: הם משמשים להשוואת התחזית עם מי ששמע אותך ומי ששמעת בשעה האחרונה, ולספירת פעילות ה-FT8 בסביבה.
-Attività FT8 delle stazioni vicine	פעילות FT8 של תחנות קרובות
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	סופר את ספוטי ה-FT8 בין התחנות הקרובות לשאר העולם, בלשונית "פעילות FT8". במפה לא מצויר דבר. עם PSKReporter נצרכת יותר תעבורת רשת, ככל שהרדיוס גדול יותר.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	אשכול ספוטים של PSKReporter, עם הלוקייטורים של שני הצדדים. אשכול מקבל חיבור אחד בלבד לכל אות קריאה: אם גם YA-GT פתוח, השאר כבוי.
 Cluster DX, a scelta:	אשכול DX, לבחירה:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	כל מדינת ה-DXCC נחשבת 
 Terreno reale spento: si suppone l'orizzonte libero	פני שטח אמיתיים כבויים: מניחים אופק פתוח
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	אופק {0:0}°: מוריד {1:0} dB ב-{2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	החישוב הוא כמובן הסתברותי ואינו מתחשב בהשפעות מזג האוויר המקומי, העלולות לשנות את המציאות הנקלטת באנטנה.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= המסלול הארוך עדיף: אזימוט {0:0}°, {1:N0} ק"מ. שאר התאים הם למסלול הקצר; בחלונית המידע מופיעים שניהם.
+Accendi la Reverse Beacon Network (clic qui)	הפעל את Reverse Beacon Network (לחץ כאן)
+Affidabilità prevista per te in CW: {0}%	אמינות חזויה עבורך ב-CW: {0}%
+Attività CW	פעילות CW
+Attività FT8 e CW delle stazioni vicine	פעילות FT8 ו-CW של תחנות קרובות
+Auto	אוטומטי
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	אוטומטי: התחום עוקב אחרי הרדיו. מקור הקריאה (תוכנה דיגיטלית ב-UDP, OmniRig או rigctld) נבחר בהגדרות › רדיו.
+Banda e modo da	תחום ואופן מתוך
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW בין התחנות ברדיוס {0} ק"מ ממך לשאר העולם, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	מי קלט את {0} בשעה האחרונה{1}: {2} תחנות
+Chi mi ha sentito, sulla mappa	מי שמע אותי, במפה
+Chi mi sente	מי שומע אותי
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	לחיצה על תחנה: היא הופכת ליעד התחזית. לחיצה על כותרת: מיון. "חזוי" הוא ה-SNR של VOACAP באותו מסלול, ב-2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	צבע = האמינות ש-VOACAP חוזה לתחנה שלך ב-CW (-15 dB ב-2500 Hz) אל הנקודה הטובה ביותר באזור, בשעה הנוכחית; ב-6 מ' זו הסתברות ה-Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	כאשר YA-GT או Log4OM פתוחים יש רק יציאת UDP אחת: הגדר ל-YA-GT להעביר את ההודעות וכתוב כאן את יציאת ההעברה (הגדרות › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	עם האפשרות "אוטומטי" ברשימה "תדר", YA-PROP עוקב אחרי התחום והאופן של הרדיו. הוא רק קורא: לעולם אינו שולט ברדיו.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	עם "השוואת SP ו-LP" כל תא מציג את המסלול העדיף; המשולש הכתום הקטן מסמן את התאים שבהם המסלול הארוך עדיף
+Conviene la via corta (SP).	המסלול הקצר (SP) עדיף.
+Conviene la via lunga (LP).	המסלול הארוך (LP) עדיף.
+Direzione fissa dell'antenna, in gradi da nord	כיוון קבוע של האנטנה, במעלות מהצפון
+Fonte	מקור
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	הספוטים משמשים להשוואת התחזית עם מי ששמע אותך ומי ששמעת בשעה האחרונה, לספירת פעילות ה-FT8 וה-CW בסביבה ולרשימה "מי שומע אותי".
+I miei spot:	הספוטים שלי:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	אות הקריאה "DX Call" של NBMODES, WSJT-X, JTDX או MSHV, שנקרא ב-UDP: התחזית מחושבת מיד אל אותה תחנה
+Indirizzo e porta di rigctld	כתובת ויציאה של rigctld
+La stazione scelta nel programma digitale diventa la destinazione	התחנה שנבחרה בתוכנה הדיגיטלית הופכת ליעד
+Locatore	לוקייטור
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: אם הוא משתמש ב-OmniRig בחר OmniRig, אם הוא משתמש ב-Hamlib נסה rigctld עם אותה יציאה.
+Nessuna delle due vie è aperta.	אף אחד משני המסלולים אינו פתוח.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	אין מקור ספוטים פעיל: בוחרים אותם בהגדרות › ספוטים ואשכול.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	אין עדיין ספוטים: ב-CW נדרשים Reverse Beacon Network או אשכול עם רשת skimmer, ותחנות skimmer ברדיוס שנבחר.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	איש עוד לא דיווח עליך: שדר כמה CQ והמתן כמה דקות.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	כל אנטנה נחשבת מכוונת לתחום שלה. קובץ ה-VOACAP הוא זה שנבחר עם "קובץ VOACAP…"; הקרקע ופני השטח האמיתיים חלים על כולן.
+OmniRig c'è solo in Windows	OmniRig קיים רק ב-Windows
+OmniRig non è installato	OmniRig אינו מותקן
+Ora UTC e ora locale di questo computer	שעון UTC והשעון המקומי של מחשב זה
+Ordina per questa colonna	מיין לפי עמודה זו
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	לדיווחי CW הפעל את Reverse Beacon Network (לחץ כאן)
+Previsto	חזוי
+Radio	רדיו
+Radio di OmniRig	רדיו של OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	שורות {0}-{1} מתוך {2}: גוללים עם גלגלת העכבר
+SP e LP a confronto	השוואת SP ו-LP
+Segui anche il modo (FT8, FT4, CW, SSB)	עקוב גם אחרי האופן (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	ספוטים מהסביבה אל אותו אזור:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	נקודה לכל תחנה שקלטה אותך בשעה האחרונה, בצבע ה-SNR. הרשימה המלאה בלשונית "מי שומע אותי".
+Un solo mondo	עולם אחד
+chi mi ha sentito nell'ultima ora	מי שמע אותי בשעה האחרונה
+collegamento chiuso da rigctld	החיבור נסגר על ידי rigctld
+direzione: come la mia	כיוון: כמו שלי
+fissa a {0:0}°	קבועה ב-{0:0}°
+fissa, gradi:	קבועה, מעלות:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	ב-CW ה-RBN נותן את ה-SNR מעל רעש המקלט, לא ב-2500 Hz: אי אפשר להשוות לחזוי
+loc.	מקומי
+mi sente {0}	{0} שומע אותי
+previsto {0}	חזוי {0}
+rigctld non risponde su {0}:{1}	rigctld לא עונה ב-{0}:{1}
+rotativa	מסתובבת
+sento {0}	אני שומע את {0}
+via corta (SP) e via lunga (LP)	מסלול קצר (SP) ומסלול ארוך (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} מקומי   ·   העדכון הבא בעוד {1}
+{0} min fa	לפני {0} דק'
+… e altri {0}	… ועוד {0}

@@ -117,5 +117,7 @@ public sealed class AvaloniaCanvas : ICanvas
     public void PushClipEllipse(double cx, double cy, double rx, double ry) =>
         _clips.Push(_g.PushGeometryClip(new EllipseGeometry(new Rect(cx - rx, cy - ry, 2 * rx, 2 * ry))));
 
+    public void PushClipRect(double x, double y, double w, double h) => _clips.Push(_g.PushClip(new Rect(x, y, Math.Max(0, w), Math.Max(0, h))));
+
     public void PopClip() { if (_clips.Count > 0) _clips.Pop().Dispose(); }
 }

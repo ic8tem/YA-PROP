@@ -149,6 +149,27 @@ public static class ClusterParser
 }
 
 /// <summary>SNR scritto come nelle decodifiche: +2, -13, "?" se manca.</summary>
+/// <summary>Descrizione degli spot nei fumetti della previsione e nell'elenco «Chi mi sente».</summary>
+public static class SpotText
+{
+    public static string Source(string s) => s == "PSK" ? "PSKReporter" : s == "CL2" ? "cluster" : s;
+    /// <summary>SNR previsto: sotto i -40 dB il numero non dice più niente, la banda è chiusa.</summary>
+    public static string Pred(double p) => p < -40 ? "< -40" : SnrScale.Text((int)Math.Round(p));
+    public static string Age(DateTime utc) => L.F("{0} min fa", Math.Max(0, (int)(DateTime.UtcNow - utc).TotalMinutes));
+
+    /// <summary>Gli spot confrontati di una banda, uno per riga: verso, stazione, SNR ricevuto e previsto, modo, fonte, distanza, minuti fa.</summary>
+    public static string Lines(BandCheck c, int max)
+    {
+        if (c == null || c.Items.Count == 0) return "";
+        // prima quelli che entrano nella correzione
+        var l = c.Items.OrderByDescending(x => x.Used).ThenByDescending(x => x.Spot.Time).ToList();
+        var t = string.Join("\n", l.Take(max).Select(x => L.F(x.Spot.Dir == SpotDir.HeardMe ? "mi sente {0}" : "sento {0}", x.Spot.Other)
+            + "  " + SnrScale.Text(x.Spot.Snr) + " dB (" + L.F("previsto {0}", Pred(x.Pred)) + ")  " + x.Spot.Mode + "  " + Source(x.Spot.Source)
+            + "  " + x.Spot.Km.ToString("N0", L.Culture) + " km  " + Age(x.Spot.Time)));
+        return l.Count > max ? t + "\n" + L.F("… e altri {0}", l.Count - max) : t;
+    }
+}
+
 public static class SnrScale
 {
     public static string Text(int? snr) => snr.HasValue ? (snr.Value > 0 ? "+" + snr.Value : snr.Value.ToString(CultureInfo.InvariantCulture)) : "?";

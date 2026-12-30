@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — güncelleme
 Apri file ADIF del log	Kayıt defterinin ADIF dosyasını aç
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP'nin {0} sürümü kuruldu.\nProgramın bir sonraki açılışında etkinleşir.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   sonraki güncelleme {1} sonra
 Database di QLog (qlog.db)	QLog veritabanı (qlog.db)
 Porta UDP non valida.	Geçersiz UDP bağlantı noktası.
 Indirizzo d'ascolto non valido.	Geçersiz dinleme adresi.
@@ -406,7 +405,6 @@ antenne per banda	bant başına antenler
 Antenne per banda	Bant başına antenler
 come la mia antenna	antenim gibi
 Tutte come la mia antenna	Hepsi antenim gibi
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Her anten kendi bandına ayarlı kabul edilir. VOACAP dosyası "VOACAP dosyası…" ile seçilendir; zemin, yön ve gerçek arazi hepsi için geçerlidir.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Seçilen zemin (veya gerçek arazi) üzerinde hesaplanan hazır antenler, bir VOACAP anten dosyası ya da izotropik. Yagi'ler karşılıklı empedans akımlarını kullanır; Moxon, quad ve delta basitleştirilmiş modellerdir.
 altezza (m)	yükseklik (m)
 V invertita	Ters V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO iyonosondları (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO ağının istasyonları (lgdc.uml.edu), 15 dakikada bir güncellenir: foEs renginde üçgen, ipucunda foF2 ve MUF(3000). Öngörülen foEs'i düzeltir ve KC2G yoksa etkin SSN'yi verir.
 Spot: correzione e attività FT8	Spotlar: düzeltme ve FT8 etkinliği
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotlar haritada görünmez: tahmini, son saatte sizi duyanlar ve sizin duyduklarınızla karşılaştırmaya ve çevredeki FT8 etkinliğini saymaya yarar.
-Attività FT8 delle stazioni vicine	Yakındaki istasyonların FT8 etkinliği
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Yakındaki istasyonlar ile dünyanın geri kalanı arasındaki FT8 spotlarını "FT8 etkinliği" sekmesinde sayar. Haritaya hiçbir şey çizilmez. PSKReporter ile daha çok ağ trafiği kullanır; yarıçap büyüdükçe artar.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter spot kümesi, iki ucun lokatörleriyle. Bir küme çağrı işareti başına tek bağlantı kabul eder: YA-GT de açıksa kapalı bırakın.
 Cluster DX, a scelta:	DX kümesi, seçmeli:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	DXCC ülkesinin tamamı bu referans
 Terreno reale spento: si suppone l'orizzonte libero	Gerçek arazi kapalı: ufuk açık varsayılıyor
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Ufuk {0:0}°: {2} bandında {1:0} dB götürür
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Hesaplama elbette olasılığa dayalıdır ve antende algılanan gerçeği değiştirebilecek yerel hava etkilerini hesaba katmaz.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= uzun yol daha uygun: azimut {0:0}°, {1:N0} km. Diğer hücreler kısa yol içindir; ipucunda ikisi de vardır.
+Accendi la Reverse Beacon Network (clic qui)	Reverse Beacon Network'ü açın (buraya tıklayın)
+Affidabilità prevista per te in CW: {0}%	CW'de sizin için öngörülen güvenilirlik: %{0}
+Attività CW	CW etkinliği
+Attività FT8 e CW delle stazioni vicine	Yakındaki istasyonların FT8 ve CW etkinliği
+Auto	Otomatik
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Otomatik: bant telsizi izler. Nereden okunacağı (UDP üzerinden dijital program, OmniRig veya rigctld) Ayarlar › Telsiz bölümünde seçilir.
+Banda e modo da	Bant ve mod kaynağı
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	Size {0} km içindeki istasyonlar ile dünyanın geri kalanı arasında CW, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Son saatte {0} sinyalini alanlar{1}: {2} istasyon
+Chi mi ha sentito, sulla mappa	Beni duyanlar, haritada
+Chi mi sente	Beni duyanlar
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Bir istasyona tıklayın: tahminin hedefi olur. Bir başlığa tıklayın: sıralar. "Öngörülen", VOACAP'ın aynı yol için 2500 Hz'deki SNR değeridir.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Renk = VOACAP'ın istasyonunuz için CW'de (2500 Hz'de -15 dB), bölgenin en iyi noktasına doğru, şimdiki saatte öngördüğü güvenilirlik; 6 m için Es olasılığıdır.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT veya Log4OM açıkken tek bir UDP portu vardır: mesajları YA-GT'ye yönlendirtin ve yönlendirme portunu buraya yazın (Ayarlar › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Bant listesindeki "Otomatik" seçeneğiyle YA-PROP telsizin bandını ve modunu izler. Yalnızca okur: telsizi hiçbir zaman kumanda etmez.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP ve LP karşılaştırması" ile her hücre daha elverişli yolu gösterir; küçük turuncu üçgen, uzun yolun daha uygun olduğu hücreleri işaretler
+Conviene la via corta (SP).	Kısa yol (SP) daha uygun.
+Conviene la via lunga (LP).	Uzun yol (LP) daha uygun.
+Direzione fissa dell'antenna, in gradi da nord	Antenin sabit yönü, kuzeyden itibaren derece olarak
+Fonte	Kaynak
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spotlar, tahmini son saatte sizi duyanlar ve sizin duyduklarınızla karşılaştırmaya, çevredeki FT8 ve CW etkinliğini saymaya ve "Beni duyanlar" listesine yarar.
+I miei spot:	Spotlarım:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES, WSJT-X, JTDX veya MSHV'nin UDP üzerinden okunan "DX Call" çağrı işareti: tahmin hemen o istasyona doğru hesaplanır
+Indirizzo e porta di rigctld	rigctld adresi ve portu
+La stazione scelta nel programma digitale diventa la destinazione	Dijital programda seçilen istasyon hedef olur
+Locatore	Lokatör
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: OmniRig kullanıyorsa OmniRig'i seçin, Hamlib kullanıyorsa aynı portla rigctld'yi deneyin.
+Nessuna delle due vie è aperta.	İki yol da açık değil.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Açık spot kaynağı yok: Ayarlar › Spotlar ve küme bölümünde seçilir.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Henüz spot yok: CW için Reverse Beacon Network veya skimmer ağı olan bir küme ve seçilen yarıçap içinde skimmer'lar gerekir.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Henüz kimse sizi bildirmedi: birkaç CQ gönderin ve birkaç dakika bekleyin.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Her anten kendi bandına ayarlı kabul edilir. VOACAP dosyası "VOACAP dosyası…" ile seçilendir; zemin ve gerçek arazi hepsi için geçerlidir.
+OmniRig c'è solo in Windows	OmniRig yalnızca Windows'ta vardır
+OmniRig non è installato	OmniRig yüklü değil
+Ora UTC e ora locale di questo computer	UTC saati ve bu bilgisayarın yerel saati
+Ordina per questa colonna	Bu sütuna göre sırala
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	CW raporları için Reverse Beacon Network'ü açın (buraya tıklayın)
+Previsto	Öngörülen
+Radio	Telsiz
+Radio di OmniRig	OmniRig telsizi
+Righe {0}-{1} di {2}: con la rotella si scorre	Satırlar {0}-{1} / {2}: fare tekerleğiyle kaydırılır
+SP e LP a confronto	SP ve LP karşılaştırması
+Segui anche il modo (FT8, FT4, CW, SSB)	Modu da izle (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Çevreden o bölgeye doğru spotlar:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Son saatte sizi alan her istasyon için SNR renginde bir nokta. Tam liste "Beni duyanlar" sekmesindedir.
+Un solo mondo	Tek dünya
+chi mi ha sentito nell'ultima ora	son saatte beni duyanlar
+collegamento chiuso da rigctld	bağlantı rigctld tarafından kapatıldı
+direzione: come la mia	yön: benimki gibi
+fissa a {0:0}°	sabit, {0:0}°
+fissa, gradi:	sabit, derece:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW'de RBN, SNR'yi 2500 Hz'de değil alıcı gürültüsüne göre verir: öngörülenle karşılaştırılamaz
+loc.	yerel
+mi sente {0}	{0} beni duyuyor
+previsto {0}	öngörülen {0}
+rigctld non risponde su {0}:{1}	rigctld {0}:{1} adresinde yanıt vermiyor
+rotativa	döner
+sento {0}	duyduğum: {0}
+via corta (SP) e via lunga (LP)	kısa yol (SP) ve uzun yol (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} yerel   ·   sonraki güncelleme {1} sonra
+{0} min fa	{0} dk önce
+… e altri {0}	… ve {0} tane daha

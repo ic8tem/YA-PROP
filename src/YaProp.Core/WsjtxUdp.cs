@@ -55,6 +55,12 @@ public sealed class WsjtxUdp
     public long Packets, Forwarded, Returned, Decodes, Logged;
 
     public event Action StateChanged;
+    /// <summary>Un programma digitale (id, Hz, modo) ha cambiato banda o modo, o si è fatto sentire per la prima volta.</summary>
+    public event Action<string, double, string> Tuned;
+    /// <summary>Nel programma digitale è stata scelta un'altra stazione DX (nominativo, locatore).</summary>
+    public event Action<string, string> DxChanged;
+    /// <summary>Ultima banda e modo, e ultima stazione DX, di ogni programma: con più copie aperte conta solo chi cambia, senza rimbalzi.</summary>
+    readonly Dictionary<string, string> _tuneOf = new Dictionary<string, string>(StringComparer.Ordinal), _dxOf = new Dictionary<string, string>(StringComparer.Ordinal);
     public event Action<Decode> Decoded;
     /// <summary>Un QSO appena registrato dal programma digitale (messaggio QSO Logged).</summary>
     public event Action<QsoRecord> QsoLogged;
@@ -281,6 +287,18 @@ public sealed class WsjtxUdp
                 ulong dial = r.U64();
                 string mode = r.Utf8();
                 DialHz = dial; DialMode = mode; ProgramId = id;
+                string dx = "", dxGrid = "";
+                try
+                {
+                    dx = r.Utf8().Trim().ToUpperInvariant();
+                    r.Utf8(); r.Utf8(); r.Bool(); r.Bool(); r.Bool(); r.U32(); r.U32(); r.Utf8(); r.Utf8();   // rapporto, modo TX, stati, DF, mio nominativo e locatore
+                    dxGrid = r.Utf8().Trim().ToUpperInvariant();
+                }
+                catch { }   // versioni vecchie, messaggio più corto
+                string tune = CurrentBand + "|" + mode;
+                if (CurrentBand != "" && (!_tuneOf.TryGetValue(id, out var was) || was != tune)) { _tuneOf[id] = tune; Tuned?.Invoke(id, dial, mode); }
+                if (!_dxOf.TryGetValue(id, out var wasDx)) wasDx = "";
+                if (dx != wasDx) { _dxOf[id] = dx; if (dx.Length >= 3) DxChanged?.Invoke(dx, dxGrid); }
                 StateChanged?.Invoke();
                 break;
             }

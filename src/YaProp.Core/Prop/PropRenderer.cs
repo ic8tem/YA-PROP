@@ -1,4 +1,5 @@
 using System.Globalization;
+using YaProp.Core.Prop;
 
 namespace YaProp.Core;
 
@@ -10,7 +11,30 @@ namespace YaProp.Core;
 public sealed class PropRenderer : IPageRenderer
 {
     public List<HitArea> Hits { get; } = new List<HitArea>();
-    public void Draw(ICanvas g, AppState st, Theme th, double w, double h) => Render(g, st.PropResult, st.PropBusy, th, w, h, DateTime.UtcNow);
+    public void Wheel(int steps) { }
+    public void Draw(ICanvas g, AppState st, Theme th, double w, double h) { _field = st.Prop.Nowcast ? st.Field : null; Render(g, st.PropResult, st.PropBusy, th, w, h, DateTime.UtcNow); }
+
+    SpotField _field;
+
+    /// <summary>Gli spot che hanno corretto una casella: i miei, con nominativo, SNR e fonte, e quelli dei dintorni verso quella zona.</summary>
+    string SpotLines(PropTable t, int b, int max, bool lp)
+    {
+        var own = t.Checks.TryGetValue(PropTable.BandNames[b], out var c) ? SpotText.Lines(c, max) : "";
+        string r = own == "" ? "" : "\n" + L.T("I miei spot:") + "\n" + own;
+        if (_field != null && !lp && !t.LongPath)   // la media dei dintorni corregge solo la via corta
+        {
+            var l = _field.Pairs900(b, t.Reverse ? t.From : t.To, max, out var more);
+            if (l.Count > 0) r += "\n" + L.T("Spot dei dintorni verso quella zona:") + "\n" + string.Join("\n", l) + (more > 0 ? "\n" + L.F("… e altri {0}", more) : "");
+        }
+        return r;
+    }
+
+    /// <summary>Ora locale del computer per un'ora UTC di oggi, in due cifre (con i minuti dove il fuso non è di ore intere).</summary>
+    public static string LocalHour(int utcHour)
+    {
+        var l = DateTime.SpecifyKind(DateTime.UtcNow.Date.AddHours(utcHour), DateTimeKind.Utc).ToLocalTime();
+        return l.ToString(l.Minute == 0 ? "HH" : "HH:mm", CultureInfo.InvariantCulture);
+    }
 
     static readonly CultureInfo Ci = CultureInfo.InvariantCulture;
 
@@ -53,10 +77,16 @@ public sealed class PropRenderer : IPageRenderer
         }
         double x0 = 12, y = 8;
         string dir = t.Reverse ? L.T("lui trasmette, io ricevo") : L.T("io trasmetto, lui riceve");
-        string path = t.LongPath ? L.T("via lunga (LP)") : L.T("via corta (SP)");
+        string path = t.Alt != null ? L.T("via corta (SP) e via lunga (LP)") : t.LongPath ? L.T("via lunga (LP)") : L.T("via corta (SP)");
         g.DrawText(L.F("{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}", t.Call == "" ? Locator.FromLatLon(t.To.Lat, t.To.Lon) : t.Call, t.DistKm, t.Az, path, dir), x0, y, 13, th.Text, true);
         if (busy) g.DrawText(L.T("aggiornamento…"), w - 120, y, 11, th.Muted);
         y += 20;
+        if (t.Alt != null)
+        {
+            g.FillPolygon(new[] { new P2(x0, y + 2), new P2(x0 + 9, y + 2), new P2(x0, y + 11) }, MapRenderer.ColLP);
+            g.DrawText(L.F("= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.", t.Alt.Az, t.Alt.DistKm), x0 + 14, y, 11, MapRenderer.ColLP, true);
+            y += 17;
+        }
         var s = t.Set;
         string ant = t.AntName == "" ? L.T("isotropa") : t.AntName;
         string kp = t.Kp.HasValue ? "   ·   Kp " + t.Kp.Value.ToString("0.0", Ci) : "";
@@ -86,7 +116,7 @@ public sealed class PropRenderer : IPageRenderer
         double footer = 3 * 16 + 5 * 15 + 10 + 15;
         if (t.TerrainLobeEl != null) footer += 4;
         double rowH = Math.Max(13, Math.Min(22, (h - y - footer - 20) / 24.0));
-        double hourW = 44, mufW = 50, bestW = 64;
+        double hourW = LocalHour(0).Length > 2 ? 86 : 70, mufW = 50, bestW = t.Alt != null ? 78 : 64;
         double[] esW = { 46, 54, 48, 48 };
         double esTot = esW.Sum() + 8;
         double colW = Math.Max(40, Math.Min(84, (w - x0 * 2 - hourW - mufW - bestW - esTot) / nb));
@@ -95,6 +125,8 @@ public sealed class PropRenderer : IPageRenderer
 
         // intestazione
         g.DrawText("UTC", x0 + 4, y + 2, 11, th.Muted, true);
+        g.DrawText(L.T("loc."), x0 + 36, y + 2, 11, th.Muted, true);
+        Hits.Add(new HitArea { X = x0, Y = y, W = hourW, H = 16, Text = L.T("Ora UTC e ora locale di questo computer") });
         for (int b = 0; b < nb; b++)
         {
             var name = PropTable.BandNames[b];
@@ -114,10 +146,11 @@ public sealed class PropRenderer : IPageRenderer
             double ry = y + hr * rowH;
             if (hr % 2 == 1) g.FillRect(x0, ry, hourW + nb * colW + mufW + bestW + esTot, rowH, th.Dark ? 0xFF0F192B : 0xFFF7F8FB);
             g.DrawText(hr.ToString("00", Ci), x0 + 8, ry + (rowH - fs) / 2 - 1, fs, th.Text, hr == nowUtc.Hour);
+            g.DrawText(LocalHour(hr), x0 + 38, ry + (rowH - fs) / 2 - 1, fs, th.Muted, hr == nowUtc.Hour);
             int best = t.Best(hr);
             for (int b = 0; b < nb; b++)
             {
-                var c = t.Cells[hr, b];
+                var c = t.Shown(hr, b); bool lp = t.LongWins(hr, b);
                 double cx = tx + b * colW;
                 if (c == null || !c.Valid) continue;
                 uint col = RelColor(c.Rel, th.Dark);
@@ -130,15 +163,24 @@ public sealed class PropRenderer : IPageRenderer
                     uint tc = c.Rel >= 0.1 ? (th.Dark ? 0xFFF0F4F8 : 0xFF111827) : th.Muted;
                     g.DrawText(txt, cx + (colW - sz.X) / 2, ry + (rowH - fs) / 2 - 1, fs, tc, b == best);
                 }
+                if (lp) g.FillPolygon(new[] { new P2(cx + 1, ry + 1), new P2(cx + 9, ry + 1), new P2(cx + 1, ry + 9) }, MapRenderer.ColLP);
                 if (Math.Abs(c.Corr) >= 1) g.FillEllipse(cx + colW - 5, ry + 4, 2, 2, c.Corr > 0 ? 0xFF1F6FD1 : 0xFFC0392B);
                 string tip = L.F("{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°",
                     hr, PropTable.BandNames[b], c.Rel * 100, Sgn(c.Snr), Sgn(c.Snr - c.Snr10), Sgn(c.Snr + c.Snr90), c.MufDay, c.ModeName, c.Elev);
                 if (Math.Abs(c.MyGain) >= 0.05) tip += L.F(" · mia antenna {0} dBi a quell'angolo", (c.MyGain >= 0 ? "+" : "") + c.MyGain.ToString("0.0", Ci));
-                if (Math.Abs(c.Corr) >= 0.5) tip += L.F(" · corretto di {0} dB con gli spot dell'ultima ora", Sgn(c.Corr));
+                if (Math.Abs(c.Corr) >= 0.5) tip += L.F(" · corretto di {0} dB con gli spot dell'ultima ora", Math.Abs(c.Corr) > 40 ? c.Corr > 0 ? "> +40" : "< -40" : Sgn(c.Corr));
+                if (t.Alt != null)
+                {
+                    PropCell s1 = t.Cells[hr, b], l1 = t.Alt.Cells[hr, b];
+                    string One(PropCell q) => q == null || !q.Valid ? "—" : (q.Rel * 100).ToString("0", Ci) + "%, " + Sgn(q.Snr) + " dB, " + q.Elev.ToString("0.0", Ci) + "°";
+                    tip = (lp ? L.T("Conviene la via lunga (LP).") : c.Rel >= 0.1 ? L.T("Conviene la via corta (SP).") : L.T("Nessuna delle due vie è aperta.")) + "\n"
+                        + "SP " + t.Az.ToString("0", Ci) + "°: " + One(s1) + "\nLP " + t.Alt.Az.ToString("0", Ci) + "°: " + One(l1) + "\n" + tip;
+                }
+                if (Math.Abs(c.Corr) >= 0.5) tip += SpotLines(t, b, 6, lp);
                 Hits.Add(new HitArea { X = cx, Y = ry, W = colW, H = rowH, Text = tip });
             }
             g.DrawText(t.Muf[hr].ToString("0.0", Ci), tx + nb * colW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Muted);
-            if (best >= 0) g.DrawText(PropTable.BandNames[best], tx + nb * colW + mufW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Text, true);
+            if (best >= 0) g.DrawText(PropTable.BandNames[best] + (t.Alt == null ? "" : t.LongWins(hr, best) ? " LP" : " SP"), tx + nb * colW + mufW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Text, true);
             else g.DrawText("—", tx + nb * colW + mufW + 8, ry + (rowH - fs) / 2 - 1, fs, th.Muted);
             // strato Es: a parte, perché VOACAP non lo mette nel segnale
             for (int i = 0; i < 4; i++)
@@ -189,7 +231,7 @@ public sealed class PropRenderer : IPageRenderer
                 Text = L.F("{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.",
                     c.Band, c.Spots, c.WithSnr, c.HeardWhenClosed, c.WithSnr > 0 ? Sgn(c.Delta) : "—", c.WithSnr > 0 ? Sgn(c.Corr) : "—") + " " +
                     L.F("Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.",
-                        c.PredOpen, c.Spots, pct, c.MeanAbs)
+                        c.PredOpen, c.Spots, pct, c.MeanAbs) + "\n" + SpotText.Lines(c, 10)
             });
         }
         y += 51;

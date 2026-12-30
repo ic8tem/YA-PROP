@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — अपडेट
 Apri file ADIF del log	लॉग की ADIF फ़ाइल खोलें
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP का संस्करण {0} इंस्टॉल हो गया है।\nयह प्रोग्राम के अगली बार शुरू होने पर लागू होगा।
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   अगला अपडेट {1} में
 Database di QLog (qlog.db)	QLog डेटाबेस (qlog.db)
 Porta UDP non valida.	अमान्य UDP पोर्ट।
 Indirizzo d'ascolto non valido.	अमान्य सुनने का पता।
@@ -406,7 +405,6 @@ antenne per banda	हर बैंड के एंटीना
 Antenne per banda	हर बैंड के एंटीना
 come la mia antenna	मेरे एंटीना जैसा
 Tutte come la mia antenna	सभी मेरे एंटीना जैसे
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	हर एंटीना अपने बैंड पर ट्यून माना जाता है। VOACAP फ़ाइल वही है जो "VOACAP फ़ाइल…" से चुनी गई; ज़मीन, दिशा और वास्तविक भू-भाग सभी पर लागू हैं।
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	चुनी गई ज़मीन (या वास्तविक भू-भाग) पर गणना किए तैयार एंटीना, VOACAP एंटीना फ़ाइल या आइसोट्रॉपिक। Yagi पारस्परिक प्रतिबाधा की धाराएँ उपयोग करते हैं; Moxon, quad और delta सरल मॉडल हैं।
 altezza (m)	ऊँचाई (मी)
 V invertita	उल्टा V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO आयनोसोंड (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO नेटवर्क के स्टेशन (lgdc.uml.edu), हर 15 मिनट में अद्यतन: foEs के रंग का त्रिकोण, टूलटिप में foF2 और MUF(3000)। ये अनुमानित foEs को सुधारते हैं और KC2G न हो तो प्रभावी SSN देते हैं।
 Spot: correzione e attività FT8	स्पॉट: सुधार और FT8 गतिविधि
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	स्पॉट मानचित्र पर नहीं दिखते: ये पिछले घंटे में आपको किसने सुना और आपने किसे सुना, उससे पूर्वानुमान की तुलना करने और आसपास की FT8 गतिविधि गिनने के काम आते हैं।
-Attività FT8 delle stazioni vicine	आसपास के स्टेशनों की FT8 गतिविधि
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	आसपास के स्टेशनों और शेष दुनिया के बीच FT8 स्पॉट गिनता है, "FT8 गतिविधि" टैब में। मानचित्र पर कुछ नहीं बनाया जाता। PSKReporter के साथ अधिक नेटवर्क ट्रैफ़िक लगता है, त्रिज्या जितनी बड़ी उतना अधिक।
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	दोनों सिरों के लोकेटर सहित PSKReporter स्पॉट का क्लस्टर। क्लस्टर प्रति कॉल साइन एक ही कनेक्शन स्वीकार करता है: यदि YA-GT भी खुला है तो इसे बंद रहने दें।
 Cluster DX, a scelta:	DX क्लस्टर, चुनें:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	पूरा DXCC देश इस 
 Terreno reale spento: si suppone l'orizzonte libero	वास्तविक भूभाग बंद: क्षितिज खुला माना गया है
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	क्षितिज {0:0}°: {2} पर {1:0} dB घटाता है
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	यह गणना स्वाभाविक रूप से प्रायिकता पर आधारित है और इसमें स्थानीय मौसम के प्रभाव शामिल नहीं हैं, जो एंटेना पर अनुभव होने वाली वास्तविकता को बदल सकते हैं।
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= लंबा पथ बेहतर है: दिगंश {0:0}°, {1:N0} किमी। बाकी खाने छोटे पथ के लिए हैं; टूलटिप में दोनों हैं।
+Accendi la Reverse Beacon Network (clic qui)	Reverse Beacon Network चालू करें (यहाँ क्लिक करें)
+Affidabilità prevista per te in CW: {0}%	CW में आपके लिए अनुमानित विश्वसनीयता: {0}%
+Attività CW	CW गतिविधि
+Attività FT8 e CW delle stazioni vicine	आसपास के स्टेशनों की FT8 और CW गतिविधि
+Auto	ऑटो
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	ऑटो: बैंड रेडियो के अनुसार चलता है। इसे कहाँ से पढ़ना है (UDP से डिजिटल प्रोग्राम, OmniRig या rigctld) यह सेटिंग्स › रेडियो में चुना जाता है।
+Banda e modo da	बैंड और मोड का स्रोत
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	आपसे {0} km के भीतर के स्टेशनों और शेष दुनिया के बीच CW, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	पिछले घंटे में {0} को किसने प्राप्त किया{1}: {2} स्टेशन
+Chi mi ha sentito, sulla mappa	मुझे किसने सुना, मानचित्र पर
+Chi mi sente	मुझे कौन सुनता है
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	किसी स्टेशन पर क्लिक: वह पूर्वानुमान का गंतव्य बन जाता है। शीर्षक पर क्लिक: क्रमबद्ध करता है। "अनुमानित" उसी पथ पर VOACAP का SNR है, 2500 Hz में।
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	रंग = वर्तमान घंटे में CW (2500 Hz में -15 dB) पर आपके स्टेशन से क्षेत्र के सबसे अच्छे बिंदु तक VOACAP द्वारा अनुमानित विश्वसनीयता; 6 m के लिए यह Es की संभावना है।
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT या Log4OM खुला हो तो UDP पोर्ट एक ही होता है: YA-GT से संदेश अग्रेषित कराएँ और अग्रेषण का पोर्ट यहाँ लिखें (सेटिंग्स › UDP)।
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	बैंड सूची में "ऑटो" चुनने पर YA-PROP रेडियो के बैंड और मोड के अनुसार चलता है। यह केवल पढ़ता है: रेडियो को कभी नियंत्रित नहीं करता।
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP और LP की तुलना" में हर खाना अधिक अनुकूल पथ दिखाता है; छोटा नारंगी त्रिकोण उन खानों को चिह्नित करता है जहाँ लंबा पथ बेहतर है
+Conviene la via corta (SP).	छोटा पथ (SP) बेहतर है।
+Conviene la via lunga (LP).	लंबा पथ (LP) बेहतर है।
+Direzione fissa dell'antenna, in gradi da nord	एंटीना की स्थिर दिशा, उत्तर से डिग्री में
+Fonte	स्रोत
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	स्पॉट पिछले घंटे में आपको किसने सुना और आपने किसे सुना, उससे पूर्वानुमान की तुलना करने, आसपास की FT8 और CW गतिविधि गिनने और "मुझे कौन सुनता है" सूची के काम आते हैं।
+I miei spot:	मेरे स्पॉट:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES, WSJT-X, JTDX या MSHV का "DX Call" कॉल साइन, UDP से पढ़ा गया: उस स्टेशन की ओर पूर्वानुमान तुरंत निकाला जाता है
+Indirizzo e porta di rigctld	rigctld का पता और पोर्ट
+La stazione scelta nel programma digitale diventa la destinazione	डिजिटल प्रोग्राम में चुना गया स्टेशन गंतव्य बन जाता है
+Locatore	लोकेटर
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: यदि यह OmniRig का उपयोग करता है तो OmniRig चुनें, यदि Hamlib का उपयोग करता है तो उसी पोर्ट के साथ rigctld आज़माएँ।
+Nessuna delle due vie è aperta.	दोनों में से कोई पथ खुला नहीं है।
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	स्पॉट का कोई स्रोत चालू नहीं है: इन्हें सेटिंग्स › स्पॉट और क्लस्टर में चुनें।
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	अभी कोई स्पॉट नहीं: CW के लिए Reverse Beacon Network या स्किमर नेटवर्क वाला क्लस्टर चाहिए, और चुनी गई त्रिज्या के भीतर स्किमर।
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	अभी तक किसी ने आपको स्पॉट नहीं किया: कुछ CQ भेजें और कुछ मिनट प्रतीक्षा करें।
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	हर एंटीना अपने बैंड पर ट्यून माना जाता है। VOACAP फ़ाइल वही है जो "VOACAP फ़ाइल…" से चुनी गई; ज़मीन और वास्तविक भू-भाग सभी पर लागू हैं।
+OmniRig c'è solo in Windows	OmniRig केवल Windows पर उपलब्ध है
+OmniRig non è installato	OmniRig इंस्टॉल नहीं है
+Ora UTC e ora locale di questo computer	UTC समय और इस कंप्यूटर का स्थानीय समय
+Ordina per questa colonna	इस स्तंभ के अनुसार क्रमबद्ध करें
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	CW रिपोर्ट के लिए Reverse Beacon Network चालू करें (यहाँ क्लिक करें)
+Previsto	अनुमानित
+Radio	रेडियो
+Radio di OmniRig	OmniRig का रेडियो
+Righe {0}-{1} di {2}: con la rotella si scorre	{2} में से पंक्तियाँ {0}-{1}: माउस व्हील से स्क्रॉल करें
+SP e LP a confronto	SP और LP की तुलना
+Segui anche il modo (FT8, FT4, CW, SSB)	मोड का भी अनुसरण करें (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	आसपास से उस क्षेत्र की ओर स्पॉट:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	पिछले घंटे में आपको प्राप्त करने वाले हर स्टेशन के लिए एक बिंदु, SNR के रंग में। पूरी सूची "मुझे कौन सुनता है" टैब में है।
+Un solo mondo	केवल एक दुनिया
+chi mi ha sentito nell'ultima ora	पिछले घंटे में मुझे किसने सुना
+collegamento chiuso da rigctld	rigctld ने कनेक्शन बंद किया
+direzione: come la mia	दिशा: मेरी जैसी
+fissa a {0:0}°	{0:0}° पर स्थिर
+fissa, gradi:	स्थिर, डिग्री:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW में RBN रिसीवर के शोर के ऊपर SNR देता है, 2500 Hz में नहीं: अनुमानित से इसकी तुलना नहीं हो सकती
+loc.	स्था.
+mi sente {0}	{0} मुझे सुनता है
+previsto {0}	अनुमानित {0}
+rigctld non risponde su {0}:{1}	rigctld {0}:{1} पर उत्तर नहीं दे रहा
+rotativa	घूमने वाला
+sento {0}	मैं {0} को सुनता हूँ
+via corta (SP) e via lunga (LP)	छोटा पथ (SP) और लंबा पथ (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} स्थानीय   ·   अगला अपडेट {1} में
+{0} min fa	{0} मिनट पहले
+… e altri {0}	… और {0} अन्य

@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — ενημέρωση
 Apri file ADIF del log	Άνοιγμα του αρχείου ADIF του ημερολογίου
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Εγκαταστάθηκε η έκδοση {0} του YA-PROP.\nΘα ισχύσει στην επόμενη εκκίνηση του προγράμματος.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   επόμενη ενημέρωση σε {1}
 Database di QLog (qlog.db)	Βάση δεδομένων QLog (qlog.db)
 Porta UDP non valida.	Μη έγκυρη θύρα UDP.
 Indirizzo d'ascolto non valido.	Μη έγκυρη διεύθυνση ακρόασης.
@@ -406,7 +405,6 @@ antenne per banda	κεραίες ανά μπάντα
 Antenne per banda	Κεραίες ανά μπάντα
 come la mia antenna	όπως η κεραία μου
 Tutte come la mia antenna	Όλες όπως η κεραία μου
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Κάθε κεραία θεωρείται συντονισμένη στη μπάντα της. Το αρχείο VOACAP είναι αυτό που επιλέχθηκε με το «Αρχείο VOACAP…»· το έδαφος, η κατεύθυνση και το πραγματικό ανάγλυφο ισχύουν για όλες.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Έτοιμες κεραίες υπολογισμένες πάνω από το επιλεγμένο έδαφος (ή το πραγματικό ανάγλυφο), αρχείο κεραίας VOACAP ή ισοτροπική. Οι Yagi χρησιμοποιούν ρεύματα από αμοιβαίες σύνθετες αντιστάσεις· οι Moxon, quad και delta είναι απλοποιημένα μοντέλα.
 altezza (m)	ύψος (m)
 V invertita	Ανεστραμμένο V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Ιονοσόντες GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Σταθμοί του δικτύου GIRO (lgdc.uml.edu), με ενημέρωση κάθε 15 λεπτά: τρίγωνο στο χρώμα της foEs, με foF2 και MUF(3000) στην επεξήγηση. Διορθώνουν την προβλεπόμενη foEs και, αν λείπει το KC2G, δίνουν το ενεργό SSN.
 Spot: correzione e attività FT8	Spot: διόρθωση και δραστηριότητα FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Τα spot δεν φαίνονται στον χάρτη: χρησιμεύουν για τη σύγκριση της πρόγνωσης με όσους σε άκουσαν και όσους άκουσες την τελευταία ώρα, και για τη μέτρηση της δραστηριότητας FT8 στα γύρω μέρη.
-Attività FT8 delle stazioni vicine	Δραστηριότητα FT8 των κοντινών σταθμών
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Μετρά τα spot FT8 ανάμεσα στους κοντινούς σταθμούς και τον υπόλοιπο κόσμο, στην καρτέλα «Δραστηριότητα FT8». Στον χάρτη δεν σχεδιάζεται τίποτα. Με το PSKReporter χρησιμοποιεί περισσότερα δεδομένα δικτύου, τόσο περισσότερα όσο μεγαλύτερη είναι η ακτίνα.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster με spot του PSKReporter, με τους λοκάτορες των δύο άκρων. Ένα cluster δέχεται μόνο μία σύνδεση ανά διακριτικό: αν είναι ανοιχτό και το YA-GT, άφησέ το κλειστό.
 Cluster DX, a scelta:	DX cluster, προς επιλογή:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Ολόκληρη η χώρα DXCC �
 Terreno reale spento: si suppone l'orizzonte libero	Πραγματικό ανάγλυφο ανενεργό: θεωρείται ελεύθερος ορίζοντας
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Ορίζοντας {0:0}°: αφαιρεί {1:0} dB στα {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Ο υπολογισμός είναι προφανώς πιθανοτικός και δεν λαμβάνει υπόψη τις επιδράσεις του τοπικού καιρού, που μπορούν να αλλοιώσουν την πραγματικότητα όπως γίνεται αντιληπτή στην κεραία.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= συμφέρει ο μακρύς δρόμος: αζιμούθιο {0:0}°, {1:N0} km. Τα άλλα κελιά αφορούν τον σύντομο δρόμο· στην επεξήγηση υπάρχουν και οι δύο.
+Accendi la Reverse Beacon Network (clic qui)	Ενεργοποίησε το Reverse Beacon Network (κλικ εδώ)
+Affidabilità prevista per te in CW: {0}%	Προβλεπόμενη αξιοπιστία για σένα σε CW: {0}%
+Attività CW	Δραστηριότητα CW
+Attività FT8 e CW delle stazioni vicine	Δραστηριότητα FT8 και CW των κοντινών σταθμών
+Auto	Αυτόματα
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Αυτόματα: η μπάντα ακολουθεί τον πομποδέκτη. Από πού διαβάζεται (ψηφιακό πρόγραμμα μέσω UDP, OmniRig ή rigctld) επιλέγεται στο Ρυθμίσεις › Πομποδέκτης.
+Banda e modo da	Μπάντα και τρόπος εκπομπής από
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW ανάμεσα στους σταθμούς σε ακτίνα {0} km από σένα και τον υπόλοιπο κόσμο, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Ποιοι έλαβαν {0} την τελευταία ώρα{1}: {2} σταθμοί
+Chi mi ha sentito, sulla mappa	Ποιοι με άκουσαν, στον χάρτη
+Chi mi sente	Ποιοι με ακούν
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Κλικ σε έναν σταθμό: γίνεται ο προορισμός της πρόγνωσης. Κλικ σε μια επικεφαλίδα: ταξινόμηση. «Πρόγνωση» είναι το SNR του VOACAP στην ίδια διαδρομή, σε 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Χρώμα = αξιοπιστία που προβλέπει το VOACAP για τον σταθμό σου σε CW (-15 dB σε 2500 Hz) προς το καλύτερο σημείο της ζώνης, την τρέχουσα ώρα· για τα 6 m είναι η πιθανότητα Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Με ανοιχτό το YA-GT ή το Log4OM η θύρα UDP είναι μόνο μία: βάλε το YA-GT να αναμεταδίδει τα μηνύματα και γράψε εδώ τη θύρα της αναμετάδοσης (Ρυθμίσεις › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Με την επιλογή «Αυτόματα» στη λίστα Μπάντα, το YA-PROP ακολουθεί την μπάντα και τον τρόπο εκπομπής του πομποδέκτη. Μόνο διαβάζει: δεν ελέγχει ποτέ τον πομποδέκτη.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Με το «Σύγκριση SP και LP» κάθε κελί δείχνει τον ευνοϊκότερο δρόμο· το πορτοκαλί τριγωνάκι σημειώνει εκείνα όπου συμφέρει ο μακρύς δρόμος
+Conviene la via corta (SP).	Συμφέρει ο σύντομος δρόμος (SP).
+Conviene la via lunga (LP).	Συμφέρει ο μακρύς δρόμος (LP).
+Direzione fissa dell'antenna, in gradi da nord	Σταθερή κατεύθυνση της κεραίας, σε μοίρες από τον βορρά
+Fonte	Πηγή
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Τα spot χρησιμεύουν για τη σύγκριση της πρόγνωσης με όσους σε άκουσαν και όσους άκουσες την τελευταία ώρα, για τη μέτρηση της δραστηριότητας FT8 και CW στα γύρω μέρη και για τον κατάλογο «Ποιοι με ακούν».
+I miei spot:	Τα spot μου:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Το διακριτικό «DX Call» του NBMODES, WSJT-X, JTDX ή MSHV, που διαβάζεται μέσω UDP: η πρόγνωση υπολογίζεται αμέσως προς αυτόν τον σταθμό
+Indirizzo e porta di rigctld	Διεύθυνση και θύρα του rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Ο σταθμός που επιλέγεται στο ψηφιακό πρόγραμμα γίνεται ο προορισμός
+Locatore	Λοκάτορας
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: αν χρησιμοποιεί OmniRig διάλεξε OmniRig, αν χρησιμοποιεί Hamlib δοκίμασε το rigctld με την ίδια θύρα.
+Nessuna delle due vie è aperta.	Κανένας από τους δύο δρόμους δεν είναι ανοιχτός.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Καμία πηγή spot δεν είναι ενεργή: επιλέγονται στο Ρυθμίσεις › Spot και cluster.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Κανένα spot ακόμη: για CW χρειάζεται το Reverse Beacon Network ή ένα cluster με το δίκτυο skimmer, και skimmer μέσα στην επιλεγμένη ακτίνα.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Κανείς δεν σε έχει αναφέρει ακόμη: κάνε μερικά CQ και περίμενε λίγα λεπτά.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Κάθε κεραία θεωρείται συντονισμένη στη μπάντα της. Το αρχείο VOACAP είναι αυτό που επιλέχθηκε με το «Αρχείο VOACAP…»· το έδαφος και το πραγματικό ανάγλυφο ισχύουν για όλες.
+OmniRig c'è solo in Windows	Το OmniRig υπάρχει μόνο στα Windows
+OmniRig non è installato	Το OmniRig δεν είναι εγκατεστημένο
+Ora UTC e ora locale di questo computer	Ώρα UTC και τοπική ώρα αυτού του υπολογιστή
+Ordina per questa colonna	Ταξινόμηση κατά αυτή τη στήλη
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Για αναφορές σε CW ενεργοποίησε το Reverse Beacon Network (κλικ εδώ)
+Previsto	Πρόγνωση
+Radio	Πομποδέκτης
+Radio di OmniRig	Πομποδέκτης του OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Γραμμές {0}-{1} από {2}: κύλιση με τη ροδέλα
+SP e LP a confronto	Σύγκριση SP και LP
+Segui anche il modo (FT8, FT4, CW, SSB)	Ακολούθησε και τον τρόπο εκπομπής (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spot από τα γύρω μέρη προς αυτή τη ζώνη:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Μια κουκκίδα για κάθε σταθμό που σε έλαβε την τελευταία ώρα, με το χρώμα του SNR. Ο πλήρης κατάλογος είναι στην καρτέλα «Ποιοι με ακούν».
+Un solo mondo	Ένας μόνο κόσμος
+chi mi ha sentito nell'ultima ora	ποιοι με άκουσαν την τελευταία ώρα
+collegamento chiuso da rigctld	η σύνδεση έκλεισε από το rigctld
+direzione: come la mia	κατεύθυνση: όπως η δική μου
+fissa a {0:0}°	σταθερή στις {0:0}°
+fissa, gradi:	σταθερή, μοίρες:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	σε CW το RBN δίνει το SNR πάνω από τον θόρυβο του δέκτη, όχι σε 2500 Hz: δεν συγκρίνεται με την πρόγνωση
+loc.	τοπ.
+mi sente {0}	με ακούει {0}
+previsto {0}	πρόγνωση {0}
+rigctld non risponde su {0}:{1}	το rigctld δεν απαντά στο {0}:{1}
+rotativa	περιστρεφόμενη
+sento {0}	ακούω {0}
+via corta (SP) e via lunga (LP)	σύντομος δρόμος (SP) και μακρύς δρόμος (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} τοπική   ·   επόμενη ενημέρωση σε {1}
+{0} min fa	πριν {0} λεπτά
+… e altri {0}	… και άλλα {0}

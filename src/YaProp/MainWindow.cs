@@ -16,7 +16,7 @@ public sealed class MainWindow : Window
     readonly TextBlock _status, _conn, _hover, _clock;
     readonly DispatcherTimer _tick;
     ComboBox _lotwTag;
-    CheckBox _udpBox;
+    CheckBox _udpBox, _rbnBox;
     PropView _propView;
     TabControl _tabs;
     Window _tourWin;
@@ -76,15 +76,19 @@ public sealed class MainWindow : Window
         };
         _activity = new PropControl { State = st, Th = YaProp.Core.Theme.Get(st.ThemeKey), Page = new ActivityRenderer() };
         tabs.Items.Add(new TabItem { Header = L.T("Attività FT8"), FontSize = 13, Content = _activity });
+        _activityCw = new PropControl { State = st, Th = YaProp.Core.Theme.Get(st.ThemeKey), Page = new ActivityRenderer { Cw = true } };
+        tabs.Items.Add(new TabItem { Header = L.T("Attività CW"), FontSize = 13, Content = _activityCw });
+        _heard = new PropControl { State = st, Th = YaProp.Core.Theme.Get(st.ThemeKey), Page = new HeardRenderer { Chosen = () => _tabs.SelectedIndex = 1 } };
+        tabs.Items.Add(new TabItem { Header = L.T("Chi mi sente"), FontSize = 13, Content = _heard });
         tabs.Items.Add(new TabItem { Header = L.T("Mappe per banda"), FontSize = 13, Content = _atlas });
-        tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; st.SetAtlas(tabs.SelectedIndex == 3); if (prop.Active) st.RequestProp(); };
+        tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; st.SetAtlas(tabs.SelectedIndex == 5); if (prop.Active) st.RequestProp(); };
         _propView = prop;
         Grid.SetColumn(tabs, 2); body.Children.Add(tabs);
         // grandezza dell'interfaccia (80-150%, Inter a 8 punti al 100%): tutta la finestra in scala, mappa compresa
         _scale = new LayoutTransformControl { LayoutTransform = new ScaleTransform(st.UiFactor, st.UiFactor), Child = root };
         Content = _scale;
 
-        st.Updated += () => Dispatcher.UIThread.Post(() => { _map.InvalidateVisual(); SyncHour(); if (_activity.IsEffectivelyVisible) _activity.InvalidateVisual(); if (_atlas.IsEffectivelyVisible) _atlas.InvalidateVisual(); _status.Text = st.StatusText(); });
+        st.Updated += () => Dispatcher.UIThread.Post(() => { _map.InvalidateVisual(); SyncHour(); SyncBand(); foreach (var pg in new[] { _activity, _activityCw, _heard }) if (pg.IsEffectivelyVisible) pg.InvalidateVisual(); if (_atlas.IsEffectivelyVisible) _atlas.InvalidateVisual(); _status.Text = st.StatusText(); });
         st.ConnectionsChanged += () => Dispatcher.UIThread.Post(() => _conn.Text = st.ConnectionsText());
         _tick = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _tick.Tick += (_, _) => Tick();
@@ -94,6 +98,8 @@ public sealed class MainWindow : Window
             st.Start(); _conn.Text = st.ConnectionsText();
             if (!string.IsNullOrEmpty(st.UpdateMessage)) _hover.Text = "YA-PROP " + st.UpdateMessage;
         };
+        st.UdpSwitched += () => Dispatcher.UIThread.Post(() => { if (_udpBox != null) _udpBox.IsChecked = st.UdpEnabled; });
+        st.RbnSwitched += () => Dispatcher.UIThread.Post(() => { if (_rbnBox != null) _rbnBox.IsChecked = st.SrcRbn; });
         st.UdpProblems += r => Dispatcher.UIThread.Post(() => { try { new UdpCheckWindow(st, r).ShowDialog(this); } catch { } });
         Updater.Ready += v => Dispatcher.UIThread.Post(() =>
         {
@@ -140,7 +146,16 @@ public sealed class MainWindow : Window
         StartTour();
     }
 
-    PropControl _activity;
+    PropControl _activity, _activityCw, _heard;
+
+    /// <summary>La tendina e l'etichetta della banda secondo lo stato: con «Auto» la banda la sceglie la radio.</summary>
+    void SyncBand()
+    {
+        if (_bandLabel == null) return;
+        _bandLabel.Text = _st.BandLabel;
+        if (_bandShown != _st.BandFilter) { _bandShown = _st.BandFilter; _propView?.ShowAnt(); }
+    }
+    TextBlock _bandLabel; string _bandShown;
 
     static string L_F(string f, params object[] a) => YaProp.Core.L.F(f, a);
 
@@ -159,11 +174,11 @@ public sealed class MainWindow : Window
     {
         var now = DateTime.UtcNow;
         var left = _st.NextRefresh - now;
-        _clock.Text = L.F("{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}", now, left.TotalSeconds > 0 ? $"{(int)left.TotalMinutes}:{left.Seconds:00}" : "—");
+        _clock.Text = L.F("{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}", now, left.TotalSeconds > 0 ? $"{(int)left.TotalMinutes}:{left.Seconds:00}" : "—", now.ToLocalTime());
         if (now.Second == 0) _map.InvalidateVisual();     // greyline: un ridisegno al minuto
         if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
         SyncHour();
-        if (_activity.IsEffectivelyVisible && now.Second % 5 == 0) _activity.InvalidateVisual();
+        if (now.Second % 5 == 0) foreach (var pg in new[] { _activity, _activityCw, _heard }) if (pg.IsEffectivelyVisible) pg.InvalidateVisual();
         _st.RequestCoverage();
         _st.RequestProp();   // anche a mappa aperta: il riquadro in alto a destra mostra la banda migliore di adesso
     }
@@ -184,9 +199,9 @@ public sealed class MainWindow : Window
         TextBlock L(string t) { var l = Ui.Label(t, 12, false, Ui.Th.BandFg); l.Margin = new Thickness(8, 0, 3, 0); return l; }
         bar.Children.Add(L("Aggiornamento"));
         bar.Children.Add(Ui.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 90));
-        bar.Children.Add(L("Banda"));
-        var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
-        bar.Children.Add(_bandCombo = Ui.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); _propView?.ShowAnt(); }, 90));
+        bar.Children.Add(_bandLabel = L(_st.BandLabel));
+        bar.Children.Add(_bandCombo = Ui.Combo(AppState.BandChoices, _st.BandChoice, i => { _st.ChooseBand(i); SyncBand(); _propView?.ShowAnt(); }, 90));
+        ToolTip.SetTip(_bandCombo, "Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.");
         bar.Children.Add(Ui.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Children.Add(Ui.Button("Vista intera", () => _map.ResetView()));
         bar.Children.Add(Ui.Button("Impostazioni", () => OpenSettings()));
@@ -236,7 +251,7 @@ public sealed class MainWindow : Window
         _hourSync = true;
         _hour.Value = _st.CoverageHourNow;
         _hourSync = false;
-        _hourText.Text = _st.CoverageHourNow.ToString("00") + " UTC";
+        _hourText.Text = _st.CoverageHourNow.ToString("00") + " UTC · " + PropRenderer.LocalHour(_st.CoverageHourNow) + " " + L.T("loc.");
         _play.Content = _st.CoveragePlay ? L.T("Ferma") : L.T("Anima 24 ore") + (_st.CoverageBusy && _st.CoverageReady > 1 ? " " + _st.CoverageReady + "/24" : "");
     }
 
@@ -253,7 +268,7 @@ public sealed class MainWindow : Window
             Children =
             {
                 Ui.Label("Proiezione", 12),
-                Ui.Combo(new[] { "Mercatore", "Azimutale" }, _st.Proj == ProjKind.Azimuthal ? 1 : 0, i => { _st.Proj = i == 1 ? ProjKind.Azimuthal : ProjKind.Mercator; Redraw(); }, 130),
+                Ui.Combo(AppState.ProjNames, _st.ProjChoice, i => { _st.ProjChoice = i; Redraw(); }, 185),
             }
         });
         p.Children.Add(_propView.Station);
@@ -263,8 +278,8 @@ public sealed class MainWindow : Window
             "«Qualità della propagazione»: che cosa passa sulla banda scelta in alto con 100 W e un'antenna isotropa. «Dove arrivo io»: fin dove basta la mia stazione, con antenna, altezza, potenza e modo scritti in «La mia stazione». Senza una banda scelta si vedono i 20 m; con i 6 m, la probabilità dello strato Es."));
         p.Children.Add(Indent(_kind = Ui.Combo(YaProp.Core.Prop.CoverageKind.Names, Array.IndexOf(YaProp.Core.Prop.CoverageKind.All, _st.CoverageKindSel), i => { _st.CoverageKindSel = YaProp.Core.Prop.CoverageKind.All[i]; _st.SaveSettings(); _st.RequestCoverage(); }, 215)));
         // ora: cursore, animazione, ritorno all'adesso
-        _hourText = Ui.Label("", 12, true); _hourText.Width = 62;
-        _hour = new Slider { Minimum = 0, Maximum = 23, Width = 128, TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(2, -6, 2, -6), Value = _st.CoverageHourNow };
+        _hourText = Ui.Label("", 12, true); _hourText.Width = 104;
+        _hour = new Slider { Minimum = 0, Maximum = 23, Width = 112, TickFrequency = 1, IsSnapToTickEnabled = true, Margin = new Thickness(2, -6, 2, -6), Value = _st.CoverageHourNow };
         ToolTip.SetTip(_hour, "Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra ora la greyline la segue e i dati in diretta si nascondono.");
         _hour.PropertyChanged += (_, e) => { if (e.Property == RangeBase.ValueProperty && !_hourSync) { _st.SetCoveragePlay(false); _st.SetCoverageHour((int)Math.Round(_hour.Value)); } };
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { _hourText, _hour } }));
@@ -288,7 +303,7 @@ public sealed class MainWindow : Window
 
     void OpenSettings(bool tour)
     {
-        _tabsSet ??= new (string, Control)[] { ("Stazione", _propView.More), ("Previsione", CalcOptions()), ("Mappa", MapOptions()), ("Spot e cluster", SpotOptions()), ("Decodifiche e log", LogOptions()) };
+        _tabsSet ??= new (string, Control)[] { ("Stazione", _propView.More), ("Previsione", CalcOptions()), ("Mappa", MapOptions()), ("Radio", RadioOptions()), ("Spot e cluster", SpotOptions()), ("Decodifiche e log", LogOptions()) };
         var w = new SettingsWindow(_st, _tabsSet, () => _map.InvalidateVisual());
         if (tour) w.Show(this); else w.ShowDialog(this);
     }
@@ -315,6 +330,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Isole IOTA", _st.LayerIota, v => { _st.LayerIota = v; Redraw(); if (v && _st.Iota.Groups.Count == 0) IotaDialog(); }, "Riferimento di ogni gruppo IOTA ingrandendo la mappa; nella riga in basso, i gruppi che possono comprendere il punto sotto il mouse"));
         p.Children.Add(Indent(Ui.Button("Elenco IOTA…", IotaDialog)));
 
+        p.Children.Add(Ui.Check("Chi mi ha sentito, sulla mappa", _st.LayerHeard, v => { _st.LayerHeard = v; _st.SaveSettings(); _st.Rebuild(); }, "Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente»."));
         p.Children.Add(Ui.Check("Clic sulla mappa: destinazione, traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Children.Add(Ui.Check("Indici e destinazione (in alto a destra)", _st.LayerStats, v => { _st.LayerStats = v; Redraw(); }));
 
@@ -330,7 +346,31 @@ public sealed class MainWindow : Window
         }));
         p.Children.Add((new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità dell'aurora", 12, false, Ui.Th.Muted), Slider(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); }) } }));
         p.Children.Add(Ui.Section("Tema"));
-        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaProp.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); _activity.Th = _map.MapTheme; _atlas.Th = _map.MapTheme; _atlas.InvalidateVisual(); _activity.InvalidateVisual(); Redraw(); }, 170));
+        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaProp.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); _activity.Th = _activityCw.Th = _heard.Th = _map.MapTheme; _atlas.Th = _map.MapTheme; _atlas.InvalidateVisual(); _activity.InvalidateVisual(); Redraw(); }, 170));
+        return p;
+    }
+
+    /// <summary>Da dove si legge la banda «Auto» (richiesta di IK6BFH, 30/12/2026).</summary>
+    Control RadioOptions()
+    {
+        var p = new StackPanel { Spacing = 6 };
+        TextBlock Note(string t) { var l = Ui.Label(t, 11, false, Ui.Th.Muted); l.TextWrapping = TextWrapping.Wrap; return l; }
+        TextBox Box(string t, double w, Action<string> set)
+        {
+            var b = new TextBox { Text = t, Width = w, FontSize = 12, Margin = new Thickness(2) };
+            b.LostFocus += (_, _) => { set((b.Text ?? "").Trim()); _st.SaveSettings(); _st.ApplyRadio(); };
+            return b;
+        }
+        p.Children.Add(Note("Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio."));
+        var rig = new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Radio di OmniRig", 12), Ui.Combo(new[] { "Rig 1", "Rig 2" }, _st.Radio.Rig - 1, i => { _st.Radio.Rig = i + 1; _st.SaveSettings(); _st.ApplyRadio(); }, 90) } };
+        var net = new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Indirizzo e porta di rigctld", 12), Box(_st.Radio.Host, 130, v => { if (v != "") _st.Radio.Host = v; }), Box(_st.Radio.Port.ToString(), 64, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536) _st.Radio.Port = n; }) } };
+        void Show() { rig.IsVisible = _st.RadioSource == RadioLink.OmniRig; net.IsVisible = _st.RadioSource == RadioLink.Rigctld; }
+        p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Banda e modo da", 12), Ui.Combo(RadioLink.SourceNames, Array.IndexOf(RadioLink.Sources, _st.RadioSource), i => { _st.RadioSource = RadioLink.Sources[i]; _st.SaveSettings(); Show(); _st.ApplyRadio(); }, 270) } });
+        p.Children.Add(Indent(rig)); p.Children.Add(Indent(net)); Show();
+        p.Children.Add(Ui.Check("Segui anche il modo (FT8, FT4, CW, SSB)", _st.ModeFollow, v => { _st.ModeFollow = v; _st.SaveSettings(); }));
+        p.Children.Add(Ui.Check("La stazione scelta nel programma digitale diventa la destinazione", _st.DestFollow, v => { _st.DestFollow = v; _st.SaveSettings(); _st.ApplyRadio(); }, "Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione"));
+        p.Children.Add(Note("Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta."));
+        p.Children.Add(Note("Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP)."));
         return p;
     }
 
@@ -338,13 +378,13 @@ public sealed class MainWindow : Window
     {
         var p = new StackPanel { Spacing = 4 };
         // gli spot sono solo un dato per la correzione: di serie basta PSKReporter
-        var sec = Ui.Label("Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.", 11, false, Ui.Th.Muted);
+        var sec = Ui.Label("Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».", 11, false, Ui.Th.Muted);
         sec.TextWrapping = TextWrapping.Wrap;
         p.Children.Add(sec);
-        p.Children.Add(Ui.Check("Attività FT8 delle stazioni vicine", _st.ActivityOn, v => _st.SetActivity(v, _st.ActivityKm), "Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio."));
+        p.Children.Add(Ui.Check("Attività FT8 e CW delle stazioni vicine", _st.ActivityOn, v => _st.SetActivity(v, _st.ActivityKm), "Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio."));
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Raggio", 11, false, Ui.Th.Muted), Ui.Combo(AppState.ActivityKmChoices.Select(k => k + " km"), Array.IndexOf(AppState.ActivityKmChoices, _st.ActivityKm), i => _st.SetActivity(_st.ActivityOn, AppState.ActivityKmChoices[i]), 95) } }));
         p.Children.Add(Ui.Check("PSKReporter (MQTT)", _st.SrcPsk, v => { _st.SrcPsk = v; _st.SaveSettings(); _st.ApplySources(); }, "mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP"));
-        p.Children.Add(Ui.Check("Reverse Beacon Network", _st.SrcRbn, v => { _st.SrcRbn = v; _st.SaveSettings(); _st.ApplySources(); }, "telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)"));
+        p.Children.Add(_rbnBox = Ui.Check("Reverse Beacon Network", _st.SrcRbn, v => { _st.SrcRbn = v; _st.SaveSettings(); _st.ApplySources(); }, "telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)"));
         p.Children.Add(Ui.Check("DM4X (cluster telnet)", _st.SrcDm4x, v => { _st.SrcDm4x = v; _st.SaveSettings(); _st.ApplySources(); }, "Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento."));
         p.Children.Add(Ui.Check("Cluster DX, a scelta:", _st.SrcCl2, v => { _st.SrcCl2 = v; _st.SaveSettings(); _st.ApplySources(); }, "I 58 nodi ricontrollati per YA-CONTEST, DXMAPS e due indirizzi miei. Un nodo alla volta: gli spot servono alla correzione e all'attività FT8."));
         var cl = new ComboBox { FontSize = 12, Width = 225, Margin = new Thickness(2) };
@@ -472,12 +512,12 @@ public sealed class MainWindow : Window
                 // le decodifiche e i quadrati di esempio
                 case 3: _st.Proj = ProjKind.Mercator; _st.LayerAurora = false; _st.LayerCoverage = false; _st.UdpEnabled = true; _st.LayerDecodes = true; _st.LayerLotw = true; _st.Rebuild(); break;
                 // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
-                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.StationEdited(); _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
+                case 4: _st.Prop.AntModel = YaProp.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.StationEdited(); _st.Prop.Compare = true; _st.SetDestText("FN31", out _); _tabs.SelectedIndex = 1; break;
                 case 5: _tourWin = _propView.TourBandDialog(); break;
                 // mappa con la copertura VOACAP dei 40 m e la destinazione
                 case 6: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.LayerDecodes = false; _st.UdpEnabled = false; _st.BandFilter = "40m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
                 // mappe per banda e attività FT8
-                case 7: _tabs.SelectedIndex = 3; break;
+                case 7: _tabs.SelectedIndex = 5; break;
                 case 8: _tabs.SelectedIndex = 2; break;
                 case 9: _st.Prop.TerrainLoc = "JN70cn55"; _propView.ShowTerrain(true); break;
                 case 10: case 11: case 12: break;   // tempo per scaricare le quote e calcolare

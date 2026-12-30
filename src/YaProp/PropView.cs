@@ -28,6 +28,14 @@ public sealed class PropControl : Control
         catch (Exception ex) { ErrorLog.Write("disegno della previsione", ex); }
     }
 
+    protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+    {
+        base.OnPointerWheelChanged(e);
+        Page.Wheel(e.Delta.Y > 0 ? 1 : -1);
+        InvalidateVisual();
+        e.Handled = true;
+    }
+
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
@@ -105,7 +113,9 @@ public sealed class PropView : DockPanel
         bar.Children.Add(_loc);
         bar.Children.Add(_destErr);
         st.DestChanged += () => Dispatcher.UIThread.Post(() => { _loc.Text = st.DestName; _destErr.Text = ""; _destErr.IsVisible = false; });
-        bar.Children.Add(Ui.Combo(new[] { "Via corta (SP)", "Via lunga (LP)" }, p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; Changed(); }, 135));
+        var way = Ui.Combo(new[] { "Via corta (SP)", "Via lunga (LP)", "SP e LP a confronto" }, p.Compare ? 2 : p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; p.Compare = i == 2; Changed(); }, 175);
+        ToolTip.SetTip(way, "Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga");
+        bar.Children.Add(way);
         bar.Children.Add(Ui.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 120));
         bar.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));
         bar.Children.Add(Ui.Button("Esporta per voacapl…", async () => await Export()));
@@ -274,17 +284,17 @@ public sealed class PropView : DockPanel
         var p = _st.Prop;
         var w = new Window
         {
-            Title = L.T("Antenne per banda"), Width = 470, SizeToContent = SizeToContent.Height, CanResize = true, Icon = Ui.WindowIcon(),
+            Title = L.T("Antenne per banda"), Width = 690, SizeToContent = SizeToContent.Height, CanResize = true, Icon = Ui.WindowIcon(),
             WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Ui.B(Ui.Th.Page),
         };
         var names = new[] { "come la mia antenna" }.Concat(YaProp.Core.Prop.AntModels.Names).ToArray();
         int nb = PropTable.BandNames.Length;
-        var combos = new ComboBox[nb]; var boxes = new TextBox[nb];
-        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("60,220,Auto,70"), Margin = new Thickness(0, 4) };
+        var combos = new ComboBox[nb]; var boxes = new TextBox[nb]; var dirs = new ComboBox[nb]; var azs = new TextBox[nb];
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("60,220,Auto,70,150,64"), Margin = new Thickness(0, 4) };
         for (int b = 0; b < nb; b++)
         {
             grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            bool own = !string.IsNullOrWhiteSpace(p.BandAnts[b]);
+            bool own = p.BandOwnModel(b);
             var (m, h) = p.BandAnt(b);
             var lb = Ui.Label(PropTable.BandNames[b], 12, true);
             var cb = Ui.Combo(names, own ? m + 1 : 0, _ => { }, 210);
@@ -293,7 +303,13 @@ public sealed class PropView : DockPanel
             Grid.SetRow(lb, b); Grid.SetRow(cb, b); Grid.SetRow(hl, b); Grid.SetRow(tb, b);
             Grid.SetColumn(cb, 1); Grid.SetColumn(hl, 2); Grid.SetColumn(tb, 3);
             grid.Children.Add(lb); grid.Children.Add(cb); grid.Children.Add(hl); grid.Children.Add(tb);
-            combos[b] = cb; boxes[b] = tb;
+            // fissa o rotativa, banda per banda (richiesta di IK6BFH, 30/12/2026)
+            var az = new TextBox { Text = p.BandDir(b).Bearing.ToString("0", CultureInfo.InvariantCulture), Width = 56, FontSize = 12, Margin = new Thickness(2), IsVisible = p.BandDirChoice(b) == 2 };
+            ToolTip.SetTip(az, L.T("Direzione fissa dell'antenna, in gradi da nord"));
+            var dir = Ui.Combo(new[] { "direzione: come la mia", "rotativa", "fissa, gradi:" }, p.BandDirChoice(b), i => az.IsVisible = i == 2, 146);
+            Grid.SetRow(dir, b); Grid.SetRow(az, b); Grid.SetColumn(dir, 4); Grid.SetColumn(az, 5);
+            grid.Children.Add(dir); grid.Children.Add(az);
+            combos[b] = cb; boxes[b] = tb; dirs[b] = dir; azs[b] = az;
         }
         var ok = Ui.Button("OK", () =>
         {
@@ -301,15 +317,15 @@ public sealed class PropView : DockPanel
             {
                 int sel = combos[b].SelectedIndex;
                 double h = Math.Max(0, Math.Min(300, Num(boxes[b].Text, p.AntHeight)));
-                p.BandAnts[b] = sel <= 0 ? "" : (sel - 1).ToString(CultureInfo.InvariantCulture) + ":" + h.ToString("0.##", CultureInfo.InvariantCulture);
+                p.BandAnts[b] = PropSettings.BandText(sel <= 0 ? -1 : sel - 1, h, dirs[b].SelectedIndex, Num(azs[b].Text, p.AntBearing));
             }
             w.Close();
             ShowAnt();
             _st.StationEdited(); _table.InvalidateVisual();
         }, true);
-        var all = Ui.Button("Tutte come la mia antenna", () => { foreach (var c in combos) c.SelectedIndex = 0; });
+        var all = Ui.Button("Tutte come la mia antenna", () => { foreach (var c in combos.Concat(dirs)) c.SelectedIndex = 0; });
         var cancel = Ui.Button("Annulla", () => w.Close());
-        var note = Ui.Label("Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con \"File VOACAP…\"; il suolo, la direzione e il terreno reale valgono per tutte.", 11, false, Ui.Th.Muted);
+        var note = Ui.Label("Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con \"File VOACAP…\"; il suolo e il terreno reale valgono per tutte.", 11, false, Ui.Th.Muted);
         note.TextWrapping = TextWrapping.Wrap;
         w.Content = new StackPanel
         {

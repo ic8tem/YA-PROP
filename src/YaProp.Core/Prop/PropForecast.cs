@@ -25,6 +25,8 @@ public sealed class PropSettings
     public double MinAngleDeg = 3;
     public bool Reverse;          // false = io trasmetto, lui riceve; true = lui trasmette, io ricevo
     public bool LongPath;
+    /// <summary>Via corta e via lunga insieme: in ogni casella la più favorevole (richiesta di IK6BFH, 30/12/2026).</summary>
+    public bool Compare;
     public string SsnMode = "auto"; // auto o manual
     public double SsnManual = 100;
     public string AntFile = "";
@@ -44,7 +46,8 @@ public sealed class PropSettings
     public int AntModel;
     public double AntHeight = 10;        // m sul suolo (base per le verticali: 0 = a terra)
     public int Ground = 2;               // indice di AntModels.GroundNames (suolo medio)
-    /// <summary>Antenna per banda (come PropTable.BandNames): "modello:altezza", vuoto = come la mia antenna.</summary>
+    /// <summary>Antenna per banda (come PropTable.BandNames): "modello:altezza:direzione", vuoto = come la mia antenna. Il modello può mancare
+    /// (solo la direzione è diversa); direzione: "R" = rotativa, gradi = fissa, vuota = come la mia antenna.</summary>
     public string[] BandAnts = new string[10];
 
     /// <summary>Modello e altezza per la banda b (quelli generali se la banda non ha un'antenna sua).</summary>
@@ -62,6 +65,41 @@ public sealed class PropSettings
             }
         }
         return (AntModel, AntHeight);
+    }
+
+    /// <summary>Direzione dell'antenna della banda: rotativa, oppure fissa sui gradi indicati.</summary>
+    public (bool Rotating, double Bearing) BandDir(int b)
+    {
+        var p = (b >= 0 && b < BandAnts.Length ? BandAnts[b] ?? "" : "").Split(':');
+        if (p.Length > 2 && p[2] == "R") return (true, AntBearing);
+        if (p.Length > 2 && double.TryParse(p[2], NumberStyles.Float, CultureInfo.InvariantCulture, out var az)) return (false, ((az % 360) + 360) % 360);
+        return (AntRotating, AntBearing);
+    }
+
+    /// <summary>Scelta della finestra «Antenne per banda»: 0 = come la mia antenna, 1 = rotativa, 2 = fissa.</summary>
+    public int BandDirChoice(int b)
+    {
+        var p = (b >= 0 && b < BandAnts.Length ? BandAnts[b] ?? "" : "").Split(':');
+        return p.Length < 3 || p[2] == "" ? 0 : p[2] == "R" ? 1 : 2;
+    }
+
+    /// <summary>La banda ha un modello suo (e non solo una direzione).</summary>
+    public bool BandOwnModel(int b) => b >= 0 && b < BandAnts.Length && int.TryParse((BandAnts[b] ?? "").Split(':')[0], out _);
+
+    /// <summary>Compone la voce di una banda: model -1 = come la mia antenna.</summary>
+    public static string BandText(int model, double height, int dir, double bearing)
+    {
+        string d = dir == 1 ? "R" : dir == 2 ? (((bearing % 360) + 360) % 360).ToString("0.#", CultureInfo.InvariantCulture) : "";
+        if (model < 0) return d == "" ? "" : "::" + d;
+        return model.ToString(CultureInfo.InvariantCulture) + ":" + height.ToString("0.##", CultureInfo.InvariantCulture) + (d == "" ? "" : ":" + d);
+    }
+
+    /// <summary>Le stesse impostazioni con la direzione della banda b (per costruirne l'antenna).</summary>
+    internal PropSettings ForBand(int b)
+    {
+        var (rot, az) = BandDir(b);
+        if (rot == AntRotating && az == AntBearing) return this;
+        var c = Clone(); c.AntRotating = rot; c.AntBearing = az; return c;
     }
 
     /// <summary>L'antenna della banda in parole ("dipolo a 10 m").</summary>
@@ -83,6 +121,7 @@ public sealed class PropSettings
         MinAngleDeg = s.GetDouble("prop_min_angle", 3);
         Reverse = s.GetBool("prop_reverse", false);
         LongPath = s.GetBool("prop_lp", false);
+        Compare = s.GetBool("prop_sp_lp", false);
         SsnMode = s.Get("prop_ssn_mode", "auto");
         SsnManual = s.GetDouble("prop_ssn", 100);
         AntFile = s.Get("prop_ant", "");
@@ -107,7 +146,7 @@ public sealed class PropSettings
     {
         s.SetInt("prop_mode", Mode); s.SetDouble("prop_req_snr", ReqSnr); s.SetDouble("prop_power", PowerW);
         s.SetInt("prop_noise", Noise); s.SetDouble("prop_min_angle", MinAngleDeg); s.SetBool("prop_reverse", Reverse);
-        s.SetBool("prop_lp", LongPath); s.Set("prop_ssn_mode", SsnMode); s.SetDouble("prop_ssn", SsnManual);
+        s.SetBool("prop_lp", LongPath); s.SetBool("prop_sp_lp", Compare); s.Set("prop_ssn_mode", SsnMode); s.SetDouble("prop_ssn", SsnManual);
         s.Set("prop_ant", AntFile); s.SetBool("prop_ant_rot", AntRotating); s.SetDouble("prop_ant_bearing", AntBearing);
         s.SetBool("prop_nowcast", Nowcast);
         s.SetBool("prop_terrain", Terrain); s.Set("prop_terrain_loc", TerrainLoc);
@@ -268,9 +307,21 @@ public sealed class PropCell
     public bool Valid;
 }
 
+/// <summary>Uno spot confrontato con la previsione.</summary>
+public sealed class CheckedSpot
+{
+    public SpotItem Spot;
+    /// <summary>SNR previsto sullo stesso percorso, in 2500 Hz.</summary>
+    public double Pred;
+    /// <summary>Il suo SNR entra nella correzione (modi WSJT); gli altri contano solo come banda aperta.</summary>
+    public bool Used;
+}
+
 /// <summary>Confronto per banda tra la previsione e gli spot dell'ultima ora.</summary>
 public sealed class BandCheck
 {
+    /// <summary>Gli spot confrontati, dal più recente.</summary>
+    public readonly List<CheckedSpot> Items = new List<CheckedSpot>();
     public string Band = "";
     public int Spots, WithSnr, HeardWhenClosed;
     /// <summary>Spot su percorsi che il modello dava aperti (affidabilità almeno 50%).</summary>
@@ -320,6 +371,8 @@ public sealed class PropTable
     public static readonly string[] BandNames = { "160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m" };
     public static readonly double[] BandMHz = { 1.84, 3.573, 5.357, 7.074, 10.136, 14.074, 18.1, 21.074, 24.915, 28.074 };
 
+    /// <summary>Via lunga dello stesso collegamento, quando si confrontano le due vie; altrimenti null.</summary>
+    public PropTable Alt;
     public string Call = "";
     public LatLon From, To;
     public bool LongPath, Reverse;
@@ -355,6 +408,7 @@ public sealed class PropTable
     /// <summary>Indice della banda migliore per l'ora (REL più alta; a parità l'SNR), -1 se nessuna supera il 10%.</summary>
     public int Best(int hour)
     {
+        if (Alt != null) return BestOfTwo(hour);
         int b = -1;
         for (int i = 0; i < BandMHz.Length; i++)
         {
@@ -364,10 +418,36 @@ public sealed class PropTable
         }
         return b;
     }
+
+    /// <summary>Conviene la via lunga in questa casella? (Solo con il confronto; sotto il 10% nessuna delle due.)</summary>
+    public bool LongWins(int hour, int band) => Alt != null && Alt.Cells[hour, band] is PropCell l && l.Valid && l.Rel >= 0.1 && PropForecast.Better(l, Cells[hour, band]);
+
+    /// <summary>La casella da mostrare: con il confronto, quella della via più favorevole.</summary>
+    public PropCell Shown(int hour, int band) => LongWins(hour, band) ? Alt.Cells[hour, band] : Cells[hour, band];
+
+    int BestOfTwo(int hour)
+    {
+        int b = -1;
+        for (int i = 0; i < BandMHz.Length; i++)
+        {
+            var c = Shown(hour, i);
+            if (c == null || !c.Valid || c.Rel < 0.1) continue;
+            if (b < 0 || PropForecast.Better(c, Shown(hour, b))) b = i;
+        }
+        return b;
+    }
 }
 
 public static class PropForecast
 {
+    /// <summary>Fra due caselle, la più favorevole: affidabilità più alta, a parità (2%) l'SNR.</summary>
+    public static bool Better(PropCell a, PropCell than)
+    {
+        if (a == null || !a.Valid) return false;
+        if (than == null || !than.Valid) return true;
+        return a.Rel > than.Rel + 0.02 || Math.Abs(a.Rel - than.Rel) <= 0.02 && a.Snr > than.Snr;
+    }
+
     /// <summary>10·log10(2500): da SNR in 1 Hz (VOACAP) a SNR in 2500 Hz (WSJT-X).</summary>
     public const double Bw2500 = 33.98;
 
@@ -382,9 +462,7 @@ public static class PropForecast
         try
         {
             if (key != _antKey) { _ant = VoaAntennaFile.Load(s.AntFile); _antKey = key; }
-            _ant.Rotating = s.AntRotating;
-            _ant.BearingDeg = s.AntBearing;
-            return _ant;
+            return _ant.With(s.AntRotating, s.AntBearing);   // una copia: le bande possono avere direzioni diverse
         }
         catch (Exception ex) { err = ex.Message; _antKey = ""; _ant = null; return null; }
     }
@@ -413,7 +491,7 @@ public static class PropForecast
         }
     }
 
-    static NecAntenna _nec; static string _necKey = "";
+    static readonly Dictionary<string, NecAntenna> _necs = new Dictionary<string, NecAntenna>();
 
     /// <summary>I lobi importati da YA-NEC; null se non ce n'è nessuno.</summary>
     static NecAntenna Nec(PropSettings s, LatLon home, double stepDeg)
@@ -423,13 +501,14 @@ public static class PropForecast
         string key = string.Join("|", NecLobes.Version, s.NecName, s.Terrain, pos, HorizonData.Cached(pos, s.TerrainSite) != null, s.TerrainSite, s.Ground, stepDeg, s.AntRotating, s.AntBearing, s.AntHeight);
         lock (_models)
         {
-            if (key != _necKey)
+            if (!_necs.TryGetValue(key, out var nec))
             {
                 double site = s.TerrainSite;
-                _nec = new NecAntenna(NecLobes.Of(s.NecName), s.Terrain ? az => TerrainProfile.Site(pos, az, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg, s.AntRotating, s.AntBearing, s.AntHeight);
-                _necKey = key;
+                if (_necs.Count > 20) _necs.Clear();
+                nec = new NecAntenna(NecLobes.Of(s.NecName), s.Terrain ? az => TerrainProfile.Site(pos, az, site) : (Func<double, TerrainProfile>)null, s.Ground, stepDeg, s.AntRotating, s.AntBearing, s.AntHeight);
+                _necs[key] = nec;
             }
-            return _nec;
+            return nec;
         }
     }
 
@@ -461,7 +540,7 @@ public static class PropForecast
         // col terreno acceso l'orizzonte vale per tutte le antenne, anche per quelle che non hanno il calcolo del lobo sul terreno
         var hz = s.Terrain ? HorizonData.Cached(TerrainPos(s, home), s.TerrainSite) : null;
         IVoaAntenna Behind(IVoaAntenna a, double h) { if (hz == null) return a; behind = true; return new HorizonAntenna(a, hz, h); }
-        IVoaAntenna One(int m, double h)
+        IVoaAntenna One(PropSettings s, int m, double h)   // s = con la direzione della banda
         {
             if (m == AntModels.File) { var f = Antenna(s, out var e); if (f == null && e != "") fileErr = e; return Behind(f, h); }
             if (m == AntModels.VoaLib)
@@ -495,7 +574,7 @@ public static class PropForecast
         IVoaAntenna res;
         if (!s.PerBand)
         {
-            res = One(s.AntModel, s.AntHeight);
+            res = One(s, s.AntModel, s.AntHeight);
             name = Desc(s.AntModel, s.AntHeight);
             Note(s.AntModel);
         }
@@ -508,12 +587,13 @@ public static class PropForecast
             for (int b = 0; b < nb; b++)
             {
                 var (m, h) = s.BandAnt(b);
-                arr[b] = One(m, h);
+                arr[b] = One(s.ForBand(b), m, h);
                 Note(m);
-                bool last = b == nb - 1 || s.BandAnt(b + 1) != (m, h);
+                bool last = b == nb - 1 || s.BandAnt(b + 1) != (m, h) || s.BandDir(b + 1) != s.BandDir(b);
                 if (!last) continue;
                 string bands = start == b ? PropTable.BandNames[b] : PropTable.BandNames[start].Replace("m", "") + "-" + PropTable.BandNames[b];
-                parts.Add(bands + " " + Desc(m, h));
+                var (rot, az) = s.BandDir(b);
+                parts.Add(bands + " " + Desc(m, h) + (s.BandDirChoice(b) == 0 ? "" : rot ? " (" + L.T("rotativa") + ")" : " (" + L.F("fissa a {0:0}°", az) + ")"));
                 start = b + 1;
             }
             res = arr.All(x => x == null) ? null : new BandAntenna(arr);
@@ -599,6 +679,21 @@ public static class PropForecast
 
     public static PropTable Compute(LatLon home, LatLon other, string call, PropSettings s, double ssn, string ssnSource, double? kp,
                                     DateTime nowUtc, IEnumerable<SpotItem> spots, List<EsObs> esObs = null, SpotField field = null)
+    {
+        if (s.Compare)
+        {
+            // le due vie insieme: la corta è la tabella principale, la lunga sta in Alt con la stessa correzione degli spot
+            var sp = s.Clone(); sp.Compare = false; sp.LongPath = false;
+            var lp = s.Clone(); lp.Compare = false; lp.LongPath = true;
+            var res = Compute(home, other, call, sp, ssn, ssnSource, kp, nowUtc, spots, esObs, field);
+            res.Alt = Compute(home, other, call, lp, ssn, ssnSource, kp, nowUtc, spots, esObs, field, res.Checks);
+            return res;
+        }
+        return Compute(home, other, call, s, ssn, ssnSource, kp, nowUtc, spots, esObs, field, null);
+    }
+
+    static PropTable Compute(LatLon home, LatLon other, string call, PropSettings s, double ssn, string ssnSource, double? kp,
+                             DateTime nowUtc, IEnumerable<SpotItem> spots, List<EsObs> esObs, SpotField field, Dictionary<string, BandCheck> ready)
     {
         var t = new PropTable
         {
@@ -686,7 +781,7 @@ public static class PropForecast
         }
         if (s.Nowcast && spots != null)
         {
-            t.Checks = Nowcast(home, s, ssn, nowUtc, spots, MyAntenna(s, home, 10, out _));
+            t.Checks = ready ?? Nowcast(home, s, ssn, nowUtc, spots, MyAntenna(s, home, 10, out _));
             int nowH = nowUtc.Hour;
             for (int h = 0; h < 24; h++)
             {
@@ -754,6 +849,7 @@ public static class PropForecast
                 cache[key] = cell;
             }
             if (cell == null) continue;
+            bc.Items.Add(new CheckedSpot { Spot = sp, Pred = cell.Snr, Used = sp.Snr.HasValue && WsjtMode(sp.Mode) });
             if (cell.Rel < 0.1) bc.HeardWhenClosed++;
             if (cell.Rel >= 0.5) bc.PredOpen++;
             if (!sp.Snr.HasValue || !WsjtMode(sp.Mode)) continue;

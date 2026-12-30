@@ -19,6 +19,12 @@ public sealed class Projection
 {
     public ProjKind Kind = ProjKind.Mercator;
     public LatLon Home;
+    /// <summary>Mercatore con un mondo solo: da 180 gradi a ovest a 180 a est della stazione, senza copie (richiesta di IK6BFH, 30/12/2026).</summary>
+    public bool Single;
+    public bool OneWorld => Single && Kind == ProjKind.Mercator;
+    double HomeX => Home.Lon / 180.0;
+    /// <summary>Bordi del mondo unico sullo schermo.</summary>
+    public (double Left, double Right) WorldEdges() => (ToScreen(HomeX - 1, 0).X, ToScreen(HomeX + 1, 0).X);
     public double ViewCx, ViewCy;  // centro della vista (mondo)
     public double Scale = 300;     // pixel per unità di mondo
     public double Width = 800, Height = 600;
@@ -83,7 +89,7 @@ public sealed class Projection
 
     public double WrapOffset(double wx)
     {
-        double k = Math.Round((ViewCx - wx) / 2.0);
+        double k = Math.Round(((OneWorld ? HomeX : ViewCx) - wx) / 2.0);
         return k * 2.0;
     }
 
@@ -92,6 +98,7 @@ public sealed class Projection
     {
         if (Kind != ProjKind.Mercator) { yield return 0; yield break; }
         double left = ViewCx - Width / 2 / Scale, right = ViewCx + Width / 2 / Scale;
+        if (OneWorld) { left = Math.Max(left, HomeX - 1); right = Math.Min(right, HomeX + 1); }
         int k0 = (int)Math.Floor((left + 1) / 2.0), k1 = (int)Math.Floor((right + 1) / 2.0);
         for (int k = k0; k <= k1; k++) yield return k * 2.0;
     }
@@ -117,7 +124,7 @@ public sealed class Projection
 
     public void Clamp()
     {
-        double minScale = Kind == ProjKind.Mercator ? Height / 2.2 : Math.Min(Width, Height) / 2.0 * 0.5;
+        double minScale = OneWorld ? Math.Min(Width / 2.0, Height / 1.6) : Kind == ProjKind.Mercator ? Height / 2.2 : Math.Min(Width, Height) / 2.0 * 0.5;
         if (Scale < minScale) Scale = minScale;
         if (Scale > 200000) Scale = 200000;
         double halfH = Height / 2 / Scale;
@@ -125,6 +132,12 @@ public sealed class Projection
         {
             if (halfH >= 1) ViewCy = 0;
             else ViewCy = Math.Max(-1 + halfH, Math.Min(1 - halfH, ViewCy));
+            if (OneWorld)
+            {
+                double halfW = Width / 2 / Scale;
+                ViewCx = halfW >= 1 ? HomeX : Math.Max(HomeX - 1 + halfW, Math.Min(HomeX + 1 - halfW, ViewCx));
+                return;
+            }
             // la x resta libera (il mondo si ripete), ma si riporta vicino a 0
             while (ViewCx > 1) ViewCx -= 2;
             while (ViewCx < -1) ViewCx += 2;

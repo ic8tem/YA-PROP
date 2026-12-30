@@ -35,6 +35,8 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 
 17. (24/12/2026, nella 1.2.5) IU5HIU Simona: «poco leggibile andandoci sopra con il mouse» (pulsanti della barra). Il tema Fluent al passaggio metteva il suo grigio con il testo nero: `Ui.Passaggio` fissa i colori di passaggio e pressione di pulsanti e tendine. La versione WinForms non ne aveva bisogno. «SI COMPILA E PUBBLICA».
 
+18. (30/12/2026, nella 1.3.0) Suggerimenti di IK6BFH, mandati dall'autore: banda e modo dalla radio (`RadioLink.cs`: UDP, OmniRig, rigctld; sola lettura), linguetta «Attività CW», «Chi mi sente» («Elenco e mappa»: `HeardRenderer.cs`, sulla mappa spento di serie), SP e LP a confronto (`PropTable.Alt`, `Shown`, `LongWins`), antenna fissa o rotativa per banda (`prop_band_ant` = `modello:altezza:direzione`), ora locale accanto a UTC, un solo mondo (`Projection.Single`), spot usati per la correzione nei suggerimenti (`SpotText`). «Quando hai finito, compila e pubblica».
+
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
 ## Che cosa è stato fatto
@@ -58,6 +60,8 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 - La versione Windows 7 è stata avviata solo nella prova di GitHub (Windows Server, giro di 8 passi): a posto. Da guardare a mano: trascinamento del fascione, riquadro «La mia stazione» all'80-150 %, finestra di avvio al 150 %.
 - PSKReporter arriva dal vivo (prova di GitHub). Non provati: collegamento ai cluster, `groups.json` vero (solo un campione scritto a mano), CSV vero di YA-NEC, grandezza 80% e 150 %.
 - Call area: le mappe di EI8IC sono in gran parte del 2004 e i punti sono approssimati; Kazakistan, Finlandia e Cile seguono divisioni vecchie.
+
+- 1.3.0 (30/12/2026): provati in Linux il confronto SP/LP, l'UDP con messaggi come quelli di NBMODES, rigctld con un server finto, il mondo unico. Mai provati: OmniRig vero, rigctld vero, spot in CW dal vivo dalla RBN.
 
 ## Limiti da tenere presenti
 

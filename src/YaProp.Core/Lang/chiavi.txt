@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento
 Apri file ADIF del log
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}
 Database di QLog (qlog.db)
 Porta UDP non valida.
 Indirizzo d'ascolto non valido.
@@ -406,7 +405,6 @@ antenne per banda
 Antenne per banda
 come la mia antenna
 Tutte come la mia antenna
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.
 altezza (m)
 V invertita
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.
 Spot: correzione e attività FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.
-Attività FT8 delle stazioni vicine
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.
 Cluster DX, a scelta:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.
 Terreno reale spento: si suppone l'orizzonte libero
 Orizzonte {0:0}°: toglie {1:0} dB in {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.
+Accendi la Reverse Beacon Network (clic qui)
+Affidabilità prevista per te in CW: {0}%
+Attività CW
+Attività FT8 e CW delle stazioni vicine
+Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.
+Banda e modo da
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni
+Chi mi ha sentito, sulla mappa
+Chi mi sente
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga
+Conviene la via corta (SP).
+Conviene la via lunga (LP).
+Direzione fissa dell'antenna, in gradi da nord
+Fonte
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».
+I miei spot:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione
+Indirizzo e porta di rigctld
+La stazione scelta nel programma digitale diventa la destinazione
+Locatore
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.
+Nessuna delle due vie è aperta.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.
+OmniRig c'è solo in Windows
+OmniRig non è installato
+Ora UTC e ora locale di questo computer
+Ordina per questa colonna
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)
+Previsto
+Radio
+Radio di OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre
+SP e LP a confronto
+Segui anche il modo (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».
+Un solo mondo
+chi mi ha sentito nell'ultima ora
+collegamento chiuso da rigctld
+direzione: come la mia
+fissa a {0:0}°
+fissa, gradi:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto
+loc.
+mi sente {0}
+previsto {0}
+rigctld non risponde su {0}:{1}
+rotativa
+sento {0}
+via corta (SP) e via lunga (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}
+{0} min fa
+… e altri {0}

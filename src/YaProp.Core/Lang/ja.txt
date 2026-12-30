@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — 更新
 Apri file ADIF del log	ログの ADIF ファイルを開く
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP バージョン {0} をインストールしました。\n次回プログラム起動時に有効になります。
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   次の更新まで {1}
 Database di QLog (qlog.db)	QLog データベース (qlog.db)
 Porta UDP non valida.	UDP ポートが無効です。
 Indirizzo d'ascolto non valido.	待ち受けアドレスが無効です。
@@ -406,7 +405,6 @@ antenne per banda	バンド別アンテナ
 Antenne per banda	バンド別アンテナ
 come la mia antenna	自分のアンテナと同じ
 Tutte come la mia antenna	すべて自分のアンテナと同じ
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	各アンテナはそのバンドに同調しているものとします。VOACAP ファイルは「VOACAP ファイル…」で選んだものです。地面、方向、実地形はすべてに適用されます。
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	選んだ地面（または実地形）上で計算した既製アンテナ、VOACAP アンテナファイル、または等方性。八木は相互インピーダンスによる電流を使用し、Moxon、quad、delta は簡略モデルです。
 altezza (m)	高さ (m)
 V invertita	逆V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO イオノゾンデ (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO ネットワークの局（lgdc.uml.edu）、15 分ごとに更新：foEs の色の三角形、ツールチップに foF2 と MUF(3000)。予測 foEs を補正し、KC2G がない場合は実効 SSN を提供します。
 Spot: correzione e attività FT8	スポット：補正と FT8 アクティビティ
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	スポットは地図に表示されません：直近 1 時間に自分を受信した局・自分が受信した局と予報を比較し、周辺の FT8 アクティビティを数えるために使います。
-Attività FT8 delle stazioni vicine	近隣局の FT8 アクティビティ
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	近隣局と世界各地との FT8 スポットを数え、「FT8 アクティビティ」タブに表示します。地図には何も描きません。PSKReporter では通信量が増え、半径が大きいほど多くなります。
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	両局のロケーター付き PSKReporter スポットのクラスター。クラスターはコールサインごとに 1 接続しか受け付けません：YA-GT も開いている場合はオフのままにしてください。
 Cluster DX, a scelta:	DX クラスター（選択）：
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	この DXCC エンティティ全�
 Terreno reale spento: si suppone l'orizzonte libero	実地形オフ：地平線は開けているとみなします
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	地平線 {0:0}°：{2} で {1:0} dB 減
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	計算は当然ながら確率的なもので、アンテナで実際に感じられる状況を変えうる局地的な気象の影響は考慮していません。
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= ロングパスが有利：方位 {0:0}°、{1:N0} km。ほかのマスはショートパスです。ツールチップには両方を表示します。
+Accendi la Reverse Beacon Network (clic qui)	Reverse Beacon Network をオンにする（ここをクリック）
+Affidabilità prevista per te in CW: {0}%	CW での自局の予測信頼度：{0}%
+Attività CW	CW アクティビティ
+Attività FT8 e CW delle stazioni vicine	近隣局の FT8 と CW アクティビティ
+Auto	自動
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	自動：バンドは無線機に追従します。読み取り元（UDP 経由のデジタルモードソフト、OmniRig、rigctld）は「設定 › 無線機」で選びます。
+Banda e modo da	バンドとモードの取得元
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	自局から {0} km 以内の局と世界各地との CW、{1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	直近 1 時間に {0} を受信した局{1}：{2} 局
+Chi mi ha sentito, sulla mappa	私を受信した局を地図に表示
+Chi mi sente	私を受信した局
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	局をクリック：予報の宛先になります。見出しをクリック：並べ替えます。「予測」は同じパスでの VOACAP の SNR（2500 Hz 幅）です。
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	色 = 自局の CW（2500 Hz 幅で -15 dB）について、その地域の最良点に対する現在時刻の VOACAP 予測信頼度。6 m は Es の確率。
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT や Log4OM を開いている場合、UDP ポートは 1 つしかありません：YA-GT からメッセージを転送させ、転送先のポートをここに入力してください（設定 › UDP）。
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	「バンド」リストで「自動」を選ぶと、YA-PROP は無線機のバンドとモードに追従します。読み取るだけで、無線機を制御することはありません。
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	「SP と LP の比較」では各マスに有利な方のパスを表示します。オレンジの小さな三角はロングパスが有利なマスを示します
+Conviene la via corta (SP).	ショートパス (SP) が有利です。
+Conviene la via lunga (LP).	ロングパス (LP) が有利です。
+Direzione fissa dell'antenna, in gradi da nord	アンテナの固定方向（北からの角度、度）
+Fonte	ソース
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	スポットは、直近 1 時間に自分を受信した局・自分が受信した局と予報を比較し、周辺の FT8 と CW アクティビティを数えるため、および「私を受信した局」の一覧に使います。
+I miei spot:	自分のスポット：
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES、WSJT-X、JTDX、MSHV の「DX Call」のコールサインを UDP 経由で読み取り、その局への予報をすぐに計算します
+Indirizzo e porta di rigctld	rigctld のアドレスとポート
+La stazione scelta nel programma digitale diventa la destinazione	デジタルモードソフトで選んだ局が宛先になります
+Locatore	ロケーター
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM：OmniRig を使っている場合は OmniRig を選び、Hamlib を使っている場合は同じポートで rigctld を試してください。
+Nessuna delle due vie è aperta.	どちらのパスも開いていません。
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	オンになっているスポットのソースがありません：「設定 › スポットとクラスター」で選んでください。
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	まだスポットがありません：CW には Reverse Beacon Network またはスキマーネットワークのあるクラスターと、選んだ半径内のスキマーが必要です。
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	まだどの局からもレポートがありません：CQ を何回か送信して、数分お待ちください。
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	各アンテナはそのバンドに同調しているものとします。VOACAP ファイルは「VOACAP ファイル…」で選んだものです。地面と実地形はすべてに適用されます。
+OmniRig c'è solo in Windows	OmniRig は Windows でのみ利用できます
+OmniRig non è installato	OmniRig がインストールされていません
+Ora UTC e ora locale di questo computer	UTC とこのコンピューターの現地時刻
+Ordina per questa colonna	この列で並べ替え
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	CW のレポートには Reverse Beacon Network をオンにしてください（ここをクリック）
+Previsto	予測
+Radio	無線機
+Radio di OmniRig	OmniRig の無線機
+Righe {0}-{1} di {2}: con la rotella si scorre	{2} 行中 {0}-{1} 行目：ホイールでスクロール
+SP e LP a confronto	SP と LP の比較
+Segui anche il modo (FT8, FT4, CW, SSB)	モードにも追従（FT8、FT4、CW、SSB）
+Spot dei dintorni verso quella zona:	周辺からその地域へのスポット：
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	直近 1 時間に自分を受信した局ごとに 1 つの点を、SNR の色で表示します。全一覧は「私を受信した局」タブにあります。
+Un solo mondo	世界を 1 つだけ表示
+chi mi ha sentito nell'ultima ora	直近 1 時間に私を受信した局
+collegamento chiuso da rigctld	rigctld が接続を閉じました
+direzione: come la mia	方向：自局と同じ
+fissa a {0:0}°	{0:0}° に固定
+fissa, gradi:	固定、角度：
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW では RBN の SNR は受信機ノイズに対する値で、2500 Hz 幅ではありません：予測とは比較できません
+loc.	現地
+mi sente {0}	{0} が私を受信
+previsto {0}	予測 {0}
+rigctld non risponde su {0}:{1}	rigctld が {0}:{1} で応答しません
+rotativa	回転式
+sento {0}	私が {0} を受信
+via corta (SP) e via lunga (LP)	ショートパス (SP) とロングパス (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  現地 {2:HH:mm}   ·   次の更新まで {1}
+{0} min fa	{0} 分前
+… e altri {0}	… ほか {0} 件

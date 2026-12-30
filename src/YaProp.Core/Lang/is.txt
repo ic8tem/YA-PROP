@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — uppfærsla
 Apri file ADIF del log	Opna ADIF-skrá dagbókarinnar
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Útgáfa {0} af YA-PROP hefur verið sett upp.\nHún tekur gildi við næstu ræsingu forritsins.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   næsta uppfærsla eftir {1}
 Database di QLog (qlog.db)	Gagnagrunnur QLog (qlog.db)
 Porta UDP non valida.	Ógild UDP-gátt.
 Indirizzo d'ascolto non valido.	Ógilt hlustunarvistfang.
@@ -406,7 +405,6 @@ antenne per banda	loftnet eftir bandi
 Antenne per banda	Loftnet eftir bandi
 come la mia antenna	eins og loftnetið mitt
 Tutte come la mia antenna	Öll eins og loftnetið mitt
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Hvert loftnet telst stillt á sitt band. VOACAP-skráin er sú sem valin er með „VOACAP-skrá…“; jörð, stefna og raunverulegt landslag gilda fyrir öll.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Tilbúin loftnet reiknuð yfir valinni jörð (eða raunverulegu landslagi), VOACAP-loftnetsskrá eða einsátta. Yagi-loftnetin nota strauma úr gagnkvæmu viðnámi; Moxon, quad og delta eru einfölduð líkön.
 altezza (m)	hæð (m)
 V invertita	Öfugt V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO-jónóskynjarar (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stöðvar GIRO-netsins (lgdc.uml.edu), uppfærðar á 15 mínútna fresti: þríhyrningur í lit foEs, með foF2 og MUF(3000) í ábendingunni. Þær leiðrétta spáð foEs og gefa virkt SSN ef KC2G vantar.
 Spot: correzione e attività FT8	Spot: leiðrétting og FT8-virkni
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spot sjást ekki á kortinu: þau eru notuð til að bera spána saman við hverjir heyrðu í þér og hverja þú heyrðir síðustu klukkustund, og til að telja FT8-virkni í grenndinni.
-Attività FT8 delle stazioni vicine	FT8-virkni nálægra stöðva
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Telur FT8-spot milli nálægra stöðva og umheimsins, í flipanum „FT8-virkni“. Ekkert er teiknað á kortið. Með PSKReporter eykst netumferðin, því meira sem radíusinn er stærri.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Klasi með PSKReporter-spottum, með staðsetningarkóðum beggja enda. Klasi leyfir aðeins eina tengingu á hvert kallmerki: ef YA-GT er líka opið skaltu hafa slökkt á þessu.
 Cluster DX, a scelta:	DX-klasi að eigin vali:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Allt DXCC-landið gildir fyrir þes
 Terreno reale spento: si suppone l'orizzonte libero	Slökkt á raunverulegu landslagi: gert ráð fyrir opnum sjóndeildarhring
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Sjóndeildarhringur {0:0}°: tekur {1:0} dB á {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Útreikningurinn byggist að sjálfsögðu á líkindum og tekur ekki tillit til áhrifa staðbundins veðurs, sem geta breytt því sem raunverulega heyrist við loftnetið.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= langa leiðin er betri: stefna {0:0}°, {1:N0} km. Hinir reitirnir eiga við stuttu leiðina; ábendingin sýnir báðar.
+Accendi la Reverse Beacon Network (clic qui)	Kveiktu á Reverse Beacon Network (smelltu hér)
+Affidabilità prevista per te in CW: {0}%	Spáður áreiðanleiki fyrir þig á CW: {0}%
+Attività CW	CW-virkni
+Attività FT8 e CW delle stazioni vicine	FT8- og CW-virkni nálægra stöðva
+Auto	Sjálfvirkt
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Sjálfvirkt: tíðnisviðið fylgir talstöðinni. Hvaðan það er lesið (stafrænt forrit með UDP, OmniRig eða rigctld) er valið í Stillingar › Talstöð.
+Banda e modo da	Tíðnisvið og háttur frá
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW milli stöðva innan {0} km frá þér og umheimsins, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Hverjir tóku á móti {0} síðustu klukkustund{1}: {2} stöðvar
+Chi mi ha sentito, sulla mappa	Hverjir heyrðu í mér, á kortinu
+Chi mi sente	Hver heyrir í mér
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Smellur á stöð: hún verður áfangastaður spárinnar. Smellur á fyrirsögn: raðar. „Spáð“ er SNR frá VOACAP á sömu leið, í 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Litur = áreiðanleiki sem VOACAP spáir fyrir stöðina þína á CW (-15 dB í 2500 Hz) til besta punkts svæðisins á núverandi klukkustund; fyrir 6 m eru það líkur á Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Þegar YA-GT eða Log4OM er opið er aðeins ein UDP-gátt: láttu YA-GT framsenda skilaboðin og skrifaðu framsendingargáttina hér (Stillingar › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Með valinu „Sjálfvirkt“ í listanum Tíðnisvið fylgir YA-PROP tíðnisviði og hætti talstöðvarinnar. Forritið les aðeins: það stýrir talstöðinni aldrei.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Með „SP og LP borin saman“ sýnir hver reitur hagstæðari leiðina; litli appelsínuguli þríhyrningurinn merkir reiti þar sem langa leiðin er betri
+Conviene la via corta (SP).	Stutta leiðin (SP) er betri.
+Conviene la via lunga (LP).	Langa leiðin (LP) er betri.
+Direzione fissa dell'antenna, in gradi da nord	Föst stefna loftnetsins, í gráðum frá norðri
+Fonte	Uppruni
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spot eru notuð til að bera spána saman við hverjir heyrðu í þér og hverja þú heyrðir síðustu klukkustund, til að telja FT8- og CW-virkni í grenndinni og fyrir listann „Hver heyrir í mér“.
+I miei spot:	Spot um mig:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Kallmerkið „DX Call“ í NBMODES, WSJT-X, JTDX eða MSHV, lesið með UDP: spáin til þeirrar stöðvar er reiknuð strax
+Indirizzo e porta di rigctld	Vistfang og gátt rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Stöðin sem valin er í stafræna forritinu verður áfangastaðurinn
+Locatore	Staðsetningarkóði
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: ef það notar OmniRig skaltu velja OmniRig, ef það notar Hamlib skaltu prófa rigctld með sömu gátt.
+Nessuna delle due vie è aperta.	Hvorug leiðin er opin.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Engin uppspretta spotta er virk: veldu þær í Stillingar › Spot og klasar.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Engin spot enn: fyrir CW þarf Reverse Beacon Network eða klasa með skimmer-neti, og skimmera innan valins radíuss.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Enginn hefur tilkynnt þig enn: sendu nokkur CQ og bíddu í nokkrar mínútur.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Hvert loftnet telst stillt á sitt band. VOACAP-skráin er sú sem valin er með „VOACAP-skrá…“; jörð og raunverulegt landslag gilda fyrir öll.
+OmniRig c'è solo in Windows	OmniRig er aðeins til fyrir Windows
+OmniRig non è installato	OmniRig er ekki uppsett
+Ora UTC e ora locale di questo computer	UTC-tími og staðartími þessarar tölvu
+Ordina per questa colonna	Raða eftir þessum dálki
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Kveiktu á Reverse Beacon Network til að fá CW-skýrslur (smelltu hér)
+Previsto	Spáð
+Radio	Talstöð
+Radio di OmniRig	Talstöð í OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Línur {0}-{1} af {2}: skrunaðu með músarhjólinu
+SP e LP a confronto	SP og LP borin saman
+Segui anche il modo (FT8, FT4, CW, SSB)	Fylgja líka hættinum (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spot úr grenndinni til þess svæðis:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Punktur fyrir hverja stöð sem tók á móti þér síðustu klukkustund, í lit SNR. Allur listinn er í flipanum „Hver heyrir í mér“.
+Un solo mondo	Aðeins einn heimur
+chi mi ha sentito nell'ultima ora	hverjir heyrðu í mér síðustu klukkustund
+collegamento chiuso da rigctld	rigctld lokaði tengingunni
+direzione: come la mia	stefna: eins og mín
+fissa a {0:0}°	föst á {0:0}°
+fissa, gradi:	föst, gráður:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	á CW gefur RBN SNR yfir suði viðtækisins, ekki í 2500 Hz: það er ekki samanburðarhæft við spána
+loc.	stað.
+mi sente {0}	{0} heyrir í mér
+previsto {0}	spáð {0}
+rigctld non risponde su {0}:{1}	rigctld svarar ekki á {0}:{1}
+rotativa	snúanlegt
+sento {0}	ég heyri í {0}
+via corta (SP) e via lunga (LP)	stutt leið (SP) og löng leið (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} að staðartíma   ·   næsta uppfærsla eftir {1}
+{0} min fa	fyrir {0} mín
+… e altri {0}	… og {0} í viðbót

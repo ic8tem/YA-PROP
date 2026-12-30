@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — อัปเดต
 Apri file ADIF del log	เปิดไฟล์ ADIF ของล็อก
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	ติดตั้ง YA-PROP เวอร์ชัน {0} แล้ว\nจะมีผลเมื่อเปิดโปรแกรมครั้งถัดไป
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   อัปเดตครั้งถัดไปในอีก {1}
 Database di QLog (qlog.db)	ฐานข้อมูล QLog (qlog.db)
 Porta UDP non valida.	พอร์ต UDP ไม่ถูกต้อง
 Indirizzo d'ascolto non valido.	ที่อยู่สำหรับรับฟังไม่ถูกต้อง
@@ -406,7 +405,6 @@ antenne per banda	สายอากาศต่อย่าน
 Antenne per banda	สายอากาศต่อย่าน
 come la mia antenna	เหมือนสายอากาศของฉัน
 Tutte come la mia antenna	ทั้งหมดเหมือนสายอากาศของฉัน
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	ถือว่าสายอากาศแต่ละต้นจูนในย่านของตน ไฟล์ VOACAP คือไฟล์ที่เลือกด้วย "ไฟล์ VOACAP…" ส่วนพื้นดิน ทิศทาง และภูมิประเทศจริงใช้กับทุกต้น
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	สายอากาศสำเร็จรูปที่คำนวณบนพื้นดินที่เลือก (หรือภูมิประเทศจริง) ไฟล์สายอากาศ VOACAP หรือไอโซทรอปิก Yagi ใช้กระแสจากอิมพีแดนซ์ร่วม ส่วน Moxon, quad และ delta เป็นแบบจำลองอย่างง่าย
 altezza (m)	ความสูง (ม.)
 V invertita	V คว่ำ
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	ไอโอโนซอนด์ GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	สถานีของเครือข่าย GIRO (lgdc.uml.edu) อัปเดตทุก 15 นาที: สามเหลี่ยมสีตาม foEs พร้อม foF2 และ MUF(3000) ในคำแนะนำ ใช้แก้ไข foEs ที่คาดการณ์ และให้ SSN ยังผลเมื่อไม่มี KC2G
 Spot: correzione e attività FT8	สปอต: การแก้ไขและกิจกรรม FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	สปอตไม่แสดงบนแผนที่: ใช้เปรียบเทียบการพยากรณ์กับผู้ที่ได้ยินคุณและผู้ที่คุณได้ยินในชั่วโมงล่าสุด และใช้นับกิจกรรม FT8 ในบริเวณใกล้เคียง
-Attività FT8 delle stazioni vicine	กิจกรรม FT8 ของสถานีใกล้เคียง
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	นับสปอต FT8 ระหว่างสถานีใกล้เคียงกับส่วนอื่นของโลก ในแท็บ "กิจกรรม FT8" ไม่วาดอะไรบนแผนที่ เมื่อใช้ PSKReporter จะใช้ข้อมูลเครือข่ายมากขึ้น ยิ่งรัศมีกว้างยิ่งมาก
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	คลัสเตอร์สปอต PSKReporter พร้อมโลเคเตอร์ของทั้งสองฝั่ง คลัสเตอร์รับการเชื่อมต่อเพียงหนึ่งครั้งต่อนามเรียกขาน: หากเปิด YA-GT อยู่ด้วย ให้ปิดไว้
 Cluster DX, a scelta:	คลัสเตอร์ DX ที่เลือก:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	ทั้งประเทศ DXCC
 Terreno reale spento: si suppone l'orizzonte libero	ปิดภูมิประเทศจริง: ถือว่าขอบฟ้าโล่ง
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	ขอบฟ้า {0:0}°: ลดลง {1:0} dB ที่ {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	การคำนวณนี้เป็นเชิงความน่าจะเป็นอย่างชัดเจน และไม่ได้คำนึงถึงผลของสภาพอากาศในพื้นที่ ซึ่งอาจทำให้สิ่งที่รับได้จริงที่สายอากาศแตกต่างออกไป
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= เส้นทางยาวดีกว่า: มุมทิศ {0:0}°, {1:N0} กม. ช่องอื่น ๆ เป็นของเส้นทางสั้น; คำแนะนำเครื่องมือแสดงทั้งสองเส้นทาง
+Accendi la Reverse Beacon Network (clic qui)	เปิด Reverse Beacon Network (คลิกที่นี่)
+Affidabilità prevista per te in CW: {0}%	ความน่าเชื่อถือที่คาดการณ์สำหรับคุณใน CW: {0}%
+Attività CW	กิจกรรม CW
+Attività FT8 e CW delle stazioni vicine	กิจกรรม FT8 และ CW ของสถานีใกล้เคียง
+Auto	อัตโนมัติ
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	อัตโนมัติ: แบนด์เปลี่ยนตามวิทยุ เลือกแหล่งที่อ่านค่า (โปรแกรมดิจิทัลผ่าน UDP, OmniRig หรือ rigctld) ได้ใน การตั้งค่า › วิทยุ
+Banda e modo da	แบนด์และโหมดจาก
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW ระหว่างสถานีภายใน {0} km จากคุณกับส่วนอื่นของโลก, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	ผู้ที่รับ {0} ได้ในชั่วโมงล่าสุด{1}: {2} สถานี
+Chi mi ha sentito, sulla mappa	ใครได้ยินฉันบ้าง บนแผนที่
+Chi mi sente	ใครได้ยินฉัน
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	คลิกสถานี: สถานีนั้นจะเป็นปลายทางของการพยากรณ์ คลิกหัวคอลัมน์: เรียงลำดับ "คาดการณ์" คือ SNR ของ VOACAP บนเส้นทางเดียวกัน ใน 2500 Hz
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	สี = ความน่าเชื่อถือที่ VOACAP คาดการณ์สำหรับสถานีของคุณใน CW (-15 dB ใน 2500 Hz) ไปยังจุดที่ดีที่สุดของโซน ณ ชั่วโมงปัจจุบัน; สำหรับ 6 m คือความน่าจะเป็นของ Es
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	เมื่อเปิด YA-GT หรือ Log4OM อยู่ พอร์ต UDP มีเพียงพอร์ตเดียว: ให้ YA-GT ส่งต่อข้อความ แล้วใส่พอร์ตที่ส่งต่อที่นี่ (การตั้งค่า › UDP)
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	เมื่อเลือก "อัตโนมัติ" ในรายการแบนด์ YA-PROP จะเปลี่ยนตามแบนด์และโหมดของวิทยุ โดยอ่านอย่างเดียว: ไม่สั่งงานวิทยุเลย
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	เมื่อเลือก "เทียบ SP กับ LP" แต่ละช่องจะแสดงเส้นทางที่เอื้ออำนวยกว่า; สามเหลี่ยมเล็กสีส้มบอกช่องที่เส้นทางยาวดีกว่า
+Conviene la via corta (SP).	เส้นทางสั้น (SP) ดีกว่า
+Conviene la via lunga (LP).	เส้นทางยาว (LP) ดีกว่า
+Direzione fissa dell'antenna, in gradi da nord	ทิศคงที่ของสายอากาศ เป็นองศาจากทิศเหนือ
+Fonte	แหล่งที่มา
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	สปอตใช้เปรียบเทียบการพยากรณ์กับผู้ที่ได้ยินคุณและผู้ที่คุณได้ยินในชั่วโมงล่าสุด ใช้นับกิจกรรม FT8 และ CW ในบริเวณใกล้เคียง และใช้กับรายการ "ใครได้ยินฉัน"
+I miei spot:	สปอตของฉัน:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	นามเรียกขาน "DX Call" ของ NBMODES, WSJT-X, JTDX หรือ MSHV ที่อ่านผ่าน UDP: คำนวณการพยากรณ์ไปยังสถานีนั้นทันที
+Indirizzo e porta di rigctld	ที่อยู่และพอร์ตของ rigctld
+La stazione scelta nel programma digitale diventa la destinazione	สถานีที่เลือกในโปรแกรมดิจิทัลจะเป็นปลายทาง
+Locatore	โลเคเตอร์
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: หากใช้ OmniRig ให้เลือก OmniRig หากใช้ Hamlib ให้ลอง rigctld ด้วยพอร์ตเดียวกัน
+Nessuna delle due vie è aperta.	ไม่มีเส้นทางใดเปิดเลยทั้งสองเส้นทาง
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	ไม่ได้เปิดแหล่งสปอตใดไว้: เลือกได้ใน การตั้งค่า › สปอตและคลัสเตอร์
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	ยังไม่มีสปอต: สำหรับ CW ต้องใช้ Reverse Beacon Network หรือคลัสเตอร์ที่มีเครือข่าย skimmer และต้องมี skimmer ภายในรัศมีที่เลือก
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	ยังไม่มีใครรายงานคุณ: ส่ง CQ สักสองสามครั้งแล้วรอสักครู่
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	ถือว่าสายอากาศแต่ละต้นจูนในย่านของตน ไฟล์ VOACAP คือไฟล์ที่เลือกด้วย "ไฟล์ VOACAP…" ส่วนพื้นดินและภูมิประเทศจริงใช้กับทุกต้น
+OmniRig c'è solo in Windows	OmniRig มีเฉพาะบน Windows
+OmniRig non è installato	ไม่ได้ติดตั้ง OmniRig
+Ora UTC e ora locale di questo computer	เวลา UTC และเวลาท้องถิ่นของคอมพิวเตอร์เครื่องนี้
+Ordina per questa colonna	เรียงตามคอลัมน์นี้
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	หากต้องการรายงาน CW ให้เปิด Reverse Beacon Network (คลิกที่นี่)
+Previsto	คาดการณ์
+Radio	วิทยุ
+Radio di OmniRig	วิทยุของ OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	แถว {0}-{1} จาก {2}: เลื่อนด้วยล้อเมาส์
+SP e LP a confronto	เทียบ SP กับ LP
+Segui anche il modo (FT8, FT4, CW, SSB)	เปลี่ยนตามโหมดด้วย (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	สปอตจากบริเวณใกล้เคียงไปยังโซนนั้น:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	หนึ่งจุดต่อหนึ่งสถานีที่รับคุณได้ในชั่วโมงล่าสุด สีตาม SNR รายการทั้งหมดอยู่ในแท็บ "ใครได้ยินฉัน"
+Un solo mondo	โลกเดียว
+chi mi ha sentito nell'ultima ora	ใครได้ยินฉันในชั่วโมงล่าสุด
+collegamento chiuso da rigctld	rigctld ปิดการเชื่อมต่อ
+direzione: come la mia	ทิศ: เหมือนของฉัน
+fissa a {0:0}°	คงที่ที่ {0:0}°
+fissa, gradi:	คงที่, องศา:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	ใน CW นั้น RBN ให้ค่า SNR เหนือสัญญาณรบกวนของเครื่องรับ ไม่ใช่ใน 2500 Hz: จึงเทียบกับค่าที่คาดการณ์ไม่ได้
+loc.	ท้องถิ่น
+mi sente {0}	{0} ได้ยินฉัน
+previsto {0}	คาดการณ์ {0}
+rigctld non risponde su {0}:{1}	rigctld ไม่ตอบสนองที่ {0}:{1}
+rotativa	หมุนได้
+sento {0}	ฉันได้ยิน {0}
+via corta (SP) e via lunga (LP)	เส้นทางสั้น (SP) และเส้นทางยาว (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} ท้องถิ่น   ·   อัปเดตครั้งถัดไปในอีก {1}
+{0} min fa	{0} นาทีที่แล้ว
+… e altri {0}	… และอีก {0}

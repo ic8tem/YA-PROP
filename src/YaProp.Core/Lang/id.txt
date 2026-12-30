@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — pembaruan
 Apri file ADIF del log	Buka file ADIF log
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Versi {0} YA-PROP telah dipasang.\nBerlaku pada saat program dijalankan berikutnya.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   pembaruan berikutnya dalam {1}
 Database di QLog (qlog.db)	Basis data QLog (qlog.db)
 Porta UDP non valida.	Port UDP tidak valid.
 Indirizzo d'ascolto non valido.	Alamat dengar tidak valid.
@@ -406,7 +405,6 @@ antenne per banda	antena per band
 Antenne per banda	Antena per band
 come la mia antenna	seperti antena saya
 Tutte come la mia antenna	Semua seperti antena saya
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Setiap antena dianggap tertala pada band-nya. Berkas VOACAP adalah yang dipilih dengan "Berkas VOACAP…"; tanah, arah, dan medan sebenarnya berlaku untuk semua.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antena siap pakai yang dihitung di atas tanah pilihan (atau medan sebenarnya), berkas antena VOACAP atau isotropik. Yagi memakai arus dari impedansi bersama; Moxon, quad, dan delta adalah model sederhana.
 altezza (m)	tinggi (m)
 V invertita	V terbalik
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stasiun jaringan GIRO (lgdc.uml.edu), diperbarui setiap 15 menit: segitiga dengan warna foEs, serta foF2 dan MUF(3000) di tooltip. Mengoreksi foEs prakiraan dan, jika KC2G tidak ada, memberikan SSN efektif.
 Spot: correzione e attività FT8	Spot: koreksi dan aktivitas FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spot tidak ditampilkan di peta: gunanya untuk membandingkan prakiraan dengan siapa yang mendengar Anda dan siapa yang Anda dengar dalam satu jam terakhir, serta menghitung aktivitas FT8 di sekitar.
-Attività FT8 delle stazioni vicine	Aktivitas FT8 stasiun terdekat
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Menghitung spot FT8 antara stasiun terdekat dan seluruh dunia, di tab "Aktivitas FT8". Tidak ada yang digambar di peta. Dengan PSKReporter, lalu lintas jaringan bertambah, makin besar radiusnya makin banyak.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Kluster spot PSKReporter, dengan lokator kedua ujung. Kluster hanya menerima satu koneksi per callsign: jika YA-GT juga terbuka, biarkan mati.
 Cluster DX, a scelta:	Kluster DX, pilihan:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Seluruh negara DXCC dihitung untuk 
 Terreno reale spento: si suppone l'orizzonte libero	Medan sebenarnya mati: cakrawala dianggap bebas
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Cakrawala {0:0}°: mengurangi {1:0} dB di {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Perhitungan ini tentu bersifat probabilistik dan tidak memperhitungkan pengaruh cuaca setempat, yang dapat mengubah kenyataan yang dirasakan di antena.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= jalur panjang lebih baik: azimut {0:0}°, {1:N0} km. Kotak lainnya untuk jalur pendek; tooltip menampilkan keduanya.
+Accendi la Reverse Beacon Network (clic qui)	Nyalakan Reverse Beacon Network (klik di sini)
+Affidabilità prevista per te in CW: {0}%	Prakiraan keandalan untuk Anda di CW: {0}%
+Attività CW	Aktivitas CW
+Attività FT8 e CW delle stazioni vicine	Aktivitas FT8 dan CW stasiun terdekat
+Auto	Otomatis
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Otomatis: band mengikuti radio. Sumber pembacaannya (program digital lewat UDP, OmniRig, atau rigctld) dipilih di Pengaturan › Radio.
+Banda e modo da	Band dan mode dari
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW antara stasiun dalam radius {0} km dari Anda dan seluruh dunia, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Yang menerima {0} dalam satu jam terakhir{1}: {2} stasiun
+Chi mi ha sentito, sulla mappa	Siapa yang mendengar saya, di peta
+Chi mi sente	Yang mendengar saya
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klik sebuah stasiun: stasiun itu menjadi tujuan prakiraan. Klik judul kolom: mengurutkan. "Prakiraan" adalah SNR VOACAP pada jalur yang sama, dalam 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Warna = keandalan prakiraan VOACAP untuk stasiun Anda di CW (-15 dB dalam 2500 Hz) ke titik terbaik di wilayah itu, pada jam sekarang; untuk 6 m, peluang Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Saat YA-GT atau Log4OM terbuka, port UDP hanya satu: atur YA-GT agar meneruskan pesan dan tulis port penerusannya di sini (Pengaturan › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Dengan pilihan "Otomatis" di daftar Band, YA-PROP mengikuti band dan mode radio. Hanya membaca: tidak pernah mengendalikan radio.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Dengan "Perbandingan SP dan LP" setiap kotak menampilkan jalur yang lebih menguntungkan; segitiga oranye kecil menandai kotak yang jalur panjangnya lebih baik
+Conviene la via corta (SP).	Jalur pendek (SP) lebih baik.
+Conviene la via lunga (LP).	Jalur panjang (LP) lebih baik.
+Direzione fissa dell'antenna, in gradi da nord	Arah tetap antena, dalam derajat dari utara
+Fonte	Sumber
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spot berguna untuk membandingkan prakiraan dengan siapa yang mendengar Anda dan siapa yang Anda dengar dalam satu jam terakhir, menghitung aktivitas FT8 dan CW di sekitar, serta untuk daftar "Yang mendengar saya".
+I miei spot:	Spot saya:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Callsign "DX Call" dari NBMODES, WSJT-X, JTDX, atau MSHV, dibaca lewat UDP: prakiraan ke stasiun itu langsung dihitung
+Indirizzo e porta di rigctld	Alamat dan port rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Stasiun yang dipilih di program digital menjadi tujuan
+Locatore	Lokator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: jika memakai OmniRig pilih OmniRig, jika memakai Hamlib coba rigctld dengan port yang sama.
+Nessuna delle due vie è aperta.	Tidak satu pun dari kedua jalur terbuka.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Tidak ada sumber spot yang menyala: pilih di Pengaturan › Spot dan kluster.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Belum ada spot: untuk CW diperlukan Reverse Beacon Network atau kluster dengan jaringan skimmer, dan skimmer dalam radius yang dipilih.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Belum ada yang melaporkan Anda: pancarkan beberapa CQ dan tunggu beberapa menit.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Setiap antena dianggap tertala pada band-nya. Berkas VOACAP adalah yang dipilih dengan "Berkas VOACAP…"; tanah dan medan sebenarnya berlaku untuk semua.
+OmniRig c'è solo in Windows	OmniRig hanya ada di Windows
+OmniRig non è installato	OmniRig tidak terpasang
+Ora UTC e ora locale di questo computer	Waktu UTC dan waktu setempat komputer ini
+Ordina per questa colonna	Urutkan menurut kolom ini
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Untuk laporan CW nyalakan Reverse Beacon Network (klik di sini)
+Previsto	Prakiraan
+Radio	Radio
+Radio di OmniRig	Radio OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Baris {0}-{1} dari {2}: gulir dengan roda mouse
+SP e LP a confronto	Perbandingan SP dan LP
+Segui anche il modo (FT8, FT4, CW, SSB)	Ikuti juga mode (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spot dari sekitar ke wilayah itu:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Satu titik untuk setiap stasiun yang menerima Anda dalam satu jam terakhir, dengan warna SNR. Daftar lengkap ada di tab "Yang mendengar saya".
+Un solo mondo	Satu dunia saja
+chi mi ha sentito nell'ultima ora	siapa yang mendengar saya dalam satu jam terakhir
+collegamento chiuso da rigctld	koneksi ditutup oleh rigctld
+direzione: come la mia	arah: seperti milik saya
+fissa a {0:0}°	tetap di {0:0}°
+fissa, gradi:	tetap, derajat:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	di CW, RBN memberikan SNR di atas derau penerima, bukan dalam 2500 Hz: tidak dapat dibandingkan dengan prakiraan
+loc.	lok.
+mi sente {0}	{0} mendengar saya
+previsto {0}	prakiraan {0}
+rigctld non risponde su {0}:{1}	rigctld tidak menjawab di {0}:{1}
+rotativa	dapat diputar
+sento {0}	saya mendengar {0}
+via corta (SP) e via lunga (LP)	jalur pendek (SP) dan jalur panjang (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} setempat   ·   pembaruan berikutnya dalam {1}
+{0} min fa	{0} mnt lalu
+… e altri {0}	… dan {0} lainnya

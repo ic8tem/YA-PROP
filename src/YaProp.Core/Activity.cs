@@ -153,13 +153,18 @@ public interface IPageRenderer
 {
     List<HitArea> Hits { get; }
     void Draw(ICanvas g, AppState st, Theme th, double w, double h);
+    /// <summary>Rotella del mouse sulla linguetta: scatti in su (positivi) o in giù.</summary>
+    void Wheel(int steps);
 }
 
-/// <summary>Linguetta "Attività FT8", uguale nelle due versioni: bande × zone, spot ascoltati (numero e tendenza) sul colore della previsione.</summary>
+/// <summary>Linguette "Attività FT8" e "Attività CW" (con la Reverse Beacon Network; richiesta di IK6BFH, 30/12/2026), uguali nelle due versioni: bande × zone, spot ascoltati (numero e tendenza) sul colore della previsione.</summary>
 public sealed class ActivityRenderer : IPageRenderer
 {
     public List<HitArea> Hits { get; } = new List<HitArea>();
     static readonly CultureInfo Ci = CultureInfo.InvariantCulture;
+    /// <summary>Attività in CW invece che in FT8.</summary>
+    public bool Cw;
+    public void Wheel(int steps) { }
 
     public void Draw(ICanvas g, AppState st, Theme th, double w, double h)
     {
@@ -167,17 +172,26 @@ public sealed class ActivityRenderer : IPageRenderer
         g.FillRect(0, 0, w, h, th.Page);
         var now = DateTime.UtcNow;
         double x0 = 12, y = 8;
-        g.DrawText(L.F("FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC", st.ActivityKm, now), x0, y, 13, th.Text, true);
+        g.DrawText(Cw ? L.F("CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC", st.ActivityKm, now)
+                      : L.F("FT8 fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC", st.ActivityKm, now), x0, y, 13, th.Text, true);
         y += 20;
-        var a = st.Activity;
-        string state = a.FirstAdd == default ? L.T("Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).")
+        var a = Cw ? st.ActivityCw : st.Activity;
+        string state = a.FirstAdd == default && Cw ? L.T("Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.")
+            : a.FirstAdd == default ? L.T("Nessuno spot ancora: servono PSKReporter, DM4X, RBN o un cluster con gli spot FT8 (caselle a sinistra).")
             : (now - a.FirstAdd).TotalMinutes < 30 ? L.T("Raccolta appena iniziata: la tendenza è attendibile dopo mezz'ora.")
             : L.T("Numero = coppie di stazioni sentite negli ultimi 15 minuti; freccia = confronto con i 15 minuti prima.");
         g.DrawText(state, x0, y, 11, th.Muted);
+        if (Cw && !st.SrcRbn)
+        {
+            y += 17;
+            string t = L.T("Accendi la Reverse Beacon Network (clic qui)");
+            g.DrawText(t, x0, y, 11, th.Accent, true); var m = g.MeasureText(t, 11, true);
+            Hits.Add(new HitArea { X = x0, Y = y, W = m.X, H = 16, Text = L.T("telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)"), Click = () => st.TurnOnRbn() });
+        }
         y += 22;
 
         var cells = a.Snapshot(now);
-        var rel = st.ZoneForecast();
+        var rel = st.ZoneForecast(Cw ? PropSettings.ModeSnr[2] : -21);
         int nb = ActivityStore.BandList.Length, nz = WorldZones.Names.Length;
         double left = 54, colW = Math.Max(52, Math.Min(108, (w - 2 * x0 - left) / nz)), rowH = Math.Max(26, Math.Min(42, (h - y - 20 - 84) / nb));
         for (int z = 0; z < nz; z++)
@@ -213,8 +227,8 @@ public sealed class ActivityRenderer : IPageRenderer
                 string tip = ActivityStore.BandList[b] + ", " + L.T(WorldZones.Names[z]) + ": " +
                     (c.Hour == 0 ? L.T("nessuno spot nell'ultima ora") : L.F("{0} coppie negli ultimi 15 minuti, {1} nei 15 prima, {2} nell'ultima ora; più lontano {3:N0} km", c.Now, c.Before, c.Hour, c.MaxKm)
                         + (c.BestSnr.HasValue ? L.F("; migliore {0} dB ({1})", SnrScale.Text(c.BestSnr), c.BestPair) : ""))
-                    + (double.IsNaN(r) ? "" : ". " + (b == nb - 1 ? L.F("Probabilità dell'Es prevista: {0}%", (r * 100).ToString("0", Ci)) : L.F("Affidabilità prevista per te in FT8: {0}%", (r * 100).ToString("0", Ci))))
-                    + (b < nb - 1 && st.Field != null && st.Field.Near(b, WorldZones.Points[z][0]).N > 0 ? "; " + st.Field.Text(b, WorldZones.Points[z][0]) : "")
+                    + (double.IsNaN(r) ? "" : ". " + (b == nb - 1 ? L.F("Probabilità dell'Es prevista: {0}%", (r * 100).ToString("0", Ci)) : L.F(Cw ? "Affidabilità prevista per te in CW: {0}%" : "Affidabilità prevista per te in FT8: {0}%", (r * 100).ToString("0", Ci))))
+                    + (!Cw && b < nb - 1 && st.Field != null && st.Field.Near(b, WorldZones.Points[z][0]).N > 0 ? "; " + st.Field.Text(b, WorldZones.Points[z][0]) : "")
                     + (surprise ? ". " + L.T("Si sente anche se il modello la dava chiusa.") : "");
                 Hits.Add(new HitArea { X = cx, Y = ry, W = colW, H = rowH, Text = tip });
             }
@@ -222,6 +236,7 @@ public sealed class ActivityRenderer : IPageRenderer
         y += nb * rowH + 8;
         foreach (var n in new[]
         {
+            Cw ? L.T("Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.") :
             L.T("Colore = affidabilità prevista da VOACAP per la tua stazione in FT8 (-21 dB) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es."),
             L.T("Bordo arancio = la banda è aperta anche se il modello la dava chiusa. Barrette = l'ultima ora, a scaglioni di 5 minuti."),
             L.T("Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto."),

@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — 更新
 Apri file ADIF del log	開啟日誌的 ADIF 檔案
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	已安裝 YA-PROP {0} 版。\n將在程式下次啟動時生效。
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   下次更新還有 {1}
 Database di QLog (qlog.db)	QLog 資料庫 (qlog.db)
 Porta UDP non valida.	UDP 埠無效。
 Indirizzo d'ascolto non valido.	監聽地址無效。
@@ -406,7 +405,6 @@ antenne per banda	按波段的天線
 Antenne per banda	按波段的天線
 come la mia antenna	與我的天線相同
 Tutte come la mia antenna	全部與我的天線相同
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	每支天線都視為在其波段上已調諧。VOACAP 檔案是用「VOACAP 檔案…」選擇的那個；地面、方向和真實地形對所有天線有效。
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	在所選地面（或真實地形）上計算的現成天線、VOACAP 天線檔案或等向性天線。Yagi 使用互阻抗求得的電流；Moxon、quad 和 delta 為簡化模型。
 altezza (m)	高度（公尺）
 V invertita	倒 V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO 電離層探測站 (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO 網路的探測站 (lgdc.uml.edu)，每 15 分鐘更新：三角形顏色表示 foEs，提示中顯示 foF2 和 MUF(3000)。它們修正預測的 foEs，並在沒有 KC2G 時提供有效 SSN。
 Spot: correzione e attività FT8	回報：修正和 FT8 活動
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	回報不顯示在地圖上：它們用於將預報與最近一小時誰聽到你、你聽到誰進行比較，並統計周邊的 FT8 活動。
-Attività FT8 delle stazioni vicine	附近電台的 FT8 活動
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	統計附近電台與世界其他地區之間的 FT8 回報，顯示在「FT8 活動」分頁中。地圖上不繪製任何內容。使用 PSKReporter 時會占用更多網路流量，半徑越大越多。
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter 回報叢集，帶兩端的網格定位。叢集對每個呼號只接受一個連線：如果 YA-GT 也開著，請讓此項保持關閉。
 Cluster DX, a scelta:	DX 叢集，可選：
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	整個 DXCC 國家都算作此編�
 Terreno reale spento: si suppone l'orizzonte libero	真實地形已關閉：假定地平線開闊
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	地平線 {0:0}°：在 {2} 減少 {1:0} dB
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	此計算顯然是機率性的，不考慮當地天氣的影響，而這些影響可能改變天線處的實際感受。
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= 長路徑較有利：方位角 {0:0}°，{1:N0} km。其他格子為短路徑；工具提示中兩者都有。
+Accendi la Reverse Beacon Network (clic qui)	開啟 Reverse Beacon Network（點擊此處）
+Affidabilità prevista per te in CW: {0}%	你的 CW 預測可靠度：{0}%
+Attività CW	CW 活動
+Attività FT8 e CW delle stazioni vicine	附近電台的 FT8 和 CW 活動
+Auto	自動
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	自動：波段跟隨無線電機。讀取來源（透過 UDP 的數位模式程式、OmniRig 或 rigctld）在「設定 › 無線電機」中選擇。
+Banda e modo da	波段和模式來源
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	你周圍 {0} km 內的電台與世界其他地區之間的 CW，{1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	最近一小時誰收到了 {0}{1}：{2} 個電台
+Chi mi ha sentito, sulla mappa	誰聽到了我（地圖）
+Chi mi sente	誰聽到我
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	點擊電台：將其設為預報的目標。點擊欄標題：排序。「預測」是 VOACAP 在同一路徑上的 SNR，以 2500 Hz 計。
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	顏色 = VOACAP 預測的你的電台目前小時以 CW（2500 Hz 內 -15 dB）到該區域最佳點的可靠度；6 m 則為 Es 機率。
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT 或 Log4OM 開啟時，UDP 連接埠只有一個：請讓 YA-GT 轉發訊息，並在此填寫轉發連接埠（設定 › UDP）。
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	在「波段」清單中選擇「自動」時，YA-PROP 跟隨無線電機的波段和模式。它只讀取：從不控制無線電機。
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	選擇「SP 與 LP 比較」時，每個格子顯示較有利的路徑；橙色小三角形標出長路徑較有利的格子
+Conviene la via corta (SP).	短路徑 (SP) 較有利。
+Conviene la via lunga (LP).	長路徑 (LP) 較有利。
+Direzione fissa dell'antenna, in gradi da nord	天線的固定方向，以正北起算的度數
+Fonte	來源
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	回報用於將預報與最近一小時誰聽到你、你聽到誰進行比較，統計周邊的 FT8 和 CW 活動，並用於「誰聽到我」清單。
+I miei spot:	我的回報：
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES、WSJT-X、JTDX 或 MSHV 的「DX Call」呼號，透過 UDP 讀取：立即計算到該電台的預報
+Indirizzo e porta di rigctld	rigctld 的位址和連接埠
+La stazione scelta nel programma digitale diventa la destinazione	在數位模式程式中選擇的電台會成為目標
+Locatore	網格定位
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM：如果它使用 OmniRig，請選擇 OmniRig；如果使用 Hamlib，請用相同連接埠嘗試 rigctld。
+Nessuna delle due vie è aperta.	兩條路徑均未開通。
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	沒有開啟任何回報來源：請在「設定 › 回報和叢集」中選擇。
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	還沒有回報：CW 需要 Reverse Beacon Network 或帶 Skimmer 網路的叢集，並且所選半徑內有 Skimmer。
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	還沒有人回報你：發幾次 CQ，然後等幾分鐘。
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	每支天線都視為在其波段上已調諧。VOACAP 檔案是用「VOACAP 檔案…」選擇的那個；地面和真實地形對所有天線有效。
+OmniRig c'è solo in Windows	OmniRig 僅在 Windows 上可用
+OmniRig non è installato	未安裝 OmniRig
+Ora UTC e ora locale di questo computer	UTC 時間和本電腦的當地時間
+Ordina per questa colonna	依此欄排序
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	要取得 CW 回報，請開啟 Reverse Beacon Network（點擊此處）
+Previsto	預測
+Radio	無線電機
+Radio di OmniRig	OmniRig 無線電機
+Righe {0}-{1} di {2}: con la rotella si scorre	第 {0}-{1} 列，共 {2} 列：用滾輪捲動
+SP e LP a confronto	SP 與 LP 比較
+Segui anche il modo (FT8, FT4, CW, SSB)	同時跟隨模式（FT8、FT4、CW、SSB）
+Spot dei dintorni verso quella zona:	周邊到該區域的回報：
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	最近一小時收到你的每個電台顯示為一個點，顏色表示 SNR。完整清單在「誰聽到我」分頁中。
+Un solo mondo	單一世界
+chi mi ha sentito nell'ultima ora	最近一小時誰聽到了我
+collegamento chiuso da rigctld	連線被 rigctld 關閉
+direzione: come la mia	方向：與我的相同
+fissa a {0:0}°	固定在 {0:0}°
+fissa, gradi:	固定，度數：
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	在 CW 中，RBN 給出的是高於接收機雜訊的 SNR，而不是 2500 Hz 內的：不能與預測值比較
+loc.	當地
+mi sente {0}	{0} 聽到我
+previsto {0}	預測 {0}
+rigctld non risponde su {0}:{1}	rigctld 在 {0}:{1} 上沒有回應
+rotativa	可旋轉
+sento {0}	我聽到 {0}
+via corta (SP) e via lunga (LP)	短路徑 (SP) 和長路徑 (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  當地 {2:HH:mm}   ·   下次更新還有 {1}
+{0} min fa	{0} 分鐘前
+… e altri {0}	… 還有 {0} 個

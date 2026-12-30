@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — actualización
 Apri file ADIF del log	Abrir el archivo ADIF del log
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Se ha instalado la versión {0} de YA-PROP.\nEntra en funcionamiento en el próximo inicio del programa.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   próxima actualización en {1}
 Database di QLog (qlog.db)	Base de datos de QLog (qlog.db)
 Porta UDP non valida.	Puerto UDP no válido.
 Indirizzo d'ascolto non valido.	Dirección de escucha no válida.
@@ -406,7 +405,6 @@ antenne per banda	antenas por banda
 Antenne per banda	Antenas por banda
 come la mia antenna	como mi antena
 Tutte come la mia antenna	Todas como mi antena
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Cada antena se considera sintonizada en su banda. El archivo VOACAP es el elegido con «Archivo VOACAP…»; el suelo, la dirección y el terreno real valen para todas.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antenas listas calculadas sobre el suelo elegido (o el terreno real), un archivo de antena VOACAP o isotrópica. Las Yagi usan corrientes de impedancias mutuas; Moxon, quad y delta son modelos simplificados.
 altezza (m)	altura (m)
 V invertita	V invertida
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Ionosondas GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Estaciones de la red GIRO (lgdc.uml.edu), actualizadas cada 15 minutos: triángulo del color de la foEs, con foF2 y MUF(3000) en la información emergente. Corrigen la foEs prevista y, si falta KC2G, dan el SSN efectivo.
 Spot: correzione e attività FT8	Spots: corrección y actividad FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Estos spots no se ven en el mapa: sirven para comparar el pronóstico con quién te ha oído y a quién has oído en la última hora, y para contar la actividad FT8 de los alrededores.
-Attività FT8 delle stazioni vicine	Actividad FT8 de las estaciones cercanas
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Cuenta los spots FT8 entre las estaciones cercanas y el resto del mundo, en la pestaña «Actividad FT8». En el mapa no se dibuja nada. Con PSKReporter usa más tráfico de red, tanto más cuanto mayor es el radio.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster de spots PSKReporter, con los locators de los dos extremos. Un cluster acepta una sola conexión por indicativo: si también está abierto YA-GT, déjalo desactivado.
 Cluster DX, a scelta:	Cluster DX, a elegir:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Todo el país DXCC vale para esta r
 Terreno reale spento: si suppone l'orizzonte libero	Terreno real desactivado: se supone el horizonte libre
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizonte {0:0}°: quita {1:0} dB en {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	El cálculo es evidentemente probabilístico y no tiene en cuenta los efectos de la meteorología local, que pueden alterar la realidad percibida en la antena.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= conviene el camino largo: acimut {0:0}°, {1:N0} km. Las demás casillas son para el camino corto; en la información emergente están los dos.
+Accendi la Reverse Beacon Network (clic qui)	Activa la Reverse Beacon Network (haz clic aquí)
+Affidabilità prevista per te in CW: {0}%	Fiabilidad prevista para ti en CW: {0}%
+Attività CW	Actividad CW
+Attività FT8 e CW delle stazioni vicine	Actividad FT8 y CW de las estaciones cercanas
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: la banda sigue a la radio. De dónde se lee (programa digital por UDP, OmniRig o rigctld) se elige en Ajustes › Radio.
+Banda e modo da	Banda y modo desde
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW entre las estaciones a menos de {0} km de ti y el resto del mundo, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Quién ha recibido a {0} en la última hora{1}: {2} estaciones
+Chi mi ha sentito, sulla mappa	Quién me ha oído, en el mapa
+Chi mi sente	Quién me oye
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Clic en una estación: pasa a ser el destino del pronóstico. Clic en un encabezado: ordena. «Previsto» es la SNR de VOACAP en el mismo trayecto, en 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Color = fiabilidad prevista por VOACAP para tu estación en CW (-15 dB en 2500 Hz) hacia el mejor punto de la zona, a la hora actual; para los 6 m es la probabilidad de Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Con YA-GT o Log4OM abiertos el puerto UDP es uno solo: haz que YA-GT reenvíe los mensajes y escribe aquí el puerto del reenvío (Ajustes › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Con la opción «Auto» de la lista Banda, YA-PROP sigue la banda y el modo de la radio. Solo lee: nunca controla la radio.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Con «SP y LP comparados» cada casilla muestra el camino más favorable; el triangulito naranja marca aquellas en las que conviene el camino largo
+Conviene la via corta (SP).	Conviene el camino corto (SP).
+Conviene la via lunga (LP).	Conviene el camino largo (LP).
+Direzione fissa dell'antenna, in gradi da nord	Dirección fija de la antena, en grados desde el norte
+Fonte	Fuente
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Los spots sirven para comparar el pronóstico con quién te ha oído y a quién has oído en la última hora, para contar la actividad FT8 y CW de los alrededores y para la lista «Quién me oye».
+I miei spot:	Mis spots:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	El indicativo «DX Call» de NBMODES, WSJT-X, JTDX o MSHV, leído por UDP: el pronóstico se calcula enseguida hacia esa estación
+Indirizzo e porta di rigctld	Dirección y puerto de rigctld
+La stazione scelta nel programma digitale diventa la destinazione	La estación elegida en el programa digital pasa a ser el destino
+Locatore	Locator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: si usa OmniRig elige OmniRig, si usa Hamlib prueba rigctld con el mismo puerto.
+Nessuna delle due vie è aperta.	Ninguno de los dos caminos está abierto.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Ninguna fuente de spots activada: se eligen en Ajustes › Spots y clusters.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Todavía no hay spots: en CW hacen falta la Reverse Beacon Network o un cluster con la red skimmer, y skimmers dentro del radio elegido.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Nadie te ha reportado todavía: transmite algunos CQ y espera unos minutos.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Cada antena se considera sintonizada en su banda. El archivo VOACAP es el elegido con «Archivo VOACAP…»; el suelo y el terreno real valen para todas.
+OmniRig c'è solo in Windows	OmniRig solo existe en Windows
+OmniRig non è installato	OmniRig no está instalado
+Ora UTC e ora locale di questo computer	Hora UTC y hora local de este ordenador
+Ordina per questa colonna	Ordenar por esta columna
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Para los reportes en CW activa la Reverse Beacon Network (haz clic aquí)
+Previsto	Previsto
+Radio	Radio
+Radio di OmniRig	Radio de OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Filas {0}-{1} de {2}: desplázate con la rueda
+SP e LP a confronto	SP y LP comparados
+Segui anche il modo (FT8, FT4, CW, SSB)	Seguir también el modo (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spots de los alrededores hacia esa zona:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Un punto por cada estación que te ha recibido en la última hora, con el color de la SNR. La lista completa está en la pestaña «Quién me oye».
+Un solo mondo	Un solo mundo
+chi mi ha sentito nell'ultima ora	quién me ha oído en la última hora
+collegamento chiuso da rigctld	conexión cerrada por rigctld
+direzione: come la mia	dirección: como la mía
+fissa a {0:0}°	fija a {0:0}°
+fissa, gradi:	fija, grados:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	en CW la RBN da la SNR sobre el ruido del receptor, no en 2500 Hz: no se puede comparar con lo previsto
+loc.	loc.
+mi sente {0}	me oye {0}
+previsto {0}	previsto {0}
+rigctld non risponde su {0}:{1}	rigctld no responde en {0}:{1}
+rotativa	giratoria
+sento {0}	oigo a {0}
+via corta (SP) e via lunga (LP)	camino corto (SP) y camino largo (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} local   ·   próxima actualización en {1}
+{0} min fa	hace {0} min
+… e altri {0}	… y {0} más

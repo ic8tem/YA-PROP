@@ -7,6 +7,7 @@ namespace YaProp.Core.Prop;
 public sealed class AtlasRenderer : IPageRenderer
 {
     public List<HitArea> Hits { get; } = new List<HitArea>();
+    public void Wheel(int steps) { }
     /// <summary>Clic su una mappa: si passa alla mappa grande di quella banda.</summary>
     public Action<string> OpenBand;
 

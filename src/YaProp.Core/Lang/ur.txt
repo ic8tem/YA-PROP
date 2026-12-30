@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — اپ ڈیٹ
 Apri file ADIF del log	لاگ کی ADIF فائل کھولیں
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP کا ورژن {0} انسٹال ہو گیا ہے۔\nیہ پروگرام کے اگلی بار شروع ہونے پر نافذ ہو گا۔
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   اگلا اپ ڈیٹ {1} میں
 Database di QLog (qlog.db)	QLog ڈیٹا بیس (qlog.db)
 Porta UDP non valida.	غلط UDP پورٹ۔
 Indirizzo d'ascolto non valido.	غلط سننے کا پتا۔
@@ -406,7 +405,6 @@ antenne per banda	ہر بینڈ کے اینٹینے
 Antenne per banda	ہر بینڈ کے اینٹینے
 come la mia antenna	میرے اینٹینا جیسا
 Tutte come la mia antenna	سب میرے اینٹینا جیسے
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	ہر اینٹینا اپنے بینڈ پر ٹیون مانا جاتا ہے۔ VOACAP فائل وہی ہے جو "VOACAP فائل…" سے چنی گئی؛ زمین، سمت اور حقیقی سطح سب پر لاگو ہیں۔
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	منتخب زمین (یا حقیقی سطح) پر حساب کیے گئے تیار اینٹینے، VOACAP اینٹینا فائل یا آئسوٹروپک۔ Yagi باہمی امپیڈنس کے کرنٹ استعمال کرتے ہیں؛ Moxon، quad اور delta سادہ ماڈل ہیں۔
 altezza (m)	اونچائی (میٹر)
 V invertita	الٹا V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO آئنوسونڈ (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO نیٹ ورک کے اسٹیشن (lgdc.uml.edu)، ہر 15 منٹ میں تازہ: foEs کے رنگ کی تکون، ٹول ٹپ میں foF2 اور MUF(3000)۔ یہ متوقع foEs کو درست کرتے ہیں اور KC2G نہ ہو تو مؤثر SSN دیتے ہیں۔
 Spot: correzione e attività FT8	اسپاٹ: درستگی اور FT8 سرگرمی
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	اسپاٹس نقشے پر نظر نہیں آتے: یہ آخری گھنٹے میں کس نے آپ کو سنا اور آپ نے کسے سنا، اس سے پیش گوئی کا موازنہ کرنے اور آس پاس کی FT8 سرگرمی گننے کے کام آتے ہیں۔
-Attività FT8 delle stazioni vicine	قریبی اسٹیشنوں کی FT8 سرگرمی
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	قریبی اسٹیشنوں اور باقی دنیا کے درمیان FT8 اسپاٹس گنتا ہے، "FT8 سرگرمی" ٹیب میں۔ نقشے پر کچھ نہیں بنایا جاتا۔ PSKReporter کے ساتھ زیادہ نیٹ ورک ٹریفک لگتی ہے، رداس جتنا بڑا اتنی زیادہ۔
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	دونوں سروں کے لوکیٹر کے ساتھ PSKReporter اسپاٹس کا کلسٹر۔ کلسٹر ہر کال سائن کے لیے صرف ایک کنکشن قبول کرتا ہے: اگر YA-GT بھی کھلا ہے تو اسے بند رہنے دیں۔
 Cluster DX, a scelta:	DX کلسٹر، منتخب کریں:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	پورا DXCC ملک اس حوال�
 Terreno reale spento: si suppone l'orizzonte libero	حقیقی زمین بند: افق کھلا فرض کیا گیا ہے
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	افق {0:0}°: {2} پر {1:0} dB کم کرتا ہے
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	یہ حساب ظاہر ہے کہ امکانی ہے اور اس میں مقامی موسم کے اثرات شامل نہیں، جو اینٹینا پر محسوس ہونے والی حقیقت کو بدل سکتے ہیں۔
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= لمبا راستہ بہتر ہے: سمت {0:0}°، {1:N0} کلومیٹر۔ باقی خانے چھوٹے راستے کے لیے ہیں؛ ٹول ٹپ میں دونوں ہیں۔
+Accendi la Reverse Beacon Network (clic qui)	Reverse Beacon Network آن کریں (یہاں کلک کریں)
+Affidabilità prevista per te in CW: {0}%	CW میں آپ کے لیے متوقع اعتبار: {0}%
+Attività CW	CW سرگرمی
+Attività FT8 e CW delle stazioni vicine	قریبی اسٹیشنوں کی FT8 اور CW سرگرمی
+Auto	خودکار
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	خودکار: بینڈ ریڈیو کے مطابق چلتا ہے۔ کہاں سے پڑھا جائے (UDP سے ڈیجیٹل پروگرام، OmniRig یا rigctld) یہ ترتیبات › ریڈیو میں چنا جاتا ہے۔
+Banda e modo da	بینڈ اور موڈ کا ذریعہ
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	آپ سے {0} km کے اندر کے اسٹیشنوں اور باقی دنیا کے درمیان CW، {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	آخری گھنٹے میں {0} کو کس نے وصول کیا{1}: {2} اسٹیشن
+Chi mi ha sentito, sulla mappa	مجھے کس نے سنا، نقشے پر
+Chi mi sente	مجھے کون سنتا ہے
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	اسٹیشن پر کلک: وہ پیش گوئی کی منزل بن جاتا ہے۔ عنوان پر کلک: ترتیب دیتا ہے۔ "متوقع" اسی راستے پر VOACAP کا SNR ہے، 2500 Hz میں۔
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	رنگ = موجودہ گھنٹے میں CW (2500 Hz میں -15 dB) پر آپ کے اسٹیشن سے علاقے کے بہترین مقام تک VOACAP کا متوقع اعتبار؛ 6 m کے لیے یہ Es کا امکان ہے۔
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT یا Log4OM کھلا ہو تو UDP پورٹ ایک ہی ہوتا ہے: YA-GT سے پیغامات آگے بھجوائیں اور آگے بھیجنے کا پورٹ یہاں لکھیں (ترتیبات › UDP)۔
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	بینڈ کی فہرست میں "خودکار" چننے پر YA-PROP ریڈیو کے بینڈ اور موڈ کی پیروی کرتا ہے۔ یہ صرف پڑھتا ہے: ریڈیو کو کبھی کنٹرول نہیں کرتا۔
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP اور LP کا موازنہ" کے ساتھ ہر خانہ زیادہ موافق راستہ دکھاتا ہے؛ چھوٹی نارنجی تکون ان خانوں کی نشاندہی کرتی ہے جہاں لمبا راستہ بہتر ہے
+Conviene la via corta (SP).	چھوٹا راستہ (SP) بہتر ہے۔
+Conviene la via lunga (LP).	لمبا راستہ (LP) بہتر ہے۔
+Direzione fissa dell'antenna, in gradi da nord	اینٹینا کی مقررہ سمت، شمال سے ڈگری میں
+Fonte	ذریعہ
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	اسپاٹس آخری گھنٹے میں کس نے آپ کو سنا اور آپ نے کسے سنا، اس سے پیش گوئی کا موازنہ کرنے، آس پاس کی FT8 اور CW سرگرمی گننے اور "مجھے کون سنتا ہے" فہرست کے کام آتے ہیں۔
+I miei spot:	میرے اسپاٹس:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES، WSJT-X، JTDX یا MSHV کا "DX Call" کال سائن، UDP سے پڑھا گیا: اس اسٹیشن کی طرف پیش گوئی فوراً شمار ہوتی ہے
+Indirizzo e porta di rigctld	rigctld کا پتہ اور پورٹ
+La stazione scelta nel programma digitale diventa la destinazione	ڈیجیٹل پروگرام میں منتخب اسٹیشن منزل بن جاتا ہے
+Locatore	لوکیٹر
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: اگر یہ OmniRig استعمال کرتا ہے تو OmniRig چنیں، اگر Hamlib استعمال کرتا ہے تو اسی پورٹ کے ساتھ rigctld آزمائیں۔
+Nessuna delle due vie è aperta.	دونوں میں سے کوئی راستہ کھلا نہیں۔
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	اسپاٹس کا کوئی ذریعہ آن نہیں: ترتیبات › اسپاٹ اور کلسٹر میں چنیں۔
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	ابھی کوئی اسپاٹ نہیں: CW کے لیے Reverse Beacon Network یا اسکمر نیٹ ورک والا کلسٹر، اور منتخب رداس کے اندر اسکمر درکار ہیں۔
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	ابھی کسی نے آپ کی اطلاع نہیں دی: چند CQ نشر کریں اور چند منٹ انتظار کریں۔
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	ہر اینٹینا اپنے بینڈ پر ٹیون مانا جاتا ہے۔ VOACAP فائل وہی ہے جو "VOACAP فائل…" سے چنی گئی؛ زمین اور حقیقی سطح سب پر لاگو ہیں۔
+OmniRig c'è solo in Windows	OmniRig صرف Windows میں دستیاب ہے
+OmniRig non è installato	OmniRig انسٹال نہیں ہے
+Ora UTC e ora locale di questo computer	UTC وقت اور اس کمپیوٹر کا مقامی وقت
+Ordina per questa colonna	اس کالم کے لحاظ سے ترتیب دیں
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	CW رپورٹس کے لیے Reverse Beacon Network آن کریں (یہاں کلک کریں)
+Previsto	متوقع
+Radio	ریڈیو
+Radio di OmniRig	OmniRig کا ریڈیو
+Righe {0}-{1} di {2}: con la rotella si scorre	قطاریں {0}-{1} از {2}: ماؤس وہیل سے اسکرول کریں
+SP e LP a confronto	SP اور LP کا موازنہ
+Segui anche il modo (FT8, FT4, CW, SSB)	موڈ کی بھی پیروی کریں (FT8، FT4، CW، SSB)
+Spot dei dintorni verso quella zona:	آس پاس سے اس علاقے کی طرف اسپاٹس:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	آخری گھنٹے میں آپ کو وصول کرنے والے ہر اسٹیشن کے لیے SNR کے رنگ کا ایک نقطہ۔ مکمل فہرست "مجھے کون سنتا ہے" ٹیب میں ہے۔
+Un solo mondo	ایک ہی دنیا
+chi mi ha sentito nell'ultima ora	آخری گھنٹے میں مجھے کس نے سنا
+collegamento chiuso da rigctld	rigctld نے کنکشن بند کر دیا
+direzione: come la mia	سمت: میرے جیسی
+fissa a {0:0}°	{0:0}° پر مقررہ
+fissa, gradi:	مقررہ، ڈگری:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW میں RBN ریسیور کے شور سے اوپر SNR دیتا ہے، 2500 Hz میں نہیں: متوقع سے اس کا موازنہ نہیں ہو سکتا
+loc.	مقامی
+mi sente {0}	{0} مجھے سنتا ہے
+previsto {0}	متوقع {0}
+rigctld non risponde su {0}:{1}	rigctld {0}:{1} پر جواب نہیں دے رہا
+rotativa	گھومنے والا
+sento {0}	میں {0} کو سنتا ہوں
+via corta (SP) e via lunga (LP)	چھوٹا راستہ (SP) اور لمبا راستہ (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} مقامی   ·   اگلا اپ ڈیٹ {1} میں
+{0} min fa	{0} منٹ پہلے
+… e altri {0}	… اور {0} مزید

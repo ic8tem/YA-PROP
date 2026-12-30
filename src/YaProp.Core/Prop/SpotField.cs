@@ -6,13 +6,13 @@ namespace YaProp.Core.Prop;
 /// <summary>SNR degli spot FT8 dei dintorni, l'ultimo di ogni coppia di stazioni.</summary>
 public sealed class SpotSnrStore
 {
-    public struct Obs { public DateTime Utc; public int Band, Cell; public float Snr; public bool NearTx; }
+    public struct Obs { public DateTime Utc; public int Band, Cell; public float Snr; public bool NearTx; public string Tx, Rx, Source; }
     readonly Dictionary<string, Obs> _obs = new Dictionary<string, Obs>();
     readonly object _lock = new object();
     int _adds;
 
     /// <summary>nearTx = trasmette la stazione vicina (si arriva là); far = posizione dell'altro capo.</summary>
-    public void Add(DateTime utc, string band, string tx, string rx, LatLon far, int snr, bool nearTx)
+    public void Add(DateTime utc, string band, string tx, string rx, LatLon far, int snr, bool nearTx, string source = "")
     {
         int b = Array.IndexOf(PropTable.BandNames, band); var now = DateTime.UtcNow;
         if (b < 0 || (now - utc).TotalMinutes > 60) return;
@@ -21,7 +21,7 @@ public sealed class SpotSnrStore
         lock (_lock)
         {
             if (_obs.TryGetValue(key, out var o) && o.Utc > utc) return;
-            _obs[key] = new Obs { Utc = utc, Band = b, Cell = CoverageHour.CellOf(far), Snr = snr, NearTx = nearTx };
+            _obs[key] = new Obs { Utc = utc, Band = b, Cell = CoverageHour.CellOf(far), Snr = snr, NearTx = nearTx, Tx = tx, Rx = rx, Source = source };
             if (++_adds % 2000 == 0) foreach (var k in _obs.Where(x => (now - x.Value.Utc).TotalMinutes > 60).Select(x => x.Key).ToList()) _obs.Remove(k);
         }
     }
@@ -40,6 +40,7 @@ public sealed class SpotField
     public readonly int[] Pairs = new int[PropTable.BandNames.Length];
     sealed class Bin { public LatLon Pos; public double W, Snr, Pred; public int N; }
     readonly List<Bin>[] _bins;
+    List<SpotSnrStore.Obs> _obs = new List<SpotSnrStore.Obs>();
     public int Version;
 
     SpotField()
@@ -52,7 +53,7 @@ public sealed class SpotField
     /// <param name="receiving">Io ricevo: contano di più gli spot in cui la stazione vicina riceve.</param>
     public static SpotField Compute(List<SpotSnrStore.Obs> obs, CoverageHour reference, bool receiving, DateTime now)
     {
-        var f = new SpotField();
+        var f = new SpotField { _obs = obs };
         for (int b = 0; b < f.Corr.Length; b++)
         {
             var cells = new Dictionary<int, Bin>();
@@ -105,6 +106,14 @@ public sealed class SpotField
     {
         if (band < 0 || band >= _bins.Length || _bins[band] == null) return (double.NaN, double.NaN, 0);
         var m = Mean(_bins[band], p); return (m.Snr, m.Pred, m.N);
+    }
+
+    /// <summary>Le coppie più recenti entro 900 km dal punto: chi trasmetteva, chi riceveva, SNR, fonte, minuti fa.</summary>
+    public List<string> Pairs900(int band, LatLon p, int max, out int others)
+    {
+        var l = _obs.Where(o => o.Band == band && Geo.DistKm(p, CoverageHour.Center(o.Cell)) <= RangeKm).OrderByDescending(o => o.Utc).ToList();
+        others = Math.Max(0, l.Count - max);
+        return l.Take(max).Select(o => o.Tx + " → " + o.Rx + "  " + SnrScale.Text((int)Math.Round(o.Snr)) + " dB  " + SpotText.Source(o.Source) + "  " + SpotText.Age(o.Utc)).ToList();
     }
 
     /// <summary>

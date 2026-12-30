@@ -20,6 +20,7 @@ public interface ICanvas
     /// <summary>Immagine ARGB (non premoltiplicata) w×h disegnata nel rettangolo indicato, con smussatura.</summary>
     void DrawImage(uint[] argb, int w, int h, double x, double y, double dw, double dh);
     void PushClipEllipse(double cx, double cy, double rx, double ry);
+    void PushClipRect(double x, double y, double w, double h);
     void PopClip();
 }
 

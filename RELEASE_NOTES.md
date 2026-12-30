@@ -1,6 +1,22 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
+## 1.3.0
+
+Dai suggerimenti di Paolo IK6BFH. *From the suggestions of Paolo IK6BFH.*
+
+**Nuovo**
+- **Banda e modo dalla radio**: con la voce «Auto» della tendina Banda il programma segue NBMODES, WSJT-X, JTDX o MSHV (UDP), OmniRig (Windows) o rigctld di Hamlib. Legge soltanto, non comanda mai la radio. A scelta, la stazione scelta nel programma digitale diventa la destinazione. Si imposta in Impostazioni › Radio. *Band and mode from the radio: with "Auto" in the Band list the program follows NBMODES, WSJT-X, JTDX or MSHV (UDP), OmniRig (Windows) or Hamlib's rigctld. Read-only. Optionally the station selected in the digital program becomes the destination. See Settings › Radio.*
+- **Attività CW**: linguetta come quella dell'FT8, con gli spot della Reverse Beacon Network. *CW activity tab, like the FT8 one, with Reverse Beacon Network spots.*
+- **Chi mi sente**: elenco delle stazioni che ti hanno ricevuto nell'ultima ora, con frequenza, SNR ricevuto e previsto, distanza, azimut e fonte. A scelta anche sulla mappa (di serie spento). *"Who hears me": list of the stations that received you in the last hour, with frequency, received and predicted SNR, distance, azimuth and source; optionally on the map (off by default).*
+- **SP e LP a confronto**: ogni casella mostra la via più favorevole, con un segno dove conviene la via lunga. *Short and long path compared: each cell shows the better one, with a mark where the long path wins.*
+- **Antenna fissa o rotativa per ogni banda**, in «Per banda…». *Fixed or rotatable antenna for each band.*
+- **Ora UTC e ora locale** insieme. *UTC and local time together.*
+- **Un solo mondo**: mappa centrata sulla stazione, senza continenti ripetuti. *Single world: map centred on your station, no repeated continents.*
+- I suggerimenti dei puntini blu e rossi elencano gli **spot usati per la correzione**: nominativo, SNR, fonte. *The tooltips of the blue and red dots list the spots used for the correction: callsign, SNR, source.*
+
+Il collegamento a OmniRig e quello alla RBN dal vivo non sono stati provati con una radio vera prima della pubblicazione: segnalazioni benvenute. *OmniRig and live RBN spots were not tested with a real radio before release: reports are welcome.*
+
 ## 1.2.6
 
 **Nuovo**

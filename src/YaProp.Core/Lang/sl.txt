@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — posodobitev
 Apri file ADIF del log	Odpri datoteko ADIF dnevnika
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Nameščena je različica {0} programa YA-PROP.\nZačne delovati ob naslednjem zagonu programa.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   naslednja osvežitev čez {1}
 Database di QLog (qlog.db)	Zbirka podatkov QLog (qlog.db)
 Porta UDP non valida.	Vrata UDP niso veljavna.
 Indirizzo d'ascolto non valido.	Naslov za poslušanje ni veljaven.
@@ -406,7 +405,6 @@ antenne per banda	antene po pasovih
 Antenne per banda	Antene po pasovih
 come la mia antenna	kot moja antena
 Tutte come la mia antenna	Vse kot moja antena
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Za vsako anteno se šteje, da je uglašena na svojem pasu. Datoteka VOACAP je tista, izbrana z »Datoteka VOACAP…«; tla, smer in resnični teren veljajo za vse.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Pripravljene antene, izračunane na izbranih tleh (ali na resničnem terenu), datoteka antene VOACAP ali izotropna. Antene Yagi imajo tokove iz medsebojnih impedanc; Moxon, quad in delta so poenostavljeni modeli.
 altezza (m)	višina (m)
 V invertita	Obrnjeni V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Postaje mreže GIRO (lgdc.uml.edu), osvežene vsakih 15 minut: trikotnik v barvi foEs, s foF2 in MUF(3000) v namigu. Popravijo napovedano foEs in, če manjka KC2G, dajo efektivni SSN.
 Spot: correzione e attività FT8	Spoti: popravek in dejavnost FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spoti na zemljevidu niso vidni: služijo za primerjavo napovedi s tem, kdo te je slišal in koga si slišal v zadnji uri, ter za štetje dejavnosti FT8 v okolici.
-Attività FT8 delle stazioni vicine	Dejavnost FT8 bližnjih postaj
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Šteje spote FT8 med bližnjimi postajami in preostalim svetom v zavihku »Dejavnost FT8«. Na zemljevid se ne riše nič. S PSKReporter porabi več omrežnega prometa, toliko več, kolikor večji je polmer.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster spotov PSKReporter z lokatorjema obeh koncev. Cluster sprejme samo eno povezavo na klicni znak: če je odprt tudi YA-GT, ga pusti izklopljenega.
 Cluster DX, a scelta:	Cluster DX, po izbiri:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Vsa država DXCC velja za to oznako
 Terreno reale spento: si suppone l'orizzonte libero	Resnični teren izklopljen: predpostavljeno je prosto obzorje
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Obzorje {0:0}°: odvzame {1:0} dB na {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Izračun je seveda verjetnosten in ne upošteva vplivov lokalnega vremena, ki lahko spremenijo dejansko stanje, zaznano na anteni.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= ugodnejša je dolga pot: azimut {0:0}°, {1:N0} km. Druga polja veljajo za kratko pot; v namigu sta obe.
+Accendi la Reverse Beacon Network (clic qui)	Vklopi Reverse Beacon Network (klikni tukaj)
+Affidabilità prevista per te in CW: {0}%	Napovedana zanesljivost zate v CW: {0}%
+Attività CW	Dejavnost CW
+Attività FT8 e CW delle stazioni vicine	Dejavnost FT8 in CW bližnjih postaj
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: pas sledi radijski postaji. Od kod se bere (digitalni program prek UDP, OmniRig ali rigctld), izbereš v Nastavitve › Radio.
+Banda e modo da	Pas in način iz
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW med postajami v krogu {0} km od tebe in preostalim svetom, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kdo je sprejel {0} v zadnji uri{1}: {2} postaj
+Chi mi ha sentito, sulla mappa	Kdo me je slišal, na zemljevidu
+Chi mi sente	Kdo me sliši
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klik na postajo: postane cilj napovedi. Klik na naslov stolpca: razvrsti. »Napoved« je SNR iz VOACAP na isti poti, v 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Barva = zanesljivost, ki jo VOACAP napoveduje za tvojo postajo v CW (-15 dB v 2500 Hz) proti najboljši točki območja ob trenutni uri; za 6 m je to verjetnost Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Ko je odprt YA-GT ali Log4OM, so vrata UDP ena sama: naj YA-GT posreduje sporočila, tukaj pa vpiši vrata za posredovanje (Nastavitve › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Z izbiro »Auto« na seznamu Pas YA-PROP sledi pasu in načinu radijske postaje. Samo bere: radijske postaje nikoli ne krmili.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Z izbiro »Primerjava SP in LP« vsako polje kaže ugodnejšo pot; oranžni trikotnik označuje tista, kjer je ugodnejša dolga pot
+Conviene la via corta (SP).	Ugodnejša je kratka pot (SP).
+Conviene la via lunga (LP).	Ugodnejša je dolga pot (LP).
+Direzione fissa dell'antenna, in gradi da nord	Nespremenljiva smer antene, v stopinjah od severa
+Fonte	Vir
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spoti služijo za primerjavo napovedi s tem, kdo te je slišal in koga si slišal v zadnji uri, za štetje dejavnosti FT8 in CW v okolici ter za seznam »Kdo me sliši«.
+I miei spot:	Moji spoti:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Klicni znak »DX Call« iz NBMODES, WSJT-X, JTDX ali MSHV, prebran prek UDP: napoved do te postaje se izračuna takoj
+Indirizzo e porta di rigctld	Naslov in vrata rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Postaja, izbrana v digitalnem programu, postane cilj
+Locatore	Lokator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: če uporablja OmniRig, izberi OmniRig; če uporablja Hamlib, poskusi rigctld z istimi vrati.
+Nessuna delle due vie è aperta.	Nobena od obeh poti ni odprta.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Vklopljen ni noben vir spotov: izbereš jih v Nastavitve › Spoti in cluster.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Spotov še ni: za CW potrebuješ Reverse Beacon Network ali cluster z mrežo skimmerjev in skimmerje v izbranem krogu.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Nihče te še ni javil: oddaj nekaj CQ in počakaj nekaj minut.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Za vsako anteno se šteje, da je uglašena na svojem pasu. Datoteka VOACAP je tista, izbrana z »Datoteka VOACAP…«; tla in resnični teren veljajo za vse.
+OmniRig c'è solo in Windows	OmniRig je na voljo samo v sistemu Windows
+OmniRig non è installato	OmniRig ni nameščen
+Ora UTC e ora locale di questo computer	Čas UTC in krajevni čas tega računalnika
+Ordina per questa colonna	Razvrsti po tem stolpcu
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Za raporte v CW vklopi Reverse Beacon Network (klikni tukaj)
+Previsto	Napoved
+Radio	Radio
+Radio di OmniRig	Radijska postaja v OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Vrstice {0}-{1} od {2}: pomikaš se s kolescem miške
+SP e LP a confronto	Primerjava SP in LP
+Segui anche il modo (FT8, FT4, CW, SSB)	Sledi tudi načinu (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spoti iz okolice proti temu območju:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Pika za vsako postajo, ki te je sprejela v zadnji uri, v barvi SNR. Celoten seznam je v zavihku »Kdo me sliši«.
+Un solo mondo	En sam svet
+chi mi ha sentito nell'ultima ora	kdo me je slišal v zadnji uri
+collegamento chiuso da rigctld	povezavo je zaprl rigctld
+direzione: come la mia	smer: kot moja
+fissa a {0:0}°	fiksna na {0:0}°
+fissa, gradi:	fiksna, stopinje:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	v CW daje RBN SNR nad šumom sprejemnika, ne v 2500 Hz: z napovedjo ga ni mogoče primerjati
+loc.	kraj.
+mi sente {0}	sliši me {0}
+previsto {0}	napoved {0}
+rigctld non risponde su {0}:{1}	rigctld se ne odziva na {0}:{1}
+rotativa	vrtljiva
+sento {0}	slišim {0}
+via corta (SP) e via lunga (LP)	kratka pot (SP) in dolga pot (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} po krajevnem času   ·   naslednja osvežitev čez {1}
+{0} min fa	pred {0} min
+… e altri {0}	… in še {0}

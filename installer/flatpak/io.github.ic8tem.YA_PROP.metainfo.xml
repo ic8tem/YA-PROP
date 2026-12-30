@@ -42,9 +42,13 @@
   <releases>
     <release version="@VER@" date="@DATE@">
       <description>
-        <p>Slovenian translation; a note in the start window reminds that the calculation is probabilistic.</p>
+        <p>Band and mode read from the radio (digital programs via UDP, OmniRig, rigctld), CW activity, list of the stations that hear you, short and long path compared, fixed or rotatable antenna for each band, local time, single-world map.</p>
       </description>
     </release>
+    <release version="1.2.6" date="2026-12-24"/>
+    <release version="1.2.5" date="2026-12-24"/>
+    <release version="1.2.4" date="2026-12-23"/>
+    <release version="1.2.3" date="2026-12-23"/>
     <release version="1.2.2" date="2026-12-23"/>
     <release version="1.2.1" date="2026-12-23"/>
     <release version="1.2.0" date="2026-12-23"/>

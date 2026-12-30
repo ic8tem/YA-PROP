@@ -37,6 +37,7 @@ public sealed class TerrainView
             v.DemSite = TerrainProfile.Sample(pos, v.Az, 20, 20).BaseHeight;
             double f = PropTable.BandMHz[band];
             var (m, h) = s.BandAnt(band);
+            (s.AntRotating, s.AntBearing) = s.BandDir(band);   // s è già una copia
             s.Terrain = true;
             if (m == AntModels.Nec && NecLobes.Of(s.NecName).Any(n => n.Band == band))
             {

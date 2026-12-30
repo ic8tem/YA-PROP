@@ -18,6 +18,8 @@ public sealed class VoaAntennaFile : IVoaAntenna
     /// <summary>Tipo 13: direzione del lobo principale (gradi). Se Rotating, il lobo punta sempre la stazione.</summary>
     public double BearingDeg;
     public bool Rotating = true;
+    /// <summary>La stessa antenna con un'altra direzione (i guadagni sono in comune).</summary>
+    public VoaAntennaFile With(bool rotating, double bearing) { var a = (VoaAntennaFile)MemberwiseClone(); a.Rotating = rotating; a.BearingDeg = bearing; return a; }
     double[] _t11;           // [91]
     double[][] _t13;         // [360][91]
     double[][] _t14;         // [30][91], indice = MHz-1

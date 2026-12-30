@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — update
 Apri file ADIF del log	ADIF-bestand van het log openen
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Versie {0} van YA-PROP is geïnstalleerd.\nZe werkt vanaf de volgende start van het programma.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   volgende update over {1}
 Database di QLog (qlog.db)	QLog-database (qlog.db)
 Porta UDP non valida.	Ongeldige UDP-poort.
 Indirizzo d'ascolto non valido.	Ongeldig luisteradres.
@@ -406,7 +405,6 @@ antenne per banda	antennes per band
 Antenne per banda	Antennes per band
 come la mia antenna	zoals mijn antenne
 Tutte come la mia antenna	Alle zoals mijn antenne
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Elke antenne geldt als afgestemd op haar band. Het VOACAP-bestand is dat gekozen met "VOACAP-bestand…"; grond, richting en echt terrein gelden voor alle.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Kant-en-klare antennes berekend boven de gekozen grond (of het echte terrein), een VOACAP-antennebestand of isotroop. De Yagi's gebruiken stromen uit wederzijdse impedanties; Moxon, quad en delta zijn vereenvoudigde modellen.
 altezza (m)	hoogte (m)
 V invertita	Inverted V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO-ionosondes (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stations van het GIRO-netwerk (lgdc.uml.edu), elke 15 minuten bijgewerkt: driehoek in de kleur van de foEs, met foF2 en MUF(3000) in de tooltip. Ze corrigeren de voorspelde foEs en geven, als KC2G ontbreekt, de effectieve SSN.
 Spot: correzione e attività FT8	Spots: correctie en FT8-activiteit
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Deze spots zie je niet op de kaart: ze dienen om de voorspelling te vergelijken met wie jou in het laatste uur heeft gehoord en wie jij hebt gehoord, en om de FT8-activiteit in de omgeving te tellen.
-Attività FT8 delle stazioni vicine	FT8-activiteit van stations in de buurt
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Telt de FT8-spots tussen de stations in de buurt en de rest van de wereld, in het tabblad "FT8-activiteit". Op de kaart wordt niets getekend. Met PSKReporter geeft dit meer netwerkverkeer, des te meer naarmate de straal groter is.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster met PSKReporter-spots, met de locators van beide kanten. Een cluster accepteert maar één verbinding per roepnaam: als YA-GT ook open is, laat het dan uit.
 Cluster DX, a scelta:	DX-cluster naar keuze:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Het hele DXCC-land telt voor deze r
 Terreno reale spento: si suppone l'orizzonte libero	Echt terrein uit: vrije horizon aangenomen
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizon {0:0}°: kost {1:0} dB op {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	De berekening is uiteraard probabilistisch en houdt geen rekening met plaatselijke weersinvloeden, die de werkelijkheid zoals die aan de antenne wordt waargenomen kunnen beïnvloeden.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= de lange pad is beter: azimut {0:0}°, {1:N0} km. De andere vakjes gelden voor de korte pad; de tooltip toont beide.
+Accendi la Reverse Beacon Network (clic qui)	Zet het Reverse Beacon Network aan (klik hier)
+Affidabilità prevista per te in CW: {0}%	Voorspelde betrouwbaarheid voor jou in CW: {0}%
+Attività CW	CW-activiteit
+Attività FT8 e CW delle stazioni vicine	FT8- en CW-activiteit van stations in de buurt
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: de band volgt de radio. Waar die wordt gelezen (digitaal programma via UDP, OmniRig of rigctld) kies je in Instellingen › Radio.
+Banda e modo da	Band en mode van
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW tussen de stations binnen {0} km van jou en de rest van de wereld, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Wie {0} in het laatste uur heeft ontvangen{1}: {2} stations
+Chi mi ha sentito, sulla mappa	Wie mij heeft gehoord, op de kaart
+Chi mi sente	Wie mij hoort
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klik op een station: het wordt de bestemming van de voorspelling. Klik op een kop: sorteert. "Voorspeld" is de SNR van VOACAP op hetzelfde pad, in 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Kleur = door VOACAP voorspelde betrouwbaarheid voor je station in CW (-15 dB in 2500 Hz) naar het beste punt van het gebied, op het huidige uur; voor 6 m is het de Es-kans.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Met YA-GT of Log4OM open is er maar één UDP-poort: laat YA-GT de berichten doorsturen en vul hier de doorstuurpoort in (Instellingen › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Met "Auto" in de lijst Band volgt YA-PROP de band en de mode van de radio. Het leest alleen: het bedient de radio nooit.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Met "SP en LP vergeleken" toont elk vakje de gunstigste pad; het oranje driehoekje markeert de vakjes waar de lange pad beter is
+Conviene la via corta (SP).	De korte pad (SP) is beter.
+Conviene la via lunga (LP).	De lange pad (LP) is beter.
+Direzione fissa dell'antenna, in gradi da nord	Vaste richting van de antenne, in graden vanaf het noorden
+Fonte	Bron
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	De spots dienen om de voorspelling te vergelijken met wie jou in het laatste uur heeft gehoord en wie jij hebt gehoord, om de FT8- en CW-activiteit in de omgeving te tellen en voor de lijst "Wie mij hoort".
+I miei spot:	Mijn spots:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	De roepnaam "DX Call" van NBMODES, WSJT-X, JTDX of MSHV, gelezen via UDP: de voorspelling naar dat station wordt meteen berekend
+Indirizzo e porta di rigctld	Adres en poort van rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Het station dat in het digitale programma is gekozen, wordt de bestemming
+Locatore	Locator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: gebruikt het OmniRig, kies dan OmniRig; gebruikt het Hamlib, probeer dan rigctld met dezelfde poort.
+Nessuna delle due vie è aperta.	Geen van beide paden is open.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Geen spotbron ingeschakeld: je kiest ze in Instellingen › Spots en clusters.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Nog geen spots: voor CW is het Reverse Beacon Network of een cluster met het skimmernetwerk nodig, en skimmers binnen de gekozen straal.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Niemand heeft je nog gemeld: zend een paar CQ's uit en wacht enkele minuten.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Elke antenne geldt als afgestemd op haar band. Het VOACAP-bestand is dat gekozen met "VOACAP-bestand…"; grond en echt terrein gelden voor alle.
+OmniRig c'è solo in Windows	OmniRig bestaat alleen voor Windows
+OmniRig non è installato	OmniRig is niet geïnstalleerd
+Ora UTC e ora locale di questo computer	UTC-tijd en lokale tijd van deze computer
+Ordina per questa colonna	Op deze kolom sorteren
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Zet voor CW-rapporten het Reverse Beacon Network aan (klik hier)
+Previsto	Voorspeld
+Radio	Radio
+Radio di OmniRig	OmniRig-radio
+Righe {0}-{1} di {2}: con la rotella si scorre	Rijen {0}-{1} van {2}: scrol met het muiswiel
+SP e LP a confronto	SP en LP vergeleken
+Segui anche il modo (FT8, FT4, CW, SSB)	Ook de mode volgen (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spots uit de omgeving naar dat gebied:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Een stip voor elk station dat jou in het laatste uur heeft ontvangen, in de kleur van de SNR. De volledige lijst staat in het tabblad "Wie mij hoort".
+Un solo mondo	Eén wereld
+chi mi ha sentito nell'ultima ora	wie mij in het laatste uur heeft gehoord
+collegamento chiuso da rigctld	verbinding gesloten door rigctld
+direzione: come la mia	richting: zoals de mijne
+fissa a {0:0}°	vast op {0:0}°
+fissa, gradi:	vast, graden:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	in CW geeft het RBN de SNR boven de ontvangerruis, niet in 2500 Hz: niet te vergelijken met de voorspelling
+loc.	lok.
+mi sente {0}	{0} hoort mij
+previsto {0}	voorspeld {0}
+rigctld non risponde su {0}:{1}	rigctld antwoordt niet op {0}:{1}
+rotativa	draaibaar
+sento {0}	ik hoor {0}
+via corta (SP) e via lunga (LP)	korte pad (SP) en lange pad (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} lokaal   ·   volgende update over {1}
+{0} min fa	{0} min geleden
+… e altri {0}	… en nog {0}

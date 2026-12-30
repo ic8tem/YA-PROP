@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — actualizare
 Apri file ADIF del log	Deschide fișierul ADIF al jurnalului
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Versiunea {0} a YA-PROP a fost instalată.\nIntră în funcțiune la următoarea pornire a programului.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   următoarea actualizare peste {1}
 Database di QLog (qlog.db)	Baza de date QLog (qlog.db)
 Porta UDP non valida.	Port UDP nevalid.
 Indirizzo d'ascolto non valido.	Adresă de ascultare nevalidă.
@@ -406,7 +405,6 @@ antenne per banda	antene pe bandă
 Antenne per banda	Antene pe bandă
 come la mia antenna	ca antena mea
 Tutte come la mia antenna	Toate ca antena mea
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Fiecare antenă se consideră acordată pe banda ei. Fișierul VOACAP este cel ales cu „Fișier VOACAP…”; solul, direcția și terenul real se aplică tuturor.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antene gata calculate deasupra solului ales (sau a terenului real), un fișier de antenă VOACAP sau izotropă. Antenele Yagi folosesc curenții din impedanțele mutuale; Moxon, quad și delta sunt modele simplificate.
 altezza (m)	înălțime (m)
 V invertita	V inversat
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Ionosonde GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stațiile rețelei GIRO (lgdc.uml.edu), actualizate la fiecare 15 minute: triunghi în culoarea foEs, cu foF2 și MUF(3000) în indiciu. Corectează foEs prevăzut și, dacă lipsește KC2G, dau SSN-ul efectiv.
 Spot: correzione e attività FT8	Spoturi: corecție și activitate FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Aceste spoturi nu se văd pe hartă: servesc la compararea prognozei cu cine te-a auzit și pe cine ai auzit în ultima oră și la numărarea activității FT8 din împrejurimi.
-Attività FT8 delle stazioni vicine	Activitatea FT8 a stațiilor apropiate
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Numără spoturile FT8 dintre stațiile apropiate și restul lumii, în fila „Activitate FT8”. Pe hartă nu se desenează nimic. Cu PSKReporter folosește mai mult trafic de rețea, cu atât mai mult cu cât raza este mai mare.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Cluster de spoturi PSKReporter, cu locatoarele ambelor capete. Un cluster acceptă o singură conexiune pe indicativ: dacă este deschis și YA-GT, lasă-l oprit.
 Cluster DX, a scelta:	Cluster DX, la alegere:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Toată țara DXCC contează pentru 
 Terreno reale spento: si suppone l'orizzonte libero	Teren real oprit: se presupune orizontul liber
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Orizont {0:0}°: ia {1:0} dB în {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Calculul este, evident, probabilistic și nu ține cont de efectele vremii locale, care pot altera realitatea percepută la antenă.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= este mai bună calea lungă: azimut {0:0}°, {1:N0} km. Celelalte căsuțe sunt pentru calea scurtă; în indiciu apar amândouă.
+Accendi la Reverse Beacon Network (clic qui)	Pornește Reverse Beacon Network (clic aici)
+Affidabilità prevista per te in CW: {0}%	Fiabilitate prevăzută pentru tine în CW: {0}%
+Attività CW	Activitate CW
+Attività FT8 e CW delle stazioni vicine	Activitatea FT8 și CW a stațiilor apropiate
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: banda urmează radioul. De unde se citește (program digital prin UDP, OmniRig sau rigctld) se alege în Setări › Radio.
+Banda e modo da	Banda și modul din
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW între stațiile aflate la cel mult {0} km de tine și restul lumii, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Cine a recepționat {0} în ultima oră{1}: {2} stații
+Chi mi ha sentito, sulla mappa	Cine m-a auzit, pe hartă
+Chi mi sente	Cine mă aude
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Clic pe o stație: devine destinația prognozei. Clic pe un antet: sortează. „Prevăzut” este SNR-ul VOACAP pe același traseu, în 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Culoare = fiabilitatea prevăzută de VOACAP pentru stația ta în CW (-15 dB în 2500 Hz) spre cel mai bun punct al zonei, la ora curentă; pentru 6 m este probabilitatea Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Cu YA-GT sau Log4OM deschise, portul UDP este unul singur: pune YA-GT să retransmită mesajele și scrie aici portul de retransmisie (Setări › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Cu opțiunea „Auto” din lista Bandă, YA-PROP urmează banda și modul radioului. Doar citește: nu comandă niciodată radioul.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Cu „SP și LP comparate” fiecare căsuță arată calea cea mai favorabilă; micul triunghi portocaliu le marchează pe cele în care este mai bună calea lungă
+Conviene la via corta (SP).	Este mai bună calea scurtă (SP).
+Conviene la via lunga (LP).	Este mai bună calea lungă (LP).
+Direzione fissa dell'antenna, in gradi da nord	Direcția fixă a antenei, în grade față de nord
+Fonte	Sursă
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spoturile servesc la compararea prognozei cu cine te-a auzit și pe cine ai auzit în ultima oră, la numărarea activității FT8 și CW din împrejurimi și la lista „Cine mă aude”.
+I miei spot:	Spoturile mele:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Indicativul „DX Call” din NBMODES, WSJT-X, JTDX sau MSHV, citit prin UDP: prognoza se calculează imediat către acea stație
+Indirizzo e porta di rigctld	Adresa și portul rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Stația aleasă în programul digital devine destinația
+Locatore	Locator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: dacă folosește OmniRig, alege OmniRig; dacă folosește Hamlib, încearcă rigctld cu același port.
+Nessuna delle due vie è aperta.	Niciuna dintre cele două căi nu este deschisă.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Nicio sursă de spoturi pornită: se aleg în Setări › Spoturi și clustere.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Încă niciun spot: în CW este nevoie de Reverse Beacon Network sau de un cluster cu rețeaua skimmer, și de skimmere în raza aleasă.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Nimeni nu te-a raportat încă: transmite câteva CQ-uri și așteaptă câteva minute.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Fiecare antenă se consideră acordată pe banda ei. Fișierul VOACAP este cel ales cu „Fișier VOACAP…”; solul și terenul real se aplică tuturor.
+OmniRig c'è solo in Windows	OmniRig există doar pentru Windows
+OmniRig non è installato	OmniRig nu este instalat
+Ora UTC e ora locale di questo computer	Ora UTC și ora locală a acestui computer
+Ordina per questa colonna	Sortează după această coloană
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Pentru rapoartele în CW pornește Reverse Beacon Network (clic aici)
+Previsto	Prevăzut
+Radio	Radio
+Radio di OmniRig	Radio OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Rândurile {0}-{1} din {2}: derulează cu rotița
+SP e LP a confronto	SP și LP comparate
+Segui anche il modo (FT8, FT4, CW, SSB)	Urmează și modul (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spoturi din împrejurimi către acea zonă:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Un punct pentru fiecare stație care te-a recepționat în ultima oră, în culoarea SNR-ului. Lista completă este în fila „Cine mă aude”.
+Un solo mondo	O singură lume
+chi mi ha sentito nell'ultima ora	cine m-a auzit în ultima oră
+collegamento chiuso da rigctld	conexiune închisă de rigctld
+direzione: come la mia	direcție: ca a mea
+fissa a {0:0}°	fixă la {0:0}°
+fissa, gradi:	fixă, grade:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	în CW, RBN dă SNR-ul față de zgomotul receptorului, nu în 2500 Hz: nu se poate compara cu cel prevăzut
+loc.	loc.
+mi sente {0}	mă aude {0}
+previsto {0}	prevăzut {0}
+rigctld non risponde su {0}:{1}	rigctld nu răspunde la {0}:{1}
+rotativa	rotativă
+sento {0}	aud {0}
+via corta (SP) e via lunga (LP)	cale scurtă (SP) și cale lungă (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} local   ·   următoarea actualizare peste {1}
+{0} min fa	acum {0} min
+… e altri {0}	… și încă {0}

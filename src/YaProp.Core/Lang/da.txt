@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — opdatering
 Apri file ADIF del log	Åbn loggens ADIF-fil
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Version {0} af YA-PROP er installeret.\nDen træder i kraft ved næste start af programmet.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   næste opdatering om {1}
 Database di QLog (qlog.db)	QLog-database (qlog.db)
 Porta UDP non valida.	Ugyldig UDP-port.
 Indirizzo d'ascolto non valido.	Ugyldig lytteadresse.
@@ -406,7 +405,6 @@ antenne per banda	antenner pr. bånd
 Antenne per banda	Antenner pr. bånd
 come la mia antenna	som min antenne
 Tutte come la mia antenna	Alle som min antenne
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Hver antenne regnes som afstemt på sit bånd. VOACAP-filen er den, der er valgt med "VOACAP-fil…"; jord, retning og virkeligt terræn gælder for alle.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Færdige antenner beregnet over valgt jord (eller virkeligt terræn), en VOACAP-antennefil eller isotrop. Yagierne bruger strømme fra gensidige impedanser; Moxon, quad og delta er forenklede modeller.
 altezza (m)	højde (m)
 V invertita	Inverted V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO-ionosonder (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Stationer i GIRO-netværket (lgdc.uml.edu), opdateret hvert 15. minut: trekant i foEs-farven, med foF2 og MUF(3000) i værktøjstippet. De korrigerer den forventede foEs og giver, hvis KC2G mangler, det effektive SSN.
 Spot: correzione e attività FT8	Spots: korrektion og FT8-aktivitet
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spots vises ikke på kortet: de bruges til at sammenligne prognosen med dem, der har hørt dig, og dem, du har hørt i den sidste time, og til at tælle FT8-aktiviteten i omegnen.
-Attività FT8 delle stazioni vicine	FT8-aktivitet for stationer i nærheden
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Tæller FT8-spots mellem stationerne i nærheden og resten af verden, i fanen "FT8-aktivitet". Der tegnes intet på kortet. Med PSKReporter bruges mere netværkstrafik, jo mere, desto større radius.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Klynge med PSKReporter-spots, med lokatorer for begge ender. En klynge tillader kun én forbindelse pr. kaldesignal: hvis YA-GT også er åben, så lad den være slået fra.
 Cluster DX, a scelta:	DX-klynge efter eget valg:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Hele DXCC-landet tæller for denne 
 Terreno reale spento: si suppone l'orizzonte libero	Virkeligt terræn slået fra: fri horisont antages
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horisont {0:0}°: koster {1:0} dB på {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Beregningen er naturligvis sandsynlighedsbaseret og tager ikke højde for lokale vejrforhold, som kan påvirke den virkelighed, der opleves ved antennen.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= den lange vej er bedre: azimut {0:0}°, {1:N0} km. De andre felter gælder den korte vej; værktøjstippet viser begge.
+Accendi la Reverse Beacon Network (clic qui)	Slå Reverse Beacon Network til (klik her)
+Affidabilità prevista per te in CW: {0}%	Forventet pålidelighed for dig på CW: {0}%
+Attività CW	CW-aktivitet
+Attività FT8 e CW delle stazioni vicine	FT8- og CW-aktivitet for stationer i nærheden
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: båndet følger radioen. Hvor det læses fra (digitalprogram via UDP, OmniRig eller rigctld), vælges i Indstillinger › Radio.
+Banda e modo da	Bånd og mode fra
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW mellem stationerne inden for {0} km fra dig og resten af verden, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Hvem der modtog {0} i den sidste time{1}: {2} stationer
+Chi mi ha sentito, sulla mappa	Hvem der har hørt mig, på kortet
+Chi mi sente	Hvem hører mig
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klik på en station: den bliver prognosens destination. Klik på en overskrift: sorterer. "Forventet" er VOACAP's SNR på samme vej, i 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Farve = pålidelighed, som VOACAP forventer for din station på CW (-15 dB i 2500 Hz) mod områdets bedste punkt i den aktuelle time; for 6 m er det sandsynligheden for Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Når YA-GT eller Log4OM er åbent, er der kun én UDP-port: lad YA-GT videresende meddelelserne, og skriv videresendelsesporten her (Indstillinger › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Med valget "Auto" i listen Bånd følger YA-PROP radioens bånd og mode. Programmet læser kun: det styrer aldrig radioen.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Med "SP og LP sammenlignet" viser hvert felt den gunstigste vej; den lille orange trekant markerer de felter, hvor den lange vej er bedre
+Conviene la via corta (SP).	Den korte vej (SP) er bedre.
+Conviene la via lunga (LP).	Den lange vej (LP) er bedre.
+Direzione fissa dell'antenna, in gradi da nord	Antennens faste retning, i grader fra nord
+Fonte	Kilde
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spots bruges til at sammenligne prognosen med dem, der har hørt dig, og dem, du har hørt i den sidste time, til at tælle FT8- og CW-aktiviteten i omegnen og til listen "Hvem hører mig".
+I miei spot:	Mine spots:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Kaldesignalet "DX Call" i NBMODES, WSJT-X, JTDX eller MSHV, læst via UDP: prognosen mod den station beregnes med det samme
+Indirizzo e porta di rigctld	Adresse og port for rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Stationen, der er valgt i digitalprogrammet, bliver destinationen
+Locatore	Lokator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: hvis det bruger OmniRig, så vælg OmniRig; hvis det bruger Hamlib, så prøv rigctld med samme port.
+Nessuna delle due vie è aperta.	Ingen af de to veje er åben.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Ingen spotkilde er slået til: vælg dem i Indstillinger › Spots og klynger.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Ingen spots endnu: til CW kræves Reverse Beacon Network eller en klynge med skimmernetværk samt skimmere inden for den valgte radius.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Ingen har rapporteret dig endnu: send nogle CQ, og vent et par minutter.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Hver antenne regnes som afstemt på sit bånd. VOACAP-filen er den, der er valgt med "VOACAP-fil…"; jord og virkeligt terræn gælder for alle.
+OmniRig c'è solo in Windows	OmniRig findes kun i Windows
+OmniRig non è installato	OmniRig er ikke installeret
+Ora UTC e ora locale di questo computer	UTC-tid og lokal tid på denne computer
+Ordina per questa colonna	Sortér efter denne kolonne
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Slå Reverse Beacon Network til for at få CW-rapporter (klik her)
+Previsto	Forventet
+Radio	Radio
+Radio di OmniRig	OmniRig-radio
+Righe {0}-{1} di {2}: con la rotella si scorre	Rækker {0}-{1} af {2}: rul med musehjulet
+SP e LP a confronto	SP og LP sammenlignet
+Segui anche il modo (FT8, FT4, CW, SSB)	Følg også mode (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spots fra omegnen mod det område:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Et punkt for hver station, der har modtaget dig i den sidste time, i SNR-farven. Hele listen er i fanen "Hvem hører mig".
+Un solo mondo	Kun én verden
+chi mi ha sentito nell'ultima ora	hvem der har hørt mig i den sidste time
+collegamento chiuso da rigctld	forbindelsen blev lukket af rigctld
+direzione: come la mia	retning: som min
+fissa a {0:0}°	fast på {0:0}°
+fissa, gradi:	fast, grader:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	på CW giver RBN SNR over modtagerens støj, ikke i 2500 Hz: den kan ikke sammenlignes med den forventede
+loc.	lok.
+mi sente {0}	{0} hører mig
+previsto {0}	forventet {0}
+rigctld non risponde su {0}:{1}	rigctld svarer ikke på {0}:{1}
+rotativa	drejelig
+sento {0}	jeg hører {0}
+via corta (SP) e via lunga (LP)	kort vej (SP) og lang vej (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} lokal tid   ·   næste opdatering om {1}
+{0} min fa	for {0} min siden
+… e altri {0}	… og {0} mere

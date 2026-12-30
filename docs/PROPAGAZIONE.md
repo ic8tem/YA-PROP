@@ -208,7 +208,25 @@ La tabella della linguetta Propagazione porta gli stessi numeri ora per ora, anc
 - L'Es è a macchie. Una ionosonda vede quello che ha sopra, non quello che c'è a 500 km.
 - Il prodotto dei salti li tratta come indipendenti: su due o tre salti è un'approssimazione.
 
+## Via corta e via lunga a confronto
+
+Nella linguetta Propagazione, la voce «SP e LP a confronto» calcola tutte e due le vie. Ogni casella mostra la più favorevole; il triangolino arancio in alto a sinistra segna quelle in cui conviene la via lunga, e nella colonna «Migliore» accanto alla banda c'è SP o LP. Il suggerimento riporta le due vie con azimut, affidabilità, SNR ed elevazione. La correzione con i tuoi spot vale per tutte e due le vie, quella con gli spot dei dintorni solo per la via corta.
+
+Il suggerimento delle caselle corrette (punto blu o rosso) elenca gli spot usati: nominativo, SNR ricevuto e previsto, modo, fonte, distanza ed età.
+
+## Banda e modo dalla radio
+
+Con la voce «Auto» della tendina Banda, YA-PROP segue la radio. Da dove legge si sceglie in Impostazioni › Radio:
+
+- **NBMODES, WSJT-X, JTDX, MSHV**: i messaggi UDP del programma digitale. Se l'ascolto UDP è spento si accende da solo. La porta la può tenere un programma solo: con YA-GT aperto si usa il suo inoltro.
+- **OmniRig**: solo in Windows, Rig 1 o Rig 2.
+- **rigctld** di Hamlib: indirizzo e porta (di serie 127.0.0.1:4532).
+
+YA-PROP legge soltanto, non comanda mai la radio. Volendo, la stazione scelta nel programma digitale («DX Call») diventa la destinazione della previsione.
+
 ## Antenna e terreno vero
+
+In «Per banda…» ogni banda può avere il suo modello, la sua altezza e la sua direzione: come la mia antenna, rotativa, oppure fissa a un certo numero di gradi.
 
 ### Terreno reale
 
@@ -269,6 +287,18 @@ La linguetta mostra che cosa si sente davvero in FT8 intorno a te, anche se non 
 Le fonti sono PSKReporter (acceso di serie), Reverse Beacon Network, DM4X e un cluster a scelta: vedi [CLUSTER.md](CLUSTER.md). Un raggio più grande usa più traffico di rete.
 
 **Limiti.** Una casella vuota non vuol dire banda chiusa: può non esserci nessuno in onda o in ascolto. I numeri dipendono da quante stazioni ci sono vicino a te e nella zona, quindi non si confrontano fra zone diverse: conta la tendenza nella stessa casella. Le stazioni vicine possono avere antenne e potenze molto diverse dalle tue. Gli spot senza locatore si contano solo se la stazione vicina ha una posizione nota (CALL3.TXT); per quella lontana può bastare il paese.
+
+## Attività CW
+
+La stessa tabella, ma con gli spot in CW. La fonte è la Reverse Beacon Network, o un cluster con la rete skimmer: di serie la RBN è spenta, e nella linguetta c'è la riga da cliccare per accenderla. Il colore di fondo è l'affidabilità prevista per la tua stazione in CW (-15 dB in 2500 Hz). Gli skimmer sono molti meno delle stazioni che mandano i rapporti FT8 a PSKReporter: se la tabella resta vuota conviene allargare il raggio.
+
+## Chi mi sente
+
+L'elenco delle stazioni che hanno ricevuto il tuo nominativo nell'ultima ora: ora UTC, banda, modo, frequenza, SNR, chilometri, azimut, locatore e fonte. Segue la tendina Banda. Un clic su un'intestazione ordina, un clic su una stazione la sceglie come destinazione della previsione.
+
+La colonna «Previsto» è l'SNR che VOACAP dà sullo stesso percorso, con la tua antenna e la tua potenza. «< -40» vuol dire che per il modello la banda era chiusa. In CW il confronto non vale: la RBN misura l'SNR sul rumore del proprio ricevitore, non in 2500 Hz.
+
+Le stesse stazioni si possono vedere sulla mappa, un punto per ciascuna col colore dell'SNR: Impostazioni › Mappa › «Chi mi ha sentito, sulla mappa». Di serie è spento.
 
 ## Come leggerle insieme
 

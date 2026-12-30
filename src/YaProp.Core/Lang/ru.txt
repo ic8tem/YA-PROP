@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — обновление
 Apri file ADIF del log	Открыть ADIF-файл журнала
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	Установлена версия {0} YA-PROP.\nОна вступит в силу при следующем запуске программы.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   следующее обновление через {1}
 Database di QLog (qlog.db)	База данных QLog (qlog.db)
 Porta UDP non valida.	Неверный UDP-порт.
 Indirizzo d'ascolto non valido.	Неверный адрес прослушивания.
@@ -406,7 +405,6 @@ antenne per banda	антенны по диапазонам
 Antenne per banda	Антенны по диапазонам
 come la mia antenna	как моя антенна
 Tutte come la mia antenna	Все как моя антенна
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Каждая антенна считается настроенной на свой диапазон. Файл VOACAP — тот, что выбран кнопкой «Файл VOACAP…»; грунт, направление и реальный рельеф действуют для всех.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Готовые антенны, рассчитанные над выбранным грунтом (или реальным рельефом), файл антенны VOACAP или изотропная. Для Yagi токи получены из взаимных импедансов; Moxon, quad и delta — упрощённые модели.
 altezza (m)	высота (м)
 V invertita	Inverted V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	Ионозонды GIRO (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	Станции сети GIRO (lgdc.uml.edu), обновление каждые 15 минут: треугольник цвета foEs, в подсказке foF2 и MUF(3000). Они исправляют прогноз foEs и, если нет KC2G, дают эффективное SSN.
 Spot: correzione e attività FT8	Споты: поправка и активность FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Споты на карте не показаны: они служат для сравнения прогноза с тем, кто слышал вас и кого слышали вы за последний час, и для подсчёта активности FT8 в окрестностях.
-Attività FT8 delle stazioni vicine	Активность FT8 ближайших станций
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Считает споты FT8 между ближайшими станциями и остальным миром, на вкладке «Активность FT8». На карте ничего не рисуется. С PSKReporter расходует больше трафика — тем больше, чем больше радиус.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	Кластер спотов PSKReporter с локаторами обеих сторон. Кластер принимает только одно подключение на позывной: если открыт и YA-GT, оставьте выключенным.
 Cluster DX, a scelta:	DX-кластер, на выбор:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Вся страна DXCC засчи
 Terreno reale spento: si suppone l'orizzonte libero	Реальный рельеф выключен: горизонт считается открытым
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Горизонт {0:0}°: отнимает {1:0} дБ на {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Расчёт, разумеется, вероятностный и не учитывает влияние местной погоды, которое может изменить реальную картину, наблюдаемую на антенне.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= выгоднее длинный путь: азимут {0:0}°, {1:N0} км. Остальные ячейки относятся к короткому пути; в подсказке показаны оба.
+Accendi la Reverse Beacon Network (clic qui)	Включите Reverse Beacon Network (щёлкните здесь)
+Affidabilità prevista per te in CW: {0}%	Прогноз надёжности для вас в CW: {0}%
+Attività CW	Активность CW
+Attività FT8 e CW delle stazioni vicine	Активность FT8 и CW ближайших станций
+Auto	Авто
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Авто: диапазон следует за трансивером. Откуда он считывается (цифровая программа по UDP, OmniRig или rigctld), выбирается в разделе Настройки › Трансивер.
+Banda e modo da	Диапазон и вид излучения из
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW между станциями в радиусе {0} км от вас и остальным миром, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Кто принял {0} за последний час{1}, станций: {2}
+Chi mi ha sentito, sulla mappa	Кто меня слышал, на карте
+Chi mi sente	Кто меня слышит
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Щелчок по станции: она становится целью прогноза. Щелчок по заголовку: сортировка. «Прогноз» — это SNR по VOACAP на той же трассе, в 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Цвет = надёжность по прогнозу VOACAP для вашей станции в CW (-15 dB в 2500 Hz) к лучшей точке зоны на текущий час; для 6 м это вероятность Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	При запущенном YA-GT или Log4OM порт UDP только один: включите в YA-GT ретрансляцию сообщений и укажите здесь порт ретрансляции (Настройки › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	При выборе «Авто» в списке «Диапазон» YA-PROP следует за диапазоном и видом излучения трансивера. Программа только читает: она никогда не управляет трансивером.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	В режиме «Сравнение SP и LP» каждая ячейка показывает более выгодный путь; оранжевый треугольник отмечает те, где выгоднее длинный путь
+Conviene la via corta (SP).	Выгоднее короткий путь (SP).
+Conviene la via lunga (LP).	Выгоднее длинный путь (LP).
+Direzione fissa dell'antenna, in gradi da nord	Фиксированное направление антенны, в градусах от севера
+Fonte	Источник
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Споты служат для сравнения прогноза с тем, кто слышал вас и кого слышали вы за последний час, для подсчёта активности FT8 и CW в окрестностях и для списка «Кто меня слышит».
+I miei spot:	Мои споты:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	Позывной «DX Call» из NBMODES, WSJT-X, JTDX или MSHV, считанный по UDP: прогноз до этой станции рассчитывается сразу
+Indirizzo e porta di rigctld	Адрес и порт rigctld
+La stazione scelta nel programma digitale diventa la destinazione	Станция, выбранная в цифровой программе, становится целью
+Locatore	Локатор
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: если он использует OmniRig, выберите OmniRig; если Hamlib, попробуйте rigctld с тем же портом.
+Nessuna delle due vie è aperta.	Ни один из двух путей не открыт.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Ни один источник спотов не включён: они выбираются в разделе Настройки › Споты и кластер.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Спотов пока нет: для CW нужны Reverse Beacon Network или кластер с сетью скиммеров, а также скиммеры в выбранном радиусе.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Вас пока никто не отметил: передайте несколько CQ и подождите несколько минут.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Каждая антенна считается настроенной на свой диапазон. Файл VOACAP — тот, что выбран кнопкой «Файл VOACAP…»; грунт и реальный рельеф действуют для всех.
+OmniRig c'è solo in Windows	OmniRig есть только в Windows
+OmniRig non è installato	OmniRig не установлен
+Ora UTC e ora locale di questo computer	Время UTC и местное время этого компьютера
+Ordina per questa colonna	Сортировать по этому столбцу
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Для рапортов в CW включите Reverse Beacon Network (щёлкните здесь)
+Previsto	Прогноз
+Radio	Трансивер
+Radio di OmniRig	Трансивер OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	Строки {0}-{1} из {2}: прокрутка колёсиком мыши
+SP e LP a confronto	Сравнение SP и LP
+Segui anche il modo (FT8, FT4, CW, SSB)	Следовать и за видом излучения (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Споты из окрестностей в эту зону:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Точка для каждой станции, принявшей вас за последний час, цвет — по SNR. Полный список — на вкладке «Кто меня слышит».
+Un solo mondo	Один мир
+chi mi ha sentito nell'ultima ora	кто меня слышал за последний час
+collegamento chiuso da rigctld	соединение закрыто rigctld
+direzione: come la mia	направление: как у меня
+fissa a {0:0}°	фиксированная на {0:0}°
+fissa, gradi:	фиксированная, градусы:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	в CW RBN даёт SNR над шумом приёмника, а не в 2500 Hz: с прогнозом его не сравнить
+loc.	мест.
+mi sente {0}	меня слышит {0}
+previsto {0}	прогноз {0}
+rigctld non risponde su {0}:{1}	rigctld не отвечает на {0}:{1}
+rotativa	поворотная
+sento {0}	слышу {0}
+via corta (SP) e via lunga (LP)	короткий путь (SP) и длинный путь (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} местное   ·   следующее обновление через {1}
+{0} min fa	{0} мин назад
+… e altri {0}	… и ещё {0}

@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — atjaunināšana
 Apri file ADIF del log	Atvērt žurnāla ADIF failu
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP versija {0} ir instalēta.\nTā stāsies spēkā nākamajā programmas palaišanas reizē.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   nākamā atjaunināšana pēc {1}
 Database di QLog (qlog.db)	QLog datubāze (qlog.db)
 Porta UDP non valida.	Nederīgs UDP ports.
 Indirizzo d'ascolto non valido.	Nederīga klausīšanās adrese.
@@ -406,7 +405,6 @@ antenne per banda	antenas pa joslām
 Antenne per banda	Antenas pa joslām
 come la mia antenna	kā mana antena
 Tutte come la mia antenna	Visas kā mana antena
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Katra antena tiek uzskatīta par noskaņotu savā joslā. VOACAP fails ir tas, kas izvēlēts ar „VOACAP fails…”; grunts, virziens un reālais reljefs attiecas uz visām.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Gatavas antenas, aprēķinātas virs izvēlētās grunts (vai reālā reljefa), VOACAP antenas fails vai izotropa. Yagi antenas izmanto savstarpējo pretestību strāvas; Moxon, quad un delta ir vienkāršoti modeļi.
 altezza (m)	augstums (m)
 V invertita	Apgrieztā V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO jonozondes (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO tīkla stacijas (lgdc.uml.edu), atjauninātas ik pēc 15 minūtēm: trīsstūris foEs krāsā, padomā foF2 un MUF(3000). Tās koriģē prognozēto foEs un, ja nav KC2G, dod efektīvo SSN.
 Spot: correzione e attività FT8	Spoti: korekcija un FT8 aktivitāte
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotus kartē nerāda: tie kalpo, lai salīdzinātu prognozi ar to, kas tevi dzirdēja un ko tu dzirdēji pēdējā stundā, un lai skaitītu FT8 aktivitāti apkārtnē.
-Attività FT8 delle stazioni vicine	Tuvējo staciju FT8 aktivitāte
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Skaita FT8 spotus starp tuvējām stacijām un pārējo pasauli, cilnē „FT8 aktivitāte”. Kartē nekas netiek zīmēts. Ar PSKReporter patērē vairāk tīkla datplūsmas – jo lielāks rādiuss, jo vairāk.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporter spotu klasteris ar abu galu lokatoriem. Klasteris pieļauj tikai vienu savienojumu vienam izsaukuma signālam: ja atvērts arī YA-GT, atstāj to izslēgtu.
 Cluster DX, a scelta:	DX klasteris pēc izvēles:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Visa DXCC valsts der šim apzīmēj
 Terreno reale spento: si suppone l'orizzonte libero	Reālais reljefs izslēgts: pieņemts brīvs horizonts
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horizonts {0:0}°: atņem {1:0} dB joslā {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Aprēķins, protams, ir varbūtisks un neņem vērā vietējo laikapstākļu ietekmi, kas var mainīt pie antenas uztverto realitāti.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= garais ceļš ir labāks: azimuts {0:0}°, {1:N0} km. Pārējās rūtiņas attiecas uz īso ceļu; padomā ir redzami abi.
+Accendi la Reverse Beacon Network (clic qui)	Ieslēdz Reverse Beacon Network (klikšķini šeit)
+Affidabilità prevista per te in CW: {0}%	Prognozētā uzticamība tev CW režīmā: {0}%
+Attività CW	CW aktivitāte
+Attività FT8 e CW delle stazioni vicine	Tuvējo staciju FT8 un CW aktivitāte
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: josla seko radio. No kurienes to nolasa (digitālā programma caur UDP, OmniRig vai rigctld), izvēlas sadaļā Iestatījumi › Radio.
+Banda e modo da	Josla un režīms no
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW starp stacijām {0} km rādiusā ap tevi un pārējo pasauli, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kas uztvēra {0} pēdējā stundā{1}: {2} stacijas
+Chi mi ha sentito, sulla mappa	Kas mani dzirdēja, kartē
+Chi mi sente	Kas mani dzird
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klikšķis uz stacijas: tā kļūst par prognozes galamērķi. Klikšķis uz virsraksta: kārto. „Prognoze” ir VOACAP SNR tajā pašā ceļā, 2500 Hz joslā.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Krāsa = VOACAP prognozētā uzticamība tavai stacijai CW režīmā (-15 dB 2500 Hz joslā) uz apgabala labāko punktu pašreizējā stundā; 6 m joslai tā ir Es varbūtība.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Ja ir atvērts YA-GT vai Log4OM, UDP ports ir tikai viens: liec YA-GT pārsūtīt ziņojumus un ieraksti šeit pārsūtīšanas portu (Iestatījumi › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Ar izvēli „Auto” sarakstā Josla YA-PROP seko radio joslai un režīmam. Tas tikai nolasa: radio tas nekad nevada.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Ar „SP un LP salīdzinājums” katra rūtiņa rāda labvēlīgāko ceļu; mazais oranžais trīsstūris atzīmē rūtiņas, kurās garais ceļš ir labāks
+Conviene la via corta (SP).	Īsais ceļš (SP) ir labāks.
+Conviene la via lunga (LP).	Garais ceļš (LP) ir labāks.
+Direzione fissa dell'antenna, in gradi da nord	Antenas fiksētais virziens grādos no ziemeļiem
+Fonte	Avots
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spoti kalpo, lai salīdzinātu prognozi ar to, kas tevi dzirdēja un ko tu dzirdēji pēdējā stundā, lai skaitītu FT8 un CW aktivitāti apkārtnē un sarakstam „Kas mani dzird”.
+I miei spot:	Mani spoti:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES, WSJT-X, JTDX vai MSHV izsaukuma signāls „DX Call”, nolasīts caur UDP: prognozi uz šo staciju aprēķina uzreiz
+Indirizzo e porta di rigctld	rigctld adrese un ports
+La stazione scelta nel programma digitale diventa la destinazione	Digitālajā programmā izvēlētā stacija kļūst par galamērķi
+Locatore	Lokators
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: ja tas izmanto OmniRig, izvēlies OmniRig; ja izmanto Hamlib, izmēģini rigctld ar to pašu portu.
+Nessuna delle due vie è aperta.	Neviens no abiem ceļiem nav atvērts.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Nav ieslēgts neviens spotu avots: tos izvēlas sadaļā Iestatījumi › Spoti un klasteri.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Spotu vēl nav: CW režīmam vajadzīgs Reverse Beacon Network vai klasteris ar skimmeru tīklu, kā arī skimmeri izvēlētajā rādiusā.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Neviens par tevi vēl nav ziņojis: noraidi dažus CQ un pagaidi dažas minūtes.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Katra antena tiek uzskatīta par noskaņotu savā joslā. VOACAP fails ir tas, kas izvēlēts ar „VOACAP fails…”; grunts un reālais reljefs attiecas uz visām.
+OmniRig c'è solo in Windows	OmniRig ir pieejams tikai sistēmā Windows
+OmniRig non è installato	OmniRig nav instalēts
+Ora UTC e ora locale di questo computer	UTC laiks un šī datora vietējais laiks
+Ordina per questa colonna	Kārtot pēc šīs kolonnas
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	Lai saņemtu CW ziņojumus, ieslēdz Reverse Beacon Network (klikšķini šeit)
+Previsto	Prognoze
+Radio	Radio
+Radio di OmniRig	OmniRig radio
+Righe {0}-{1} di {2}: con la rotella si scorre	Rindas {0}-{1} no {2}: ritini ar peles ritenīti
+SP e LP a confronto	SP un LP salīdzinājums
+Segui anche il modo (FT8, FT4, CW, SSB)	Sekot arī režīmam (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spoti no apkārtnes uz šo apgabalu:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Punkts katrai stacijai, kas tevi uztvēra pēdējā stundā, SNR krāsā. Pilns saraksts ir cilnē „Kas mani dzird”.
+Un solo mondo	Tikai viena pasaule
+chi mi ha sentito nell'ultima ora	kas mani dzirdēja pēdējā stundā
+collegamento chiuso da rigctld	rigctld aizvēra savienojumu
+direzione: come la mia	virziens: kā manējais
+fissa a {0:0}°	fiksēta {0:0}°
+fissa, gradi:	fiksēta, grādi:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW režīmā RBN dod SNR virs uztvērēja trokšņa, nevis 2500 Hz joslā: to nevar salīdzināt ar prognozi
+loc.	viet.
+mi sente {0}	{0} mani dzird
+previsto {0}	prognoze {0}
+rigctld non risponde su {0}:{1}	rigctld neatbild adresē {0}:{1}
+rotativa	grozāma
+sento {0}	dzirdu {0}
+via corta (SP) e via lunga (LP)	īsais ceļš (SP) un garais ceļš (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} vietējais laiks   ·   nākamā atjaunināšana pēc {1}
+{0} min fa	pirms {0} min
+… e altri {0}	… un vēl {0}

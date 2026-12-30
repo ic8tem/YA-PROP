@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — 업데이트
 Apri file ADIF del log	로그의 ADIF 파일 열기
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP {0} 버전이 설치되었습니다.\n프로그램을 다음에 시작할 때 적용됩니다.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   다음 업데이트까지 {1}
 Database di QLog (qlog.db)	QLog 데이터베이스 (qlog.db)
 Porta UDP non valida.	UDP 포트가 올바르지 않습니다.
 Indirizzo d'ascolto non valido.	수신 대기 주소가 올바르지 않습니다.
@@ -406,7 +405,6 @@ antenne per banda	밴드별 안테나
 Antenne per banda	밴드별 안테나
 come la mia antenna	내 안테나와 같음
 Tutte come la mia antenna	모두 내 안테나와 같음
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	각 안테나는 자기 밴드에 동조된 것으로 봅니다. VOACAP 파일은 "VOACAP 파일…"로 선택한 것이며, 지면·방향·실제 지형은 모두에 적용됩니다.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	선택한 지면(또는 실제 지형) 위에서 계산한 기성 안테나, VOACAP 안테나 파일 또는 등방성. Yagi는 상호 임피던스로 구한 전류를 쓰고, Moxon·quad·delta는 단순화된 모델입니다.
 altezza (m)	높이 (m)
 V invertita	역 V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO 이오노존데 (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO 네트워크 관측소(lgdc.uml.edu), 15분마다 갱신: foEs 색의 삼각형, 툴팁에 foF2와 MUF(3000). 예측 foEs를 보정하고, KC2G가 없으면 유효 SSN을 제공합니다.
 Spot: correzione e attività FT8	스팟: 보정과 FT8 활동
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	스팟은 지도에 표시되지 않습니다: 최근 1시간 동안 나를 들은 국, 내가 들은 국과 예보를 비교하고 주변의 FT8 활동을 세는 데 쓰입니다.
-Attività FT8 delle stazioni vicine	주변 국의 FT8 활동
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	주변 국과 전 세계 사이의 FT8 스팟을 세어 "FT8 활동" 탭에 표시합니다. 지도에는 아무것도 그리지 않습니다. PSKReporter를 쓰면 네트워크 트래픽이 늘어나며, 반경이 클수록 더 많아집니다.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	양쪽 국의 로케이터가 있는 PSKReporter 스팟 클러스터. 클러스터는 호출부호당 하나의 연결만 받습니다: YA-GT도 열려 있으면 꺼 두세요.
 Cluster DX, a scelta:	DX 클러스터 선택:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	이 DXCC 나라 전체가 이 번�
 Terreno reale spento: si suppone l'orizzonte libero	실제 지형 꺼짐: 수평선이 트인 것으로 가정
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	수평선 {0:0}°: {2}에서 {1:0} dB 감소
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	이 계산은 당연히 확률적이며, 안테나에서 실제로 체감되는 상황을 바꿀 수 있는 지역 날씨의 영향은 반영하지 않습니다.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= 롱 패스가 유리함: 방위각 {0:0}°, {1:N0} km. 다른 칸은 쇼트 패스 기준이며, 도구 설명에는 둘 다 표시됩니다.
+Accendi la Reverse Beacon Network (clic qui)	Reverse Beacon Network 켜기(여기를 클릭)
+Affidabilità prevista per te in CW: {0}%	CW에서 내 국의 예측 신뢰도: {0}%
+Attività CW	CW 활동
+Attività FT8 e CW delle stazioni vicine	주변 국의 FT8 및 CW 활동
+Auto	자동
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	자동: 밴드가 무전기를 따라갑니다. 읽어 올 곳(UDP를 통한 디지털 프로그램, OmniRig 또는 rigctld)은 설정 › 무전기에서 선택합니다.
+Banda e modo da	밴드와 모드 출처
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	내 위치에서 {0} km 이내의 국과 전 세계 사이의 CW, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	최근 1시간 동안 {0} 수신 국{1}: {2}개
+Chi mi ha sentito, sulla mappa	나를 수신한 국을 지도에 표시
+Chi mi sente	나를 수신한 국
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	국을 클릭: 예보의 대상이 됩니다. 제목을 클릭: 정렬합니다. "예측"은 같은 경로에서 VOACAP의 SNR이며 2500 Hz 기준입니다.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	색 = 현재 시각에 내 국이 CW(2500 Hz에서 -15 dB)로 해당 지역의 가장 좋은 지점까지 도달할 VOACAP 예측 신뢰도; 6 m는 Es 확률.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT나 Log4OM이 열려 있으면 UDP 포트는 하나뿐입니다: YA-GT에서 메시지를 전달하게 하고 전달 포트를 여기에 입력하세요(설정 › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	밴드 목록에서 "자동"을 선택하면 YA-PROP이 무전기의 밴드와 모드를 따라갑니다. 읽기만 하며 무전기를 제어하지 않습니다.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP와 LP 비교"에서는 각 칸에 더 유리한 경로가 표시됩니다. 작은 주황색 삼각형은 롱 패스가 유리한 칸을 나타냅니다
+Conviene la via corta (SP).	쇼트 패스 (SP)가 유리합니다.
+Conviene la via lunga (LP).	롱 패스 (LP)가 유리합니다.
+Direzione fissa dell'antenna, in gradi da nord	안테나의 고정 방향, 북쪽 기준 각도(도)
+Fonte	출처
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	스팟은 최근 1시간 동안 나를 들은 국, 내가 들은 국과 예보를 비교하고, 주변의 FT8 및 CW 활동을 세고, "나를 수신한 국" 목록을 만드는 데 쓰입니다.
+I miei spot:	내 스팟:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES, WSJT-X, JTDX 또는 MSHV의 "DX Call" 호출부호를 UDP로 읽음: 그 국으로의 예보를 바로 계산합니다
+Indirizzo e porta di rigctld	rigctld의 주소와 포트
+La stazione scelta nel programma digitale diventa la destinazione	디지털 프로그램에서 선택한 국이 대상이 됩니다
+Locatore	로케이터
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: OmniRig를 사용하면 OmniRig를 선택하고, Hamlib를 사용하면 같은 포트로 rigctld를 시도하세요.
+Nessuna delle due vie è aperta.	두 경로 모두 열려 있지 않습니다.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	켜진 스팟 출처가 없습니다: 설정 › 스팟과 클러스터에서 선택하세요.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	아직 스팟이 없습니다: CW에는 Reverse Beacon Network 또는 스키머 네트워크가 있는 클러스터와, 선택한 반경 안의 스키머가 필요합니다.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	아직 나를 보고한 국이 없습니다: CQ를 몇 번 송신하고 몇 분 기다리세요.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	각 안테나는 자기 밴드에 동조된 것으로 봅니다. VOACAP 파일은 "VOACAP 파일…"로 선택한 것이며, 지면과 실제 지형은 모두에 적용됩니다.
+OmniRig c'è solo in Windows	OmniRig는 Windows에서만 사용할 수 있습니다
+OmniRig non è installato	OmniRig가 설치되어 있지 않습니다
+Ora UTC e ora locale di questo computer	UTC 시각과 이 컴퓨터의 현지 시각
+Ordina per questa colonna	이 열로 정렬
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	CW 리포트를 받으려면 Reverse Beacon Network를 켜세요(여기를 클릭)
+Previsto	예측
+Radio	무전기
+Radio di OmniRig	OmniRig 무전기
+Righe {0}-{1} di {2}: con la rotella si scorre	전체 {2}행 중 {0}-{1}행: 휠로 스크롤
+SP e LP a confronto	SP와 LP 비교
+Segui anche il modo (FT8, FT4, CW, SSB)	모드도 따라가기(FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	주변에서 그 지역으로의 스팟:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	최근 1시간 동안 나를 수신한 국마다 점 하나를 SNR 색으로 표시합니다. 전체 목록은 "나를 수신한 국" 탭에 있습니다.
+Un solo mondo	세계 하나만
+chi mi ha sentito nell'ultima ora	최근 1시간 동안 나를 수신한 국
+collegamento chiuso da rigctld	rigctld가 연결을 닫음
+direzione: come la mia	방향: 내 것과 같음
+fissa a {0:0}°	{0:0}°로 고정
+fissa, gradi:	고정, 각도:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW에서 RBN은 2500 Hz 기준이 아니라 수신기 잡음 대비 SNR을 제공합니다: 예측값과 비교할 수 없습니다
+loc.	현지
+mi sente {0}	{0}: 나를 수신
+previsto {0}	예측 {0}
+rigctld non risponde su {0}:{1}	rigctld가 {0}:{1}에서 응답하지 않음
+rotativa	회전식
+sento {0}	내가 {0} 수신
+via corta (SP) e via lunga (LP)	쇼트 패스 (SP) 및 롱 패스 (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  현지 {2:HH:mm}   ·   다음 업데이트까지 {1}
+{0} min fa	{0}분 전
+… e altri {0}	… 외 {0}개

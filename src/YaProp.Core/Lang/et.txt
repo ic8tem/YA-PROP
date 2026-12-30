@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — uuendus
 Apri file ADIF del log	Ava logi ADIF-fail
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	YA-PROP versioon {0} on paigaldatud.\nSee hakkab kehtima programmi järgmisel käivitamisel.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   järgmine uuendus {1} pärast
 Database di QLog (qlog.db)	QLogi andmebaas (qlog.db)
 Porta UDP non valida.	Vigane UDP-port.
 Indirizzo d'ascolto non valido.	Vigane kuulamisaadress.
@@ -406,7 +405,6 @@ antenne per banda	antennid bandi kaupa
 Antenne per banda	Antennid bandi kaupa
 come la mia antenna	nagu minu antenn
 Tutte come la mia antenna	Kõik nagu minu antenn
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Iga antenn loetakse oma bandile häälestatuks. VOACAP-fail on see, mis on valitud nupuga „VOACAP-fail…“; pinnas, suund ja tegelik maastik kehtivad kõigile.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Valmisantennid, arvutatud valitud pinnase (või tegeliku maastiku) kohal, VOACAP-antennifail või isotroopne. Yagid kasutavad vastastikuste takistuste voolusid; Moxon, quad ja delta on lihtsustatud mudelid.
 altezza (m)	kõrgus (m)
 V invertita	Ümberpööratud V
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	GIRO ionosondid (foEs, foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	GIRO võrgu jaamad (lgdc.uml.edu), uuendatakse iga 15 minuti järel: foEs-i värvi kolmnurk, vihjes foF2 ja MUF(3000). Need parandavad prognoositud foEs-i ja annavad KC2G puudumisel efektiivse SSN-i.
 Spot: correzione e attività FT8	Spotid: parandus ja FT8 aktiivsus
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	Spotte kaardil ei näidata: nende abil võrreldakse prognoosi sellega, kes sind ja keda sina viimase tunni jooksul kuulsid, ning loendatakse ümbruskonna FT8 aktiivsust.
-Attività FT8 delle stazioni vicine	Lähedaste jaamade FT8 aktiivsus
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	Loendab FT8 spotte lähedaste jaamade ja ülejäänud maailma vahel, vahekaardil „FT8 aktiivsus“. Kaardile ei joonistata midagi. PSKReporteriga kasvab võrguliiklus, seda rohkem, mida suurem on raadius.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	PSKReporteri spottide klaster mõlema otsa lokaatoritega. Klaster lubab kutsungi kohta ainult ühe ühenduse: kui ka YA-GT on avatud, jäta see välja.
 Cluster DX, a scelta:	DX-klaster valikul:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	Kogu DXCC maa kehtib selle tähise 
 Terreno reale spento: si suppone l'orizzonte libero	Tegelik maastik väljas: eeldatakse vaba horisonti
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	Horisont {0:0}°: võtab {1:0} dB sagedusalal {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	Arvutus on mõistagi tõenäosuslik ega arvesta kohaliku ilma mõjusid, mis võivad antenni juures tajutavat tegelikkust muuta.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= pikk tee on parem: asimuut {0:0}°, {1:N0} km. Ülejäänud lahtrid käivad lühikese tee kohta; vihjes on mõlemad.
+Accendi la Reverse Beacon Network (clic qui)	Lülita Reverse Beacon Network sisse (klõpsa siin)
+Affidabilità prevista per te in CW: {0}%	Prognoositud töökindlus sinu jaoks CW-s: {0}%
+Attività CW	CW aktiivsus
+Attività FT8 e CW delle stazioni vicine	Lähedaste jaamade FT8 ja CW aktiivsus
+Auto	Auto
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: sagedusala järgib raadiot. Kust see loetakse (digiprogrammist UDP kaudu, OmniRig või rigctld), valitakse jaotises Seaded › Raadio.
+Banda e modo da	Sagedusala ja režiimi allikas
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW sinust kuni {0} km kaugusel asuvate jaamade ja ülejäänud maailma vahel, {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kes võttis viimase tunni jooksul vastu {0}{1}: {2} jaama
+Chi mi ha sentito, sulla mappa	Kes mind kuulsid, kaardil
+Chi mi sente	Kes mind kuuleb
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klõps jaamal: sellest saab prognoosi sihtkoht. Klõps päisel: sortimine. „Prognoos“ on VOACAP-i SNR samal teel, 2500 Hz-s.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Värv = VOACAP-i prognoositud töökindlus sinu jaamale CW-s (-15 dB 2500 Hz-s) piirkonna parima punkti suunas praegusel tunnil; 6 m puhul on see Es-i tõenäosus.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Kui YA-GT või Log4OM on avatud, on UDP-port ainult üks: lase YA-GT-l sõnumid edastada ja kirjuta edastuse port siia (Seaded › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Kui loendis Sagedusala on valitud „Auto“, järgib YA-PROP raadio sagedusala ja režiimi. Ta ainult loeb: raadiot ta kunagi ei juhi.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Valikuga „SP ja LP võrdlus“ näitab iga lahter soodsamat teed; väike oranž kolmnurk märgib lahtreid, kus pikk tee on parem
+Conviene la via corta (SP).	Lühike tee (SP) on parem.
+Conviene la via lunga (LP).	Pikk tee (LP) on parem.
+Direzione fissa dell'antenna, in gradi da nord	Antenni fikseeritud suund, kraadides põhjast
+Fonte	Allikas
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	Spottide abil võrreldakse prognoosi sellega, kes sind ja keda sina viimase tunni jooksul kuulsid, loendatakse ümbruskonna FT8 ja CW aktiivsust ning koostatakse loend „Kes mind kuuleb“.
+I miei spot:	Minu spotid:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	NBMODES-i, WSJT-X-i, JTDX-i või MSHV „DX Call“ kutsung, loetud UDP kaudu: prognoos selle jaama suunas arvutatakse kohe
+Indirizzo e porta di rigctld	rigctld aadress ja port
+La stazione scelta nel programma digitale diventa la destinazione	Digiprogrammis valitud jaamast saab sihtkoht
+Locatore	Lokaator
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: kui see kasutab OmniRigi, vali OmniRig, kui Hamlibi, proovi rigctld-d sama pordiga.
+Nessuna delle due vie è aperta.	Kumbki tee pole avatud.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Ükski spottide allikas pole sees: vali need jaotises Seaded › Spotid ja klastrid.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Spotte veel pole: CW jaoks on vaja Reverse Beacon Networki või skimmerivõrguga klastrit ning skimmereid valitud raadiuses.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	Keegi pole sinust veel teatanud: saada mõni CQ ja oota paar minutit.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	Iga antenn loetakse oma bandile häälestatuks. VOACAP-fail on see, mis on valitud nupuga „VOACAP-fail…“; pinnas ja tegelik maastik kehtivad kõigile.
+OmniRig c'è solo in Windows	OmniRig on olemas ainult Windowsis
+OmniRig non è installato	OmniRig pole paigaldatud
+Ora UTC e ora locale di questo computer	UTC aeg ja selle arvuti kohalik aeg
+Ordina per questa colonna	Sordi selle veeru järgi
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	CW raportite jaoks lülita Reverse Beacon Network sisse (klõpsa siin)
+Previsto	Prognoos
+Radio	Raadio
+Radio di OmniRig	OmniRigi raadio
+Righe {0}-{1} di {2}: con la rotella si scorre	Read {0}-{1}, kokku {2}: keri hiirerattaga
+SP e LP a confronto	SP ja LP võrdlus
+Segui anche il modo (FT8, FT4, CW, SSB)	Järgi ka režiimi (FT8, FT4, CW, SSB)
+Spot dei dintorni verso quella zona:	Spotid ümbruskonnast selle piirkonna suunas:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	Punkt iga jaama kohta, mis sind viimase tunni jooksul vastu võttis, SNR-i värviga. Täielik loend on vahekaardil „Kes mind kuuleb“.
+Un solo mondo	Ainult üks maailm
+chi mi ha sentito nell'ultima ora	kes mind viimase tunni jooksul kuulsid
+collegamento chiuso da rigctld	rigctld sulges ühenduse
+direzione: come la mia	suund: nagu minul
+fissa a {0:0}°	fikseeritud {0:0}°
+fissa, gradi:	fikseeritud, kraadid:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	CW-s annab RBN SNR-i vastuvõtja müra suhtes, mitte 2500 Hz-s: seda ei saa prognoosiga võrrelda
+loc.	koh.
+mi sente {0}	{0} kuuleb mind
+previsto {0}	prognoos {0}
+rigctld non risponde su {0}:{1}	rigctld ei vasta aadressil {0}:{1}
+rotativa	pööratav
+sento {0}	kuulen jaama {0}
+via corta (SP) e via lunga (LP)	lühike tee (SP) ja pikk tee (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} kohalik aeg   ·   järgmine uuendus {1} pärast
+{0} min fa	{0} min tagasi
+… e altri {0}	… ja veel {0}

@@ -2,7 +2,6 @@
 YA-PROP — aggiornamento	YA-PROP — تحديث
 Apri file ADIF del log	فتح ملف ADIF للسجل
 È stata installata la versione {0} di YA-PROP.\nEntra in funzione al prossimo avvio del programma.	تم تثبيت الإصدار {0} من YA-PROP.\nيسري عند التشغيل التالي للبرنامج.
-{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   التحديث التالي بعد {1}
 Database di QLog (qlog.db)	قاعدة بيانات QLog (qlog.db)
 Porta UDP non valida.	منفذ UDP غير صالح.
 Indirizzo d'ascolto non valido.	عنوان الاستماع غير صالح.
@@ -406,7 +405,6 @@ antenne per banda	هوائيات لكل نطاق
 Antenne per banda	هوائيات لكل نطاق
 come la mia antenna	مثل هوائيي
 Tutte come la mia antenna	الكل مثل هوائيي
-Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	يُعتبر كل هوائي مضبوطًا على نطاقه. ملف VOACAP هو المختار بزر «ملف VOACAP…»؛ والتربة والاتجاه والتضاريس الحقيقية تنطبق على الجميع.
 Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	هوائيات جاهزة محسوبة فوق التربة المختارة (أو التضاريس الحقيقية)، أو ملف هوائي VOACAP أو متناحٍ. تستخدم هوائيات Yagi تيارات الممانعات المتبادلة؛ أما Moxon وquad وdelta فنماذج مبسطة.
 altezza (m)	الارتفاع (م)
 V invertita	V مقلوب
@@ -575,8 +573,6 @@ Ora UTC della mappa: la previsione vale per ogni ora del giorno. Con un'altra or
 Ionosonde GIRO (foEs, foF2)	مسابير GIRO (foEs، foF2)
 Stazioni della rete GIRO (lgdc.uml.edu), aggiornate ogni 15 minuti: triangolo del colore della foEs, con foF2 e MUF(3000) nel suggerimento. Correggono la foEs prevista e, se manca KC2G, danno l'SSN effettivo.	محطات شبكة GIRO (lgdc.uml.edu)، تُحدَّث كل 15 دقيقة: مثلث بلون foEs، مع foF2 وMUF(3000) في التلميح. تصحح foEs المتوقعة، وإن غاب KC2G تعطي SSN الفعال.
 Spot: correzione e attività FT8	السبوتات: التصحيح ونشاط FT8
-Gli spot non si vedono sulla mappa: servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, e a contare l'attività FT8 dei dintorni.	لا تظهر السبوتات على الخريطة: تُستخدم لمقارنة التنبؤ بمن سمعك ومن سمعته في الساعة الأخيرة، ولعدّ نشاط FT8 في الجوار.
-Attività FT8 delle stazioni vicine	نشاط FT8 للمحطات القريبة
 Conta gli spot FT8 fra le stazioni vicine e il resto del mondo, nella linguetta «Attività FT8». Sulla mappa non si disegna niente. Con PSKReporter usa più traffico di rete, tanto più quanto è grande il raggio.	يعدّ سبوتات FT8 بين المحطات القريبة وبقية العالم، في تبويب «نشاط FT8». لا يُرسم شيء على الخريطة. مع PSKReporter يستهلك بيانات شبكة أكثر، وتزداد كلما كبر نصف القطر.
 Cluster di spot PSKReporter, con i locatori dei due capi. Un cluster accetta un solo collegamento per nominativo: se è aperto anche YA-GT, lascialo spento.	عنقود سبوتات PSKReporter، مع محددات موقع الطرفين. لا يقبل العنقود إلا اتصالًا واحدًا لكل نداء: إذا كان YA-GT مفتوحًا أيضًا فاتركه متوقفًا.
 Cluster DX, a scelta:	عنقود DX، للاختيار:
@@ -664,3 +660,66 @@ Tutto il paese DXCC vale questo riferimento.	بلد DXCC بأكمله يُحتس
 Terreno reale spento: si suppone l'orizzonte libero	التضاريس الحقيقية متوقفة: يُفترض أن الأفق مفتوح
 Orizzonte {0:0}°: toglie {1:0} dB in {2}	الأفق {0:0}°: يُنقص {1:0} dB على {2}
 Il calcolo è evidentemente probabilistico e non legato agli effetti del meteo locale che possono inficiare la realtà percepita all'antenna.	الحساب احتمالي بطبيعة الحال ولا يأخذ في الاعتبار تأثيرات الطقس المحلي التي قد تغيّر الواقع الملموس عند الهوائي.
+= conviene la via lunga: azimut {0:0}°, {1:N0} km. Le altre caselle sono per la via corta; nel suggerimento ci sono tutte e due.	= المسار الطويل أفضل: السمت {0:0}°، {1:N0} كم. الخانات الأخرى للمسار القصير؛ وفي التلميح يظهر الاثنان.
+Accendi la Reverse Beacon Network (clic qui)	شغّل Reverse Beacon Network (انقر هنا)
+Affidabilità prevista per te in CW: {0}%	الموثوقية المتوقعة لك في CW: {0}%
+Attività CW	نشاط CW
+Attività FT8 e CW delle stazioni vicine	نشاط FT8 وCW للمحطات القريبة
+Auto	تلقائي
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	تلقائي: النطاق يتبع الراديو. مصدر القراءة (برنامج رقمي عبر UDP أو OmniRig أو rigctld) يُختار في الإعدادات › الراديو.
+Banda e modo da	النطاق والنمط من
+CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW بين المحطات ضمن {0} كم منك وبقية العالم، {1:HH:mm} UTC
+Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	من استقبل {0} في الساعة الأخيرة{1}: {2} محطة
+Chi mi ha sentito, sulla mappa	من سمعني، على الخريطة
+Chi mi sente	من يسمعني
+Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	انقر على محطة: تصبح وجهة التنبؤ. انقر على عنوان عمود: يُرتَّب حسبه. «المتوقع» هو SNR من VOACAP على المسار نفسه، في 2500 Hz.
+Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	اللون = الموثوقية التي يتوقعها VOACAP لمحطتك في CW (-15 dB في 2500 Hz) نحو أفضل نقطة في المنطقة، في الساعة الحالية؛ ولنطاق 6 م هو احتمال Es.
+Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	عندما يكون YA-GT أو Log4OM مفتوحًا يوجد منفذ UDP واحد فقط: اجعل YA-GT يعيد إرسال الرسائل واكتب هنا منفذ إعادة الإرسال (الإعدادات › UDP).
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	مع خيار «تلقائي» في قائمة النطاق، يتبع YA-PROP نطاق الراديو ونمطه. إنه يقرأ فقط: لا يتحكم في الراديو أبدًا.
+Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	مع «مقارنة SP وLP» تعرض كل خانة المسار الأنسب؛ والمثلث البرتقالي الصغير يميّز الخانات التي يكون فيها المسار الطويل أفضل
+Conviene la via corta (SP).	المسار القصير (SP) أفضل.
+Conviene la via lunga (LP).	المسار الطويل (LP) أفضل.
+Direzione fissa dell'antenna, in gradi da nord	الاتجاه الثابت للهوائي، بالدرجات من الشمال
+Fonte	المصدر
+Gli spot servono a confrontare la previsione con chi ti ha sentito e chi hai sentito nell'ultima ora, a contare l'attività FT8 e CW dei dintorni e all'elenco «Chi mi sente».	تُستخدم السبوتات لمقارنة التنبؤ بمن سمعك ومن سمعته في الساعة الأخيرة، ولعدّ نشاط FT8 وCW في الجوار، ولقائمة «من يسمعني».
+I miei spot:	سبوتاتي:
+Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione	نداء «DX Call» في NBMODES أو WSJT-X أو JTDX أو MSHV، المقروء عبر UDP: يُحسب التنبؤ فورًا نحو تلك المحطة
+Indirizzo e porta di rigctld	عنوان rigctld ومنفذه
+La stazione scelta nel programma digitale diventa la destinazione	المحطة المختارة في البرنامج الرقمي تصبح الوجهة
+Locatore	المحدد
+Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: إن كان يستخدم OmniRig فاختر OmniRig، وإن كان يستخدم Hamlib فجرّب rigctld بالمنفذ نفسه.
+Nessuna delle due vie è aperta.	كلا المسارين مغلق.
+Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	لا يوجد مصدر سبوتات مشغّل: تُختار المصادر في الإعدادات › السبوتات والعنقود.
+Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	لا سبوتات بعد: في CW يلزم Reverse Beacon Network أو عنقود مع شبكة skimmer، وأجهزة skimmer ضمن نصف القطر المختار.
+Nessuno ti ha ancora segnalato: trasmetti qualche CQ e aspetta qualche minuto.	لم يبلّغ عنك أحد بعد: أرسل بضعة نداءات CQ وانتظر بضع دقائق.
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo e il terreno reale valgono per tutte.	يُعتبر كل هوائي مضبوطًا على نطاقه. ملف VOACAP هو المختار بزر «ملف VOACAP…»؛ والتربة والتضاريس الحقيقية تنطبق على الجميع.
+OmniRig c'è solo in Windows	OmniRig متاح في Windows فقط
+OmniRig non è installato	OmniRig غير مثبّت
+Ora UTC e ora locale di questo computer	توقيت UTC والتوقيت المحلي لهذا الحاسوب
+Ordina per questa colonna	رتّب حسب هذا العمود
+Per i rapporti in CW accendi la Reverse Beacon Network (clic qui)	لتقارير CW شغّل Reverse Beacon Network (انقر هنا)
+Previsto	المتوقع
+Radio	الراديو
+Radio di OmniRig	راديو OmniRig
+Righe {0}-{1} di {2}: con la rotella si scorre	الصفوف {0}-{1} من {2}: مرّر بعجلة الفأرة
+SP e LP a confronto	مقارنة SP وLP
+Segui anche il modo (FT8, FT4, CW, SSB)	اتبع النمط أيضًا (FT8، FT4، CW، SSB)
+Spot dei dintorni verso quella zona:	سبوتات الجوار نحو تلك المنطقة:
+Un punto per ogni stazione che ti ha ricevuto nell'ultima ora, col colore dell'SNR. L'elenco completo è nella linguetta «Chi mi sente».	نقطة لكل محطة استقبلتك في الساعة الأخيرة، بلون SNR. القائمة الكاملة في تبويب «من يسمعني».
+Un solo mondo	عالم واحد
+chi mi ha sentito nell'ultima ora	من سمعني في الساعة الأخيرة
+collegamento chiuso da rigctld	أغلق rigctld الاتصال
+direzione: come la mia	الاتجاه: مثل هوائيي
+fissa a {0:0}°	ثابت عند {0:0}°
+fissa, gradi:	ثابت، درجات:
+in CW la RBN dà l'SNR sul rumore del ricevitore, non in 2500 Hz: non si confronta col previsto	في CW تعطي RBN قيمة SNR فوق ضجيج المستقبِل، لا في 2500 Hz: لا يمكن مقارنتها بالمتوقع
+loc.	محلي
+mi sente {0}	{0} يسمعني
+previsto {0}	المتوقع {0}
+rigctld non risponde su {0}:{1}	لا يجيب rigctld على {0}:{1}
+rotativa	دوّار
+sento {0}	أسمع {0}
+via corta (SP) e via lunga (LP)	المسار القصير (SP) والمسار الطويل (LP)
+{0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} محلي   ·   التحديث التالي بعد {1}
+{0} min fa	قبل {0} د
+… e altri {0}	… و{0} أخرى

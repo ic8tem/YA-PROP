@@ -21,6 +21,7 @@ public sealed class Frame
     /// <summary>Spot dell'ultima ora usati per correggere la previsione: se ne tiene solo il numero, sulla mappa non si disegnano.</summary>
     public int CheckSpots;
     public List<Decode> Decodes = new List<Decode>();
+    public List<SpotItem> Heard = new List<SpotItem>();
     public Dictionary<string, SquareInfo> Squares = new Dictionary<string, SquareInfo>();
     public bool SquaresGrey;
     public string SquaresTitle = "";
@@ -426,8 +427,8 @@ public sealed class AppState
         Updated?.Invoke();
     }
 
-    // --- attività FT8 dei dintorni
-    public readonly ActivityStore Activity = new ActivityStore();
+    // --- attività FT8 e CW dei dintorni
+    public readonly ActivityStore Activity = new ActivityStore(), ActivityCw = new ActivityStore();
     public bool ActivityOn = true;
     public int ActivityKm = 300;
     public static readonly int[] ActivityKmChoices = { 150, 300, 500 };
@@ -438,7 +439,7 @@ public sealed class AppState
         ActivityOn = on; ActivityKm = km;
         SaveSettings();
         if (!change) return;
-        Activity.Clear(); _snrs.Clear(); Field = null; _fieldKey = "";
+        Activity.Clear(); ActivityCw.Clear(); _snrs.Clear(); Field = null; _fieldKey = "";
         Mqtt.NearSquares = ActivityOn ? ActivityStore.Squares(Home, ActivityKm) : new List<string>();
         Mqtt.Reconnect();
         Updated?.Invoke();
@@ -455,27 +456,29 @@ public sealed class AppState
         return Cty.TryLookup(call, out pos, out _);
     }
 
-    /// <summary>Spot FT8 di chiunque: conta se un capo è entro il raggio scelto, nella zona del mondo dell'altro capo.</summary>
+    /// <summary>Spot FT8 e CW di chiunque: conta se un capo è entro il raggio scelto, nella zona del mondo dell'altro capo.</summary>
     void OnActivity(SpotItem s)
     {
-        if (!ActivityOn || s.Mode != "FT8" || !Bands.InScope(s.Band)) return;
+        bool cw = s.Mode == "CW";
+        if (!ActivityOn || !cw && s.Mode != "FT8" || !Bands.InScope(s.Band)) return;
         if (!Locate(s.Tx, s.TxGrid, out var a, out var aa) || !Locate(s.Rx, s.RxGrid, out var b, out var ba)) return;
         bool na = !aa && Geo.DistKm(Home, a) <= ActivityKm, nb = !ba && Geo.DistKm(Home, b) <= ActivityKm;
         if (na == nb) return;   // nessuno dei due è vicino, o lo sono entrambi (onda di terra e NVIS: non dice niente sulle zone)
-        Activity.Add(s.Time, s.Band, WorldZones.Of(na ? b : a), s.Tx, s.Rx, s.Snr, Geo.DistKm(a, b));
+        (cw ? ActivityCw : Activity).Add(s.Time, s.Band, WorldZones.Of(na ? b : a), s.Tx, s.Rx, s.Snr, Geo.DistKm(a, b));
+        if (cw) return;   // l'SNR della RBN in CW è sul rumore del filtro, non in 2500 Hz: non serve alla correzione
         // per la correzione della mappa: SNR veri, posizioni precise, e non i miei spot, che hanno già il loro confronto
-        if (s.Snr.HasValue && !(na ? ba : aa) && s.Tx != MyCall && s.Rx != MyCall && Geo.DistKm(a, b) > 300) _snrs.Add(s.Time, s.Band, s.Tx, s.Rx, na ? b : a, s.Snr.Value, na);
+        if (s.Snr.HasValue && !(na ? ba : aa) && s.Tx != MyCall && s.Rx != MyCall && Geo.DistKm(a, b) > 300) _snrs.Add(s.Time, s.Band, s.Tx, s.Rx, na ? b : a, s.Snr.Value, na, s.Source);
     }
 
-    /// <summary>Previsione per l'ora attuale [banda, zona], FT8 a -21 dB, nel punto migliore di ogni zona; null finché non è calcolata.</summary>
-    public double[,] ZoneForecast()
+    /// <summary>Previsione per l'ora attuale [banda, zona], all'SNR richiesto (FT8 -21 dB, CW -15 dB), nel punto migliore di ogni zona; null finché non è calcolata.</summary>
+    public double[,] ZoneForecast(double reqSnr = -21)
     {
         CoverageHour f; EsHour e; int h = DateTime.UtcNow.Hour;
         lock (_covHours) if (!_covHours.TryGetValue(h, out f) || !_esHours.TryGetValue(h, out e)) return null;
         int nb = PropTable.BandNames.Length;
         var r = new double[nb + 1, WorldZones.Names.Length];
         var chk = Prop.Nowcast ? _checks : null;
-        var s = new PropSettings { ReqSnr = -21 };
+        var s = new PropSettings { ReqSnr = reqSnr };
         for (int b = 0; b <= nb; b++)
         {
             var corr = new double[nb];
@@ -557,7 +560,7 @@ public sealed class AppState
         }
         var pos = DestPos.Value; var call = DestName;
         var s = Prop.Clone();
-        string key = string.Join("|", pos.ToString(), call, PropKey(s), s.Reverse, s.LongPath, s.Nowcast, MyLoc);
+        string key = string.Join("|", pos.ToString(), call, PropKey(s), s.Reverse, s.LongPath, s.Compare, s.Nowcast, MyLoc);
         bool stale = PropResult == null || _propGiro != GiroNet.Version || s.Nowcast && (Field != null) != _propField || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
         if (!force && key == _propKey && !stale) return;
         if (PropBusy) { if (force || key != _propKey) _propAgain = true; return; }
@@ -650,11 +653,78 @@ public sealed class AppState
 
     // --- filtri e aggiornamento
     public string BandFilter = "";
+
+    // --- banda e modo dalla radio (RadioLink)
+    /// <summary>Voce «Auto» della tendina Banda: la banda segue la radio.</summary>
+    public bool BandFollow;
+    /// <summary>Con «Auto» segue anche il modo (FT8, FT4, CW, SSB).</summary>
+    public bool ModeFollow = true;
+    /// <summary>La stazione scelta nel programma digitale diventa la destinazione della previsione.</summary>
+    public bool DestFollow;
+    public string RadioSource = RadioLink.Udp;
+    public readonly RadioLink Radio = new RadioLink();
+    double _radioHz; string _radioMode = "";
+
+    /// <summary>Voci della tendina Banda: Tutte, Auto e le bande.</summary>
+    public static readonly string[] BandChoices = new[] { "Tutte", "Auto" }.Concat(Bands.SpotFilter).ToArray();
+    public int BandChoice => BandFollow ? 1 : BandFilter == "" ? 0 : Math.Max(0, Array.IndexOf(BandChoices, BandFilter));
+    /// <summary>Etichetta della tendina: con «Auto» dice anche la banda seguita.</summary>
+    public string BandLabel => L.T("Banda") + (BandFollow && BandFilter != "" ? " · " + BandFilter : "");
+
+    public void ChooseBand(int i)
+    {
+        BandFollow = i == 1;
+        if (i != 1) BandFilter = i <= 0 ? "" : BandChoices[i];
+        SaveSettings();
+        ApplyRadio();
+        if (i == 1 && _radioHz > 0) Tuned(_radioHz, _radioMode);
+        Rebuild(); RequestCoverage();
+    }
+
+    /// <summary>Applica le scelte della linguetta «Radio»: si interroga la radio solo quando serve.</summary>
+    public void ApplyRadio()
+    {
+        if (BandFollow && RadioSource != RadioLink.Udp) { if (!Radio.Running || Radio.Source != RadioSource || _radioKey != RadioKey) { _radioKey = RadioKey; Radio.Start(RadioSource); } }
+        else Radio.Stop();
+        if (RadioNeedsUdp && !UdpEnabled) { UdpEnabled = true; if (!Udp.Running) Udp.Start(); SaveSettings(); UdpSwitched?.Invoke(); }
+        ConnectionsChanged?.Invoke();
+    }
+    string _radioKey = "";
+    string RadioKey => RadioSource + "|" + Radio.Host + "|" + Radio.Port + "|" + Radio.Rig;
+
+    /// <summary>Serve l'ascolto UDP: «Auto» dal programma digitale, o la stazione DX come destinazione.</summary>
+    public bool RadioNeedsUdp => BandFollow && RadioSource == RadioLink.Udp || DestFollow;
+
+    void Tuned(double hz, string mode)
+    {
+        _radioHz = hz; _radioMode = mode;
+        if (!BandFollow) return;
+        string band = Bands.FromMHz(hz / 1e6);
+        bool ch = false;
+        if (band != "" && Bands.InScope(band) && Array.IndexOf(Bands.SpotFilter, band) >= 0 && band != BandFilter) { BandFilter = band; ch = true; }
+        int m = ModeFollow ? RadioLink.ModeIndex(mode, Prop.Mode) : -1;
+        if (m >= 0 && m != Prop.Mode) { Prop.Mode = m; Prop.ReqSnr = PropSettings.ModeSnr[m]; StationEdited(); ch = true; }
+        if (!ch) return;
+        SaveSettings(); Rebuild(); RequestCoverage();
+    }
+
+    void OnDx(string call, string grid)
+    {
+        if (!DestFollow || call == DestName || call == MyCall) return;
+        if (Resolve(call, grid, out var p, out var approx, out _)) SetDest(call, p, approx);
+    }
     public int AgeMin = 30;
     public int RefreshMin = 3;
     public static readonly int[] RefreshChoices = { 1, 3, 5, 10, 15, 30 };
     public static readonly int[] AgeChoices = { 3, 5, 15, 30, 60, 120, 360 };
     public ProjKind Proj = ProjKind.Mercator;
+    /// <summary>Mercatore con un mondo solo, centrato sulla stazione, senza continenti ripetuti.</summary>
+    public bool SingleWorld;
+    /// <summary>Voci della tendina Proiezione.</summary>
+    public static readonly string[] ProjNames = { "Mercatore", "Un solo mondo", "Azimutale" };
+    public int ProjChoice { get => Proj == ProjKind.Azimuthal ? 2 : SingleWorld ? 1 : 0; set { Proj = value == 2 ? ProjKind.Azimuthal : ProjKind.Mercator; if (value != 2) SingleWorld = value == 1; } }
+    /// <summary>L'ascolto UDP è stato acceso da solo (serve alla banda «Auto»): la casella nelle Impostazioni si aggiorna.</summary>
+    public event Action UdpSwitched;
     public string ThemeKey = "chiaro";
     public string QLogPath = "";
 
@@ -762,6 +832,10 @@ public sealed class AppState
         Udp.ForwardPort = S.GetInt("udp_forward_port", 2238);
         Udp.ForwardTo = S.Get("udp_forward_to", "");
         BandFilter = S.Get("band", "");
+        BandFollow = S.GetBool("band_follow", false); ModeFollow = S.GetBool("mode_follow", true); DestFollow = S.GetBool("dest_follow", false);
+        RadioSource = S.Get("radio_source", RadioLink.Udp); if (Array.IndexOf(RadioLink.Sources, RadioSource) < 0) RadioSource = RadioLink.Udp;
+        Radio.Host = S.Get("radio_host", "127.0.0.1"); Radio.Port = Math.Max(1, Math.Min(65535, S.GetInt("radio_port", 4532))); Radio.Rig = S.GetInt("radio_rig", 1) == 2 ? 2 : 1;
+        SingleWorld = S.GetBool("single_world", false); LayerHeard = S.GetBool("layer_heard", false);
         if (BandFilter != "" && Array.IndexOf(Bands.SpotFilter, BandFilter) < 0) BandFilter = "";   // il programma si ferma ai 50 MHz
         if (LotwTag == "G:2" || LotwTag == "G:3" || LotwTag.StartsWith("B:") && !Bands.InScope(LotwTag.Substring(2))) LotwTag = "BAND";
         AgeMin = S.GetInt("age_min", 30);
@@ -808,6 +882,9 @@ public sealed class AppState
         for (int i = 0; i < 2; i++) { S.Set("cl2_own" + (i + 1), OwnAddress[i]); S.Set("cl2_own" + (i + 1) + "_cmd", OwnCommands[i]); }
         S.SetBool("udp", UdpEnabled); S.Set("udp_addr", Udp.ListenAddress); S.SetInt("udp_port", Udp.ListenPort);
         S.SetBool("udp_forward", Udp.Forward); S.Set("udp_forward_host", Udp.ForwardHost); S.SetInt("udp_forward_port", Udp.ForwardPort); S.Set("udp_forward_to", Udp.ForwardTo);
+        S.SetBool("band_follow", BandFollow); S.SetBool("mode_follow", ModeFollow); S.SetBool("dest_follow", DestFollow);
+        S.Set("radio_source", RadioSource); S.Set("radio_host", Radio.Host); S.SetInt("radio_port", Radio.Port); S.SetInt("radio_rig", Radio.Rig);
+        S.SetBool("single_world", SingleWorld); S.SetBool("layer_heard", LayerHeard);
         S.Set("band", BandFilter); S.SetInt("age_min", AgeMin); S.SetInt("refresh_min", RefreshMin);
         S.Set("proj", Proj == ProjKind.Azimuthal ? "azi" : "merc"); S.Set("theme", ThemeKey); S.Set("qlog_path", QLogPath); S.Set("log_sources", string.Join("|", StationLogs.Lines(LogSources))); S.SetBool("udp_check_start", UdpCheckAtStart); S.Set("udp2_mode", Udp2Mode); S.Set("udp2_host", Udp2Host); S.SetInt("udp2_port", Udp2Port); S.SetBool("auto_update", Updater.Enabled);
         Prop.Save(S);
@@ -857,6 +934,10 @@ public sealed class AppState
         Udp.Decoded += d => { Decodes.Add(d); };
         Udp.QsoLogged += q => { lock (_live) _live.Add(q); };
         Udp.StateChanged += () => ConnectionsChanged?.Invoke();
+        Udp.Tuned += (id, hz, mode) => { if (RadioSource == RadioLink.Udp) Tuned(hz, mode); };
+        Udp.DxChanged += OnDx;
+        Radio.Read += (hz, mode) => { if (hz != _radioHz || mode != _radioMode) Tuned(hz, mode); };
+        Radio.StateChanged += () => ConnectionsChanged?.Invoke();
         // cluster telnet: indirizzi fissi (DM4X come in LIVETROPOVHF; secondo cluster DXMAPS con la rete skimmer attivabile)
         AddFeed("rbn", "RBN", "telnet.reversebeacon.net", 7000, "");
         AddFeed("rbn2", "RBN", "telnet.reversebeacon.net", 7001, "");
@@ -864,6 +945,7 @@ public sealed class AppState
         AddFeed("cl2", "CL2", "", 0, "");   // indirizzo e comandi: ConfigureCluster
         if (Environment.GetEnvironmentVariable("YAPROP_DEMO") == "1") InjectDemo();
         ApplySources();
+        ApplyRadio();
         ScheduleTimer();
         UpdateMessage = Updater.CleanAfterStart();
         Updater.Start();
@@ -1003,6 +1085,26 @@ public sealed class AppState
         return false;
     }
 
+    /// <summary>Livello della mappa: le stazioni che mi hanno sentito nell'ultima ora (spento di serie: è il mestiere di YA-GT).</summary>
+    public bool LayerHeard;
+
+    /// <summary>Chi mi ha sentito nell'ultima ora, uno per stazione e banda, con la posizione; solo HF e 6 m.</summary>
+    public List<SpotItem> HeardMe(DateTime now) =>
+        SpotsForCheck(now).Where(s => s.Dir == SpotDir.HeardMe && Bands.InScope(s.Band) && (BandFilter == "" || s.Band == BandFilter)).ToList();
+
+    /// <summary>Accende la Reverse Beacon Network da una linguetta (la casella nelle Impostazioni si aggiorna).</summary>
+    public void TurnOnRbn() { SrcRbn = true; SaveSettings(); ApplySources(); RbnSwitched?.Invoke(); }
+    public event Action RbnSwitched;
+
+    /// <summary>SNR previsto per uno spot, se la correzione l'ha già confrontato; NaN altrimenti.</summary>
+    public double PredictedSnr(SpotItem s)
+    {
+        var chk = _checks;
+        if (chk == null || !chk.TryGetValue(s.Band, out var c)) return double.NaN;
+        var x = c.Items.FirstOrDefault(i => i.Spot.Dir == s.Dir && i.Spot.Other == s.Other);
+        return x == null ? double.NaN : x.Pred;
+    }
+
     void Place(SpotItem s)
     {
         if (Resolve(s.Other, s.OtherGrid, out var p, out var approx, out var src))
@@ -1017,6 +1119,7 @@ public sealed class AppState
         var now = DateTime.UtcNow;
         var f = new Frame { Utc = now };
         f.CheckSpots = Prop.Nowcast ? SpotsForCheck(now).Count(s => s.HasPos && !s.PosApprox && Array.IndexOf(PropTable.BandNames, s.Band) >= 0) : 0;
+        if (LayerHeard) f.Heard = HeardMe(now);
         foreach (var d in Decodes.Snapshot(now, AgeMin))
         {
             if (BandFilter != "" ? d.Band != BandFilter : !Bands.InScope(d.Band)) continue;
@@ -1152,6 +1255,7 @@ public sealed class AppState
             On(Feeds["dm4x"].Wanted, Feeds["dm4x"].Connected, "DM4X", Feeds["dm4x"].LastData, Feeds["dm4x"].LastError),
             On(Feeds["cl2"].Wanted, Feeds["cl2"].Connected, Cluster.Name + (Cl2Skimmer && Cluster.Skimmer != "" ? "+skimmer" : ""), Feeds["cl2"].LastData, Feeds["cl2"].LastError),
             SrcCl2 && Feeds["cl2"].Blocked != "" ? Cluster.Name + " ○ " + Feeds["cl2"].Blocked : "",
+            On(Radio.Running, Radio.Connected, Radio.Source == RadioLink.OmniRig ? "OmniRig" : "rigctld", Radio.LastData, Radio.Error),
             UdpEnabled ? (Udp.Running ? $"UDP {Udp.ListenPort} ●" + (Udp.Forward ? L.F(" ⇄ {0} inoltro {1}/{2}", Udp.ForwardPort, Udp.Forwarded, Udp.Returned) : "") + (Udp.Logged > 0 ? $" · QSO {Udp.Logged}" : "") + (Udp.LastError != "" ? " ⚠ " + Udp.LastError : "") : "UDP ○ " + Udp.LastError) : "",
         };
         return string.Join("   ", l.Where(x => x != ""));
@@ -1235,7 +1339,9 @@ public sealed class AppState
             Spots.Add(new SpotItem { Time = now.AddMinutes(-i++), Source = "PSK", Dir = SpotDir.HeardMe, Tx = MyCall, Rx = h.Item1, RxGrid = h.Item2, Snr = h.Item3, Band = h.Item4, Mode = "FT8", FreqKHz = 14074 });
         foreach (var h in new[] { ("VE3NEA", "FN03ai", -14), ("4X1MK", "KM72jb", -9), ("RA3AUU", "KO85ts", -1), ("5B4AHJ", "KM64lr", -19) })
             Spots.Add(new SpotItem { Time = now.AddMinutes(-i++), Source = "PSK", Dir = SpotDir.IHeard, Tx = h.Item1, Rx = MyCall, TxGrid = h.Item2, Snr = h.Item3, Band = "20m", Mode = "FT8", FreqKHz = 14074 });
-        // attività FT8 di esempio
+        foreach (var h in new[] { ("DK9IP", "JN48", 24, "20m", 14025.3), ("W3LPL", "FM19lg", 11, "20m", 14025.3), ("VE7CC", "CN89oe", 6, "17m", 18075.1), ("JJ2VLY", "PM85", 9, "15m", 21021.8), ("ZF9CW", "EK99", 7, "17m", 18075.1) })
+            Spots.Add(new SpotItem { Time = now.AddMinutes(-i++), Source = "RBN", Dir = SpotDir.HeardMe, Tx = MyCall, Rx = h.Item1, RxGrid = h.Item2, Snr = h.Item3, Band = h.Item4, Mode = "CW", FreqKHz = h.Item5 });
+        // attività FT8 e CW di esempio
         var rnd = new Random(7);
         foreach (var (b, z, n) in new[] { ("20m", 0, 26), ("20m", 8, 9), ("20m", 3, 6), ("40m", 0, 34), ("40m", 1, 5), ("40m", 5, 3), ("15m", 2, 7), ("15m", 11, 5), ("10m", 11, 4), ("80m", 0, 18), ("6m", 0, 3), ("30m", 0, 12), ("30m", 8, 4) })
             for (int m = 0; m < 60; m++)
@@ -1244,7 +1350,7 @@ public sealed class AppState
                     {
                         var fp = WorldZones.Points[z][k % 3];
                         _snrs.Add(now.AddMinutes(-m), b, "I" + k % 8 + "B", "DX" + k + "A", fp, -18 + rnd.Next(12), true);
-                        Activity.Add(now.AddMinutes(-m), b, z, "DX" + k + "A", "I" + k % 8 + "B", -20 + rnd.Next(25), Geo.DistKm(Home, WorldZones.Points[z][k % 3]));
+                        (k % 3 == 1 ? ActivityCw : Activity).Add(now.AddMinutes(-m), b, z, "DX" + k + "A", "I" + k % 8 + "B", -20 + rnd.Next(25), Geo.DistKm(Home, WorldZones.Points[z][k % 3]));
                     }
         // ionosonde di esempio: la mediana del mese con uno scarto
         if (GiroNet.Stations.All(x => x.Last == null))
@@ -1279,6 +1385,7 @@ public sealed class AppState
         try { Mqtt.Disconnect(); } catch { }
         foreach (var f in Feeds.Values) try { f.Disconnect(); } catch { }
         try { Udp.Stop(); } catch { }
+        try { Radio.Stop(); } catch { }
         try { CallDb.Save(true); } catch { }
         try { Updater.Stop(); } catch { }
         SaveSettings();
