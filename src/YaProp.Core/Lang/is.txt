@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Spáður áreiðanleiki fyrir þig á 
 Attività CW	CW-virkni
 Attività FT8 e CW delle stazioni vicine	FT8- og CW-virkni nálægra stöðva
 Auto	Sjálfvirkt
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Sjálfvirkt: tíðnisviðið fylgir talstöðinni. Hvaðan það er lesið (stafrænt forrit með UDP, OmniRig eða rigctld) er valið í Stillingar › Talstöð.
 Banda e modo da	Tíðnisvið og háttur frá
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW milli stöðva innan {0} km frá þér og umheimsins, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Hverjir tóku á móti {0} síðustu klukkustund{1}: {2} stöðvar
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Vistfang og gátt rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Stöðin sem valin er í stafræna forritinu verður áfangastaðurinn
 Locatore	Staðsetningarkóði
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: ef það notar OmniRig skaltu velja OmniRig, ef það notar Hamlib skaltu prófa rigctld með sömu gátt.
 Nessuna delle due vie è aperta.	Hvorug leiðin er opin.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Engin uppspretta spotta er virk: veldu þær í Stillingar › Spot og klasar.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Engin spot enn: fyrir CW þarf Reverse Beacon Network eða klasa með skimmer-neti, og skimmera innan valins radíuss.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	stutt leið (SP) og löng leið (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} að staðartíma   ·   næsta uppfærsla eftir {1}
 {0} min fa	fyrir {0} mín
 … e altri {0}	… og {0} í viðbót
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Sjálfvirkt: tíðnisviðið fylgir talstöðinni. Hvaðan það er lesið (stafrænt forrit með UDP, Log4OM, OmniRig eða rigctld) er valið í Stillingar › Talstöð.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 gefur upp tíðni og mótun talstöðvarinnar sem það notar, hvernig sem henni er stýrt. Fjarstýring (UDP) þarf að vera virk í stillingum þess.
+Log4OM risponde, ma non ha una radio collegata	Log4OM svarar, en engin talstöð er tengd við það
+Indirizzo e porta di Log4OM	Vistfang og gátt Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM svarar ekki á {0}:{1}

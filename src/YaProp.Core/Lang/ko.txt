@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	CW에서 내 국의 예측 신뢰도: 
 Attività CW	CW 활동
 Attività FT8 e CW delle stazioni vicine	주변 국의 FT8 및 CW 활동
 Auto	자동
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	자동: 밴드가 무전기를 따라갑니다. 읽어 올 곳(UDP를 통한 디지털 프로그램, OmniRig 또는 rigctld)은 설정 › 무전기에서 선택합니다.
 Banda e modo da	밴드와 모드 출처
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	내 위치에서 {0} km 이내의 국과 전 세계 사이의 CW, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	최근 1시간 동안 {0} 수신 국{1}: {2}개
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld의 주소와 포트
 La stazione scelta nel programma digitale diventa la destinazione	디지털 프로그램에서 선택한 국이 대상이 됩니다
 Locatore	로케이터
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: OmniRig를 사용하면 OmniRig를 선택하고, Hamlib를 사용하면 같은 포트로 rigctld를 시도하세요.
 Nessuna delle due vie è aperta.	두 경로 모두 열려 있지 않습니다.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	켜진 스팟 출처가 없습니다: 설정 › 스팟과 클러스터에서 선택하세요.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	아직 스팟이 없습니다: CW에는 Reverse Beacon Network 또는 스키머 네트워크가 있는 클러스터와, 선택한 반경 안의 스키머가 필요합니다.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	쇼트 패스 (SP) 및 롱 패스 (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  현지 {2:HH:mm}   ·   다음 업데이트까지 {1}
 {0} min fa	{0}분 전
 … e altri {0}	… 외 {0}개
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	자동: 밴드가 무전기를 따라갑니다. 읽어 올 곳(UDP를 통한 디지털 프로그램, Log4OM, OmniRig 또는 rigctld)은 설정 › 무전기에서 선택합니다.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2는 제어 방식과 관계없이 사용 중인 무전기의 주파수와 모드를 알려 줍니다. Log4OM 설정에서 원격 제어(UDP)가 켜져 있어야 합니다.
+Log4OM risponde, ma non ha una radio collegata	Log4OM이 응답하지만 연결된 무전기가 없습니다
+Indirizzo e porta di Log4OM	Log4OM의 주소와 포트
+Log4OM non risponde su {0}:{1}	Log4OM가 {0}:{1}에서 응답하지 않음

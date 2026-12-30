@@ -690,7 +690,7 @@ public sealed class AppState
         ConnectionsChanged?.Invoke();
     }
     string _radioKey = "";
-    string RadioKey => RadioSource + "|" + Radio.Host + "|" + Radio.Port + "|" + Radio.Rig;
+    string RadioKey => RadioSource + "|" + Radio.Host + "|" + Radio.Port + "|" + Radio.Rig + "|" + Radio.L4Host + "|" + Radio.L4Port;
 
     /// <summary>Serve l'ascolto UDP: «Auto» dal programma digitale, o la stazione DX come destinazione.</summary>
     public bool RadioNeedsUdp => BandFollow && RadioSource == RadioLink.Udp || DestFollow;
@@ -835,6 +835,7 @@ public sealed class AppState
         BandFollow = S.GetBool("band_follow", false); ModeFollow = S.GetBool("mode_follow", true); DestFollow = S.GetBool("dest_follow", false);
         RadioSource = S.Get("radio_source", RadioLink.Udp); if (Array.IndexOf(RadioLink.Sources, RadioSource) < 0) RadioSource = RadioLink.Udp;
         Radio.Host = S.Get("radio_host", "127.0.0.1"); Radio.Port = Math.Max(1, Math.Min(65535, S.GetInt("radio_port", 4532))); Radio.Rig = S.GetInt("radio_rig", 1) == 2 ? 2 : 1;
+        Radio.L4Host = S.Get("radio_log4om_host", "127.0.0.1"); Radio.L4Port = Math.Max(0, Math.Min(65535, S.GetInt("radio_log4om_port", 0)));
         SingleWorld = S.GetBool("single_world", false); LayerHeard = S.GetBool("layer_heard", false);
         if (BandFilter != "" && Array.IndexOf(Bands.SpotFilter, BandFilter) < 0) BandFilter = "";   // il programma si ferma ai 50 MHz
         if (LotwTag == "G:2" || LotwTag == "G:3" || LotwTag.StartsWith("B:") && !Bands.InScope(LotwTag.Substring(2))) LotwTag = "BAND";
@@ -883,7 +884,7 @@ public sealed class AppState
         S.SetBool("udp", UdpEnabled); S.Set("udp_addr", Udp.ListenAddress); S.SetInt("udp_port", Udp.ListenPort);
         S.SetBool("udp_forward", Udp.Forward); S.Set("udp_forward_host", Udp.ForwardHost); S.SetInt("udp_forward_port", Udp.ForwardPort); S.Set("udp_forward_to", Udp.ForwardTo);
         S.SetBool("band_follow", BandFollow); S.SetBool("mode_follow", ModeFollow); S.SetBool("dest_follow", DestFollow);
-        S.Set("radio_source", RadioSource); S.Set("radio_host", Radio.Host); S.SetInt("radio_port", Radio.Port); S.SetInt("radio_rig", Radio.Rig);
+        S.Set("radio_source", RadioSource); S.Set("radio_host", Radio.Host); S.SetInt("radio_port", Radio.Port); S.SetInt("radio_rig", Radio.Rig); S.Set("radio_log4om_host", Radio.L4Host); S.SetInt("radio_log4om_port", Radio.L4Port);
         S.SetBool("single_world", SingleWorld); S.SetBool("layer_heard", LayerHeard);
         S.Set("band", BandFilter); S.SetInt("age_min", AgeMin); S.SetInt("refresh_min", RefreshMin);
         S.Set("proj", Proj == ProjKind.Azimuthal ? "azi" : "merc"); S.Set("theme", ThemeKey); S.Set("qlog_path", QLogPath); S.Set("log_sources", string.Join("|", StationLogs.Lines(LogSources))); S.SetBool("udp_check_start", UdpCheckAtStart); S.Set("udp2_mode", Udp2Mode); S.Set("udp2_host", Udp2Host); S.SetInt("udp2_port", Udp2Port); S.SetBool("auto_update", Updater.Enabled);
@@ -1255,7 +1256,7 @@ public sealed class AppState
             On(Feeds["dm4x"].Wanted, Feeds["dm4x"].Connected, "DM4X", Feeds["dm4x"].LastData, Feeds["dm4x"].LastError),
             On(Feeds["cl2"].Wanted, Feeds["cl2"].Connected, Cluster.Name + (Cl2Skimmer && Cluster.Skimmer != "" ? "+skimmer" : ""), Feeds["cl2"].LastData, Feeds["cl2"].LastError),
             SrcCl2 && Feeds["cl2"].Blocked != "" ? Cluster.Name + " ○ " + Feeds["cl2"].Blocked : "",
-            On(Radio.Running, Radio.Connected, Radio.Source == RadioLink.OmniRig ? "OmniRig" : "rigctld", Radio.LastData, Radio.Error),
+            On(Radio.Running, Radio.Connected, Radio.Source == RadioLink.OmniRig ? "OmniRig" : Radio.Source == RadioLink.Log4OmUdp ? "Log4OM" : "rigctld", Radio.LastData, Radio.Error),
             UdpEnabled ? (Udp.Running ? $"UDP {Udp.ListenPort} ●" + (Udp.Forward ? L.F(" ⇄ {0} inoltro {1}/{2}", Udp.ForwardPort, Udp.Forwarded, Udp.Returned) : "") + (Udp.Logged > 0 ? $" · QSO {Udp.Logged}" : "") + (Udp.LastError != "" ? " ⚠ " + Udp.LastError : "") : "UDP ○ " + Udp.LastError) : "",
         };
         return string.Join("   ", l.Where(x => x != ""));

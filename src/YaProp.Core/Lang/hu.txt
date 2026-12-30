@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Előre jelzett megbízhatóság számo
 Attività CW	CW-aktivitás
 Attività FT8 e CW delle stazioni vicine	A közeli állomások FT8- és CW-aktivitása
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: a sáv a rádiót követi. Hogy honnan olvassa (digitális program UDP-n, OmniRig vagy rigctld), itt választható ki: Beállítások › Rádió.
 Banda e modo da	Sáv és üzemmód forrása
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW a tőled {0} km-en belüli állomások és a világ többi része között, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kik vették {0} adását az utolsó órában{1}: {2} állomás
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	A rigctld címe és portja
 La stazione scelta nel programma digitale diventa la destinazione	A digitális programban kiválasztott állomás lesz a cél
 Locatore	Lokátor
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: ha OmniRiget használ, válaszd az OmniRiget; ha Hamlibet használ, próbáld a rigctld-t ugyanazzal a porttal.
 Nessuna delle due vie è aperta.	Egyik út sincs nyitva.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Egyetlen spotforrás sincs bekapcsolva: itt választhatók ki: Beállítások › Spotok és klaszterek.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Még nincs spot: CW-hez a Reverse Beacon Network vagy egy skimmerhálózatos klaszter kell, és skimmerek a választott sugáron belül.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	rövid út (SP) és hosszú út (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} helyi idő   ·   következő frissítés {1} múlva
 {0} min fa	{0} perce
 … e altri {0}	… és még {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: a sáv a rádiót követi. Hogy honnan olvassa (digitális program UDP-n, Log4OM, OmniRig vagy rigctld), itt választható ki: Beállítások › Rádió.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	A Log4OM 2 megadja a használt rádió frekvenciáját és üzemmódját, bárhogyan is vezérli. A beállításaiban a távvezérlésnek (UDP) bekapcsolva kell lennie.
+Log4OM risponde, ma non ha una radio collegata	A Log4OM válaszol, de nincs hozzá rádió csatlakoztatva
+Indirizzo e porta di Log4OM	A Log4OM címe és portja
+Log4OM non risponde su {0}:{1}	a Log4OM nem válaszol itt: {0}:{1}

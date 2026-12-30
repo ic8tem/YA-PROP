@@ -390,7 +390,7 @@ public sealed class MainForm : Form
         bar.Controls.Add(W.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 70));
         bar.Controls.Add(_bandLabel = L(_st.BandLabel));
         bar.Controls.Add(_bandCombo = W.Combo(AppState.BandChoices, _st.BandChoice, i => { _st.ChooseBand(i); SyncBand(); _prop?.ShowAnt(); }, 70));
-        _tips.SetToolTip(_bandCombo, YaProp.Core.L.T("Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio."));
+        _tips.SetToolTip(_bandCombo, YaProp.Core.L.T("Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio."));
         bar.Controls.Add(W.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Controls.Add(W.Button("Vista intera", () => _map.ResetView()));
         bar.Controls.Add(W.Button("Impostazioni", () => OpenSettings()));
@@ -572,12 +572,13 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Label("Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.", false, W.Th.Muted));
         var rig = W.Row(W.Label("Radio di OmniRig"), W.Combo(new[] { "Rig 1", "Rig 2" }, _st.Radio.Rig - 1, i => { _st.Radio.Rig = i + 1; _st.SaveSettings(); _st.ApplyRadio(); }, 80));
         var net = W.Row(W.Label("Indirizzo e porta di rigctld"), Box(_st.Radio.Host, 110, v => { if (v != "") _st.Radio.Host = v; }), Box(_st.Radio.Port.ToString(), 50, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536) _st.Radio.Port = n; }));
-        void Show() { rig.Visible = _st.RadioSource == RadioLink.OmniRig; net.Visible = _st.RadioSource == RadioLink.Rigctld; }
+        var l4 = W.Row(W.Label("Indirizzo e porta di Log4OM"), Box(_st.Radio.L4Host, 110, v => { if (v != "") _st.Radio.L4Host = v; }), Box(_st.Radio.L4PortNow.ToString(), 50, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536 && n != _st.Radio.L4PortNow) _st.Radio.L4Port = n; }));
+        void Show() { l4.Visible = _st.RadioSource == RadioLink.Log4OmUdp; rig.Visible = _st.RadioSource == RadioLink.OmniRig; net.Visible = _st.RadioSource == RadioLink.Rigctld; }
         p.Controls.Add(W.Row(W.Label("Banda e modo da"), W.Combo(RadioLink.SourceNames, Array.IndexOf(RadioLink.Sources, _st.RadioSource), i => { _st.RadioSource = RadioLink.Sources[i]; _st.SaveSettings(); Show(); _st.ApplyRadio(); }, 230)));
-        p.Controls.Add(Indent(rig)); p.Controls.Add(Indent(net)); Show();
+        p.Controls.Add(Indent(l4)); p.Controls.Add(Indent(rig)); p.Controls.Add(Indent(net)); Show();
         p.Controls.Add(W.Check("Segui anche il modo (FT8, FT4, CW, SSB)", _st.ModeFollow, v => { _st.ModeFollow = v; _st.SaveSettings(); }));
         p.Controls.Add(W.Check("La stazione scelta nel programma digitale diventa la destinazione", _st.DestFollow, v => { _st.DestFollow = v; _st.SaveSettings(); _st.ApplyRadio(); }, "Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione"));
-        p.Controls.Add(W.Label("Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.", false, W.Th.Muted));
+        p.Controls.Add(W.Label("Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.", false, W.Th.Muted));
         p.Controls.Add(W.Label("Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).", false, W.Th.Muted));
         return p;
     }

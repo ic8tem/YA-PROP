@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Inaasahang pagkamaaasahan para sa iyo 
 Attività CW	Aktibidad ng CW
 Attività FT8 e CW delle stazioni vicine	Aktibidad ng FT8 at CW ng mga kalapit na istasyon
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: sinusundan ng band ang radyo. Kung saan ito binabasa (digital na programa sa UDP, OmniRig o rigctld) ay pinipili sa Settings › Radyo.
 Banda e modo da	Band at mode mula sa
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW sa pagitan ng mga istasyong nasa loob ng {0} km mula sa iyo at ng iba pang bahagi ng mundo, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Mga nakatanggap sa {0} sa huling oras{1}: {2} istasyon
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Address at port ng rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Ang istasyong pinili sa digital na programa ang magiging destinasyon
 Locatore	Locator
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: kung gumagamit ito ng OmniRig, piliin ang OmniRig; kung gumagamit ito ng Hamlib, subukan ang rigctld sa parehong port.
 Nessuna delle due vie è aperta.	Walang bukas sa dalawang daan.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Walang naka-on na pinagmumulan ng spot: pumili sa Settings › Mga spot at cluster.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Wala pang spot: sa CW, kailangan ang Reverse Beacon Network o isang cluster na may skimmer network, at mga skimmer sa loob ng piniling radius.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	maikling daan (SP) at mahabang daan (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} lokal   ·   susunod na update sa loob ng {1}
 {0} min fa	{0} min ang nakalipas
 … e altri {0}	… at {0} pa
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: sinusundan ng band ang radyo. Kung saan ito binabasa (digital na programa sa UDP, Log4OM, OmniRig o rigctld) ay pinipili sa Settings › Radyo.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Sinasabi ng Log4OM 2 ang frequency at mode ng radyong ginagamit nito, paano man nito ito kinokontrol. Sa mga setting nito, dapat nakabukas ang remote control (UDP).
+Log4OM risponde, ma non ha una radio collegata	Sumasagot ang Log4OM, pero walang nakakonektang radyo
+Indirizzo e porta di Log4OM	Address at port ng Log4OM
+Log4OM non risponde su {0}:{1}	hindi sumasagot ang Log4OM sa {0}:{1}

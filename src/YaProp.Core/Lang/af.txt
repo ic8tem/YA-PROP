@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Voorspelde betroubaarheid vir jou op C
 Attività CW	CW-aktiwiteit
 Attività FT8 e CW delle stazioni vicine	FT8- en CW-aktiwiteit van nabygeleë stasies
 Auto	Outo
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Outo: die band volg die radio. Waar dit gelees word (digitale program via UDP, OmniRig of rigctld), word in Instellings › Radio gekies.
 Banda e modo da	Band en modus vanaf
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW tussen die stasies binne {0} km van jou en die res van die wêreld, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Wie het {0} in die laaste uur ontvang{1}: {2} stasies
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Adres en poort van rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Die stasie wat in die digitale program gekies is, word die bestemming
 Locatore	Lokator
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: as dit OmniRig gebruik, kies OmniRig; as dit Hamlib gebruik, probeer rigctld met dieselfde poort.
 Nessuna delle due vie è aperta.	Nie een van die twee paaie is oop nie.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Geen spotbron is aan nie: kies hulle in Instellings › Spots en klusters.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Nog geen spots nie: vir CW is die Reverse Beacon Network of 'n kluster met die skimmernetwerk nodig, en skimmers binne die gekose radius.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	kort pad (SP) en lang pad (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} plaaslik   ·   volgende bywerking oor {1}
 {0} min fa	{0} min gelede
 … e altri {0}	… en nog {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Outo: die band volg die radio. Waar dit gelees word (digitale program via UDP, Log4OM, OmniRig of rigctld), word in Instellings › Radio gekies.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 gee die frekwensie en modus van die radio wat dit gebruik, hoe dit dit ook al beheer. In sy instellings moet afstandbeheer (UDP) aan wees.
+Log4OM risponde, ma non ha una radio collegata	Log4OM antwoord, maar het geen radio gekoppel nie
+Indirizzo e porta di Log4OM	Adres en poort van Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM antwoord nie op {0}:{1} nie

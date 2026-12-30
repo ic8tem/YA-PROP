@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	CW میں آپ کے لیے متوقع 
 Attività CW	CW سرگرمی
 Attività FT8 e CW delle stazioni vicine	قریبی اسٹیشنوں کی FT8 اور CW سرگرمی
 Auto	خودکار
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	خودکار: بینڈ ریڈیو کے مطابق چلتا ہے۔ کہاں سے پڑھا جائے (UDP سے ڈیجیٹل پروگرام، OmniRig یا rigctld) یہ ترتیبات › ریڈیو میں چنا جاتا ہے۔
 Banda e modo da	بینڈ اور موڈ کا ذریعہ
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	آپ سے {0} km کے اندر کے اسٹیشنوں اور باقی دنیا کے درمیان CW، {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	آخری گھنٹے میں {0} کو کس نے وصول کیا{1}: {2} اسٹیشن
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld کا پتہ اور پورٹ
 La stazione scelta nel programma digitale diventa la destinazione	ڈیجیٹل پروگرام میں منتخب اسٹیشن منزل بن جاتا ہے
 Locatore	لوکیٹر
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: اگر یہ OmniRig استعمال کرتا ہے تو OmniRig چنیں، اگر Hamlib استعمال کرتا ہے تو اسی پورٹ کے ساتھ rigctld آزمائیں۔
 Nessuna delle due vie è aperta.	دونوں میں سے کوئی راستہ کھلا نہیں۔
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	اسپاٹس کا کوئی ذریعہ آن نہیں: ترتیبات › اسپاٹ اور کلسٹر میں چنیں۔
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	ابھی کوئی اسپاٹ نہیں: CW کے لیے Reverse Beacon Network یا اسکمر نیٹ ورک والا کلسٹر، اور منتخب رداس کے اندر اسکمر درکار ہیں۔
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	چھوٹا راستہ (SP) اور لمبا را�
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} مقامی   ·   اگلا اپ ڈیٹ {1} میں
 {0} min fa	{0} منٹ پہلے
 … e altri {0}	… اور {0} مزید
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	خودکار: بینڈ ریڈیو کے مطابق چلتا ہے۔ کہاں سے پڑھا جائے (UDP سے ڈیجیٹل پروگرام، Log4OM، OmniRig یا rigctld) یہ ترتیبات › ریڈیو میں چنا جاتا ہے۔
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 اپنے زیرِ استعمال ریڈیو کی فریکوئنسی اور موڈ بتاتا ہے، چاہے وہ اسے کسی بھی طریقے سے کنٹرول کرے۔ اس کی ترتیبات میں ریموٹ کنٹرول (UDP) آن ہونا چاہیے۔
+Log4OM risponde, ma non ha una radio collegata	Log4OM جواب دیتا ہے، مگر اس سے کوئی ریڈیو منسلک نہیں
+Indirizzo e porta di Log4OM	Log4OM کا پتہ اور پورٹ
+Log4OM non risponde su {0}:{1}	Log4OM {0}:{1} پر جواب نہیں دے رہا

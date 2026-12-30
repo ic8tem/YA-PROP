@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	CW में आपके लिए �
 Attività CW	CW गतिविधि
 Attività FT8 e CW delle stazioni vicine	आसपास के स्टेशनों की FT8 और CW गतिविधि
 Auto	ऑटो
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	ऑटो: बैंड रेडियो के अनुसार चलता है। इसे कहाँ से पढ़ना है (UDP से डिजिटल प्रोग्राम, OmniRig या rigctld) यह सेटिंग्स › रेडियो में चुना जाता है।
 Banda e modo da	बैंड और मोड का स्रोत
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	आपसे {0} km के भीतर के स्टेशनों और शेष दुनिया के बीच CW, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	पिछले घंटे में {0} को किसने प्राप्त किया{1}: {2} स्टेशन
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld का पता और पोर्ट
 La stazione scelta nel programma digitale diventa la destinazione	डिजिटल प्रोग्राम में चुना गया स्टेशन गंतव्य बन जाता है
 Locatore	लोकेटर
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: यदि यह OmniRig का उपयोग करता है तो OmniRig चुनें, यदि Hamlib का उपयोग करता है तो उसी पोर्ट के साथ rigctld आज़माएँ।
 Nessuna delle due vie è aperta.	दोनों में से कोई पथ खुला नहीं है।
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	स्पॉट का कोई स्रोत चालू नहीं है: इन्हें सेटिंग्स › स्पॉट और क्लस्टर में चुनें।
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	अभी कोई स्पॉट नहीं: CW के लिए Reverse Beacon Network या स्किमर नेटवर्क वाला क्लस्टर चाहिए, और चुनी गई त्रिज्या के भीतर स्किमर।
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	छोटा पथ (SP) और लंबा प
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} स्थानीय   ·   अगला अपडेट {1} में
 {0} min fa	{0} मिनट पहले
 … e altri {0}	… और {0} अन्य
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	ऑटो: बैंड रेडियो के अनुसार चलता है। इसे कहाँ से पढ़ना है (UDP से डिजिटल प्रोग्राम, Log4OM, OmniRig या rigctld) यह सेटिंग्स › रेडियो में चुना जाता है।
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 अपने उपयोग में लिए रेडियो की आवृत्ति और मोड बताता है, चाहे वह उसे किसी भी तरह नियंत्रित करे। उसकी सेटिंग्स में रिमोट कंट्रोल (UDP) चालू होना चाहिए।
+Log4OM risponde, ma non ha una radio collegata	Log4OM उत्तर देता है, पर उससे कोई रेडियो जुड़ा नहीं है
+Indirizzo e porta di Log4OM	Log4OM का पता और पोर्ट
+Log4OM non risponde su {0}:{1}	Log4OM {0}:{1} पर उत्तर नहीं दे रहा

@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	CW での自局の予測信頼度：{0
 Attività CW	CW アクティビティ
 Attività FT8 e CW delle stazioni vicine	近隣局の FT8 と CW アクティビティ
 Auto	自動
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	自動：バンドは無線機に追従します。読み取り元（UDP 経由のデジタルモードソフト、OmniRig、rigctld）は「設定 › 無線機」で選びます。
 Banda e modo da	バンドとモードの取得元
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	自局から {0} km 以内の局と世界各地との CW、{1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	直近 1 時間に {0} を受信した局{1}：{2} 局
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld のアドレスとポート
 La stazione scelta nel programma digitale diventa la destinazione	デジタルモードソフトで選んだ局が宛先になります
 Locatore	ロケーター
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM：OmniRig を使っている場合は OmniRig を選び、Hamlib を使っている場合は同じポートで rigctld を試してください。
 Nessuna delle due vie è aperta.	どちらのパスも開いていません。
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	オンになっているスポットのソースがありません：「設定 › スポットとクラスター」で選んでください。
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	まだスポットがありません：CW には Reverse Beacon Network またはスキマーネットワークのあるクラスターと、選んだ半径内のスキマーが必要です。
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	ショートパス (SP) とロングパス (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  現地 {2:HH:mm}   ·   次の更新まで {1}
 {0} min fa	{0} 分前
 … e altri {0}	… ほか {0} 件
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	自動：バンドは無線機に追従します。読み取り元（UDP 経由のデジタルモードソフト、Log4OM、OmniRig、rigctld）は「設定 › 無線機」で選びます。
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 は、制御方法にかかわらず、使用中の無線機の周波数とモードを知らせます。Log4OM の設定でリモートコントロール（UDP）を有効にしてください。
+Log4OM risponde, ma non ha una radio collegata	Log4OM は応答していますが、無線機が接続されていません
+Indirizzo e porta di Log4OM	Log4OM のアドレスとポート
+Log4OM non risponde su {0}:{1}	Log4OM が {0}:{1} で応答しません

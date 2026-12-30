@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	你的 CW 预测可靠度：{0}%
 Attività CW	CW 活动
 Attività FT8 e CW delle stazioni vicine	附近电台的 FT8 和 CW 活动
 Auto	自动
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	自动：波段跟随电台设备。读取来源（通过 UDP 的数字模式程序、OmniRig 或 rigctld）在“设置 › 电台设备”中选择。
 Banda e modo da	波段和模式来源
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	你周围 {0} km 内的电台与世界其他地区之间的 CW，{1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	最近一小时谁收到了 {0}{1}：{2} 个电台
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld 的地址和端口
 La stazione scelta nel programma digitale diventa la destinazione	在数字模式程序中选择的电台将成为目标
 Locatore	网格定位
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM：如果它使用 OmniRig，请选择 OmniRig；如果使用 Hamlib，请用相同端口尝试 rigctld。
 Nessuna delle due vie è aperta.	两条路径均未开通。
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	没有开启任何报告来源：请在“设置 › 报告和集群”中选择。
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	还没有报告：CW 需要 Reverse Beacon Network 或带 Skimmer 网络的集群，并且所选半径内有 Skimmer。
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	短路径 (SP) 和长路径 (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  本地 {2:HH:mm}   ·   下次更新还有 {1}
 {0} min fa	{0} 分钟前
 … e altri {0}	… 还有 {0} 个
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	自动：波段跟随电台设备。读取来源（通过 UDP 的数字模式程序、Log4OM、OmniRig 或 rigctld）在“设置 › 电台设备”中选择。
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 会报告其正在使用的电台的频率和模式，无论采用何种控制方式。必须在其设置中开启远程控制（UDP）。
+Log4OM risponde, ma non ha una radio collegata	Log4OM 有响应，但未连接电台
+Indirizzo e porta di Log4OM	Log4OM 的地址和端口
+Log4OM non risponde su {0}:{1}	Log4OM 在 {0}:{1} 上没有响应

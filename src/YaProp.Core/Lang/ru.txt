@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Прогноз надёжности д
 Attività CW	Активность CW
 Attività FT8 e CW delle stazioni vicine	Активность FT8 и CW ближайших станций
 Auto	Авто
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Авто: диапазон следует за трансивером. Откуда он считывается (цифровая программа по UDP, OmniRig или rigctld), выбирается в разделе Настройки › Трансивер.
 Banda e modo da	Диапазон и вид излучения из
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW между станциями в радиусе {0} км от вас и остальным миром, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Кто принял {0} за последний час{1}, станций: {2}
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Адрес и порт rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Станция, выбранная в цифровой программе, становится целью
 Locatore	Локатор
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: если он использует OmniRig, выберите OmniRig; если Hamlib, попробуйте rigctld с тем же портом.
 Nessuna delle due vie è aperta.	Ни один из двух путей не открыт.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Ни один источник спотов не включён: они выбираются в разделе Настройки › Споты и кластер.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Спотов пока нет: для CW нужны Reverse Beacon Network или кластер с сетью скиммеров, а также скиммеры в выбранном радиусе.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	короткий путь (SP) и длинный
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} местное   ·   следующее обновление через {1}
 {0} min fa	{0} мин назад
 … e altri {0}	… и ещё {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Авто: диапазон следует за трансивером. Откуда он считывается (цифровая программа по UDP, Log4OM, OmniRig или rigctld), выбирается в разделе Настройки › Трансивер.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 сообщает частоту и вид излучения используемой радиостанции, каким бы способом он ею ни управлял. В его настройках должно быть включено удалённое управление (UDP).
+Log4OM risponde, ma non ha una radio collegata	Log4OM отвечает, но радиостанция к нему не подключена
+Indirizzo e porta di Log4OM	Адрес и порт Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM не отвечает на {0}:{1}

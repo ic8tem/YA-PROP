@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	אמינות חזויה עבורך ב-
 Attività CW	פעילות CW
 Attività FT8 e CW delle stazioni vicine	פעילות FT8 ו-CW של תחנות קרובות
 Auto	אוטומטי
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	אוטומטי: התחום עוקב אחרי הרדיו. מקור הקריאה (תוכנה דיגיטלית ב-UDP, OmniRig או rigctld) נבחר בהגדרות › רדיו.
 Banda e modo da	תחום ואופן מתוך
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW בין התחנות ברדיוס {0} ק"מ ממך לשאר העולם, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	מי קלט את {0} בשעה האחרונה{1}: {2} תחנות
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	כתובת ויציאה של rigctld
 La stazione scelta nel programma digitale diventa la destinazione	התחנה שנבחרה בתוכנה הדיגיטלית הופכת ליעד
 Locatore	לוקייטור
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: אם הוא משתמש ב-OmniRig בחר OmniRig, אם הוא משתמש ב-Hamlib נסה rigctld עם אותה יציאה.
 Nessuna delle due vie è aperta.	אף אחד משני המסלולים אינו פתוח.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	אין מקור ספוטים פעיל: בוחרים אותם בהגדרות › ספוטים ואשכול.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	אין עדיין ספוטים: ב-CW נדרשים Reverse Beacon Network או אשכול עם רשת skimmer, ותחנות skimmer ברדיוס שנבחר.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	מסלול קצר (SP) ומסלול ארוך (LP
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} מקומי   ·   העדכון הבא בעוד {1}
 {0} min fa	לפני {0} דק'
 … e altri {0}	… ועוד {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	אוטומטי: התחום עוקב אחרי הרדיו. מקור הקריאה (תוכנה דיגיטלית ב-UDP, Log4OM, OmniRig או rigctld) נבחר בהגדרות › רדיו.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 מדווח על התדר והאופן של מכשיר הקשר שבו הוא משתמש, בכל דרך שליטה. בהגדרות שלו השליטה מרחוק (UDP) חייבת להיות מופעלת.
+Log4OM risponde, ma non ha una radio collegata	Log4OM עונה, אבל לא מחובר אליו מכשיר קשר
+Indirizzo e porta di Log4OM	כתובת ויציאה של Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM לא עונה ב-{0}:{1}

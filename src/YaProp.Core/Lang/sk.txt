@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Predpovedaná spoľahlivosť pre vás 
 Attività CW	Aktivita CW
 Attività FT8 e CW delle stazioni vicine	Aktivita FT8 a CW blízkych staníc
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: pásmo sleduje rádio. Odkiaľ sa číta (digitálny program cez UDP, OmniRig alebo rigctld), sa volí v Nastavenia › Rádio.
 Banda e modo da	Pásmo a druh prevádzky z
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW medzi stanicami do {0} km od vás a zvyškom sveta, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kto prijal {0} za poslednú hodinu{1}: {2} staníc
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Adresa a port rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Stanica vybraná v digitálnom programe sa stane cieľom
 Locatore	Lokátor
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: ak používa OmniRig, zvoľte OmniRig; ak používa Hamlib, skúste rigctld s rovnakým portom.
 Nessuna delle due vie è aperta.	Žiadna z oboch ciest nie je otvorená.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Nie je zapnutý žiadny zdroj spotov: volí sa v Nastavenia › Spoty a klaster.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Zatiaľ žiadne spoty: na CW je potrebná Reverse Beacon Network alebo klaster so sieťou skimmerov a skimmery vo zvolenom okruhu.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	krátka cesta (SP) a dlhá cesta (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} miestneho času   ·   ďalšia aktualizácia o {1}
 {0} min fa	pred {0} min
 … e altri {0}	… a ďalších {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: pásmo sleduje rádio. Odkiaľ sa číta (digitálny program cez UDP, Log4OM, OmniRig alebo rigctld), sa volí v Nastavenia › Rádio.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 hlási frekvenciu a druh prevádzky rádia, ktoré používa, nech ho ovláda akokoľvek. V jeho nastaveniach musí byť zapnuté diaľkové ovládanie (UDP).
+Log4OM risponde, ma non ha una radio collegata	Log4OM odpovedá, ale nemá pripojené rádio
+Indirizzo e porta di Log4OM	Adresa a port Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM neodpovedá na {0}:{1}

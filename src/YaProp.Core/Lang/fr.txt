@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Fiabilité prévue pour vous en CW : {
 Attività CW	Activité CW
 Attività FT8 e CW delle stazioni vicine	Activité FT8 et CW des stations proches
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto : la bande suit la radio. La source de lecture (programme numérique par UDP, OmniRig ou rigctld) se choisit dans Réglages › Radio.
 Banda e modo da	Bande et mode depuis
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW entre les stations à moins de {0} km de vous et le reste du monde, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Qui a reçu {0} dans la dernière heure{1} : {2} stations
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Adresse et port de rigctld
 La stazione scelta nel programma digitale diventa la destinazione	La station choisie dans le programme numérique devient la destination
 Locatore	Locator
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM : s'il utilise OmniRig, choisissez OmniRig ; s'il utilise Hamlib, essayez rigctld avec le même port.
 Nessuna delle due vie è aperta.	Aucun des deux chemins n'est ouvert.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Aucune source de spots activée : elles se choisissent dans Réglages › Spots et clusters.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Aucun spot pour l'instant : en CW, il faut le Reverse Beacon Network ou un cluster avec le réseau skimmer, et des skimmers dans le rayon choisi.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	chemin court (SP) et chemin long (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} locale   ·   prochaine mise à jour dans {1}
 {0} min fa	il y a {0} min
 … e altri {0}	… et {0} autres
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto : la bande suit la radio. La source de lecture (programme numérique par UDP, Log4OM, OmniRig ou rigctld) se choisit dans Réglages › Radio.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 indique la fréquence et le mode de la radio qu'il utilise, quelle que soit la façon dont il la commande. Dans ses réglages, le contrôle à distance (UDP) doit être activé.
+Log4OM risponde, ma non ha una radio collegata	Log4OM répond, mais aucune radio n'y est connectée
+Indirizzo e porta di Log4OM	Adresse et port de Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM ne répond pas sur {0}:{1}

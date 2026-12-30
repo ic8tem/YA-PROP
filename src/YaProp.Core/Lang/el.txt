@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Προβλεπόμενη αξιοπι�
 Attività CW	Δραστηριότητα CW
 Attività FT8 e CW delle stazioni vicine	Δραστηριότητα FT8 και CW των κοντινών σταθμών
 Auto	Αυτόματα
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Αυτόματα: η μπάντα ακολουθεί τον πομποδέκτη. Από πού διαβάζεται (ψηφιακό πρόγραμμα μέσω UDP, OmniRig ή rigctld) επιλέγεται στο Ρυθμίσεις › Πομποδέκτης.
 Banda e modo da	Μπάντα και τρόπος εκπομπής από
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW ανάμεσα στους σταθμούς σε ακτίνα {0} km από σένα και τον υπόλοιπο κόσμο, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Ποιοι έλαβαν {0} την τελευταία ώρα{1}: {2} σταθμοί
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Διεύθυνση και θύρα του rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Ο σταθμός που επιλέγεται στο ψηφιακό πρόγραμμα γίνεται ο προορισμός
 Locatore	Λοκάτορας
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: αν χρησιμοποιεί OmniRig διάλεξε OmniRig, αν χρησιμοποιεί Hamlib δοκίμασε το rigctld με την ίδια θύρα.
 Nessuna delle due vie è aperta.	Κανένας από τους δύο δρόμους δεν είναι ανοιχτός.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Καμία πηγή spot δεν είναι ενεργή: επιλέγονται στο Ρυθμίσεις › Spot και cluster.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Κανένα spot ακόμη: για CW χρειάζεται το Reverse Beacon Network ή ένα cluster με το δίκτυο skimmer, και skimmer μέσα στην επιλεγμένη ακτίνα.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	σύντομος δρόμος (SP) και μακ
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} τοπική   ·   επόμενη ενημέρωση σε {1}
 {0} min fa	πριν {0} λεπτά
 … e altri {0}	… και άλλα {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Αυτόματα: η μπάντα ακολουθεί τον πομποδέκτη. Από πού διαβάζεται (ψηφιακό πρόγραμμα μέσω UDP, Log4OM, OmniRig ή rigctld) επιλέγεται στο Ρυθμίσεις › Πομποδέκτης.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Το Log4OM 2 δίνει τη συχνότητα και τον τρόπο εκπομπής του πομποδέκτη που χρησιμοποιεί, όπως κι αν τον ελέγχει. Στις ρυθμίσεις του ο απομακρυσμένος έλεγχος (UDP) πρέπει να είναι ενεργός.
+Log4OM risponde, ma non ha una radio collegata	Το Log4OM απαντά, αλλά δεν έχει συνδεδεμένο πομποδέκτη
+Indirizzo e porta di Log4OM	Διεύθυνση και θύρα του Log4OM
+Log4OM non risponde su {0}:{1}	το Log4OM δεν απαντά στο {0}:{1}

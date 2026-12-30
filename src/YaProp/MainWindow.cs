@@ -201,7 +201,7 @@ public sealed class MainWindow : Window
         bar.Children.Add(Ui.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 90));
         bar.Children.Add(_bandLabel = L(_st.BandLabel));
         bar.Children.Add(_bandCombo = Ui.Combo(AppState.BandChoices, _st.BandChoice, i => { _st.ChooseBand(i); SyncBand(); _propView?.ShowAnt(); }, 90));
-        ToolTip.SetTip(_bandCombo, "Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.");
+        ToolTip.SetTip(_bandCombo, "Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.");
         bar.Children.Add(Ui.Button("Aggiorna ora", () => _st.RefreshNow(true), true));
         bar.Children.Add(Ui.Button("Vista intera", () => _map.ResetView()));
         bar.Children.Add(Ui.Button("Impostazioni", () => OpenSettings()));
@@ -364,12 +364,13 @@ public sealed class MainWindow : Window
         p.Children.Add(Note("Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio."));
         var rig = new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Radio di OmniRig", 12), Ui.Combo(new[] { "Rig 1", "Rig 2" }, _st.Radio.Rig - 1, i => { _st.Radio.Rig = i + 1; _st.SaveSettings(); _st.ApplyRadio(); }, 90) } };
         var net = new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Indirizzo e porta di rigctld", 12), Box(_st.Radio.Host, 130, v => { if (v != "") _st.Radio.Host = v; }), Box(_st.Radio.Port.ToString(), 64, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536) _st.Radio.Port = n; }) } };
-        void Show() { rig.IsVisible = _st.RadioSource == RadioLink.OmniRig; net.IsVisible = _st.RadioSource == RadioLink.Rigctld; }
+        var l4 = new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Indirizzo e porta di Log4OM", 12), Box(_st.Radio.L4Host, 130, v => { if (v != "") _st.Radio.L4Host = v; }), Box(_st.Radio.L4PortNow.ToString(), 64, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536 && n != _st.Radio.L4PortNow) _st.Radio.L4Port = n; }) } };
+        void Show() { l4.IsVisible = _st.RadioSource == RadioLink.Log4OmUdp; rig.IsVisible = _st.RadioSource == RadioLink.OmniRig; net.IsVisible = _st.RadioSource == RadioLink.Rigctld; }
         p.Children.Add(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Banda e modo da", 12), Ui.Combo(RadioLink.SourceNames, Array.IndexOf(RadioLink.Sources, _st.RadioSource), i => { _st.RadioSource = RadioLink.Sources[i]; _st.SaveSettings(); Show(); _st.ApplyRadio(); }, 270) } });
-        p.Children.Add(Indent(rig)); p.Children.Add(Indent(net)); Show();
+        p.Children.Add(Indent(l4)); p.Children.Add(Indent(rig)); p.Children.Add(Indent(net)); Show();
         p.Children.Add(Ui.Check("Segui anche il modo (FT8, FT4, CW, SSB)", _st.ModeFollow, v => { _st.ModeFollow = v; _st.SaveSettings(); }));
         p.Children.Add(Ui.Check("La stazione scelta nel programma digitale diventa la destinazione", _st.DestFollow, v => { _st.DestFollow = v; _st.SaveSettings(); _st.ApplyRadio(); }, "Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione"));
-        p.Children.Add(Note("Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta."));
+        p.Children.Add(Note("Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso."));
         p.Children.Add(Note("Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP)."));
         return p;
     }

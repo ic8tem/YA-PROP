@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Prognozuojamas patikimumas jums CW re�
 Attività CW	CW aktyvumas
 Attività FT8 e CW delle stazioni vicine	Netoliese esančių stočių FT8 ir CW aktyvumas
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: juosta seka radiją. Iš kur ji nuskaitoma (skaitmeninė programa per UDP, OmniRig ar rigctld), pasirenkama skiltyje Nustatymai › Radijas.
 Banda e modo da	Juosta ir režimas iš
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW tarp stočių {0} km spinduliu nuo jūsų ir likusio pasaulio, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kas priėmė {0} per paskutinę valandą{1}: stočių – {2}
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld adresas ir prievadas
 La stazione scelta nel programma digitale diventa la destinazione	Skaitmeninėje programoje pasirinkta stotis tampa tikslu
 Locatore	Lokatorius
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: jei naudoja OmniRig, pasirinkite OmniRig; jei naudoja Hamlib, išbandykite rigctld su tuo pačiu prievadu.
 Nessuna delle due vie è aperta.	Nė vienas iš dviejų kelių nėra atviras.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Neįjungtas joks spotų šaltinis: jie pasirenkami skiltyje Nustatymai › Spotai ir klasteriai.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Spotų dar nėra: CW režimui reikia Reverse Beacon Network arba klasterio su skimerių tinklu ir skimerių pasirinktu spinduliu.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	trumpasis kelias (SP) ir ilgasis kelias (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} vietos laiku   ·   kitas atnaujinimas po {1}
 {0} min fa	prieš {0} min
 … e altri {0}	… ir dar {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: juosta seka radiją. Iš kur ji nuskaitoma (skaitmeninė programa per UDP, Log4OM, OmniRig ar rigctld), pasirenkama skiltyje Nustatymai › Radijas.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 praneša naudojamos radijo stoties dažnį ir darbo režimą, kad ir kaip ją valdytų. Jo nustatymuose turi būti įjungtas nuotolinis valdymas (UDP).
+Log4OM risponde, ma non ha una radio collegata	Log4OM atsako, bet prie jo neprijungta radijo stotis
+Indirizzo e porta di Log4OM	Log4OM adresas ir prievadas
+Log4OM non risponde su {0}:{1}	Log4OM neatsako adresu {0}:{1}

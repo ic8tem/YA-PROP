@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Prakiraan keandalan untuk Anda di CW: 
 Attività CW	Aktivitas CW
 Attività FT8 e CW delle stazioni vicine	Aktivitas FT8 dan CW stasiun terdekat
 Auto	Otomatis
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Otomatis: band mengikuti radio. Sumber pembacaannya (program digital lewat UDP, OmniRig, atau rigctld) dipilih di Pengaturan › Radio.
 Banda e modo da	Band dan mode dari
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW antara stasiun dalam radius {0} km dari Anda dan seluruh dunia, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Yang menerima {0} dalam satu jam terakhir{1}: {2} stasiun
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Alamat dan port rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Stasiun yang dipilih di program digital menjadi tujuan
 Locatore	Lokator
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: jika memakai OmniRig pilih OmniRig, jika memakai Hamlib coba rigctld dengan port yang sama.
 Nessuna delle due vie è aperta.	Tidak satu pun dari kedua jalur terbuka.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Tidak ada sumber spot yang menyala: pilih di Pengaturan › Spot dan kluster.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Belum ada spot: untuk CW diperlukan Reverse Beacon Network atau kluster dengan jaringan skimmer, dan skimmer dalam radius yang dipilih.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	jalur pendek (SP) dan jalur panjang (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} setempat   ·   pembaruan berikutnya dalam {1}
 {0} min fa	{0} mnt lalu
 … e altri {0}	… dan {0} lainnya
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Otomatis: band mengikuti radio. Sumber pembacaannya (program digital lewat UDP, Log4OM, OmniRig, atau rigctld) dipilih di Pengaturan › Radio.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 memberitahukan frekuensi dan mode radio yang dipakainya, apa pun cara kendalinya. Di pengaturannya, kendali jarak jauh (UDP) harus aktif.
+Log4OM risponde, ma non ha una radio collegata	Log4OM menjawab, tetapi tidak ada radio yang terhubung
+Indirizzo e porta di Log4OM	Alamat dan port Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM tidak menjawab di {0}:{1}

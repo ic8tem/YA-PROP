@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Fiabilitate prevăzută pentru tine î
 Attività CW	Activitate CW
 Attività FT8 e CW delle stazioni vicine	Activitatea FT8 și CW a stațiilor apropiate
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: banda urmează radioul. De unde se citește (program digital prin UDP, OmniRig sau rigctld) se alege în Setări › Radio.
 Banda e modo da	Banda și modul din
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW între stațiile aflate la cel mult {0} km de tine și restul lumii, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Cine a recepționat {0} în ultima oră{1}: {2} stații
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	Adresa și portul rigctld
 La stazione scelta nel programma digitale diventa la destinazione	Stația aleasă în programul digital devine destinația
 Locatore	Locator
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: dacă folosește OmniRig, alege OmniRig; dacă folosește Hamlib, încearcă rigctld cu același port.
 Nessuna delle due vie è aperta.	Niciuna dintre cele două căi nu este deschisă.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Nicio sursă de spoturi pornită: se aleg în Setări › Spoturi și clustere.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Încă niciun spot: în CW este nevoie de Reverse Beacon Network sau de un cluster cu rețeaua skimmer, și de skimmere în raza aleasă.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	cale scurtă (SP) și cale lungă (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} local   ·   următoarea actualizare peste {1}
 {0} min fa	acum {0} min
 … e altri {0}	… și încă {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: banda urmează radioul. De unde se citește (program digital prin UDP, Log4OM, OmniRig sau rigctld) se alege în Setări › Radio.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 comunică frecvența și modul radioului pe care îl folosește, oricum l-ar comanda. În setările lui, controlul de la distanță (UDP) trebuie să fie pornit.
+Log4OM risponde, ma non ha una radio collegata	Log4OM răspunde, dar nu are niciun radio conectat
+Indirizzo e porta di Log4OM	Adresa și portul Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM nu răspunde la {0}:{1}

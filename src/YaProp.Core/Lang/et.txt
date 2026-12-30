@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	Prognoositud töökindlus sinu jaoks C
 Attività CW	CW aktiivsus
 Attività FT8 e CW delle stazioni vicine	Lähedaste jaamade FT8 ja CW aktiivsus
 Auto	Auto
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: sagedusala järgib raadiot. Kust see loetakse (digiprogrammist UDP kaudu, OmniRig või rigctld), valitakse jaotises Seaded › Raadio.
 Banda e modo da	Sagedusala ja režiimi allikas
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW sinust kuni {0} km kaugusel asuvate jaamade ja ülejäänud maailma vahel, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	Kes võttis viimase tunni jooksul vastu {0}{1}: {2} jaama
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	rigctld aadress ja port
 La stazione scelta nel programma digitale diventa la destinazione	Digiprogrammis valitud jaamast saab sihtkoht
 Locatore	Lokaator
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: kui see kasutab OmniRigi, vali OmniRig, kui Hamlibi, proovi rigctld-d sama pordiga.
 Nessuna delle due vie è aperta.	Kumbki tee pole avatud.
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	Ükski spottide allikas pole sees: vali need jaotises Seaded › Spotid ja klastrid.
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	Spotte veel pole: CW jaoks on vaja Reverse Beacon Networki või skimmerivõrguga klastrit ning skimmereid valitud raadiuses.
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	lühike tee (SP) ja pikk tee (LP)
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} kohalik aeg   ·   järgmine uuendus {1} pärast
 {0} min fa	{0} min tagasi
 … e altri {0}	… ja veel {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	Auto: sagedusala järgib raadiot. Kust see loetakse (digiprogrammist UDP kaudu, Log4OM, OmniRig või rigctld), valitakse jaotises Seaded › Raadio.
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 teatab kasutatava raadio sageduse ja töörežiimi, olenemata sellest, kuidas ta seda juhib. Selle seadetes peab kaugjuhtimine (UDP) olema sisse lülitatud.
+Log4OM risponde, ma non ha una radio collegata	Log4OM vastab, kuid raadiot pole sellega ühendatud
+Indirizzo e porta di Log4OM	Log4OM aadress ja port
+Log4OM non risponde su {0}:{1}	Log4OM ei vasta aadressil {0}:{1}

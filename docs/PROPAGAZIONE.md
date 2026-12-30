@@ -219,6 +219,7 @@ Il suggerimento delle caselle corrette (punto blu o rosso) elenca gli spot usati
 Con la voce «Auto» della tendina Banda, YA-PROP segue la radio. Da dove legge si sceglie in Impostazioni › Radio:
 
 - **NBMODES, WSJT-X, JTDX, MSHV**: i messaggi UDP del programma digitale. Se l'ascolto UDP è spento si accende da solo. La porta la può tenere un programma solo: con YA-GT aperto si usa il suo inoltro.
+- **Log4OM 2**: YA-PROP gli chiede ogni secondo e mezzo frequenza e modo della radio, con qualunque sistema la comandi. Serve il controllo remoto (UDP, di serie porta 2241) acceso nelle impostazioni di Log4OM; la porta si legge da lì da sola. Il database SQLite di Log4OM contiene solo i QSO già registrati, quindi la banda di adesso non ci si trova: serve ai quadrati e al log sulla mappa, e «Trova i log sul computer» lo trova dovunque Log4OM lo tenga.
 - **OmniRig**: solo in Windows, Rig 1 o Rig 2.
 - **rigctld** di Hamlib: indirizzo e porta (di serie 127.0.0.1:4532).
 

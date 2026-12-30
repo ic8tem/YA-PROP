@@ -21,7 +21,7 @@ public static class Credits
         ("Indici solari: eSSN di prop.kc2g.com o, se manca, ricavato dalle ionosonde GIRO; SSN previsto e Kp planetario del NOAA SWPC", "https://prop.kc2g.com"),
         ("ARRL Logbook of The World (LoTW): report ADIF delle conferme", "https://lotw.arrl.org"),
         ("QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db", "https://github.com/foldynl/QLog"),
-        ("Log4OM 2 — Daniele Pistollato IW3HMH: log SQLite (tabella log, conferme qsoconfirmations)", "https://www.log4om.com"),
+        ("Log4OM 2 — Daniele Pistollato IW3HMH: log SQLite (tabella log, conferme qsoconfirmations) e controllo remoto UDP", "https://www.log4om.com"),
         ("N1MM Logger+, KLog (EA4K), MacLoggerDX, DXLab DXKeeper (AA6YQ), N3FJP ACLog, Swisslog, HRD Logbook, CQRLOG (OK2CQR): formati dei log", "https://n1mmwp.hamdocs.com"),
         ("Wavelog e Cloudlog (API get_contacts_adif); QRZ.com Logbook API", "https://github.com/wavelog/Wavelog/wiki/API"),
         ("MySqlConnector (MIT)", "https://mysqlconnector.net"),

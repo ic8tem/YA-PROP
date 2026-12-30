@@ -580,6 +580,8 @@ public sealed class StationLogs
             Add(Path.Combine(local, "WSJT-X", "wsjtx_log.adi"));
             Add(Path.Combine(local, "JTDX", "wsjtx_log.adi"));
         }
+        var l4 = Log4Om.Read();   // il database che Log4OM sta usando, ovunque sia
+        if (l4 != null && l4.Database != "") Add(l4.Database);
         if (roam != "") { AddAll(Path.Combine(roam, "Log4OM2"), "*.SQLite"); AddAll(Path.Combine(roam, "HRDLLC"), "*.mdb"); }
         if (docs != "")
         {

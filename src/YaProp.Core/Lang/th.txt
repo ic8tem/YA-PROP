@@ -666,7 +666,6 @@ Affidabilità prevista per te in CW: {0}%	ความน่าเชื่อ�
 Attività CW	กิจกรรม CW
 Attività FT8 e CW delle stazioni vicine	กิจกรรม FT8 และ CW ของสถานีใกล้เคียง
 Auto	อัตโนมัติ
-Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	อัตโนมัติ: แบนด์เปลี่ยนตามวิทยุ เลือกแหล่งที่อ่านค่า (โปรแกรมดิจิทัลผ่าน UDP, OmniRig หรือ rigctld) ได้ใน การตั้งค่า › วิทยุ
 Banda e modo da	แบนด์และโหมดจาก
 CW fra le stazioni entro {0} km da te e il resto del mondo, {1:HH:mm} UTC	CW ระหว่างสถานีภายใน {0} km จากคุณกับส่วนอื่นของโลก, {1:HH:mm} UTC
 Chi ha ricevuto {0} nell'ultima ora{1}: {2} stazioni	ผู้ที่รับ {0} ได้ในชั่วโมงล่าสุด{1}: {2} สถานี
@@ -687,7 +686,6 @@ Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la pre
 Indirizzo e porta di rigctld	ที่อยู่และพอร์ตของ rigctld
 La stazione scelta nel programma digitale diventa la destinazione	สถานีที่เลือกในโปรแกรมดิจิทัลจะเป็นปลายทาง
 Locatore	โลเคเตอร์
-Log4OM: se usa OmniRig scegli OmniRig, se usa Hamlib prova rigctld con la stessa porta.	Log4OM: หากใช้ OmniRig ให้เลือก OmniRig หากใช้ Hamlib ให้ลอง rigctld ด้วยพอร์ตเดียวกัน
 Nessuna delle due vie è aperta.	ไม่มีเส้นทางใดเปิดเลยทั้งสองเส้นทาง
 Nessuna fonte di spot accesa: si scelgono in Impostazioni › Spot e cluster.	ไม่ได้เปิดแหล่งสปอตใดไว้: เลือกได้ใน การตั้งค่า › สปอตและคลัสเตอร์
 Nessuno spot ancora: in CW servono la Reverse Beacon Network o un cluster con la rete skimmer, e skimmer entro il raggio scelto.	ยังไม่มีสปอต: สำหรับ CW ต้องใช้ Reverse Beacon Network หรือคลัสเตอร์ที่มีเครือข่าย skimmer และต้องมี skimmer ภายในรัศมีที่เลือก
@@ -723,3 +721,8 @@ via corta (SP) e via lunga (LP)	เส้นทางสั้น (SP) และ
 {0:HH:mm:ss} UTC  ·  {2:HH:mm} locali   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC  ·  {2:HH:mm} ท้องถิ่น   ·   อัปเดตครั้งถัดไปในอีก {1}
 {0} min fa	{0} นาทีที่แล้ว
 … e altri {0}	… และอีก {0}
+Auto: la banda segue la radio. Da dove si legge (programma digitale via UDP, Log4OM, OmniRig o rigctld) si sceglie in Impostazioni › Radio.	อัตโนมัติ: แบนด์เปลี่ยนตามวิทยุ เลือกแหล่งที่อ่านค่า (โปรแกรมดิจิทัลผ่าน UDP, Log4OM, OmniRig หรือ rigctld) ได้ใน การตั้งค่า › วิทยุ
+Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.	Log4OM 2 แจ้งความถี่และโหมดของวิทยุที่กำลังใช้ ไม่ว่าจะควบคุมด้วยวิธีใด ต้องเปิดการควบคุมระยะไกล (UDP) ในการตั้งค่าของ Log4OM
+Log4OM risponde, ma non ha una radio collegata	Log4OM ตอบกลับ แต่ไม่มีวิทยุเชื่อมต่ออยู่
+Indirizzo e porta di Log4OM	ที่อยู่และพอร์ตของ Log4OM
+Log4OM non risponde su {0}:{1}	Log4OM ไม่ตอบสนองที่ {0}:{1}

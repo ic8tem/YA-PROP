@@ -1,5 +1,5 @@
 // Banda e modo dalla radio (richiesta di IK6BFH, 30/12/2026): dal programma digitale via UDP (NBMODES, WSJT-X, JTDX, MSHV), da OmniRig
-// (Windows, lo stesso che usa Log4OM) o da rigctld di Hamlib. Si legge soltanto: YA-PROP non comanda mai la radio.
+// (Windows), da Log4OM (vedi Log4Om.cs) o da rigctld di Hamlib. Si legge soltanto: YA-PROP non comanda mai la radio.
 using System.Globalization;
 using System.Net.Sockets;
 using System.Reflection;
@@ -10,12 +10,16 @@ namespace YaProp.Core;
 /// <summary>Lettura periodica di frequenza e modo da OmniRig o da rigctld, in un thread suo.</summary>
 public sealed class RadioLink
 {
-    public const string Udp = "udp", OmniRig = "omnirig", Rigctld = "rigctld";
-    public static readonly string[] Sources = { Udp, OmniRig, Rigctld };
-    public static readonly string[] SourceNames = { "NBMODES, WSJT-X, JTDX, MSHV (UDP)", "OmniRig (Windows)", "rigctld (Hamlib)" };
+    public const string Udp = "udp", OmniRig = "omnirig", Rigctld = "rigctld", Log4OmUdp = "log4om";
+    public static readonly string[] Sources = { Udp, Log4OmUdp, OmniRig, Rigctld };
+    public static readonly string[] SourceNames = { "NBMODES, WSJT-X, JTDX, MSHV (UDP)", "Log4OM 2", "OmniRig (Windows)", "rigctld (Hamlib)" };
 
     public string Host = "127.0.0.1";
     public int Port = 4532;
+    /// <summary>Log4OM: indirizzo e porta del controllo remoto; porta 0 = quella scritta nelle sue impostazioni.</summary>
+    public string L4Host = "127.0.0.1";
+    public int L4Port;
+    public int L4PortNow => L4Port > 0 ? L4Port : Log4Om.Read()?.Port ?? Log4Om.DefaultPort;
     /// <summary>Radio di OmniRig: 1 o 2.</summary>
     public int Rig = 1;
     public string Source { get; private set; } = Udp;
@@ -57,7 +61,7 @@ public sealed class RadioLink
     {
         while (!ct.IsCancellationRequested)
         {
-            try { if (source == OmniRig) OmniRigSession(ct); else RigctldSession(ct); }
+            try { if (source == OmniRig) OmniRigSession(ct); else if (source == Log4OmUdp) Log4OmSession(ct); else RigctldSession(ct); }
             catch (Exception ex) { if (!ct.IsCancellationRequested) State(false, (ex is TargetInvocationException || ex is AggregateException ? ex.InnerException ?? ex : ex).Message); }
             ct.WaitHandle.WaitOne(5000);
         }
@@ -95,6 +99,36 @@ public sealed class RadioLink
     }
 
     public static double ParseHz(string s) => double.TryParse((s ?? "").Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) && v > 0 ? v : 0;
+
+    // ---------------- Log4OM: una domanda ogni secondo e mezzo; la risposta torna alla porta da cui è partita, quindi non se ne occupa nessuna
+
+    void Log4OmSession(CancellationToken ct)
+    {
+        int port = L4PortNow, missed = 0;
+        var ask = Encoding.UTF8.GetBytes(Log4Om.StatusRequest);
+        using (var u = new UdpClient())
+        {
+            u.Connect(L4Host, port);
+            u.Client.ReceiveTimeout = 1200;
+            while (!ct.IsCancellationRequested)
+            {
+                bool answered = false;
+                try
+                {
+                    while (u.Available > 0) { System.Net.IPEndPoint old = null; u.Receive(ref old); }   // risposte arrivate in ritardo
+                    u.Send(ask, ask.Length);
+                    System.Net.IPEndPoint from = null;
+                    var xml = Encoding.UTF8.GetString(u.Receive(ref from));
+                    answered = true; missed = 0;
+                    if (Log4Om.ParseStatus(xml, out var hz, out var mode) && hz > 0) Got(hz, mode);
+                    else State(false, L.T("Log4OM risponde, ma non ha una radio collegata"));
+                }
+                catch (SocketException) { }   // nessuno in ascolto, o risposta in ritardo
+                if (!answered && ++missed >= 2) State(false, L.F("Log4OM non risponde su {0}:{1}", L4Host, port));
+                if (ct.WaitHandle.WaitOne(1500)) return;
+            }
+        }
+    }
 
     // ---------------- OmniRig: proprietà COM lette per nome, senza librerie in più
 
@@ -144,7 +178,7 @@ public sealed class RadioLink
         if (m == "FT4") return 1;
         if (m == "CW" || m == "CWR" || m == "CW-R" || m == "CWN") return 2;
         if (m == "SSB" || m == "USB" || m == "LSB") return 3;
-        if (m == "DIG" || m.StartsWith("PKT", StringComparison.Ordinal) || m.StartsWith("DATA", StringComparison.Ordinal)) return current <= 1 ? -1 : 0;
+        if (m.StartsWith("DIG", StringComparison.Ordinal) || m.StartsWith("PKT", StringComparison.Ordinal) || m.StartsWith("DATA", StringComparison.Ordinal)) return current <= 1 ? -1 : 0;
         return -1;
     }
 }
