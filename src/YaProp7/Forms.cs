@@ -1415,7 +1415,7 @@ public sealed class PropPage : Panel
                 // fissa o rotativa, banda per banda (richiesta di IK6BFH, 30/12/2026); la casella dei gradi serve solo alla fissa
                 var az = azs[b] = new TextBox { Text = F(p.BandDir(b).Bearing, "0"), Width = 46, Font = W.Ui, Margin = new Padding(3, 4, 3, 3), Enabled = p.BandDirChoice(b) == 2 };
                 _tips.SetToolTip(az, L.T("Direzione fissa dell'antenna, in gradi da nord"));
-                dirs[b] = W.Combo(new[] { "direzione: come la mia", "rotativa", "fissa, gradi:" }, p.BandDirChoice(b), i => az.Enabled = i == 2, 140);
+                dirs[b] = W.Combo(new[] { "direzione: come la mia", "rotativa", "fissa, gradi:" }, p.BandDirChoice(b), i => az.Enabled = i == 2, 190);
                 tl.Controls.Add(dirs[b], 4, b); tl.Controls.Add(az, 5, b);
             }
             var note = new Label

@@ -284,13 +284,13 @@ public sealed class PropView : DockPanel
         var p = _st.Prop;
         var w = new Window
         {
-            Title = L.T("Antenne per banda"), Width = 690, SizeToContent = SizeToContent.Height, CanResize = true, Icon = Ui.WindowIcon(),
+            Title = L.T("Antenne per banda"), Width = 746, SizeToContent = SizeToContent.Height, CanResize = true, Icon = Ui.WindowIcon(),
             WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Ui.B(Ui.Th.Page),
         };
         var names = new[] { "come la mia antenna" }.Concat(YaProp.Core.Prop.AntModels.Names).ToArray();
         int nb = PropTable.BandNames.Length;
         var combos = new ComboBox[nb]; var boxes = new TextBox[nb]; var dirs = new ComboBox[nb]; var azs = new TextBox[nb];
-        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("60,220,Auto,70,150,64"), Margin = new Thickness(0, 4) };
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("60,220,Auto,70,206,64"), Margin = new Thickness(0, 4) };
         for (int b = 0; b < nb; b++)
         {
             grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
@@ -306,7 +306,7 @@ public sealed class PropView : DockPanel
             // fissa o rotativa, banda per banda (richiesta di IK6BFH, 30/12/2026)
             var az = new TextBox { Text = p.BandDir(b).Bearing.ToString("0", CultureInfo.InvariantCulture), Width = 56, FontSize = 12, Margin = new Thickness(2), IsVisible = p.BandDirChoice(b) == 2 };
             ToolTip.SetTip(az, L.T("Direzione fissa dell'antenna, in gradi da nord"));
-            var dir = Ui.Combo(new[] { "direzione: come la mia", "rotativa", "fissa, gradi:" }, p.BandDirChoice(b), i => az.IsVisible = i == 2, 146);
+            var dir = Ui.Combo(new[] { "direzione: come la mia", "rotativa", "fissa, gradi:" }, p.BandDirChoice(b), i => az.IsVisible = i == 2, 202);
             Grid.SetRow(dir, b); Grid.SetRow(az, b); Grid.SetColumn(dir, 4); Grid.SetColumn(az, 5);
             grid.Children.Add(dir); grid.Children.Add(az);
             combos[b] = cb; boxes[b] = tb; dirs[b] = dir; azs[b] = az;
