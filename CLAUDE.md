@@ -37,7 +37,7 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 
 18. (30/12/2026, nella 1.3.0) Suggerimenti di IK6BFH, mandati dall'autore: banda e modo dalla radio (`RadioLink.cs`: UDP, OmniRig, rigctld; sola lettura), linguetta «Attività CW», «Chi mi sente» («Elenco e mappa»: `HeardRenderer.cs`, sulla mappa spento di serie), SP e LP a confronto (`PropTable.Alt`, `Shown`, `LongWins`), antenna fissa o rotativa per banda (`prop_band_ant` = `modello:altezza:direzione`), ora locale accanto a UTC, un solo mondo (`Projection.Single`), spot usati per la correzione nei suggerimenti (`SpotText`). «Quando hai finito, compila e pubblica».
 
-19. (30/12/2026, dopo la 1.3.0, non pubblicata) «non puoi studiare come arrivare al sqlite?» (di Log4OM): `Log4Om.cs` legge `config.json` di Log4OM 2 (percorso del database, porta) e chiede la radio con `GetRadioStatus` sul controllo remoto UDP; il database, in sola lettura, lo leggeva già `StationLogs`. Provato con un Log4OM finto, mai con uno vero.
+19. (30/12/2026, nella 1.3.1, «Pubblica la 1.3.1») «non puoi studiare come arrivare al sqlite?» (di Log4OM): `Log4Om.cs` legge `config.json` di Log4OM 2 (percorso del database, porta) e chiede la radio con `GetRadioStatus` sul controllo remoto UDP; il database, in sola lettura, lo leggeva già `StationLogs`. Provato con un Log4OM finto, mai con uno vero.
 
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 

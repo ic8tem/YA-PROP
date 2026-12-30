@@ -1,6 +1,14 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
+## 1.3.1
+
+**Nuovo**
+- **Log4OM 2**: con «Auto» nella tendina Banda, banda e modo si leggono direttamente da Log4OM, con qualunque sistema comandi la radio. Si sceglie in Impostazioni › Radio; nelle impostazioni di Log4OM il controllo remoto (UDP) deve essere acceso. YA-PROP legge soltanto. *Log4OM 2: with "Auto" in the Band list, band and mode are read directly from Log4OM, however it controls the radio. Choose it in Settings › Radio; remote control (UDP) must be on in Log4OM's settings. Read-only.*
+- «Trova i log sul computer» trova il database SQLite che Log4OM sta usando, in qualunque cartella sia. *"Find the logs on this computer" now finds the SQLite database Log4OM is using, wherever it is.*
+
+Provato con un Log4OM simulato, non ancora con uno vero: segnalazioni benvenute. *Tested against a simulated Log4OM, not a real one yet: reports are welcome.*
+
 ## 1.3.0
 
 Dai suggerimenti di Paolo IK6BFH. *From the suggestions of Paolo IK6BFH.*

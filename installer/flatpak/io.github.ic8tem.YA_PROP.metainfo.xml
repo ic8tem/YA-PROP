@@ -42,9 +42,10 @@
   <releases>
     <release version="@VER@" date="@DATE@">
       <description>
-        <p>Band and mode read from the radio (digital programs via UDP, OmniRig, rigctld), CW activity, list of the stations that hear you, short and long path compared, fixed or rotatable antenna for each band, local time, single-world map.</p>
+        <p>Band and mode read directly from Log4OM 2; its log database is found wherever it is.</p>
       </description>
     </release>
+    <release version="1.3.0" date="2026-12-30"/>
     <release version="1.2.6" date="2026-12-24"/>
     <release version="1.2.5" date="2026-12-24"/>
     <release version="1.2.4" date="2026-12-23"/>
