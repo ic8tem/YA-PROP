@@ -1,6 +1,18 @@
 **YA-PROP**: la propagazione HF dalla tua stazione, su mappa, fino ai 50 MHz. A cura di Costantino Cerrotta IC8TEM.
 *HF propagation from your station, on a map, up to 50 MHz. By Costantino Cerrotta IC8TEM.*
 
+## 1.3.2
+
+Suggerimenti di Paolo IK6BFH. *Suggested by Paolo IK6BFH.*
+
+**Nuovo**
+- **Clic su una stazione della mappa: la radio va sulla sua frequenza** e la mappa mostra la sua banda. È spento di serie: si accende in Impostazioni › Radio, con Log4OM 2, OmniRig o rigctld. Mentre la radio trasmette la frequenza non cambia, e nemmeno se la radio non sa dire se sta trasmettendo. Il modo di emissione non si tocca. *Click a station on the map: the radio goes to its frequency and the map shows its band. Off by default: turn it on in Settings › Radio, with Log4OM 2, OmniRig or rigctld. The frequency never changes while the radio is transmitting, nor if the radio cannot say whether it is. The mode is left alone.*
+
+**Corretto**
+- Le decodifiche nuove compaiono sulla mappa in un paio di secondi, non più al prossimo aggiornamento: con «Auto» nella tendina Banda, dopo un cambio di banda la mappa non resta più vuota. *New decodes appear on the map within a couple of seconds instead of at the next refresh: with "Auto" in the Band list, the map no longer stays empty after a band change.*
+
+Provato con rigctld e una radio simulata, non ancora con una radio vera, OmniRig o Log4OM: segnalazioni benvenute. *Tested with rigctld and a simulated radio, not yet with a real radio, OmniRig or Log4OM: reports are welcome.*
+
 ## 1.3.1
 
 **Nuovo**

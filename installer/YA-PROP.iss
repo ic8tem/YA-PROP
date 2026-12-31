@@ -1,7 +1,7 @@
 ; YA-PROP - installatore per Windows (Inno Setup 6)
 ; Installa nella cartella personale C:\YA-PROP (programma, impostazioni e dati insieme), senza permessi di amministratore.
 #ifndef AppVersion
-  #define AppVersion "1.3.1"
+  #define AppVersion "1.3.2"
 #endif
 #ifndef Arch
   #define Arch "x64"
