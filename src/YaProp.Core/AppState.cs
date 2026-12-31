@@ -601,6 +601,8 @@ public sealed class AppState
     {
         if (!UdpEnabled) return L.T("l'ascolto UDP è spento: accendilo nelle Impostazioni");
         var last = Decodes.Snapshot(DateTime.UtcNow, 30).Where(d => d.Call == call).OrderByDescending(d => d.Time).FirstOrDefault();
+        // col clic che sintonizza, il doppio clic non deve far chiamare mentre la radio è su un'altra frequenza
+        if (ClickTune && last != null && last.DialHz > 0 && Math.Abs(last.DialHz - Udp.DialHz) > 500) return L.T("la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic");
         return Udp.RequestCall(call, grid ?? "", last);
     }
     /// <summary>Controllo delle impostazioni UDP degli altri programmi all'avvio (si avvisa solo se c'è qualcosa da correggere).</summary>
@@ -664,6 +666,29 @@ public sealed class AppState
     public string RadioSource = RadioLink.Udp;
     public readonly RadioLink Radio = new RadioLink();
     double _radioHz; string _radioMode = "";
+    /// <summary>Clic su una stazione della mappa: la radio va sulla sua frequenza (richiesta di IK6BFH, 31/12/2026). Spento di serie.</summary>
+    public bool ClickTune;
+    /// <summary>Esito del clic che sintonizza, da mostrare nella barra in basso (da un thread qualsiasi).</summary>
+    public event Action<string> TuneMessage;
+    string _tuneCall = "", _tuneFrom = "";
+
+    /// <summary>Porta la radio sulla frequenza di una stazione della mappa, mai in trasmissione.</summary>
+    public void TuneTo(string call, double hz)
+    {
+        if (!ClickTune || hz <= 0) return;
+        if (RadioSource == RadioLink.Udp) { TuneMessage?.Invoke(L.T("per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio")); return; }
+        _tuneCall = call; _tuneFrom = Bands.FromMHz(_radioHz / 1e6);
+        if (Udp.Transmitting) { TuneMessage?.Invoke(call + ": " + RadioLink.TxText); return; }
+        Radio.Tune(hz);
+    }
+
+    void TuneEnded(double hz, string err)
+    {
+        TuneMessage?.Invoke(err != "" ? _tuneCall + ": " + err : L.F("{0}: radio su {1} kHz", _tuneCall, SpotText.KHz(hz)));
+        // se il clic ha cambiato banda, la mappa mostra quella nuova: la tendina passa ad «Auto» (con «Auto» ci pensa già Tuned)
+        if (err != "" || BandFollow || Bands.FromMHz(hz / 1e6) == (BandFilter != "" ? BandFilter : _tuneFrom)) return;
+        BandFollow = true; Tuned(_radioHz, _radioMode); SaveSettings(); Rebuild(); RequestCoverage();
+    }
 
     /// <summary>Voci della tendina Banda: Tutte, Auto e le bande.</summary>
     public static readonly string[] BandChoices = new[] { "Tutte", "Auto" }.Concat(Bands.SpotFilter).ToArray();
@@ -684,7 +709,7 @@ public sealed class AppState
     /// <summary>Applica le scelte della linguetta «Radio»: si interroga la radio solo quando serve.</summary>
     public void ApplyRadio()
     {
-        if (BandFollow && RadioSource != RadioLink.Udp) { if (!Radio.Running || Radio.Source != RadioSource || _radioKey != RadioKey) { _radioKey = RadioKey; Radio.Start(RadioSource); } }
+        if ((BandFollow || ClickTune) && RadioSource != RadioLink.Udp) { if (!Radio.Running || Radio.Source != RadioSource || _radioKey != RadioKey) { _radioKey = RadioKey; Radio.Start(RadioSource); } }
         else Radio.Stop();
         if (RadioNeedsUdp && !UdpEnabled) { UdpEnabled = true; if (!Udp.Running) Udp.Start(); SaveSettings(); UdpSwitched?.Invoke(); }
         ConnectionsChanged?.Invoke();
@@ -742,6 +767,8 @@ public sealed class AppState
     public event Action ConnectionsChanged;
 
     Timer _timer;
+    /// <summary>Le decodifiche si vedono appena finita la raffica, non al prossimo aggiornamento: dopo un cambio di banda la mappa resterebbe vuota per minuti.</summary>
+    int _decodeSoon;
     int _refreshBusy;
     readonly CancellationTokenSource _cts = new CancellationTokenSource();
 
@@ -836,7 +863,7 @@ public sealed class AppState
         RadioSource = S.Get("radio_source", RadioLink.Udp); if (Array.IndexOf(RadioLink.Sources, RadioSource) < 0) RadioSource = RadioLink.Udp;
         Radio.Host = S.Get("radio_host", "127.0.0.1"); Radio.Port = Math.Max(1, Math.Min(65535, S.GetInt("radio_port", 4532))); Radio.Rig = S.GetInt("radio_rig", 1) == 2 ? 2 : 1;
         Radio.L4Host = S.Get("radio_log4om_host", "127.0.0.1"); Radio.L4Port = Math.Max(0, Math.Min(65535, S.GetInt("radio_log4om_port", 0)));
-        SingleWorld = S.GetBool("single_world", false); LayerHeard = S.GetBool("layer_heard", false);
+        SingleWorld = S.GetBool("single_world", false); LayerHeard = S.GetBool("layer_heard", false); ClickTune = S.GetBool("click_tune", false);
         if (BandFilter != "" && Array.IndexOf(Bands.SpotFilter, BandFilter) < 0) BandFilter = "";   // il programma si ferma ai 50 MHz
         if (LotwTag == "G:2" || LotwTag == "G:3" || LotwTag.StartsWith("B:") && !Bands.InScope(LotwTag.Substring(2))) LotwTag = "BAND";
         AgeMin = S.GetInt("age_min", 30);
@@ -885,7 +912,7 @@ public sealed class AppState
         S.SetBool("udp_forward", Udp.Forward); S.Set("udp_forward_host", Udp.ForwardHost); S.SetInt("udp_forward_port", Udp.ForwardPort); S.Set("udp_forward_to", Udp.ForwardTo);
         S.SetBool("band_follow", BandFollow); S.SetBool("mode_follow", ModeFollow); S.SetBool("dest_follow", DestFollow);
         S.Set("radio_source", RadioSource); S.Set("radio_host", Radio.Host); S.SetInt("radio_port", Radio.Port); S.SetInt("radio_rig", Radio.Rig); S.Set("radio_log4om_host", Radio.L4Host); S.SetInt("radio_log4om_port", Radio.L4Port);
-        S.SetBool("single_world", SingleWorld); S.SetBool("layer_heard", LayerHeard);
+        S.SetBool("single_world", SingleWorld); S.SetBool("layer_heard", LayerHeard); S.SetBool("click_tune", ClickTune);
         S.Set("band", BandFilter); S.SetInt("age_min", AgeMin); S.SetInt("refresh_min", RefreshMin);
         S.Set("proj", Proj == ProjKind.Azimuthal ? "azi" : "merc"); S.Set("theme", ThemeKey); S.Set("qlog_path", QLogPath); S.Set("log_sources", string.Join("|", StationLogs.Lines(LogSources))); S.SetBool("udp_check_start", UdpCheckAtStart); S.Set("udp2_mode", Udp2Mode); S.Set("udp2_host", Udp2Host); S.SetInt("udp2_port", Udp2Port); S.SetBool("auto_update", Updater.Enabled);
         Prop.Save(S);
@@ -932,13 +959,14 @@ public sealed class AppState
         Mqtt.AnySpot += s => { try { OnActivity(s); } catch { } };
         Mqtt.NearSquares = ActivityOn ? ActivityStore.Squares(Home, ActivityKm) : new List<string>();
         Mqtt.StateChanged += () => ConnectionsChanged?.Invoke();
-        Udp.Decoded += d => { Decodes.Add(d); };
+        Udp.Decoded += d => { Decodes.Add(d); if (Interlocked.Exchange(ref _decodeSoon, 1) == 0) Task.Delay(1500).ContinueWith(_ => { _decodeSoon = 0; Rebuild(); }); };
         Udp.QsoLogged += q => { lock (_live) _live.Add(q); };
         Udp.StateChanged += () => ConnectionsChanged?.Invoke();
         Udp.Tuned += (id, hz, mode) => { if (RadioSource == RadioLink.Udp) Tuned(hz, mode); };
         Udp.DxChanged += OnDx;
         Radio.Read += (hz, mode) => { if (hz != _radioHz || mode != _radioMode) Tuned(hz, mode); };
         Radio.StateChanged += () => ConnectionsChanged?.Invoke();
+        Radio.TuneDone += TuneEnded;
         // cluster telnet: indirizzi fissi (DM4X come in LIVETROPOVHF; secondo cluster DXMAPS con la rete skimmer attivabile)
         AddFeed("rbn", "RBN", "telnet.reversebeacon.net", 7000, "");
         AddFeed("rbn2", "RBN", "telnet.reversebeacon.net", 7001, "");

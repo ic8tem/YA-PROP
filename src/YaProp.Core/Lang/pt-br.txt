@@ -674,7 +674,7 @@ Chi mi sente	Quem me ouve
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Clique em uma estação: ela passa a ser o destino da previsão. Clique em um cabeçalho: ordena. "Previsto" é a SNR do VOACAP no mesmo trajeto, em 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Cor = confiabilidade prevista pelo VOACAP para sua estação em CW (-15 dB em 2500 Hz) para o melhor ponto da zona, na hora atual; para os 6 m é a probabilidade de Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Com o YA-GT ou o Log4OM abertos, a porta UDP é uma só: faça o YA-GT encaminhar as mensagens e digite aqui a porta do encaminhamento (Configurações › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Com a opção "Auto" da lista Banda, o YA-PROP segue a banda e o modo do rádio. Ele só lê: nunca comanda o rádio.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Com a opção "Auto" da lista Banda, o YA-PROP segue a banda e o modo do rádio.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Com "SP e LP comparados" cada célula mostra o caminho mais favorável; o pequeno triângulo laranja marca aquelas em que compensa o caminho longo
 Conviene la via corta (SP).	Compensa o caminho curto (SP).
 Conviene la via lunga (LP).	Compensa o caminho longo (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	O Log4OM responde, mas não tem nenhum rádio conectado
 Indirizzo e porta di Log4OM	Endereço e porta do Log4OM
 Log4OM non risponde su {0}:{1}	o Log4OM não responde em {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Clique em uma estação do mapa: sintoniza o rádio
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Uma decodificação sua ou uma estação que ouviu você: o rádio vai para a frequência dela e o mapa para a banda dela. Requer Log4OM, OmniRig ou rigctld. Durante a transmissão a frequência não muda.
+{0}: radio su {1} kHz	{0}: rádio em {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	o rádio está transmitindo: a frequência não muda
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	o rádio não informa se está transmitindo: por segurança a frequência não muda
+la radio non ha cambiato frequenza	o rádio não mudou de frequência
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	para sintonizar escolha Log4OM, OmniRig ou rigctld em Configurações › Rádio
+clic: radio su {0} kHz	clique: rádio em {0} kHz
+radio non collegata	rádio não conectado
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	o rádio estava em outra frequência: quando terminar de mudar, repita o clique duplo

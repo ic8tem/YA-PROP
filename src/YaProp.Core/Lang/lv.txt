@@ -674,7 +674,7 @@ Chi mi sente	Kas mani dzird
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klikšķis uz stacijas: tā kļūst par prognozes galamērķi. Klikšķis uz virsraksta: kārto. „Prognoze” ir VOACAP SNR tajā pašā ceļā, 2500 Hz joslā.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Krāsa = VOACAP prognozētā uzticamība tavai stacijai CW režīmā (-15 dB 2500 Hz joslā) uz apgabala labāko punktu pašreizējā stundā; 6 m joslai tā ir Es varbūtība.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Ja ir atvērts YA-GT vai Log4OM, UDP ports ir tikai viens: liec YA-GT pārsūtīt ziņojumus un ieraksti šeit pārsūtīšanas portu (Iestatījumi › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Ar izvēli „Auto” sarakstā Josla YA-PROP seko radio joslai un režīmam. Tas tikai nolasa: radio tas nekad nevada.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Ar izvēli „Auto” sarakstā Josla YA-PROP seko radio joslai un režīmam.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Ar „SP un LP salīdzinājums” katra rūtiņa rāda labvēlīgāko ceļu; mazais oranžais trīsstūris atzīmē rūtiņas, kurās garais ceļš ir labāks
 Conviene la via corta (SP).	Īsais ceļš (SP) ir labāks.
 Conviene la via lunga (LP).	Garais ceļš (LP) ir labāks.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM atbild, bet tam nav pievienots radio
 Indirizzo e porta di Log4OM	Log4OM adrese un ports
 Log4OM non risponde su {0}:{1}	Log4OM neatbild adresē {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Klikšķis uz stacijas kartē: noskaņo radio
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Jūsu dekodēta stacija vai stacija, kas jūs dzirdēja: radio pāriet uz tās frekvenci un karte uz tās joslu. Nepieciešams Log4OM, OmniRig vai rigctld. Raidīšanas laikā frekvence nemainās.
+{0}: radio su {1} kHz	{0}: radio uz {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	radio raida: frekvence nemainās
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	radio neziņo, vai tas raida: drošības dēļ frekvence nemainās
+la radio non ha cambiato frequenza	radio nemainīja frekvenci
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	lai noskaņotu, izvēlieties Log4OM, OmniRig vai rigctld: Iestatījumi › Radio
+clic: radio su {0} kHz	klikšķis: radio uz {0} kHz
+radio non collegata	radio nav savienots
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	radio bija citā frekvencē: kad maiņa pabeigta, atkārtojiet dubultklikšķi

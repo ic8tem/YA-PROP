@@ -17,7 +17,7 @@ A cura di **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@g
 - **Attività FT8**: coppie di stazioni sentite nei dintorni, per banda e zona del mondo, con la tendenza e accanto la previsione. Fonti: PSKReporter, RBN, DM4X e un cluster scelto fra i 58 dell'elenco, DXMAPS e due indirizzi propri ([docs/CLUSTER.md](docs/CLUSTER.md)).
 - **Attività CW**: la stessa tabella con gli spot della Reverse Beacon Network.
 - **Chi mi sente**: elenco delle stazioni che ti hanno ricevuto nell'ultima ora, con frequenza, SNR ricevuto e previsto, distanza, azimut e fonte; a scelta, anche sulla mappa.
-- **Banda e modo dalla radio**: con «Auto» il programma segue NBMODES, WSJT-X, JTDX o MSHV (UDP), Log4OM 2, OmniRig o rigctld. Legge soltanto.
+- **Banda e modo dalla radio**: con «Auto» il programma segue NBMODES, WSJT-X, JTDX o MSHV (UDP), Log4OM 2, OmniRig o rigctld. Se lo accendi, un clic su una stazione della mappa sintonizza la radio, mai in trasmissione.
 - **Orizzonte a 360°**: ostacoli del terreno in ogni direzione, con i monti fino a 100 km, e la perdita verso ogni zona del mondo.
 - **Indici del giorno e confronto con gli spot**: eSSN di KC2G o, se manca, delle ionosonde GIRO; Kp del NOAA; correzione con gli spot dell'ultima ora, i miei e quelli FT8 delle stazioni dei dintorni (media pesata, zona per zona).
 - **Altri livelli**: MUF e foF2 di KC2G, ionosonde GIRO, greyline, aurora NOAA, quadrati LoTW e dei log, le proprie decodifiche UDP.

@@ -674,7 +674,7 @@ Chi mi sente	Хто мене чує
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Клацання на станції: вона стає ціллю прогнозу. Клацання на заголовку: сортування. «Прогноз» — це SNR за VOACAP на тій самій трасі, у 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Колір = надійність за прогнозом VOACAP для вашої станції у CW (-15 dB у 2500 Hz) до найкращої точки зони на поточну годину; для 6 м це ймовірність Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Коли запущено YA-GT або Log4OM, порт UDP лише один: увімкніть у YA-GT ретрансляцію повідомлень і вкажіть тут порт ретрансляції (Налаштування › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	З пунктом «Авто» у списку «Діапазон» YA-PROP слідує за діапазоном і видом випромінювання трансивера. Програма лише читає: вона ніколи не керує трансивером.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	З пунктом «Авто» у списку «Діапазон» YA-PROP слідує за діапазоном і видом випромінювання трансивера.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	У режимі «Порівняння SP і LP» кожна клітинка показує вигідніший шлях; помаранчевий трикутник позначає ті, де вигідніший довгий шлях
 Conviene la via corta (SP).	Вигідніший короткий шлях (SP).
 Conviene la via lunga (LP).	Вигідніший довгий шлях (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM відповідає, але радіостанцію до нього не під'єднано
 Indirizzo e porta di Log4OM	Адреса й порт Log4OM
 Log4OM non risponde su {0}:{1}	Log4OM не відповідає на {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Клацання по станції на карті: налаштувати трансивер
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Декодована вами станція або станція, яка вас чула: трансивер переходить на її частоту, а карта — на її діапазон. Потрібен Log4OM, OmniRig або rigctld. Під час передавання частота не змінюється.
+{0}: radio su {1} kHz	{0}: трансивер на {1} кГц
+la radio sta trasmettendo: la frequenza non cambia	трансивер передає: частота не змінюється
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	трансивер не повідомляє, чи він передає: для безпеки частота не змінюється
+la radio non ha cambiato frequenza	трансивер не змінив частоту
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	для налаштування виберіть Log4OM, OmniRig або rigctld: Налаштування › Трансивер
+clic: radio su {0} kHz	клацання: трансивер на {0} кГц
+radio non collegata	трансивер не під'єднано
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	трансивер був на іншій частоті: коли він перелаштується, повторіть подвійне клацання

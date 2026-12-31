@@ -674,7 +674,7 @@ Chi mi sente	Ποιοι με ακούν
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Κλικ σε έναν σταθμό: γίνεται ο προορισμός της πρόγνωσης. Κλικ σε μια επικεφαλίδα: ταξινόμηση. «Πρόγνωση» είναι το SNR του VOACAP στην ίδια διαδρομή, σε 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Χρώμα = αξιοπιστία που προβλέπει το VOACAP για τον σταθμό σου σε CW (-15 dB σε 2500 Hz) προς το καλύτερο σημείο της ζώνης, την τρέχουσα ώρα· για τα 6 m είναι η πιθανότητα Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Με ανοιχτό το YA-GT ή το Log4OM η θύρα UDP είναι μόνο μία: βάλε το YA-GT να αναμεταδίδει τα μηνύματα και γράψε εδώ τη θύρα της αναμετάδοσης (Ρυθμίσεις › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Με την επιλογή «Αυτόματα» στη λίστα Μπάντα, το YA-PROP ακολουθεί την μπάντα και τον τρόπο εκπομπής του πομποδέκτη. Μόνο διαβάζει: δεν ελέγχει ποτέ τον πομποδέκτη.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Με την επιλογή «Αυτόματα» στη λίστα Μπάντα, το YA-PROP ακολουθεί την μπάντα και τον τρόπο εκπομπής του πομποδέκτη.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Με το «Σύγκριση SP και LP» κάθε κελί δείχνει τον ευνοϊκότερο δρόμο· το πορτοκαλί τριγωνάκι σημειώνει εκείνα όπου συμφέρει ο μακρύς δρόμος
 Conviene la via corta (SP).	Συμφέρει ο σύντομος δρόμος (SP).
 Conviene la via lunga (LP).	Συμφέρει ο μακρύς δρόμος (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Το Log4OM απαντά, αλλά δεν έχει συνδεδεμένο πομποδέκτη
 Indirizzo e porta di Log4OM	Διεύθυνση και θύρα του Log4OM
 Log4OM non risponde su {0}:{1}	το Log4OM δεν απαντά στο {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Κλικ σε σταθμό του χάρτη: συντονίζει τον πομποδέκτη
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Μια αποκωδικοποίησή σου ή ένας σταθμός που σε άκουσε: ο πομποδέκτης πηγαίνει στη συχνότητά του και ο χάρτης στην μπάντα του. Χρειάζεται Log4OM, OmniRig ή rigctld. Όσο εκπέμπεις, η συχνότητα δεν αλλάζει.
+{0}: radio su {1} kHz	{0}: πομποδέκτης στους {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	ο πομποδέκτης εκπέμπει: η συχνότητα δεν αλλάζει
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	ο πομποδέκτης δεν δηλώνει αν εκπέμπει: για ασφάλεια η συχνότητα δεν αλλάζει
+la radio non ha cambiato frequenza	ο πομποδέκτης δεν άλλαξε συχνότητα
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	για συντονισμό διάλεξε Log4OM, OmniRig ή rigctld στις Ρυθμίσεις › Πομποδέκτης
+clic: radio su {0} kHz	κλικ: πομποδέκτης στους {0} kHz
+radio non collegata	ο πομποδέκτης δεν είναι συνδεδεμένος
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	ο πομποδέκτης ήταν σε άλλη συχνότητα: μόλις αλλάξει, κάνε ξανά διπλό κλικ

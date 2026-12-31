@@ -674,7 +674,7 @@ Chi mi sente	誰聽到我
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	點擊電台：將其設為預報的目標。點擊欄標題：排序。「預測」是 VOACAP 在同一路徑上的 SNR，以 2500 Hz 計。
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	顏色 = VOACAP 預測的你的電台目前小時以 CW（2500 Hz 內 -15 dB）到該區域最佳點的可靠度；6 m 則為 Es 機率。
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT 或 Log4OM 開啟時，UDP 連接埠只有一個：請讓 YA-GT 轉發訊息，並在此填寫轉發連接埠（設定 › UDP）。
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	在「波段」清單中選擇「自動」時，YA-PROP 跟隨無線電機的波段和模式。它只讀取：從不控制無線電機。
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	在「波段」清單中選擇「自動」時，YA-PROP 跟隨無線電機的波段和模式。
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	選擇「SP 與 LP 比較」時，每個格子顯示較有利的路徑；橙色小三角形標出長路徑較有利的格子
 Conviene la via corta (SP).	短路徑 (SP) 較有利。
 Conviene la via lunga (LP).	長路徑 (LP) 較有利。
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM 有回應，但未連接電台
 Indirizzo e porta di Log4OM	Log4OM 的位址和連接埠
 Log4OM non risponde su {0}:{1}	Log4OM 在 {0}:{1} 上沒有回應
+Clic su una stazione della mappa: sintonizza la radio	點擊地圖上的電台：調諧無線電機
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	您解碼的電台或收到您訊號的電台：無線電機轉到其頻率，地圖轉到其波段。需要 Log4OM、OmniRig 或 rigctld。發射時頻率不會改變。
+{0}: radio su {1} kHz	{0}：無線電機在 {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	無線電機正在發射：頻率不變
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	無線電機未回報是否正在發射：為安全起見頻率不變
+la radio non ha cambiato frequenza	無線電機沒有改變頻率
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	若要調諧，請在 設定 › 無線電機 中選擇 Log4OM、OmniRig 或 rigctld
+clic: radio su {0} kHz	點擊：無線電機轉到 {0} kHz
+radio non collegata	無線電機未連線
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	無線電機原本在其他頻率：變更完成後請再次雙擊

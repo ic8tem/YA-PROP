@@ -674,7 +674,7 @@ Chi mi sente	Kes mind kuuleb
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klõps jaamal: sellest saab prognoosi sihtkoht. Klõps päisel: sortimine. „Prognoos“ on VOACAP-i SNR samal teel, 2500 Hz-s.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Värv = VOACAP-i prognoositud töökindlus sinu jaamale CW-s (-15 dB 2500 Hz-s) piirkonna parima punkti suunas praegusel tunnil; 6 m puhul on see Es-i tõenäosus.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Kui YA-GT või Log4OM on avatud, on UDP-port ainult üks: lase YA-GT-l sõnumid edastada ja kirjuta edastuse port siia (Seaded › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Kui loendis Sagedusala on valitud „Auto“, järgib YA-PROP raadio sagedusala ja režiimi. Ta ainult loeb: raadiot ta kunagi ei juhi.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Kui loendis Sagedusala on valitud „Auto“, järgib YA-PROP raadio sagedusala ja režiimi.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Valikuga „SP ja LP võrdlus“ näitab iga lahter soodsamat teed; väike oranž kolmnurk märgib lahtreid, kus pikk tee on parem
 Conviene la via corta (SP).	Lühike tee (SP) on parem.
 Conviene la via lunga (LP).	Pikk tee (LP) on parem.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM vastab, kuid raadiot pole sellega ühendatud
 Indirizzo e porta di Log4OM	Log4OM aadress ja port
 Log4OM non risponde su {0}:{1}	Log4OM ei vasta aadressil {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Klõps kaardil olevale jaamale: häälestab raadio
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Sinu dekodeeritud jaam või jaam, mis sind kuulis: raadio läheb selle sagedusele ja kaart selle sagedusalale. Vajab Log4OM-i, OmniRigi või rigctld-d. Saatmise ajal sagedus ei muutu.
+{0}: radio su {1} kHz	{0}: raadio sagedusel {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	raadio saadab: sagedus ei muutu
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	raadio ei teata, kas ta saadab: ohutuse huvides sagedus ei muutu
+la radio non ha cambiato frequenza	raadio ei vahetanud sagedust
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	häälestamiseks vali Log4OM, OmniRig või rigctld: Seaded › Raadio
+clic: radio su {0} kHz	klõps: raadio sagedusele {0} kHz
+radio non collegata	raadio pole ühendatud
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	raadio oli teisel sagedusel: kui vahetus on lõppenud, tee topeltklõps uuesti

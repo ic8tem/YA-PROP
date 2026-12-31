@@ -674,7 +674,7 @@ Chi mi sente	من يسمعني
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	انقر على محطة: تصبح وجهة التنبؤ. انقر على عنوان عمود: يُرتَّب حسبه. «المتوقع» هو SNR من VOACAP على المسار نفسه، في 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	اللون = الموثوقية التي يتوقعها VOACAP لمحطتك في CW (-15 dB في 2500 Hz) نحو أفضل نقطة في المنطقة، في الساعة الحالية؛ ولنطاق 6 م هو احتمال Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	عندما يكون YA-GT أو Log4OM مفتوحًا يوجد منفذ UDP واحد فقط: اجعل YA-GT يعيد إرسال الرسائل واكتب هنا منفذ إعادة الإرسال (الإعدادات › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	مع خيار «تلقائي» في قائمة النطاق، يتبع YA-PROP نطاق الراديو ونمطه. إنه يقرأ فقط: لا يتحكم في الراديو أبدًا.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	مع خيار «تلقائي» في قائمة النطاق، يتبع YA-PROP نطاق الراديو ونمطه.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	مع «مقارنة SP وLP» تعرض كل خانة المسار الأنسب؛ والمثلث البرتقالي الصغير يميّز الخانات التي يكون فيها المسار الطويل أفضل
 Conviene la via corta (SP).	المسار القصير (SP) أفضل.
 Conviene la via lunga (LP).	المسار الطويل (LP) أفضل.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	يستجيب Log4OM، لكن لا يوجد راديو متصل به
 Indirizzo e porta di Log4OM	عنوان Log4OM ومنفذه
 Log4OM non risponde su {0}:{1}	لا يجيب Log4OM على {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	النقر على محطة في الخريطة: ضبط الراديو عليها
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	محطة فككتَ إشارتها أو محطة سمعتك: ينتقل الراديو إلى ترددها والخريطة إلى نطاقها. يلزم Log4OM أو OmniRig أو rigctld. أثناء الإرسال لا يتغير التردد.
+{0}: radio su {1} kHz	{0}: الراديو على {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	الراديو يرسل الآن: لن يتغير التردد
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	الراديو لا يبيّن هل يرسل أم لا: للأمان لن يتغير التردد
+la radio non ha cambiato frequenza	لم يغيّر الراديو التردد
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	للضبط اختر Log4OM أو OmniRig أو rigctld في الإعدادات › الراديو
+clic: radio su {0} kHz	نقرة: الراديو على {0} kHz
+radio non collegata	الراديو غير متصل
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	كان الراديو على تردد آخر: بعد انتهاء التغيير أعد النقر المزدوج

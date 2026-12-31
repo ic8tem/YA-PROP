@@ -39,6 +39,8 @@ Sue scelte: attività FT8 come riquadro riassuntivo, niente fumetti; mappa VOACA
 
 19. (30/12/2026, nella 1.3.1, «Pubblica la 1.3.1») «non puoi studiare come arrivare al sqlite?» (di Log4OM): `Log4Om.cs` legge `config.json` di Log4OM 2 (percorso del database, porta) e chiede la radio con `GetRadioStatus` sul controllo remoto UDP; il database, in sola lettura, lo leggeva già `StationLogs`. Provato con un Log4OM finto, mai con uno vero.
 
+20. (31/12/2026, dopo la 1.3.1, non ancora pubblicata) Altri due suggerimenti di IK6BFH mandati dall'autore. «Inseguimento automatico della banda»: c'era già («Auto»), ma le decodifiche entravano nella mappa solo all'aggiornamento periodico; ora subito (`_decodeSoon`). «Click & Tune»: `AppState.TuneTo`, `RadioLink.Tune`, spento di serie (`click_tune`); «il cambio di frequenza dovrebbe essere inibito durante la trasmissione»: si manda la frequenza solo se la radio dice di essere in ricezione, un PTT sconosciuto vale come trasmissione. Con rigctld il PTT si chiede due volte a 650 ms, perché la memoria di Hamlib (500 ms) può dire «0» dopo un «non lo so». Provato con rigctld 4.5.5 vero e radio simulata, e con un Log4OM finto; mai con OmniRig, Log4OM o una radio veri, né la finestra di Windows 7.
+
 **Tutte sono fatte nel codice delle due versioni (22/12/2026).** Come si leggono le mappe, soglie e limiti: `docs/PROPAGAZIONE.md`.
 
 ## Che cosa è stato fatto

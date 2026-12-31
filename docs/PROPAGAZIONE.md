@@ -223,7 +223,19 @@ Con la voce «Auto» della tendina Banda, YA-PROP segue la radio. Da dove legge 
 - **OmniRig**: solo in Windows, Rig 1 o Rig 2.
 - **rigctld** di Hamlib: indirizzo e porta (di serie 127.0.0.1:4532).
 
-YA-PROP legge soltanto, non comanda mai la radio. Volendo, la stazione scelta nel programma digitale («DX Call») diventa la destinazione della previsione.
+Le decodifiche nuove compaiono sulla mappa appena arrivano: dopo un cambio di banda non si aspetta il prossimo aggiornamento.
+
+Volendo, la stazione scelta nel programma digitale («DX Call») diventa la destinazione della previsione.
+
+### Clic su una stazione: la radio si sintonizza
+
+Di serie YA-PROP legge soltanto. In Impostazioni › Radio si può accendere «Clic su una stazione della mappa: sintonizza la radio», con Log4OM, OmniRig o rigctld (il protocollo UDP di WSJT-X non permette di cambiare la frequenza).
+
+- **Le tue decodifiche**: la radio torna sulla frequenza su cui era quando le hai ricevute.
+- **Chi mi ha sentito, sulla mappa**: la frequenza dello spot in CW e in fonia; in FT8 e FT4 la frequenza di chiamata, senza il tono audio. È dove ti hanno ricevuto, non per forza dove quella stazione trasmette.
+- Se cambia la banda, la tendina passa ad «Auto» e la mappa mostra quella nuova. Con «Tutte» si rivedono tutte.
+- Si manda solo la frequenza: il modo di emissione resta quello della radio.
+- **Mai in trasmissione.** Prima di ogni comando si chiede alla radio se trasmette; se non lo sa dire, la frequenza non cambia e la barra in basso lo spiega. Con rigctld può servire l'opzione del PTT (per esempio `-P RIG`). Un comando non eseguito subito si butta, non parte più tardi.
 
 ## Antenna e terreno vero
 

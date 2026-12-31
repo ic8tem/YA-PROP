@@ -301,6 +301,7 @@ public sealed class MainForm : Form
             if (!string.IsNullOrEmpty(st.UpdateMessage)) _hover.Text = "YA-PROP " + st.UpdateMessage;
         };
         st.UdpSwitched += () => { try { BeginInvoke((Action)(() => { if (_udpBox != null) _udpBox.Checked = st.UdpEnabled; })); } catch { } };
+        st.TuneMessage += t => { try { BeginInvoke((Action)(() => { _hover.Text = t; try { _tips.Show(t, _map, 20, 20, 4000); } catch { } })); } catch { } };
         st.RbnSwitched += () => { try { BeginInvoke((Action)(() => { if (_rbnBox != null) _rbnBox.Checked = st.SrcRbn; })); } catch { } };
         st.UdpProblems += r => { try { BeginInvoke((Action)(() => { using (var f = new UdpCheckForm(st, r)) f.ShowDialog(Front); })); } catch { } };
         // Windows: setup della versione nuova scaricato e controllato con la firma: si chiede se installarlo subito
@@ -430,6 +431,7 @@ public sealed class MainForm : Form
     {
         if (_bandLabel == null) return;
         if (_bandLabel.Text != _st.BandLabel) _bandLabel.Text = _st.BandLabel;
+        if (_bandCombo.SelectedIndex != _st.BandChoice) _bandCombo.SelectedIndex = _st.BandChoice;   // cambiata da un clic che sintonizza
         if (_bandShown != _st.BandFilter) { _bandShown = _st.BandFilter; _prop?.ShowAnt(); }
     }
     Label _bandLabel; string _bandShown;
@@ -569,7 +571,7 @@ public sealed class MainForm : Form
             b.Leave += (_, _) => { set(b.Text.Trim()); _st.SaveSettings(); _st.ApplyRadio(); };
             return b;
         }
-        p.Controls.Add(W.Label("Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.", false, W.Th.Muted));
+        p.Controls.Add(W.Label("Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.", false, W.Th.Muted));
         var rig = W.Row(W.Label("Radio di OmniRig"), W.Combo(new[] { "Rig 1", "Rig 2" }, _st.Radio.Rig - 1, i => { _st.Radio.Rig = i + 1; _st.SaveSettings(); _st.ApplyRadio(); }, 80));
         var net = W.Row(W.Label("Indirizzo e porta di rigctld"), Box(_st.Radio.Host, 110, v => { if (v != "") _st.Radio.Host = v; }), Box(_st.Radio.Port.ToString(), 50, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536) _st.Radio.Port = n; }));
         var l4 = W.Row(W.Label("Indirizzo e porta di Log4OM"), Box(_st.Radio.L4Host, 110, v => { if (v != "") _st.Radio.L4Host = v; }), Box(_st.Radio.L4PortNow.ToString(), 50, v => { if (int.TryParse(v, out var n) && n > 0 && n < 65536 && n != _st.Radio.L4PortNow) _st.Radio.L4Port = n; }));
@@ -577,6 +579,7 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Row(W.Label("Banda e modo da"), W.Combo(RadioLink.SourceNames, Array.IndexOf(RadioLink.Sources, _st.RadioSource), i => { _st.RadioSource = RadioLink.Sources[i]; _st.SaveSettings(); Show(); _st.ApplyRadio(); }, 230)));
         p.Controls.Add(Indent(l4)); p.Controls.Add(Indent(rig)); p.Controls.Add(Indent(net)); Show();
         p.Controls.Add(W.Check("Segui anche il modo (FT8, FT4, CW, SSB)", _st.ModeFollow, v => { _st.ModeFollow = v; _st.SaveSettings(); }));
+        p.Controls.Add(W.Check("Clic su una stazione della mappa: sintonizza la radio", _st.ClickTune, v => { _st.ClickTune = v; _st.SaveSettings(); _st.ApplyRadio(); _map.Invalidate(); }, "Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia."));
         p.Controls.Add(W.Check("La stazione scelta nel programma digitale diventa la destinazione", _st.DestFollow, v => { _st.DestFollow = v; _st.SaveSettings(); _st.ApplyRadio(); }, "Il nominativo «DX Call» di NBMODES, WSJT-X, JTDX o MSHV, letto via UDP: la previsione si calcola subito verso quella stazione"));
         p.Controls.Add(W.Label("Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema la comandi. Nelle sue impostazioni il controllo remoto (UDP) deve essere acceso.", false, W.Th.Muted));
         p.Controls.Add(W.Label("Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).", false, W.Th.Muted));

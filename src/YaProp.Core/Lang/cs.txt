@@ -674,7 +674,7 @@ Chi mi sente	Kdo mě slyší
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Kliknutí na stanici: stane se cílem předpovědi. Kliknutí na záhlaví: seřadí. „Předpověď“ je SNR z VOACAP na stejné cestě, v 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Barva = spolehlivost předpovězená VOACAP pro vaši stanici na CW (-15 dB v 2500 Hz) k nejlepšímu místu oblasti v aktuální hodinu; pro 6 m je to pravděpodobnost Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Při spuštěném YA-GT nebo Log4OM je port UDP jen jeden: nechte YA-GT zprávy přeposílat a sem napište port přeposílání (Nastavení › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	S položkou „Auto“ v seznamu Pásmo sleduje YA-PROP pásmo a druh provozu rádia. Pouze čte: rádio nikdy neovládá.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	S položkou „Auto“ v seznamu Pásmo sleduje YA-PROP pásmo a druh provozu rádia.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	S volbou „Porovnání SP a LP“ ukazuje každé políčko výhodnější cestu; oranžový trojúhelníček označuje ta, kde je výhodnější dlouhá cesta
 Conviene la via corta (SP).	Výhodnější je krátká cesta (SP).
 Conviene la via lunga (LP).	Výhodnější je dlouhá cesta (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM odpovídá, ale nemá připojené rádio
 Indirizzo e porta di Log4OM	Adresa a port Log4OM
 Log4OM non risponde su {0}:{1}	Log4OM neodpovídá na {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Kliknutí na stanici na mapě: naladí rádio
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Vaše dekódování nebo stanice, která vás slyšela: rádio přejde na její kmitočet a mapa na její pásmo. Vyžaduje Log4OM, OmniRig nebo rigctld. Během vysílání se kmitočet nemění.
+{0}: radio su {1} kHz	{0}: rádio na {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	rádio vysílá: kmitočet se nemění
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	rádio neoznamuje, zda vysílá: z bezpečnostních důvodů se kmitočet nemění
+la radio non ha cambiato frequenza	rádio kmitočet nezměnilo
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	pro ladění vyberte Log4OM, OmniRig nebo rigctld v Nastavení › Rádio
+clic: radio su {0} kHz	kliknutí: rádio na {0} kHz
+radio non collegata	rádio není připojeno
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	rádio bylo na jiném kmitočtu: až se přeladí, zopakujte dvojklik

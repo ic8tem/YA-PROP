@@ -155,6 +155,25 @@ public static class SpotText
     public static string Source(string s) => s == "PSK" ? "PSKReporter" : s == "CL2" ? "cluster" : s;
     /// <summary>SNR previsto: sotto i -40 dB il numero non dice più niente, la banda è chiusa.</summary>
     public static string Pred(double p) => p < -40 ? "< -40" : SnrScale.Text((int)Math.Round(p));
+    public static string KHz(double hz) => (hz / 1000).ToString("0.0##", CultureInfo.InvariantCulture);
+    /// <summary>Frequenze di chiamata (kHz) di FT8 e FT4 in HF e 6 m.</summary>
+    static readonly double[] Ft8 = { 1840, 3573, 5357, 7074, 10136, 14074, 18100, 21074, 24915, 28074, 50313, 50323 }, Ft4 = { 3575, 7047.5, 10140, 14080, 18104, 21140, 24919, 28180, 50318 };
+    /// <summary>
+    /// Dove mettere la radio (Hz) per lo spot. In CW e in fonia è la frequenza dello spot; nei modi digitali lo spot comprende il tono audio, e
+    /// la radio va sulla frequenza di chiamata subito sotto o, se non è una di quelle, circa 1500 Hz sotto.
+    /// </summary>
+    public static double DialHz(SpotItem s)
+    {
+        double f = s.FreqKHz;
+        if (f <= 0) return 0;
+        if (s.Mode == "FT8" || s.Mode == "FT4")
+        {
+            var d = (s.Mode == "FT8" ? Ft8 : Ft4).Where(x => f >= x - 0.05 && f <= x + 3.2).DefaultIfEmpty(0).Max();
+            if (d > 0) return d * 1000;
+            if (s.Source == "PSK") return Math.Floor(f - 1) * 1000;
+        }
+        return Math.Round(f * 1000);
+    }
     public static string Age(DateTime utc) => L.F("{0} min fa", Math.Max(0, (int)(DateTime.UtcNow - utc).TotalMinutes));
 
     /// <summary>Gli spot confrontati di una banda, uno per riga: verso, stazione, SNR ricevuto e previsto, modo, fonte, distanza, minuti fa.</summary>

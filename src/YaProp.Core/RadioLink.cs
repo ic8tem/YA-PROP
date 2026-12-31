@@ -1,5 +1,7 @@
 // Banda e modo dalla radio (richiesta di IK6BFH, 30/12/2026): dal programma digitale via UDP (NBMODES, WSJT-X, JTDX, MSHV), da OmniRig
-// (Windows), da Log4OM (vedi Log4Om.cs) o da rigctld di Hamlib. Si legge soltanto: YA-PROP non comanda mai la radio.
+// (Windows), da Log4OM (vedi Log4Om.cs) o da rigctld di Hamlib. Di serie si legge soltanto. Se l'utente accende
+// «Clic su una stazione della mappa: sintonizza la radio» (altra richiesta di IK6BFH, 31/12/2026) si manda la frequenza, e nient'altro: mai
+// mentre la radio trasmette, e mai se non dice se sta trasmettendo.
 using System.Globalization;
 using System.Net.Sockets;
 using System.Reflection;
@@ -30,8 +32,66 @@ public sealed class RadioLink
     /// <summary>Frequenza (Hz) e modo come li dice la radio.</summary>
     public event Action<double, string> Read;
     public event Action StateChanged;
+    /// <summary>Esito di Tune: gli Hz chiesti e l'errore ("" = la radio ha riletto quella frequenza).</summary>
+    public event Action<double, string> TuneDone;
 
     CancellationTokenSource _cts;
+
+    // ---------------- comando della frequenza: lo esegue il thread che legge la radio, fra una lettura e l'altra
+    readonly object _tuneLock = new object();
+    readonly AutoResetEvent _kick = new AutoResetEvent(false);
+    double _want, _sent; DateTime _tuneAt;
+
+    /// <summary>Porta la radio su una frequenza; l'esito arriva con TuneDone. Un comando non eseguito subito si butta, non resta in attesa.</summary>
+    public void Tune(double hz)
+    {
+        if (!Running || !Connected) { TuneDone?.Invoke(hz, Error != "" ? Error : L.T("radio non collegata")); return; }
+        lock (_tuneLock) { _want = hz; _sent = 0; _tuneAt = DateTime.UtcNow; }
+        _kick.Set();
+    }
+
+    /// <summary>Da chiamare appena letta la radio: se c'è un comando, controlla la trasmissione (null = la radio non lo dice) e lo manda.</summary>
+    void RunTune(Func<bool?> transmitting, Action<double> set)
+    {
+        double hz;
+        lock (_tuneLock) { hz = _want; _want = 0; }
+        if (hz <= 0) return;
+        var tx = transmitting();
+        if (tx != false) { TuneDone?.Invoke(hz, tx == true ? TxText : L.T("la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia")); return; }
+        set(hz);
+        lock (_tuneLock) if (_want <= 0) { _sent = hz; _tuneAt = DateTime.UtcNow; }
+        _kick.Set();   // si rilegge subito
+    }
+    public static string TxText => L.T("la radio sta trasmettendo: la frequenza non cambia");
+
+    /// <summary>Confronta la frequenza riletta con quella mandata.</summary>
+    void CheckTune(double hz)
+    {
+        double sent; string err;
+        lock (_tuneLock)
+        {
+            if (_sent <= 0) return;
+            if (Math.Abs(hz - _sent) <= 100) err = "";
+            else if ((DateTime.UtcNow - _tuneAt).TotalSeconds > 4) err = L.T("la radio non ha cambiato frequenza");
+            else return;
+            sent = _sent; _sent = 0;
+        }
+        TuneDone?.Invoke(sent, err);
+    }
+
+    void DropTune(string err)
+    {
+        double hz;
+        lock (_tuneLock) { hz = _want > 0 ? _want : _sent; _want = _sent = 0; }
+        if (hz > 0) TuneDone?.Invoke(hz, err);
+    }
+
+    /// <summary>Attesa fra due letture; un comando la interrompe. Vero = fermarsi.</summary>
+    bool Pause(CancellationToken ct)
+    {
+        bool busy; lock (_tuneLock) busy = _sent > 0;
+        return WaitHandle.WaitAny(new[] { ct.WaitHandle, _kick }, busy ? 400 : 1500) == 0;
+    }
 
     public void Start(string source)
     {
@@ -48,12 +108,14 @@ public sealed class RadioLink
     {
         try { _cts?.Cancel(); } catch { }
         _cts = null; Connected = false; Error = "";
+        lock (_tuneLock) _want = _sent = 0;
     }
 
     void State(bool ok, string err)
     {
         bool change = ok != Connected || err != Error;
         Connected = ok; Error = err;
+        if (!ok) DropTune(err);
         if (change) StateChanged?.Invoke();
     }
 
@@ -67,7 +129,7 @@ public sealed class RadioLink
         }
     }
 
-    void Got(double hz, string mode) { LastData = DateTime.UtcNow; State(true, ""); if (hz > 0) Read?.Invoke(hz, mode); }
+    void Got(double hz, string mode) { LastData = DateTime.UtcNow; State(true, ""); if (hz > 0) { Read?.Invoke(hz, mode); CheckTune(hz); } }
 
     // ---------------- rigctld: "f" = frequenza, "m" = modo e larghezza
 
@@ -88,17 +150,29 @@ public sealed class RadioLink
                     if (!first.StartsWith("RPRT", StringComparison.Ordinal)) for (int i = 1; i < lines; i++) r.ReadLine();
                     return first;
                 }
+                // Hamlib tiene a memoria il PTT per mezzo secondo e, dopo aver risposto «non lo so», può dire «0» dalla memoria: si crede solo a due
+                // «riceve» più distanti di così (visto con rigctld 4.5.5)
+                bool? Ptt()
+                {
+                    var p = ParsePtt(Ask("t", 1, out _));
+                    if (p != false) return p;
+                    return ct.WaitHandle.WaitOne(650) ? null : ParsePtt(Ask("t", 1, out _));
+                }
                 while (!ct.IsCancellationRequested)
                 {
                     Ask("f", 1, out var f); Ask("m", 2, out var m);
                     Got(ParseHz(f), m.StartsWith("RPRT", StringComparison.Ordinal) ? "" : m.Trim());
-                    if (ct.WaitHandle.WaitOne(1500)) return;
+                    RunTune(Ptt, hz => Ask("F " + hz.ToString("0", CultureInfo.InvariantCulture), 1, out _));
+                    if (Pause(ct)) return;
                 }
             }
         }
     }
 
     public static double ParseHz(string s) => double.TryParse((s ?? "").Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) && v > 0 ? v : 0;
+
+    /// <summary>PTT di rigctld: 0 = riceve, 1-3 = trasmette; un errore ("RPRT -11") = non si sa.</summary>
+    public static bool? ParsePtt(string s) => int.TryParse((s ?? "").Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var v) ? v != 0 : (bool?)null;
 
     // ---------------- Log4OM: una domanda ogni secondo e mezzo; la risposta torna alla porta da cui è partita, quindi non se ne occupa nessuna
 
@@ -120,12 +194,20 @@ public sealed class RadioLink
                     System.Net.IPEndPoint from = null;
                     var xml = Encoding.UTF8.GetString(u.Receive(ref from));
                     answered = true; missed = 0;
-                    if (Log4Om.ParseStatus(xml, out var hz, out var mode) && hz > 0) Got(hz, mode);
+                    if (Log4Om.ParseStatus(xml, out var hz, out var mode) && hz > 0)
+                    {
+                        Got(hz, mode);
+                        RunTune(() => Log4Om.ParseTransmitting(xml), f =>
+                        {
+                            var b = Encoding.UTF8.GetBytes(Log4Om.TuneRequest(f)); u.Send(b, b.Length);
+                            try { u.Receive(ref from); } catch (SocketException) { }   // la sua conferma: fa fede la frequenza riletta
+                        });
+                    }
                     else State(false, L.T("Log4OM risponde, ma non ha una radio collegata"));
                 }
                 catch (SocketException) { }   // nessuno in ascolto, o risposta in ritardo
                 if (!answered && ++missed >= 2) State(false, L.F("Log4OM non risponde su {0}:{1}", L4Host, port));
-                if (ct.WaitHandle.WaitOne(1500)) return;
+                if (Pause(ct)) return;
             }
         }
     }
@@ -149,9 +231,15 @@ public sealed class RadioLink
                     double hz = Convert.ToDouble(Get(rig, "Freq"), CultureInfo.InvariantCulture);
                     if (hz <= 0) hz = Convert.ToDouble(Get(rig, "FreqA"), CultureInfo.InvariantCulture);
                     Got(hz, OmniMode(Convert.ToInt32(Get(rig, "Mode"), CultureInfo.InvariantCulture)));
+                    RunTune(() => OmniTx(Convert.ToInt32(Get(rig, "Tx"), CultureInfo.InvariantCulture)), f =>
+                    {
+                        // si scrive il VFO in uso; i file di alcune radio accettano solo FreqA e FreqB
+                        int can = Convert.ToInt32(Get(rig, "WriteableParams"), CultureInfo.InvariantCulture), vfo = Convert.ToInt32(Get(rig, "Vfo"), CultureInfo.InvariantCulture);
+                        Set(rig, OmniFreq(can, vfo), (int)Math.Round(f));
+                    });
                 }
                 else State(false, Convert.ToString(Get(rig, "StatusStr"), CultureInfo.InvariantCulture));
-                if (ct.WaitHandle.WaitOne(1500)) return;
+                if (Pause(ct)) return;
             }
         }
         finally
@@ -162,6 +250,12 @@ public sealed class RadioLink
     }
 
     static object Get(object o, string name) => o.GetType().InvokeMember(name, BindingFlags.GetProperty, null, o, null, CultureInfo.InvariantCulture);
+    static void Set(object o, string name, object v) => o.GetType().InvokeMember(name, BindingFlags.SetProperty, null, o, new[] { v }, CultureInfo.InvariantCulture);
+
+    /// <summary>Stato di OmniRig: PM_RX = riceve, PM_TX = trasmette; altro = il file della radio non lo legge.</summary>
+    public static bool? OmniTx(int p) => p == 0x00400000 ? true : p == 0x00200000 ? false : (bool?)null;
+    /// <summary>Proprietà di OmniRig su cui scrivere: Freq se si può (PM_FREQ), se no FreqB col VFO B in ricezione, se no FreqA.</summary>
+    public static string OmniFreq(int writeable, int vfo) => (writeable & 0x2) != 0 ? "Freq" : (writeable & 0x8) != 0 && (vfo & (0x200 | 0x400 | 0x1000)) != 0 ? "FreqB" : "FreqA";
 
     /// <summary>Modo di OmniRig (costanti PM_ della sua libreria dei tipi).</summary>
     public static string OmniMode(int m) =>

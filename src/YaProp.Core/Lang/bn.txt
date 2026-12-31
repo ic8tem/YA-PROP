@@ -674,7 +674,7 @@ Chi mi sente	কে আমাকে শোনে
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	কোনো স্টেশনে ক্লিক: সেটি পূর্বাভাসের গন্তব্য হয়। শিরোনামে ক্লিক: সাজায়। "প্রত্যাশিত" হলো একই পথে VOACAP-এর SNR, 2500 Hz-এ।
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	রং = বর্তমান ঘণ্টায় CW-তে (2500 Hz-এ -15 dB) আপনার স্টেশন থেকে অঞ্চলের সেরা বিন্দু পর্যন্ত VOACAP-এর প্রত্যাশিত নির্ভরযোগ্যতা; 6 m-এর জন্য এটি Es-এর সম্ভাবনা।
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT বা Log4OM খোলা থাকলে UDP পোর্ট একটাই: YA-GT থেকে বার্তা ফরোয়ার্ড করান এবং ফরোয়ার্ডের পোর্ট এখানে লিখুন (সেটিংস › UDP)।
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	ব্যান্ড তালিকায় "অটো" থাকলে YA-PROP রেডিওর ব্যান্ড ও মোড অনুসরণ করে। এটি শুধু পড়ে: রেডিও কখনও নিয়ন্ত্রণ করে না।
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	ব্যান্ড তালিকায় "অটো" থাকলে YA-PROP রেডিওর ব্যান্ড ও মোড অনুসরণ করে।
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP ও LP তুলনা"-য় প্রতিটি ঘর বেশি অনুকূল পথটি দেখায়; ছোট কমলা ত্রিভুজ সেই ঘরগুলো চিহ্নিত করে যেখানে দীর্ঘ পথ ভালো
 Conviene la via corta (SP).	সংক্ষিপ্ত পথ (SP) ভালো।
 Conviene la via lunga (LP).	দীর্ঘ পথ (LP) ভালো।
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM সাড়া দেয়, কিন্তু তার সঙ্গে কোনো রেডিও যুক্ত নেই
 Indirizzo e porta di Log4OM	Log4OM-এর ঠিকানা ও পোর্ট
 Log4OM non risponde su {0}:{1}	Log4OM {0}:{1}-এ সাড়া দিচ্ছে না
+Clic su una stazione della mappa: sintonizza la radio	মানচিত্রের কোনো স্টেশনে ক্লিক: রেডিও টিউন করে
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	আপনার ডিকোড করা স্টেশন, বা যে স্টেশন আপনাকে শুনেছে: রেডিও তার ফ্রিকোয়েন্সিতে এবং মানচিত্র তার ব্যান্ডে যায়। Log4OM, OmniRig বা rigctld দরকার। প্রেরণের সময় ফ্রিকোয়েন্সি বদলায় না।
+{0}: radio su {1} kHz	{0}: রেডিও {1} kHz-এ
+la radio sta trasmettendo: la frequenza non cambia	রেডিও প্রেরণ করছে: ফ্রিকোয়েন্সি বদলাবে না
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	রেডিও প্রেরণ করছে কি না তা জানায় না: নিরাপত্তার জন্য ফ্রিকোয়েন্সি বদলাবে না
+la radio non ha cambiato frequenza	রেডিও ফ্রিকোয়েন্সি বদলায়নি
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	টিউন করতে সেটিংস › রেডিও-তে Log4OM, OmniRig বা rigctld বাছুন
+clic: radio su {0} kHz	ক্লিক: রেডিও {0} kHz-এ
+radio non collegata	রেডিও সংযুক্ত নয়
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	রেডিও অন্য ফ্রিকোয়েন্সিতে ছিল: বদলানো শেষ হলে আবার ডাবল ক্লিক করুন

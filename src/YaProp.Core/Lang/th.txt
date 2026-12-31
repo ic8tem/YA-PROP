@@ -674,7 +674,7 @@ Chi mi sente	ใครได้ยินฉัน
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	คลิกสถานี: สถานีนั้นจะเป็นปลายทางของการพยากรณ์ คลิกหัวคอลัมน์: เรียงลำดับ "คาดการณ์" คือ SNR ของ VOACAP บนเส้นทางเดียวกัน ใน 2500 Hz
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	สี = ความน่าเชื่อถือที่ VOACAP คาดการณ์สำหรับสถานีของคุณใน CW (-15 dB ใน 2500 Hz) ไปยังจุดที่ดีที่สุดของโซน ณ ชั่วโมงปัจจุบัน; สำหรับ 6 m คือความน่าจะเป็นของ Es
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	เมื่อเปิด YA-GT หรือ Log4OM อยู่ พอร์ต UDP มีเพียงพอร์ตเดียว: ให้ YA-GT ส่งต่อข้อความ แล้วใส่พอร์ตที่ส่งต่อที่นี่ (การตั้งค่า › UDP)
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	เมื่อเลือก "อัตโนมัติ" ในรายการแบนด์ YA-PROP จะเปลี่ยนตามแบนด์และโหมดของวิทยุ โดยอ่านอย่างเดียว: ไม่สั่งงานวิทยุเลย
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	เมื่อเลือก "อัตโนมัติ" ในรายการแบนด์ YA-PROP จะเปลี่ยนตามแบนด์และโหมดของวิทยุ
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	เมื่อเลือก "เทียบ SP กับ LP" แต่ละช่องจะแสดงเส้นทางที่เอื้ออำนวยกว่า; สามเหลี่ยมเล็กสีส้มบอกช่องที่เส้นทางยาวดีกว่า
 Conviene la via corta (SP).	เส้นทางสั้น (SP) ดีกว่า
 Conviene la via lunga (LP).	เส้นทางยาว (LP) ดีกว่า
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM ตอบกลับ แต่ไม่มีวิทยุเชื่อมต่ออยู่
 Indirizzo e porta di Log4OM	ที่อยู่และพอร์ตของ Log4OM
 Log4OM non risponde su {0}:{1}	Log4OM ไม่ตอบสนองที่ {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	คลิกสถานีบนแผนที่: ปรับความถี่วิทยุ
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	สถานีที่คุณถอดรหัสได้ หรือสถานีที่ได้ยินคุณ: วิทยุจะไปที่ความถี่ของสถานีนั้น และแผนที่ไปที่แบนด์นั้น ต้องใช้ Log4OM, OmniRig หรือ rigctld ขณะส่งความถี่จะไม่เปลี่ยน
+{0}: radio su {1} kHz	{0}: วิทยุอยู่ที่ {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	วิทยุกำลังส่ง: ความถี่ไม่เปลี่ยน
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	วิทยุไม่บอกว่ากำลังส่งหรือไม่: เพื่อความปลอดภัยความถี่ไม่เปลี่ยน
+la radio non ha cambiato frequenza	วิทยุไม่ได้เปลี่ยนความถี่
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	หากต้องการปรับความถี่ เลือก Log4OM, OmniRig หรือ rigctld ใน การตั้งค่า › วิทยุ
+clic: radio su {0} kHz	คลิก: วิทยุไปที่ {0} kHz
+radio non collegata	ไม่ได้เชื่อมต่อวิทยุ
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	วิทยุอยู่ที่ความถี่อื่น: เมื่อเปลี่ยนเสร็จแล้วให้ดับเบิลคลิกอีกครั้ง

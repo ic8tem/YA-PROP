@@ -674,7 +674,7 @@ Chi mi sente	Wie mij hoort
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Klik op een station: het wordt de bestemming van de voorspelling. Klik op een kop: sorteert. "Voorspeld" is de SNR van VOACAP op hetzelfde pad, in 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Kleur = door VOACAP voorspelde betrouwbaarheid voor je station in CW (-15 dB in 2500 Hz) naar het beste punt van het gebied, op het huidige uur; voor 6 m is het de Es-kans.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Met YA-GT of Log4OM open is er maar één UDP-poort: laat YA-GT de berichten doorsturen en vul hier de doorstuurpoort in (Instellingen › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Met "Auto" in de lijst Band volgt YA-PROP de band en de mode van de radio. Het leest alleen: het bedient de radio nooit.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Met "Auto" in de lijst Band volgt YA-PROP de band en de mode van de radio.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Met "SP en LP vergeleken" toont elk vakje de gunstigste pad; het oranje driehoekje markeert de vakjes waar de lange pad beter is
 Conviene la via corta (SP).	De korte pad (SP) is beter.
 Conviene la via lunga (LP).	De lange pad (LP) is beter.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM antwoordt, maar heeft geen radio verbonden
 Indirizzo e porta di Log4OM	Adres en poort van Log4OM
 Log4OM non risponde su {0}:{1}	Log4OM antwoordt niet op {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Klik op een station op de kaart: stemt de radio af
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Een station dat je hebt gedecodeerd of dat jou heeft gehoord: de radio gaat naar de frequentie en de kaart naar de band ervan. Vereist Log4OM, OmniRig of rigctld. Tijdens het zenden verandert de frequentie niet.
+{0}: radio su {1} kHz	{0}: radio op {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	de radio zendt: de frequentie verandert niet
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	de radio meldt niet of hij zendt: voor de zekerheid verandert de frequentie niet
+la radio non ha cambiato frequenza	de radio is niet van frequentie veranderd
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	kies om af te stemmen Log4OM, OmniRig of rigctld in Instellingen › Radio
+clic: radio su {0} kHz	klik: radio naar {0} kHz
+radio non collegata	radio niet verbonden
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	de radio stond op een andere frequentie: dubbelklik opnieuw als hij klaar is met wisselen

@@ -674,7 +674,7 @@ Chi mi sente	Kto ma počuje
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Kliknutie na stanicu: stane sa cieľom predpovede. Kliknutie na hlavičku: zoradí. „Predpoveď“ je SNR z VOACAP na tej istej ceste, v 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Farba = spoľahlivosť predpovedaná VOACAP pre vašu stanicu na CW (-15 dB v 2500 Hz) k najlepšiemu miestu oblasti v aktuálnu hodinu; pre 6 m je to pravdepodobnosť Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Pri spustenom YA-GT alebo Log4OM je port UDP len jeden: nechajte YA-GT správy preposielať a sem napíšte port preposielania (Nastavenia › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	S položkou „Auto“ v zozname Pásmo sleduje YA-PROP pásmo a druh prevádzky rádia. Iba číta: rádio nikdy neovláda.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	S položkou „Auto“ v zozname Pásmo sleduje YA-PROP pásmo a druh prevádzky rádia.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	S voľbou „Porovnanie SP a LP“ ukazuje každé políčko výhodnejšiu cestu; oranžový trojuholníček označuje tie, kde je výhodnejšia dlhá cesta
 Conviene la via corta (SP).	Výhodnejšia je krátka cesta (SP).
 Conviene la via lunga (LP).	Výhodnejšia je dlhá cesta (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM odpovedá, ale nemá pripojené rádio
 Indirizzo e porta di Log4OM	Adresa a port Log4OM
 Log4OM non risponde su {0}:{1}	Log4OM neodpovedá na {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Kliknutie na stanicu na mape: naladí rádio
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Vaše dekódovanie alebo stanica, ktorá vás počula: rádio prejde na jej frekvenciu a mapa na jej pásmo. Vyžaduje Log4OM, OmniRig alebo rigctld. Počas vysielania sa frekvencia nemení.
+{0}: radio su {1} kHz	{0}: rádio na {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	rádio vysiela: frekvencia sa nemení
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	rádio neoznamuje, či vysiela: z bezpečnostných dôvodov sa frekvencia nemení
+la radio non ha cambiato frequenza	rádio nezmenilo frekvenciu
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	na ladenie vyberte Log4OM, OmniRig alebo rigctld v Nastavenia › Rádio
+clic: radio su {0} kHz	kliknutie: rádio na {0} kHz
+radio non collegata	rádio nie je pripojené
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	rádio bolo na inej frekvencii: keď sa preladí, zopakujte dvojklik

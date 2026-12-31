@@ -10,6 +10,8 @@ public sealed class Decode
 {
     public DateTime Time;
     public string Band = "";
+    /// <summary>Frequenza della radio (Hz) quando è stata decodificata.</summary>
+    public double DialHz;
     public string Mode = "";
     public int Snr;
     public double Dt;
@@ -61,6 +63,9 @@ public sealed class WsjtxUdp
     public event Action<string, string> DxChanged;
     /// <summary>Ultima banda e modo, e ultima stazione DX, di ogni programma: con più copie aperte conta solo chi cambia, senza rimbalzi.</summary>
     readonly Dictionary<string, string> _tuneOf = new Dictionary<string, string>(StringComparer.Ordinal), _dxOf = new Dictionary<string, string>(StringComparer.Ordinal);
+    readonly Dictionary<string, DateTime> _txOf = new Dictionary<string, DateTime>(StringComparer.Ordinal);
+    /// <summary>Un programma digitale sta trasmettendo (lo stato arriva almeno ogni 15 secondi).</summary>
+    public bool Transmitting { get { lock (_txOf) return _txOf.Values.Any(t => (DateTime.UtcNow - t).TotalSeconds < 20); } }
     public event Action<Decode> Decoded;
     /// <summary>Un QSO appena registrato dal programma digitale (messaggio QSO Logged).</summary>
     public event Action<QsoRecord> QsoLogged;
@@ -291,7 +296,7 @@ public sealed class WsjtxUdp
                 try
                 {
                     dx = r.Utf8().Trim().ToUpperInvariant();
-                    r.Utf8(); r.Utf8(); r.Bool(); r.Bool(); r.Bool(); r.U32(); r.U32(); r.Utf8(); r.Utf8();   // rapporto, modo TX, stati, DF, mio nominativo e locatore
+                    r.Utf8(); r.Utf8(); r.Bool(); lock (_txOf) { if (r.Bool()) _txOf[id] = DateTime.UtcNow; else _txOf.Remove(id); } r.Bool(); r.U32(); r.U32(); r.Utf8(); r.Utf8();   // rapporto, modo TX, stati, DF, mio nominativo e locatore
                     dxGrid = r.Utf8().Trim().ToUpperInvariant();
                 }
                 catch { }   // versioni vecchie, messaggio più corto
@@ -314,7 +319,7 @@ public sealed class WsjtxUdp
                 bool low = false;
                 try { if (!r.Eof) low = r.Bool(); } catch { }
                 if (ProgramId == "") ProgramId = id;
-                var d = new Decode { Time = DateTime.UtcNow, Band = CurrentBand, Mode = DialMode, Snr = snr, Dt = dt, Df = df, Message = msg, TimeMs = tms, ModeSym = msym, LowConfidence = low };
+                var d = new Decode { Time = DateTime.UtcNow, Band = CurrentBand, DialHz = DialHz, Mode = DialMode, Snr = snr, Dt = dt, Df = df, Message = msg, TimeMs = tms, ModeSym = msym, LowConfidence = low };
                 ExtractStation(msg, d);
                 Interlocked.Increment(ref Decodes);
                 if (d.Call != "") Decoded?.Invoke(d);

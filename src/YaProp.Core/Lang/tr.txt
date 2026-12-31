@@ -674,7 +674,7 @@ Chi mi sente	Beni duyanlar
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Bir istasyona tıklayın: tahminin hedefi olur. Bir başlığa tıklayın: sıralar. "Öngörülen", VOACAP'ın aynı yol için 2500 Hz'deki SNR değeridir.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Renk = VOACAP'ın istasyonunuz için CW'de (2500 Hz'de -15 dB), bölgenin en iyi noktasına doğru, şimdiki saatte öngördüğü güvenilirlik; 6 m için Es olasılığıdır.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT veya Log4OM açıkken tek bir UDP portu vardır: mesajları YA-GT'ye yönlendirtin ve yönlendirme portunu buraya yazın (Ayarlar › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Bant listesindeki "Otomatik" seçeneğiyle YA-PROP telsizin bandını ve modunu izler. Yalnızca okur: telsizi hiçbir zaman kumanda etmez.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Bant listesindeki "Otomatik" seçeneğiyle YA-PROP telsizin bandını ve modunu izler.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP ve LP karşılaştırması" ile her hücre daha elverişli yolu gösterir; küçük turuncu üçgen, uzun yolun daha uygun olduğu hücreleri işaretler
 Conviene la via corta (SP).	Kısa yol (SP) daha uygun.
 Conviene la via lunga (LP).	Uzun yol (LP) daha uygun.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM yanıt veriyor, ancak bağlı bir telsizi yok
 Indirizzo e porta di Log4OM	Log4OM adresi ve portu
 Log4OM non risponde su {0}:{1}	Log4OM {0}:{1} adresinde yanıt vermiyor
+Clic su una stazione della mappa: sintonizza la radio	Haritadaki bir istasyona tıklama: telsizi ayarlar
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Sizin çözdüğünüz veya sizi duyan bir istasyon: telsiz onun frekansına, harita onun bandına geçer. Log4OM, OmniRig veya rigctld gerekir. Gönderme sırasında frekans değişmez.
+{0}: radio su {1} kHz	{0}: telsiz {1} kHz'te
+la radio sta trasmettendo: la frequenza non cambia	telsiz gönderiyor: frekans değişmez
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	telsiz gönderip göndermediğini bildirmiyor: güvenlik için frekans değişmez
+la radio non ha cambiato frequenza	telsiz frekans değiştirmedi
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	ayarlamak için Ayarlar › Telsiz bölümünde Log4OM, OmniRig veya rigctld seçin
+clic: radio su {0} kHz	tıklama: telsiz {0} kHz'e
+radio non collegata	telsiz bağlı değil
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	telsiz başka bir frekanstaydı: değişim bitince yeniden çift tıklayın

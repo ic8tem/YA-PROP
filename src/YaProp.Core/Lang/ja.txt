@@ -674,7 +674,7 @@ Chi mi sente	私を受信した局
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	局をクリック：予報の宛先になります。見出しをクリック：並べ替えます。「予測」は同じパスでの VOACAP の SNR（2500 Hz 幅）です。
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	色 = 自局の CW（2500 Hz 幅で -15 dB）について、その地域の最良点に対する現在時刻の VOACAP 予測信頼度。6 m は Es の確率。
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT や Log4OM を開いている場合、UDP ポートは 1 つしかありません：YA-GT からメッセージを転送させ、転送先のポートをここに入力してください（設定 › UDP）。
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	「バンド」リストで「自動」を選ぶと、YA-PROP は無線機のバンドとモードに追従します。読み取るだけで、無線機を制御することはありません。
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	「バンド」リストで「自動」を選ぶと、YA-PROP は無線機のバンドとモードに追従します。
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	「SP と LP の比較」では各マスに有利な方のパスを表示します。オレンジの小さな三角はロングパスが有利なマスを示します
 Conviene la via corta (SP).	ショートパス (SP) が有利です。
 Conviene la via lunga (LP).	ロングパス (LP) が有利です。
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM は応答していますが、無線機が接続されていません
 Indirizzo e porta di Log4OM	Log4OM のアドレスとポート
 Log4OM non risponde su {0}:{1}	Log4OM が {0}:{1} で応答しません
+Clic su una stazione della mappa: sintonizza la radio	地図上の局をクリック：無線機を同調
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	自分がデコードした局、または自分を受信した局：無線機はその周波数へ、地図はそのバンドへ移ります。Log4OM、OmniRig、rigctld のいずれかが必要です。送信中は周波数を変えません。
+{0}: radio su {1} kHz	{0}：無線機を {1} kHz に設定
+la radio sta trasmettendo: la frequenza non cambia	送信中のため周波数は変えません
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	無線機が送信中かどうか分からないため、安全のため周波数は変えません
+la radio non ha cambiato frequenza	無線機の周波数が変わりませんでした
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	同調するには 設定 › 無線機 で Log4OM、OmniRig、rigctld のいずれかを選んでください
+clic: radio su {0} kHz	クリック：無線機を {0} kHz へ
+radio non collegata	無線機が接続されていません
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	無線機は別の周波数でした：変更が終わったら、もう一度ダブルクリックしてください

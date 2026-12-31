@@ -1,7 +1,8 @@
-// Collegamento diretto a Log4OM 2 (richiesta di IC8TEM, 30/12/2026). Due strade, tutte e due in sola lettura:
-//  - config.json di Log4OM dice dove sta il database SQLite del log (anche fuori dalle cartelle solite) e quale porta usa il controllo remoto;
+// Collegamento diretto a Log4OM 2 (richiesta di IC8TEM, 30/12/2026). Due strade:
+//  - config.json di Log4OM dice dove sta il database SQLite del log, letto e mai scritto (anche fuori dalle cartelle solite) e quale porta usa il controllo remoto;
 //  - il controllo remoto (UDP, di serie porta 2241) risponde a GetRadioStatus con frequenza e modo della radio. Nel database la frequenza di
 //    adesso non c'è: ci sono solo i QSO già registrati.
+// Con «Clic su una stazione della mappa» (31/12/2026) gli si manda anche SetTxFrequency, in Hz.
 // Formati: documento «Log4OM 2 Remote Control interface v.1.1» di IW3HMH, e il codice di GridTracker (BSD) e FTX-1 Remote, che li usano. Niente codice copiato.
 using System.Globalization;
 using System.Text.Json;
@@ -73,6 +74,17 @@ public static class Log4Om
 
     /// <summary>La domanda sullo stato della radio.</summary>
     public const string StatusRequest = "<RemoteControlRequest><MessageId>C0FC027F-D09E-49F5-9CA6-33A11E05A053</MessageId><RemoteControlMessage>GetRadioStatus</RemoteControlMessage></RemoteControlRequest>";
+
+    /// <summary>Il comando della frequenza, in Hz. Il documento scrive per errore «SetTxFrequeny»: Log4OM vuole il nome intero.</summary>
+    public static string TuneRequest(double hz) => "<RemoteControlRequest><MessageId>C0FC027F-D09E-49F5-9CA6-33A11E05A053</MessageId><RemoteControlMessage>SetTxFrequency</RemoteControlMessage><Frequency>"
+        + hz.ToString("0", CultureInfo.InvariantCulture) + "</Frequency></RemoteControlRequest>";
+
+    /// <summary>IsTransmitting di una risposta RadioInfo; null se manca o non si capisce.</summary>
+    public static bool? ParseTransmitting(string xml)
+    {
+        var m = Regex.Match(xml ?? "", @"<IsTransmitting>\s*(true|false)\s*</IsTransmitting>", RegexOptions.IgnoreCase);
+        return m.Success ? m.Groups[1].Value.Equals("true", StringComparison.OrdinalIgnoreCase) : (bool?)null;
+    }
 
     /// <summary>Frequenza (Hz) e modo da una risposta RadioInfo; false se è un altro messaggio. La frequenza arriva in decine di Hz, come in N1MM.</summary>
     public static bool ParseStatus(string xml, out double hz, out string mode)

@@ -674,7 +674,7 @@ Chi mi sente	Kas mane girdi
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Spustelėjus stotį, ji tampa prognozės tikslu. Spustelėjus antraštę, rikiuojama. „Prognozė“ yra VOACAP SNR tame pačiame kelyje, 2500 Hz juostoje.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Spalva = VOACAP prognozuojamas jūsų stoties patikimumas CW režimu (-15 dB 2500 Hz juostoje) į geriausią zonos tašką dabartinę valandą; 6 m juostai tai Es tikimybė.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Kai atidaryta YA-GT ar Log4OM, UDP prievadas yra tik vienas: nustatykite, kad YA-GT persiųstų pranešimus, ir čia įrašykite persiuntimo prievadą (Nustatymai › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Sąraše Juosta pasirinkus „Auto“, YA-PROP seka radijo juostą ir režimą. Programa tik skaito: radijo ji niekada nevaldo.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Sąraše Juosta pasirinkus „Auto“, YA-PROP seka radijo juostą ir režimą.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Pasirinkus „SP ir LP palyginimas“, kiekvienas langelis rodo palankesnį kelią; mažas oranžinis trikampis žymi langelius, kur geresnis ilgasis kelias
 Conviene la via corta (SP).	Geresnis trumpasis kelias (SP).
 Conviene la via lunga (LP).	Geresnis ilgasis kelias (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM atsako, bet prie jo neprijungta radijo stotis
 Indirizzo e porta di Log4OM	Log4OM adresas ir prievadas
 Log4OM non risponde su {0}:{1}	Log4OM neatsako adresu {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Spustelėjus stotį žemėlapyje: suderinamas radijas
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Jūsų dekoduota arba jus išgirdusi stotis: radijas pereina į jos dažnį, o žemėlapis į jos juostą. Reikia Log4OM, OmniRig arba rigctld. Siunčiant dažnis nekeičiamas.
+{0}: radio su {1} kHz	{0}: radijas {1} kHz dažnyje
+la radio sta trasmettendo: la frequenza non cambia	radijas siunčia: dažnis nekeičiamas
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	radijas nepraneša, ar siunčia: saugumo sumetimais dažnis nekeičiamas
+la radio non ha cambiato frequenza	radijas dažnio nepakeitė
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	norėdami derinti, pasirinkite Log4OM, OmniRig arba rigctld: Nustatymai › Radijas
+clic: radio su {0} kHz	spustelėjus: radijas į {0} kHz
+radio non collegata	radijas neprijungtas
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	radijas buvo kitame dažnyje: kai baigs keisti, dukart spustelėkite dar kartą

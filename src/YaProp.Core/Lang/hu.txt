@@ -674,7 +674,7 @@ Chi mi sente	Ki hall engem
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Kattintás egy állomásra: az lesz az előrejelzés célja. Kattintás egy fejlécre: rendezés. Az „Előrejelzés” a VOACAP SNR-je ugyanazon az úton, 2500 Hz-en.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Szín = a VOACAP által az állomásodra CW-ben (-15 dB 2500 Hz-en) előre jelzett megbízhatóság a körzet legjobb pontja felé, az aktuális órában; a 6 m-nél az Es valószínűsége.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Ha a YA-GT vagy a Log4OM fut, csak egy UDP-port van: továbbíttasd az üzeneteket a YA-GT-vel, és ide írd be a továbbítás portját (Beállítások › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	A Sáv lista „Auto” elemével a YA-PROP a rádió sávját és üzemmódját követi. Csak olvas: soha nem vezérli a rádiót.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	A Sáv lista „Auto” elemével a YA-PROP a rádió sávját és üzemmódját követi.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Az „SP és LP összevetése” beállításnál minden cella a kedvezőbb utat mutatja; a kis narancssárga háromszög azokat jelöli, ahol a hosszú út a kedvezőbb
 Conviene la via corta (SP).	A rövid út (SP) kedvezőbb.
 Conviene la via lunga (LP).	A hosszú út (LP) kedvezőbb.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	A Log4OM válaszol, de nincs hozzá rádió csatlakoztatva
 Indirizzo e porta di Log4OM	A Log4OM címe és portja
 Log4OM non risponde su {0}:{1}	a Log4OM nem válaszol itt: {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Kattintás a térkép egy állomására: a rádió ráhangolása
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Egy általad dekódolt vagy téged halló állomás: a rádió az ő frekvenciájára, a térkép az ő sávjára vált. Log4OM, OmniRig vagy rigctld szükséges. Adás közben a frekvencia nem változik.
+{0}: radio su {1} kHz	{0}: rádió {1} kHz-en
+la radio sta trasmettendo: la frequenza non cambia	a rádió ad: a frekvencia nem változik
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	a rádió nem jelzi, hogy ad-e: a biztonság kedvéért a frekvencia nem változik
+la radio non ha cambiato frequenza	a rádió nem váltott frekvenciát
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	a hangoláshoz válaszd a Log4OM, OmniRig vagy rigctld elemet: Beállítások › Rádió
+clic: radio su {0} kHz	kattintás: rádió {0} kHz-re
+radio non collegata	a rádió nincs csatlakoztatva
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	a rádió másik frekvencián volt: ha befejezte a váltást, kattints újra duplán

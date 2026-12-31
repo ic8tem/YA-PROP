@@ -674,7 +674,7 @@ Chi mi sente	Cine mă aude
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Clic pe o stație: devine destinația prognozei. Clic pe un antet: sortează. „Prevăzut” este SNR-ul VOACAP pe același traseu, în 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Culoare = fiabilitatea prevăzută de VOACAP pentru stația ta în CW (-15 dB în 2500 Hz) spre cel mai bun punct al zonei, la ora curentă; pentru 6 m este probabilitatea Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Cu YA-GT sau Log4OM deschise, portul UDP este unul singur: pune YA-GT să retransmită mesajele și scrie aici portul de retransmisie (Setări › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Cu opțiunea „Auto” din lista Bandă, YA-PROP urmează banda și modul radioului. Doar citește: nu comandă niciodată radioul.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Cu opțiunea „Auto” din lista Bandă, YA-PROP urmează banda și modul radioului.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Cu „SP și LP comparate” fiecare căsuță arată calea cea mai favorabilă; micul triunghi portocaliu le marchează pe cele în care este mai bună calea lungă
 Conviene la via corta (SP).	Este mai bună calea scurtă (SP).
 Conviene la via lunga (LP).	Este mai bună calea lungă (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM răspunde, dar nu are niciun radio conectat
 Indirizzo e porta di Log4OM	Adresa și portul Log4OM
 Log4OM non risponde su {0}:{1}	Log4OM nu răspunde la {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Clic pe o stație de pe hartă: acordează radioul
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	O stație decodată de tine sau una care te-a auzit: radioul trece pe frecvența ei și harta pe banda ei. Necesită Log4OM, OmniRig sau rigctld. În timpul emisiei frecvența nu se schimbă.
+{0}: radio su {1} kHz	{0}: radio pe {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	radioul emite: frecvența nu se schimbă
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	radioul nu spune dacă emite: pentru siguranță frecvența nu se schimbă
+la radio non ha cambiato frequenza	radioul nu a schimbat frecvența
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	pentru acord alege Log4OM, OmniRig sau rigctld în Setări › Radio
+clic: radio su {0} kHz	clic: radio pe {0} kHz
+radio non collegata	radio neconectat
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	radioul era pe altă frecvență: când termină schimbarea, repetă dublul clic

@@ -14,6 +14,8 @@ public sealed class HitArea
     public string Dest = "";
     public LatLon? Pos;
     public bool Approx;
+    /// <summary>Frequenza (Hz) su cui un clic porta la radio, se l'opzione è accesa; 0 = nessuna.</summary>
+    public double Hz;
     /// <summary>Nelle linguette disegnate (IPageRenderer): che cosa fa il clic; null = niente.</summary>
     public Action Click;
     public bool Contains(double x, double y) => x >= X && x <= X + W && y >= Y && y <= Y + H;
@@ -108,14 +110,16 @@ public sealed class MapRenderer
     /// </summary>
     public bool Click(AppState st, double x, double y)
     {
-        if (!st.ClickPaths) return false;
         for (int i = Hits.Count - 1; i >= 0; i--)
         {
             var h = Hits[i];
             if (h.Dest == "" || !h.Pos.HasValue || !h.Contains(x, y)) continue;
+            st.TuneTo(h.Dest, h.Hz);
+            if (!st.ClickPaths) return false;
             st.SetDest(h.Dest, h.Pos, h.Approx);
             return true;
         }
+        if (!st.ClickPaths) return false;
         bool Near(LatLon p)
         {
             Proj.Forward(p.Lat, p.Lon, out var px, out var py);
@@ -1026,6 +1030,8 @@ public sealed class MapRenderer
         return new P2(cx, cy);
     }
 
+    static string TuneTip(AppState st, double hz) => st.ClickTune && hz > 0 ? " · " + L.F("clic: radio su {0} kHz", SpotText.KHz(hz)) : "";
+
     /// <summary>Le stazioni che mi hanno sentito nell'ultima ora: solo un punto col colore dell'SNR, il resto nel suggerimento.</summary>
     void DrawHeard(ICanvas g, AppState st, Frame f, List<double> offs)
     {
@@ -1039,9 +1045,9 @@ public sealed class MapRenderer
                 g.StrokeEllipse(p.X, p.Y, 5, 5, ColHeard, 1.8);
                 Hits.Add(new HitArea
                 {
-                    X = p.X - 7, Y = p.Y - 7, W = 14, H = 14, Dest = s.Rx, Pos = s.Pos, Approx = s.PosApprox,
+                    X = p.X - 7, Y = p.Y - 7, W = 14, H = 14, Dest = s.Rx, Pos = s.Pos, Approx = s.PosApprox, Hz = SpotText.DialHz(s),
                     Text = L.F("mi sente {0}", s.Rx) + $" — {SnrScale.Text(s.Snr)} dB · {s.Band} {s.Mode} {s.FreqKHz.ToString("0.0", CultureInfo.InvariantCulture)} kHz · {SpotText.Source(s.Source)} · {s.Time:HH:mm} UTC · {s.Km:N0} km, az {s.Az:0}°"
-                        + (s.PosApprox ? " · " + L.T("posizione del paese (cty.dat)") : ""),
+                        + (s.PosApprox ? " · " + L.T("posizione del paese (cty.dat)") : "") + TuneTip(st, SpotText.DialHz(s)),
                 });
             }
     }
@@ -1069,10 +1075,10 @@ public sealed class MapRenderer
                 var g4 = Grid4(d.Grid, d.Pos, d.PosApprox);
                 bool isNew = NewSquare(st, f, d.Call, g4, out var blink);
                 if (isNew) tip += " · ★ " + L.F("quadrato nuovo {0}", g4);
-                tip += " · " + L.T("doppio clic: chiama la stazione");
+                tip += TuneTip(st, d.DialHz) + " · " + L.T("doppio clic: chiama la stazione");
                 if (!FindSpot(placed, p, w, h + 8, out var bx, out var by))
                 {
-                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox });
+                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox, Hz = d.DialHz });
                     continue;
                 }
                 placed.Add((bx, by, w, h + 8));
@@ -1097,8 +1103,8 @@ public sealed class MapRenderer
                 g.StrokeEllipse(bx + w / 2, ey + h / 2, w / 2, h / 2, ColDecode, 1.8);
                 g.DrawText(snr, bx + (w - sz1.X) / 2, ey + 4, 12, fg, true);
                 if (st.BubbleCalls) g.DrawText(d.Call, bx + (w - sz2.X) / 2, ey + 3 + sz1.Y, 9, fg, false);
-                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox });
-                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox });
+                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox, Hz = d.DialHz });
+                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Dest = d.Call, Grid = g4, Pos = d.Pos, Approx = d.PosApprox, Hz = d.DialHz });
             }
     }
 

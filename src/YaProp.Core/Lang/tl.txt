@@ -674,7 +674,7 @@ Chi mi sente	Sino ang nakakarinig sa akin
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	Mag-click sa istasyon: ito ang magiging destinasyon ng hula. Mag-click sa pamagat ng column: mag-aayos. Ang "Inaasahan" ay ang SNR ng VOACAP sa parehong daan, sa 2500 Hz.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	Kulay = pagkamaaasahang inaasahan ng VOACAP para sa iyong istasyon sa CW (-15 dB sa 2500 Hz) patungo sa pinakamahusay na punto ng sona, sa kasalukuyang oras; para sa 6 m, ito ang posibilidad ng Es.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	Kapag bukas ang YA-GT o Log4OM, iisa lang ang UDP port: ipapasa sa YA-GT ang mga mensahe at isulat dito ang port ng pagpapasa (Settings › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	Sa pagpiling "Auto" sa listahan ng Band, sinusundan ng YA-PROP ang band at mode ng radyo. Nagbabasa lang ito: hindi nito kailanman kinokontrol ang radyo.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	Sa pagpiling "Auto" sa listahan ng Band, sinusundan ng YA-PROP ang band at mode ng radyo.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	Sa "Paghahambing ng SP at LP", ipinapakita ng bawat kahon ang mas paborableng daan; minamarkahan ng maliit na kahel na tatsulok ang mga kahon kung saan mas mainam ang mahabang daan
 Conviene la via corta (SP).	Mas mainam ang maikling daan (SP).
 Conviene la via lunga (LP).	Mas mainam ang mahabang daan (LP).
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Sumasagot ang Log4OM, pero walang nakakonektang radyo
 Indirizzo e porta di Log4OM	Address at port ng Log4OM
 Log4OM non risponde su {0}:{1}	hindi sumasagot ang Log4OM sa {0}:{1}
+Clic su una stazione della mappa: sintonizza la radio	Click sa istasyon sa mapa: itono ang radyo
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	Istasyong na-decode mo, o nakarinig sa iyo: pupunta ang radyo sa frequency nito at ang mapa sa band nito. Kailangan ang Log4OM, OmniRig o rigctld. Habang nagta-transmit, hindi nagbabago ang frequency.
+{0}: radio su {1} kHz	{0}: radyo sa {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	nagta-transmit ang radyo: hindi nagbabago ang frequency
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	hindi sinasabi ng radyo kung nagta-transmit ito: para ligtas, hindi nagbabago ang frequency
+la radio non ha cambiato frequenza	hindi nagpalit ng frequency ang radyo
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	para magtono, piliin ang Log4OM, OmniRig o rigctld sa Settings › Radyo
+clic: radio su {0} kHz	click: radyo sa {0} kHz
+radio non collegata	hindi konektado ang radyo
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	nasa ibang frequency ang radyo: kapag tapos na itong magpalit, ulitin ang double click

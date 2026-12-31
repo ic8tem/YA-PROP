@@ -674,7 +674,7 @@ Chi mi sente	나를 수신한 국
 Clic su una stazione: diventa la destinazione della previsione. Clic su un'intestazione: ordina. «Previsto» è l'SNR di VOACAP sullo stesso percorso, in 2500 Hz.	국을 클릭: 예보의 대상이 됩니다. 제목을 클릭: 정렬합니다. "예측"은 같은 경로에서 VOACAP의 SNR이며 2500 Hz 기준입니다.
 Colore = affidabilità prevista da VOACAP per la tua stazione in CW (-15 dB in 2500 Hz) verso il punto migliore della zona, all'ora attuale; per i 6 m è la probabilità dell'Es.	색 = 현재 시각에 내 국이 CW(2500 Hz에서 -15 dB)로 해당 지역의 가장 좋은 지점까지 도달할 VOACAP 예측 신뢰도; 6 m는 Es 확률.
 Con YA-GT o Log4OM aperti la porta UDP è una sola: fai inoltrare i messaggi da YA-GT e scrivi qui la porta dell'inoltro (Impostazioni › UDP).	YA-GT나 Log4OM이 열려 있으면 UDP 포트는 하나뿐입니다: YA-GT에서 메시지를 전달하게 하고 전달 포트를 여기에 입력하세요(설정 › UDP).
-Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio. Legge soltanto: non comanda mai la radio.	밴드 목록에서 "자동"을 선택하면 YA-PROP이 무전기의 밴드와 모드를 따라갑니다. 읽기만 하며 무전기를 제어하지 않습니다.
+Con la voce «Auto» della tendina Banda, YA-PROP segue la banda e il modo della radio.	밴드 목록에서 "자동"을 선택하면 YA-PROP이 무전기의 밴드와 모드를 따라갑니다.
 Con «SP e LP a confronto» ogni casella mostra la via più favorevole; il triangolino arancio segna quelle in cui conviene la via lunga	"SP와 LP 비교"에서는 각 칸에 더 유리한 경로가 표시됩니다. 작은 주황색 삼각형은 롱 패스가 유리한 칸을 나타냅니다
 Conviene la via corta (SP).	쇼트 패스 (SP)가 유리합니다.
 Conviene la via lunga (LP).	롱 패스 (LP)가 유리합니다.
@@ -726,3 +726,13 @@ Log4OM 2 dice frequenza e modo della radio che sta usando, con qualunque sistema
 Log4OM risponde, ma non ha una radio collegata	Log4OM이 응답하지만 연결된 무전기가 없습니다
 Indirizzo e porta di Log4OM	Log4OM의 주소와 포트
 Log4OM non risponde su {0}:{1}	Log4OM가 {0}:{1}에서 응답하지 않음
+Clic su una stazione della mappa: sintonizza la radio	지도의 국을 클릭: 무전기 동조
+Una tua decodifica, o una stazione che ti ha sentito: la radio va sulla sua frequenza e la mappa passa alla sua banda. Serve Log4OM, OmniRig o rigctld. Mentre trasmetti la frequenza non cambia.	내가 디코드한 국 또는 나를 수신한 국: 무전기는 그 주파수로, 지도는 그 밴드로 이동합니다. Log4OM, OmniRig 또는 rigctld가 필요합니다. 송신 중에는 주파수가 바뀌지 않습니다.
+{0}: radio su {1} kHz	{0}: 무전기 {1} kHz
+la radio sta trasmettendo: la frequenza non cambia	무전기가 송신 중입니다: 주파수를 바꾸지 않습니다
+la radio non dice se sta trasmettendo: per sicurezza la frequenza non cambia	무전기가 송신 중인지 알 수 없습니다: 안전을 위해 주파수를 바꾸지 않습니다
+la radio non ha cambiato frequenza	무전기의 주파수가 바뀌지 않았습니다
+per sintonizzare scegli Log4OM, OmniRig o rigctld in Impostazioni › Radio	동조하려면 설정 › 무전기에서 Log4OM, OmniRig 또는 rigctld를 선택하세요
+clic: radio su {0} kHz	클릭: 무전기를 {0} kHz로
+radio non collegata	무전기가 연결되지 않음
+la radio era su un'altra frequenza: quando ha finito di cambiare, ripeti il doppio clic	무전기가 다른 주파수에 있었습니다: 변경이 끝나면 다시 더블클릭하세요
